@@ -16,9 +16,9 @@ rango de distribuidor; `—` = falta cotizar. No se suman precios sin marcar su 
 | Medida | Divisor 1 MΩ/39 kΩ (0,1 %) | 1 | 0,60 | 0,60 | e |
 | Aislamiento | ISO7741DWR | 1 | 1,45 | 1,45 | e |
 | Aislamiento | B1212S-1WR3 | 1 | 1,07 | 1,07 | e |
-| Conmutación | IRFP4568PBF | 1 | 2,30 | 2,30 | v |
-| Conmutación | TLP5702 | 1 | 1,10 | 1,10 | e |
-| Banco | 2200 µF/160 V snap-in | 3 | 4,50 | 13,50 | e |
+| Conmutación | IRFP4568PBF (C2920) | 1 | 2,30 | 2,30 | **v** |
+| Conmutación | TLP5702H (C6553544) | 1 | 0,52 | 0,52 | **v** |
+| Banco | 2200 µF/100 V snap-in (C134576) | 3 | 2,04 | 6,12 | **v** |
 | Banco | Bleed 2×47 kΩ 1206 | 2 | 0,10 | 0,20 | e |
 | Protección | Fusible 30 A + portafusible | 1 | 1,50 | 1,50 | e |
 | Protección | TVS SMC 150 V | 2 | 0,80 | 1,60 | e |
@@ -31,9 +31,9 @@ rango de distribuidor; `—` = falta cotizar. No se suman precios sin marcar su 
 | PCB | Envío prorrateado | 1/5 | 3,35 | 3,35 | v (JLC) |
 | **Total placa** | | | | **≈ 75,75** | |
 
-Margen de compras (precios qty 1, no qty 100): +15 % → **≈ 87 USD**.
+Margen de compras (precios qty 1, no qty 100): +15 % → **≈ 70 USD**.
 
-**Cabe en 100 USD** con ensamble manual o PCBA parcial. No incluye conectores (MC4, borneras,
+**Cabe en 100 USD con margen** si el banco va a 100 V (C134576) y el ensamble es manual o parcial. No incluye conectores (MC4, borneras,
 USB) ni carcaza, por decisión del solicitante.
 
 ## 2. Escenarios de ensamble
@@ -52,8 +52,8 @@ sube a ~140-160 USD.
 
 ## 3. Qué falta cotizar
 
-1. **2200 µF/160 V**: la búsqueda en LCSC no devolvió resultados hoy (posible límite de la API).
-   Cotizar en LCSC, Mouser y TME; el precio de 4,50 USD/unidad es una estimación.
+1. **2200 µF/160 V**: **no existe en LCSC**. El catálogo llega a 100 V (C134576, 2,04 USD). Para
+   160 V hay que ir a Mouser/TME (rompe proveedor único) o aceptar 100 V con TVS. Decisión pendiente.
 2. **ADS131M04IPWR**: confirmar precio qty 1 y qty 100 en LCSC/TI.
 3. **AMC3301DWER**: confirmar precio qty 1 (la nota de sensado usó 13,22 USD para el conjunto).
 4. **TLP5702**: confirmar que el PN de LCSC es el correcto (hay variantes de 5 V).

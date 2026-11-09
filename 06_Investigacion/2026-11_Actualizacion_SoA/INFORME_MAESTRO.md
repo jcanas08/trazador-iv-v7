@@ -401,3 +401,19 @@ caja IP20. Hay que elegir.
 | Citas normativas | IEC genéricas | **NTC 5513, NTC 5678, NTC 5679** para Colombia |
 | SST | no documentado | procedimiento de trabajo con tensión y alturas |
 | Techo de costo | 100 USD sin discusión | **conflicto documentado**: 100 USD no cierra con IP65/30 A |
+
+## 6. Corrección de stock (2026-11-09, tras el batch de delegación)
+
+El subagente de PVTrace advirtió que el IRFP4568PBF y el TLP5702 no aparecían en su búsqueda, y que
+no hay 2200 µF/160 V en LCSC. Verificado por PN directo:
+
+| Pieza | PN LCSC | Estado |
+|---|---|---|
+| IRFP4568PBF | **C2920** | Stock 6966, 2,30 USD qty1 — **sí existe** (la búsqueda por texto falla) |
+| TLP5702H | **C6553544** | Stock 2888, 0,52 USD — **sí existe**, SO-6, 15–30 V, UVLO |
+| 2200 µF/**160 V** | — | **No existe en LCSC**; el catálogo llega a 100 V |
+| 2200 µF/100 V | **C134576** | Stock 370, 2,04 USD, 22×45 mm |
+
+**Consecuencia:** el banco de 6,6 mF se hace con 3× C134576 a **100 V** (derating 1,0×, TVS a
+110 V) o con 2200 µF/160 V de Mouser/TME (derating 1,6×, rompe el proveedor único). Decisión
+pendiente del solicitante. La estimación de placa baja a **≈70 USD** con la opción LCSC.

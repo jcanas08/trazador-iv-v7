@@ -86,8 +86,13 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
   7,2 ms (180 puntos): ninguno llega a 200. El banco grande da 10–67 ms en 22–100 V y reduce el
   error de desfase I–V (de 2,3 % a 0,13–0,3 %) y el de capacidad del módulo. Derating 1,6× sobre
   100 V, como PVTrace.
-- **Consecuencia:** el BOM cambia (3 condensadores de 2200 µF/160 V en vez de 2200+4700/100 V y
-  3 relés). Se elimina la conmutación de banco y su lógica.
+- **Consecuencia:** el BOM cambia (3 condensadores de 2200 µF en vez de 2200+4700 y 3 relés). Se
+  elimina la conmutación de banco y su lógica.
+- **Restricción verificada (2026-11-09):** **no hay 2200 µF/160 V en LCSC**; el máximo de esa
+  capacidad en el catálogo es 100 V (C134576, 2200 µF/100 V, stock 370, 2,04 USD). Dos opciones:
+  (a) **LCSC:** 3× C134576 a 100 V, derating 1,0×, con TVS a 110 V que fija el techo — mantiene
+  proveedor único y cuesta 6,12 USD; (b) **Mouser/TME:** 2200 µF/160 V, derating 1,6×, rompe el
+  proveedor único y sube el costo. Queda a la espera de la decisión del solicitante.
 
 ## D-011 · Cumplimiento normativo colombiano
 

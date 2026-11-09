@@ -3,10 +3,10 @@ LV-Descarga,RD,Resistencia descarga 10ohm 100W chasis,,1,5.50,LCSC rango 4.67-6.
 LV-Descarga,RBLEED,Bleed 2x47k 1206,,1,0.20,EST LCSC,,
 Protecciones,F1,Fusible MIDI 30A/32VDC + portafusible,,1,1.50,EST,32V/30A,EST por verificar
 Protecciones,D1,TVS SMBJ90A 600W,,1,0.30,EST,Vrwm 90V,EST por verificar
-Sensórica,U1,INA228AIDGSR (Spirit; LCSC sin stock),C2887910,1,4.46,Spirit (stock 218),bus 85V,LCSC $8.44 OUT OF STOCK 2026-09-12
+Sensórica,U1,Gate driver aislado TLP5702H SO-6,C6553544,1,0.52,LCSC (stock 2888),bus 85V,D-009; verificado 2026-11-09
 Sensórica,RS,Shunt 1mohm 3W 0.5%,,1,1.20,EST LCSC,0.68W@26A,EST por verificar
 Aislamiento,U-ISODIG,ISO1540DR aislador I2C,C179739,1,1.14,LCSC,,Hereda optos V6 en etapa potencia
-CONTROL,U1,Seeed XIAO ESP32-C3,,1,5.25,electromaker,,
+CONTROL,U1,Gate driver aislado TLP5702H SO-6,C6553544,1,0.52,LCSC (stock 2888),,D-009; verificado 2026-11-09
 CONTROL,DISP1,OLED 0.96 SSD1306,C5248080,1,1.43,LCSC,,
 CONTROL,J_SD1,Zocalo microSD TF-015,C113206,1,0.10,LCSC,,
 METROLOGIA,D_IRR1_ALT,Fotodiodo BPW34 + calibracion,C85128,1,0.64,LCSC,,
@@ -17,7 +17,7 @@ MECANICA,CG1+CG2,Prensas M20 x2,,2,0.80,lapp,,
 MECANICA,HS1,Disipador R descarga,,1,3.23,LCSC,,
 FABRICACION,PCB1,PCB 4L 100x150 prorrateo,,1,7.00,JLCPCB,C,A 72V posible 2L en diseño final (ahorro)
 FABRICACION,SMT1,Ensamble SMT ~60 partes,,1,18.00,JLCPCB,C,
-LV-Banco,C1,Electrolitico 2200uF/160V 105C snap-in (banco fijo),,3,,por verificar LCSC,160V,D-010: 3 unidades en paralelo = 6.6 mF; derating 1.6x sobre 100 V; seleccionar los 3 mejores del lote
-LV-Conmutacion,Q1,MOSFET N 150V 171A 5.9 mOhm TO-247,C2920,1,2.30,LCSC ref,150V,D-009: interruptor de seguridad del banco; reemplaza el rele HF105F para DC
-LV-Conmutacion,U1,Gate driver aislado TLP5702,,1,1.10,EST LCSC,,D-009; verificar PN y stock
+LV-Banco,C1,Electrolitico 2200uF/100V 105C snap-in (banco fijo),C134576,3,2.04,LCSC (stock 370),160V,"D-010: 3 en paralelo = 6.6 mF; 100 V, derating 1.0x; TVS fija el techo"
+LV-Conmutacion,Q1,MOSFET N 150V 171A 5.9 mOhm TO-247,C2920,1,2.30,LCSC (stock 6966),150V,D-009: interruptor de seguridad del banco; reemplaza el rele HF105F para DC
+LV-Conmutacion,U1,Gate driver aislado TLP5702H SO-6,C6553544,1,0.52,LCSC (stock 2888),,D-009; verificado 2026-11-09
 LV-Conmutacion,PS1,DC-DC aislado B1212S-1WR3 12V/12V 1W,,1,1.07,EST LCSC,1.5kV,"D-009; la barrera real es 1.5 kV, no 4.25 kV"
