@@ -21,7 +21,7 @@ diseño**: 0–100 V / 0–30 A, banco conmutado 2200/4700 µF, objetivo <3 % en
 | `02_Firmware/` | Código embebido (V6 histórico; V7 en `v7/`) |
 | `03_Hardware/` | V5, V6 (esquemáticos, fabricación, KiCad vivo), V7, librerías |
 | `04_Simulacion/` | LTspice (V5/V6), ngspice (barrido capacitivo V7), modelos, resultados |
-| `05_Biblioteca/` | 36 papers, 13 datasheets, 8 normas IEC (57 documentos), fichas, BibTeX |
+| `05_Biblioteca/` | 37 papers, 12 datasheets, 8 normas IEC (57 documentos), fichas, BibTeX |
 | `06_Investigacion/` | Estado del arte sep-2026 (histórico) y actualización nov-2026 |
 | `07_Diseno_V7/` | Requisitos v1.2, factibilidad, notas de arquitectura, BOM |
 | `08_Informes/` | Ensayo 150 W (jul-2026) e informe V6→V7 (nov-2026) |
