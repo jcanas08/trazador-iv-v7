@@ -1,23 +1,29 @@
-bloque,designador,descripcion,lcsc_pn,cantidad,precio_usd,fuente,rating,notas
-LV-Descarga,RD,Resistencia descarga 10ohm 100W chasis,,1,5.50,LCSC rango 4.67-6.50,100W,"Emax 26J: sobrada, fría y compacta"
-LV-Descarga,RBLEED,Bleed 2x47k 1206,,1,0.20,EST LCSC,,
-Protecciones,F1,Fusible MIDI 30A/32VDC + portafusible,,1,1.50,EST,32V/30A,EST por verificar
-Protecciones,D1,TVS SMBJ90A 600W,,1,0.30,EST,Vrwm 90V,EST por verificar
-Sensórica,U1,Gate driver aislado TLP5702H SO-6,C6553544,1,0.52,LCSC (stock 2888),bus 85V,D-009; verificado 2026-11-09
-Sensórica,RS,Shunt 1mohm 3W 0.5%,,1,1.20,EST LCSC,0.68W@26A,EST por verificar
-Aislamiento,U-ISODIG,ISO1540DR aislador I2C,C179739,1,1.14,LCSC,,Hereda optos V6 en etapa potencia
-CONTROL,U1,Gate driver aislado TLP5702H SO-6,C6553544,1,0.52,LCSC (stock 2888),,D-009; verificado 2026-11-09
-CONTROL,DISP1,OLED 0.96 SSD1306,C5248080,1,1.43,LCSC,,
-CONTROL,J_SD1,Zocalo microSD TF-015,C113206,1,0.10,LCSC,,
-METROLOGIA,D_IRR1_ALT,Fotodiodo BPW34 + calibracion,C85128,1,0.64,LCSC,,
-METROLOGIA,RT1,NTC 10k backsheet,C13879,1,0.03,LCSC,,
-Mecánico,J-MC4-alt,Par MC4 generico,,1,1.50,Amazon,,
-MECANICA,BOX1,Gabinete IP65 150x110x70,,1,4.53,aliexpress,,A 72V puede reducirse en diseño final
-MECANICA,CG1+CG2,Prensas M20 x2,,2,0.80,lapp,,
-MECANICA,HS1,Disipador R descarga,,1,3.23,LCSC,,
-FABRICACION,PCB1,PCB 4L 100x150 prorrateo,,1,7.00,JLCPCB,C,A 72V posible 2L en diseño final (ahorro)
-FABRICACION,SMT1,Ensamble SMT ~60 partes,,1,18.00,JLCPCB,C,
-LV-Banco,C1,Electrolitico 2200uF/100V 105C snap-in (banco fijo),C134576,3,2.04,LCSC (stock 370),160V,"D-010: 3 en paralelo = 6.6 mF; 100 V, derating 1.0x; TVS fija el techo"
-LV-Conmutacion,Q1,MOSFET N 150V 171A 5.9 mOhm TO-247,C2920,1,2.30,LCSC (stock 6966),150V,D-009: interruptor de seguridad del banco; reemplaza el rele HF105F para DC
-LV-Conmutacion,U1,Gate driver aislado TLP5702H SO-6,C6553544,1,0.52,LCSC (stock 2888),,D-009; verificado 2026-11-09
-LV-Conmutacion,PS1,DC-DC aislado B1212S-1WR3 12V/12V 1W,,1,1.07,EST LCSC,1.5kV,"D-009; la barrera real es 1.5 kV, no 4.25 kV"
+bloque,designador,descripcion,mpn,lcsc_pn,cantidad,precio_usd,fuente,rating,notas,en_techo
+Medida,U2,"Amplificador aislado 8.2, 4.25 kVrms, SOIC-16",AMC3301DWER,C2869778,1,3.1955,LCSC stock 2208,4.25kVrms,Lado corriente del shunt,si
+Medida,U3,"Amplificador aislado 8.2, 4.25 kVrms, SOIC-16",AMC3301DWER,C2869778,1,3.1955,LCSC stock 2208,4.25kVrms,Lado tensión (divisor),si
+Medida,U4,"ADC 24 bits 4 canales simultáneos, 32 kSPS",ADS131M04IPWR,C2862562,1,4.6888,LCSC stock 738,3.3V,SPI aislado,si
+Medida,RS,"Shunt 2 mΩ ±1% 5 W 2512, 50 ppm/°C",CSS2H-2512K-2L00F,,1,1.48,DigiKey stock 21.565,2mΩ 5W,"Kelvin; LCSC no lo indexa, alternativa C4175647 es 1 mΩ",si
+Medida,"R1,R2",Divisor 1 MΩ / 39 kΩ 0.1% 25 ppm,,,2,0.3,EST,100V,Ajustar al rango 100 V,si
+Medida,C_ADC,Cerámicos 100 nF / 1 µF X7R 50 V,,,6,0.05,EST,50V,Desacople ADC y AMC,si
+Aislamiento,U5,"Aislador digital 4 canales 5 kVrms, SOIC-16",ISO7741FDWR,C485810,1,1.767,LCSC stock 711,5kVrms,SPI del ADS131M04,si
+Aislamiento,PS1,"DC-DC aislado 12 V/12 V 1 W, 1.5 kV",B1212S-1WR3,,1,1.07,EST,1.5kV,Barrera real 1.5 kV,si
+Conmutación,Q1,MOSFET N 150 V 171 A 5.9 mΩ TO-247,IRFP4568PBF,C2920,1,2.3026,LCSC stock 6966,150V,Interruptor de seguridad del banco,si
+Conmutación,U6,"Gate driver aislado 2.5 A SO-6, UVLO",TLP5702H,C6553544,1,0.519,LCSC stock 2888,5kVrms,,si
+Conmutación,D2,TVS 110 V SMCJ110A (techo del banco),SMCJ110A,,1,0.8,EST,110V,Obligatoria: el banco es de 100 V,si
+Conmutación,RG,Rgate 10 Ω + diodo de apagado rápido,,,1,0.1,EST,,,si
+Banco,C1,Electrolítico 2200 µF/100 V 105 °C snap-in,RGA222M2ABK-2245G,C134576,1,2.0385,LCSC stock 370,100V,3 en paralelo = 6.6 mF,si
+Banco,C2,Electrolítico 2200 µF/100 V 105 °C snap-in,RGA222M2ABK-2245G,C134576,1,2.0385,LCSC stock 370,100V,,si
+Banco,C3,Electrolítico 2200 µF/100 V 105 °C snap-in,RGA222M2ABK-2245G,C134576,1,2.0385,LCSC stock 370,100V,,si
+Banco,RBLEED,Bleed 2×47 kΩ 1206 100 V,,,2,0.1,EST,100V,Descarga pasiva,si
+Banco,RD,Resistencia de descarga 10 Ω 100 W chasis,,,1,5.5,EST,100W,Descarga activa,si
+Protección,F1,Fusible 30 A 32 VDC + portafusible,,,1,1.5,EST,32V,Verificar rating DC,si
+Control,U7,Módulo XIAO ESP32-S3 (8 MB PSRAM),XIAO ESP32S3,,1,10.0,EST Seeed,3.3V,D-004,si
+Control,DISP1,"TFT 2.4"" SPI 240×320",HS24S010B,C5329587,1,5.0,LCSC,3.3V,Pieza confirmada,si
+Control,U8,RTC DS3231SN ±2 ppm,DS3231SN,,1,1.0,EST,3.3V,,si
+Control,J_SD,Zócalo microSD + pasivos,,,1,0.8,EST,3.3V,,si
+Control,PASIVOS,Resistencias y cerámicos de control,,,1,4.0,EST,,,si
+Fabricación,PCB1,"PCB 4 capas 100×150 mm, qty 5, prorrateo",,,1,6.86,JLCPCB,,D-010,si
+Fabricación,ENVIO,"Envío JLCPCB a Colombia, prorrateo qty 5",,,1,3.35,JLCPCB,,,si
+Mecánica,BOX1,Gabinete IP65 150×110×70,,,1,0.0,por cotizar,IP65,FUERA del techo (D-012),no
+Mecánica,J-MC4,Par de conectores MC4,,,1,0.0,por cotizar,,FUERA del techo (D-012),no
+Fabricación,SMT1,Ensamble SMT externo (si se terceriza),,,1,0.0,JLCPCB ~50,,FUERA del techo; encarece a 137-158 USD,no

@@ -10,11 +10,11 @@ rango de distribuidor; `—` = falta cotizar. No se suman precios sin marcar su 
 
 | Bloque | Componente | Cant. | Unit. USD | Subtotal | Origen |
 |---|---|---|---|---|---|
-| Medida | AMC3301DWER | 2 | 2,75 | 5,50 | e |
-| Medida | ADS131M04IPWR | 1 | 7,72 | 7,72 | e |
-| Medida | Shunt 2 mΩ 3 W 2512 | 1 | 0,50 | 0,50 | e |
+| Medida | AMC3301DWER (C2869778) | 2 | 3,20 | 6,39 | **v** (stock 2208) |
+| Medida | ADS131M04IPWR (C2862562) | 1 | 4,69 | 4,69 | **v** (stock 738) |
+| Medida | Shunt 2 mΩ 5 W 2512 (Bourns CSS2H-2512K-2L00F) | 1 | 1,48 | 1,48 | v DigiKey (21.565) |
 | Medida | Divisor 1 MΩ/39 kΩ (0,1 %) | 1 | 0,60 | 0,60 | e |
-| Aislamiento | ISO7741DWR | 1 | 1,45 | 1,45 | e |
+| Aislamiento | ISO7741FDWR (C485810) | 1 | 1,77 | 1,77 | **v** (stock 711) |
 | Aislamiento | B1212S-1WR3 | 1 | 1,07 | 1,07 | e |
 | Conmutación | IRFP4568PBF (C2920) | 1 | 2,30 | 2,30 | **v** |
 | Conmutación | TLP5702H (C6553544) | 1 | 0,52 | 0,52 | **v** |
@@ -31,7 +31,8 @@ rango de distribuidor; `—` = falta cotizar. No se suman precios sin marcar su 
 | PCB | Envío prorrateado | 1/5 | 3,35 | 3,35 | v (JLC) |
 | **Total placa** | | | | **≈ 75,75** | |
 
-Margen de compras (precios qty 1, no qty 100): +15 % → **≈ 70 USD**.
+Total del BOM reconstruido (`BOM_B_V7A_D010.csv`, 28 líneas, sin duplicados): **63,69 USD**.
+Con margen de compras del 15 % → **≈ 73 USD**.
 
 **Cabe en 100 USD con margen** con el banco a 100 V (C134576, decisión del solicitante) y ensamble manual o parcial. No incluye conectores (MC4, borneras,
 USB) ni carcaza, por decisión del solicitante.
@@ -50,9 +51,29 @@ ensamble mucho más barato que el de JLCPCB). El ADS131M04 es TQFN de 0,5 mm: so
 posible con esténcil y horno de reflujo, pero no con cautín. Si se terceriza el ensamble, el techo
 sube a ~140-160 USD.
 
-## 3. Qué falta cotizar
+## 3. Precios verificados por PN directo (2026-11-09)
 
-1. **2200 µF/160 V**: **no existe en LCSC**. El catálogo llega a 100 V (C134576, 2,04 USD). Para
+| Pieza | PN LCSC | Stock | Precio qty1 |
+|---|---|---|---|
+| AMC3301DWER | C2869778 | 2.208 | 3,1955 USD |
+| ADS131M04IPWR | C2862562 | 738 | 4,6888 USD |
+| ISO7741FDWR | C485810 | 711 | 1,767 USD |
+| IRFP4568PBF | C2920 | 6.966 | 2,3026 USD |
+| TLP5702H | C6553544 | 2.888 | 0,519 USD |
+| 2200 µF/100 V | C134576 | 370 | 2,0385 USD |
+| Shunt 2 mΩ 5 W | Bourns CSS2H-2512K-2L00F | 21.565 (DigiKey) | 1,48 USD |
+
+**Nota:** la búsqueda por texto de LCSC está bloqueada (Akamai) y su API devuelve 404 para
+`/search/global`; la verificación por **PN directo** sí funciona. Para encontrar piezas nuevas hay
+que obtener el código C por web o por el catálogo del fabricante.
+
+## 4. Qué falta cotizar
+
+1. **Shunt 2 mΩ**: el Bourns CSS2H-2512K-2L00F está en DigiKey a 1,48 USD qty1 (21.565 en
+   stock); LCSC no lo indexa por texto. Alternativa LCSC: C4175647 (misma familia, **1 mΩ**, 5 W,
+   0,56 USD, stock 2567), que baja la señal de 60 a 30 mV a 30 A y empeora el offset relativo del
+   AMC3301 (0,5 % vs 0,25 %). Preferir el de 2 mΩ aunque venga de DigiKey.
+2. **2200 µF/160 V**: **no existe en LCSC**. El catálogo llega a 100 V (C134576, 2,04 USD). Para
    160 V hay que ir a Mouser/TME (rompe proveedor único) o aceptar 100 V con TVS. Decisión pendiente.
 2. **ADS131M04IPWR**: confirmar precio qty 1 y qty 100 en LCSC/TI.
 3. **AMC3301DWER**: confirmar precio qty 1 (la nota de sensado usó 13,22 USD para el conjunto).
@@ -60,7 +81,7 @@ sube a ~140-160 USD.
 5. **Carcaza y conectores**: fuera del techo, pero hay que cotizarlos aparte para el costo total
    del instrumento.
 
-## 4. Regla de oro
+## 5. Regla de oro
 
 Ningún precio de esta tabla entra al BOM congelado sin pasar por
 `~/.hermes/skills/jlcpcb/scripts/verificar_bom_jlc.py` y sin que el LCSC tenga stock. Los `e` son
