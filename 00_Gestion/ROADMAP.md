@@ -15,7 +15,7 @@
 - [x] Normativa colombiana revisada (D-011): no es producto RETIE ni control SIC; sí calibración trazable si hay dictamen.
 - [x] Modelo SPICE del panel reescrito y validado; pipeline de modelos de chips (`spice-model-builder`).
 - [x] Toolchain ESP32 verificado (PlatformIO + ESP-IDF), compila y depura sin placa.
-- [ ] **Resolver el conflicto del techo de 100 USD** (REQ-COST-01): recortar alcance o subir el techo.
+- [x] **Techo de costo definido (D-012):** 100 USD por placa, sin conectores ni carcaza; el alcance restante se decide según el desarrollo.
 - [x] BOM D-010 generado con el banco fijo y el MOSFET de seguridad (`BOM_B_V7A_D010.csv`).
 - [ ] Verificar stock y precio de los 3 condensadores de 2200 µF/160 V y del gate driver TLP5702.
 - [ ] Integrar la lista de piezas confirmadas al BOM y eliminar los 6 `EST`.

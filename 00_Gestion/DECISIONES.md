@@ -99,3 +99,13 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
 - **Consecuencia:** añadir REQ-SEG-06 y REQ-SEG-07; citar las NTC vigentes (NTC 5513:2010,
   NTC 5678:2025, NTC 5679:2011), no las IEC genéricas, en los documentos para Colombia.
 - **Documento:** `06_Investigacion/2026-11_Actualizacion_SoA/normativa_colombia/`.
+
+## D-012 · Techo de costo: 100 USD por placa, sin conectores ni carcaza
+
+- **Fecha:** 2026-11-09 · **Estado:** CERRADA (solicitante)
+- **Decisión:** se mantienen 100 V/30 A y el techo de 100 USD. Los 100 USD cuentan **por placa** y
+  **no incluyen conectores ni carcaza**. El resto del alcance se decide según el desarrollo.
+- **Consecuencia:** el BOM de placa estimado es ≈87 USD con ensamble manual y ≈137-158 USD con
+  PCBA de JLCPCB. El techo se sostiene solo si el ensamble es manual o parcial; si se terceriza,
+  hay que subir el techo o recortar partes.
+- **Documento:** `07_Diseno_V7/ESTIMACION_COSTO_PLACA.md`.

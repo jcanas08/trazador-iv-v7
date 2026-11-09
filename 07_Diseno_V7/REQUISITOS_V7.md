@@ -55,8 +55,4 @@ REQ-SW-01: curvas I-V/P-V, parámetros STC, informe exportable con veredicto (sa
 
 ## 8. Costo, validación y entrega
 
-REQ-COST-01 (P1): BOM < 100 USD/placa sin gabinete (I). **Conflicto documentado (2026-11-09):** con 100 V/30 A, IP65/67 y MC4, el BOM de partes no baja de ~110–180 USD según el alcance (PVTrace 2026: 161 USD sin PCB con un instrumento de 20 A; ver `06_Investigacion/2026-11_Actualizacion_SoA/pvtrace/`). El techo de 100 USD exige recortar alcance (sin batería, sin seccionador DC, caja IP20) o subirlo. Decisión pendiente del solicitante. REQ-VAL-01 (P1): protocolo publicable — calibración contra patrón, N ≥ 30 curvas en ≥ 3 irradiancias, MAPE/RMSE vs modelo un diodo y vs datasheet, budget de error documentado término a término (E). REQ-VAL-02 (P1): dossier RREDSI con resultados. REQ-DOC-01 (P2): guía de usuario + BOM + PCB abiertos estilo IV Swinger.
-
-## 9. Riesgos asumidos
-
-R1: 1500 V/30 A a <100 USD es retador (relés/contactores HV, aislamiento reforzado y envolvente mandan en el costo). R2: la topología V6 (80 V) no escala directa a 1500 V: el diseño debe revalidar método y banco de carga primero. R3: sin celda de referencia calibrada no hay <3 % creíble (el sensor G domina el error).
+REQ-COST-01 (P1): BOM de placa < 100 USD, **sin conectores ni carcaza** (decisión del solicitante, 2026-11-09). Estimación vigente: ≈87 USD con ensamble manual, ≈137-158 USD si se terceriza el PCBA (`07_Diseno_V7/ESTIMACION_COSTO_PLACA.md`). El techo se sostiene solo con ensamble manual o PCBA parcial; si se terceriza, el techo real es ~140-160 USD. R2: la topología V6 (80 V) no escala directa a 1500 V: el diseño debe revalidar método y banco de carga primero. R3: sin celda de referencia calibrada no hay <3 % creíble (el sensor G domina el error).
