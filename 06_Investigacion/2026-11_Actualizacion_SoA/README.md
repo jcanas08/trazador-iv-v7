@@ -1,6 +1,7 @@
 # Actualización del estado del arte — noviembre 2026
 
-Investigación en 5 ejes paralelos + auditoría interna. Brief común en `BRIEF.md`.
+Investigación en 5 ejes paralelos + auditoría interna. Brief común en `BRIEF.md` y síntesis en
+`INFORME_MAESTRO.md`.
 
 | Eje | Carpeta | Qué responde |
 |---|---|---|

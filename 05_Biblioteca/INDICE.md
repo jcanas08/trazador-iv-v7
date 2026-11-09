@@ -1,6 +1,6 @@
 # Biblioteca del Trazador I-V
 
-Documentos catalogados: **45**. Generado el 2026-11-09.
+Documentos catalogados: **57**. Generado el 2026-11-09.
 
 | ID | Año | Tipo | Título | Uso |
 |---|---|---|---|---|
@@ -44,8 +44,20 @@ Documentos catalogados: **45**. Generado el 2026-11-09.
 | P-0014 | 2022 | paper | Impact Analysis of Potential Induced Degradation on Crystalline Silicon Solar Cell Performance by Correlating Practical Diagnosis with MATLAB Simulation | Firma de PID en la curva: caída de FF y colapso de Rsh. |
 | P-0009 | 2023 | paper | Inductor Based I-V Curve Tracer for Photovoltaic Panels | Topología inductiva alternativa a la capacitiva; se revisa como contraste de arq |
 | P-0010 | 2023 | paper | Extraction of Single Diode Model Parameters of Solar Cells and PV Modules by Combining an Intelligent Optimization Algorithm with Simplified Explicit Equation Based on Lambert W Function | Extracción de los cinco parámetros del modelo un diodo en PC (no en el MCU). |
+| P-0034 | 2023 | paper | A Platform for Outdoor Real-Time Characterization of Photovoltaic Technologies | Investigación 2026-11; clasificar al citar |
 | P-0004 | 2024 | paper | Design of a Portable Low-Cost I-V Curve Tracer for On-Line and In Situ Inspection of PV Modules | Benchmark de arquitectura: carga lineal de doble rama y medición en línea; refer |
 | P-0013 | 2024 | paper | Comparative of IEC 60891 and Other Procedures for Temperature and Irradiance Corrections to Measured I–V Characteristics of Photovoltaic Devices | Fuente principal del algoritmo de corrección a STC (Procedimiento 1). |
 | P-0021 | 2024 | paper | A Wireless Self-Powered I-V Curve Tracer for On-Line Characterization of Individual PV Panels | Alta 2026-11-09; pendiente de clasificar |
+| P-0026 | 2024 | paper | A Cost-Effective Wireless Diagnostic Instrument for On-Line Characterization of PV Strings | Investigación 2026-11; clasificar al citar |
+| P-0028 | 2024 | paper | A Wireless Self-Powered I-V Curve Tracer for On-Line Characterization of Individual PV Panels | Investigación 2026-11; clasificar al citar |
+| P-0029 | 2024 | paper | A Novel Method to Obtain Reverse Bias I–V Curves for Single Cells Integrated in Photovoltaic Modules | Investigación 2026-11; clasificar al citar |
+| P-0030 | 2024 | paper | Thin-Film Photovoltaic Modules Characterisation Based on I-V Measurements Under Outdoor Conditions | Investigación 2026-11; clasificar al citar |
+| P-0031 | 2024 | paper | Current-Sensorless Method for Photovoltaic System Using Capacitor Charging Characteristics | Investigación 2026-11; clasificar al citar |
+| P-0035 | 2024 | paper | Novel Indoor Educational I-V Tracer for Photovoltaic Modules | Investigación 2026-11; clasificar al citar |
 | P-0007 | 2025 | paper | Comparison Study of Converter-Based I–V Tracers in Photovoltaic Power Systems for Outdoor Detection | Evidencia de que el rizado de los trazadores con convertidor degrada la precisió |
 | P-0015 | 2025 | paper | A Low-Cost Arduino-Based I–V Curve Tracer with Automated Load Switching for PV Panel Characterization | Protocolo de validación publicable: MAPE 4,4 % contra datasheet, banco resistivo |
+| P-0032 | 2025 | paper | Enhanced photovoltaic panel diagnostics through AI integration with experimental DC to DC Buck Boost converter implementation | Investigación 2026-11; clasificar al citar |
+| P-0033 | 2025 | paper | PV-Scope Test System: Photovoltaic Module Characterization with Maximum Power, Efficiency, and Environmental Sensing | Investigación 2026-11; clasificar al citar |
+| P-0037 | 2025 | paper | A Multi-String Photovoltaic Current-Voltage (I-V) Curve Tracer | Investigación 2026-11; clasificar al citar |
+| P-0038 | 2025 | paper | Review of I–V Electrical Characterization Techniques for Photovoltaic Modules Under Real Installation Conditions | Investigación 2026-11; clasificar al citar |
+| P-0036 | 2026 | paper | An innovative power converter based technique for on-site photovoltaic I-V characterization under natural irradiance | Investigación 2026-11; clasificar al citar |

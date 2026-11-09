@@ -4,11 +4,15 @@
 
 ## Fase 0 · Cierre de decisiones (nov 2026) — EN CURSO
 
-- [x] Reorganizar el hub y crear la biblioteca única.
-- [x] Auditar la consistencia numérica y las citas de la teoría.
-- [ ] Elegir sensor y MCU con stock/precio verificado (`sensado/`).
-- [ ] Fijar el alcance definitivo: 72 V (INA228 directo) vs 100 V (cadena aislada).
-- [ ] Integrar la lista de piezas confirmadas al BOM y eliminar los `EST`.
+- [x] Reorganizar el hub y crear la biblioteca única (57 documentos).
+- [x] Auditar la consistencia numérica y las citas de la teoría (14 hallazgos corregidos).
+- [x] Verificar el estado del arte 2023–2026, proyectos, comerciales y normativa.
+- [x] Verificar stock y precio de la cadena de sensado (AMC3301 + ADS131M04 recomendada).
+- [x] Verificar capacidades y precios de JLCPCB (4L 100×150 qty5 = 34,30 USD).
+- [ ] **Decidir el alcance: 72 V (INA228, 8,71 USD) vs 100 V (AMC3301+ADS131M04, 13,22 USD).**
+- [ ] Reescribir el BOM con las partes verificadas y los sustitutos (HF105F → IRFP4568PBF,
+      VS-25TTS16 → TYN1225RG-JSM, HFD4 sin stock).
+- [ ] Integrar la lista de piezas confirmadas al BOM y eliminar los 6 `EST`.
 - **Salida:** `DECISIONES.md` sin entradas ABIERTAS y BOM con todos los LCSC verificados.
 
 ## Fase 1 · Esquemático V7-A (dic 2026)

@@ -1,0 +1,84 @@
+{
+ "claims": [
+  {
+   "id": "E01",
+   "claim": "Ningún INA228/INA229/INA237/INA239 mide 100 V en VBUS: el rango de bus y el modo común terminan en 85 V, de modo que a 100 V el divisor de tensión externo es obligatorio en toda la familia.",
+   "tipo": "datasheet",
+   "fuente": "DS01 (INA228, SLYS021A) — https://www.ti.com/lit/ds/symlink/ina228.pdf; confirmado en DS02, DS03 y DS04",
+   "cita_verificada": true,
+   "cita_textual": "The supported common-mode voltage range at the input pins is –0.3 V to +85 V",
+   "confianza": "alta",
+   "notas": "INA228 §7.3.1 (texto corrido): 'The supported common-mode voltage range at the input pins is –0.3 V to +85 V'. En portada: 'Bus voltage sense input: 0 V to 85 V' (dos columnas, por eso no se cita como cadena contigua). Mismo límite en INA239 e INA237. La impedancia de entrada VBUS (0,8-1,2 MΩ) carga un divisor de 3 MΩ: hay que compensarla o bajarla a ~1 MΩ."
+  },
+  {
+   "id": "E02",
+   "claim": "El AMC3301 proporciona aislamiento reforzado de 4250 Vrms (UL1577) y 6000 Vpk (VDE 0884-17) con convertidor DC/DC aislado integrado, por lo que la cadena de medida no necesita fuente aislada externa ni aislador digital.",
+   "tipo": "datasheet",
+   "fuente": "DS05 (AMC3301, SBAS917C) — https://www.ti.com/lit/ds/symlink/amc3301.pdf",
+   "cita_verificada": true,
+   "cita_textual": "4250VRMS isolation for 1 minute per UL1577",
+   "confianza": "alta",
+   "notas": "Tensión de trabajo declarada: 1200 Vrms; CMTI 85 kV/µs mín. Esto elimina el ISO7741 + B0505S del BOM de aislamiento, cuya barrera real es de 1500 VDC."
+  },
+  {
+   "id": "E03",
+   "claim": "El error de ganancia del AMC3301 es ±0,2 % máximo con deriva de ±40 ppm/°C; tras una calibración de 1 punto el término sistemático se anula y el residuo térmico en 20 °C es ≈0,08 %, compatible con el objetivo de <0,5 % por canal.",
+   "tipo": "datasheet",
+   "fuente": "DS05 (AMC3301, SBAS917C) — https://www.ti.com/lit/ds/symlink/amc3301.pdf",
+   "cita_verificada": true,
+   "cita_textual": "Gain error: ±0.2% (max)",
+   "confianza": "alta",
+   "notas": "Vos ±150 µV máx y deriva ±1 µV/°C; no linealidad ±0,04 %. El offset se elimina con la calibración a corriente cero; el shunt 0,1 % añade 50 ppm/°C."
+  },
+  {
+   "id": "E04",
+   "claim": "El ADS131M04 muestrea 4 canales de forma simultánea a hasta 64 kSPS, lo que permite 200 puntos I+V en 3,1 ms (6,25 ms a 32 kSPS) y elimina el desfase temporal entre tensión y corriente.",
+   "tipo": "datasheet",
+   "fuente": "DS08 (ADS131M04, SBAS890D) — https://www.ti.com/lit/ds/symlink/ads131m04.pdf",
+   "cita_verificada": true,
+   "cita_textual": "Programmable data rate up to 64 kSPS",
+   "confianza": "alta",
+   "notas": "También p.1: '4 simultaneously sampling differential inputs'. Fondo de escala ±1,2 V/ganancia, por lo que la salida ±2,05 V del AMC3301 requiere atenuación 2:1."
+  },
+  {
+   "id": "E05",
+   "claim": "El relé HF105F no puede conmutar el banco a 100 VDC: su tensión máxima de conmutación declarada es 28 VDC, aunque su contacto soporte 30 A a 240 VAC.",
+   "tipo": "datasheet",
+   "fuente": "DS11 (Hongfa HF105F, PDF LCSC) — https://datasheet.lcsc.com/datasheet/pdf/59eecda14853b76e0e645d5ae3da65b2.pdf",
+   "cita_verificada": true,
+   "cita_textual": "Max. switching voltage … 277VAC / 28VDC",
+   "confianza": "alta",
+   "notas": "Tabla de contacto: '30A 240VAC / 20A 28VDC'. OCR a 300 dpi: el PDF usa codificación de fuente rota y el OCR intercala las dos columnas de la celda ('Max. switching' / 'voltage' / '277VAC / 28VDC'); la elipsis marca esa reconstrucción. Los 40 A de la portada son a 277 VAC."
+  },
+  {
+   "id": "E06",
+   "claim": "El ACS37800 queda descartado como canal de precisión: su ancho de banda es de 1 kHz (200 puntos en 200 ms) y su error de sensibilidad de corriente es ±1,9 % entre 25 y 125 °C y ±2,4 % entre −40 y 25 °C.",
+   "tipo": "datasheet",
+   "fuente": "DS10 (Allegro ACS37800) — https://www.allegromicro.com/-/media/files/datasheets/acs37800-datasheet.pdf",
+   "cita_verificada": true,
+   "cita_textual": "1 kHz bandwidth",
+   "confianza": "alta",
+   "notas": "Tabla de error del canal de corriente: ESENS(I) ±1,9 % (25-125 °C) y ±2,4 % (-40-25 °C); error total ETOT(I) ±2,6 %/±3,3 %. Aislamiento 5000 Vrms UL, 565 Vrms de trabajo reforzado."
+  },
+  {
+   "id": "E07",
+   "claim": "El módulo B0505S-1WR3 aísla 1500 VDC, no 3 kVDC como afirma la nota de aislamiento; la barrera de alimentación es por tanto básica y no reforzada.",
+   "tipo": "datasheet",
+   "fuente": "DS14 (HI-LINK B0505S-1WR3, PDF LCSC) — https://datasheet.lcsc.com/datasheet/pdf/44ec2bf607cabbe3494343bc88e5bdaf.pdf",
+   "cita_verificada": true,
+   "cita_textual": "1500VDC/min, 3000VDC/1s",
+   "confianza": "alta",
+   "notas": "Leído por OCR (el PDF es imagen). '3000VDC/1s' es el ensayo de producción, no la tensión de aislamiento nominal. Refuerza la elección del AMC3301, que no requiere este módulo."
+  },
+  {
+   "id": "E08",
+   "claim": "Al 2026-11-09 el INA229 no tiene stock en LCSC (0 uds) y el INA239 quedó en 10 uds, mientras el INA228 recuperó 2825 uds y el INA237 tiene 9825: la disponibilidad cambió respecto a la nota de septiembre.",
+   "tipo": "stock",
+   "fuente": "ST02, ST03, ST01 y ST04 (API JLCPCB/LCSC selectSmtComponentList) — https://www.lcsc.com/product-detail/C2887910.html",
+   "cita_verificada": true,
+   "cita_textual": "\"stockCount\": 0 (INA229); \"stockCount\": 10 (INA239); \"stockCount\": 2825 (INA228)",
+   "confianza": "alta",
+   "notas": "Consultado 2026-11-09. Precios q1: INA229 4,34; INA239 5,80; INA228 6,78; INA237 1,83 USD. Todos Extended en JLCPCB. DigiKey también tiene INA228 en 0."
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "E01",
+    "claim": "JLCPCB fabrica 4 capas hasta 663 x 593 mm y acepta placas desde 3 x 3 mm (FR-4, espesor >= 0.6 mm). Una placa de 100 x 150 mm queda holgadamente dentro de capacidad.",
+    "tipo": "capacidad_fabricacion",
+    "fuente": "https://jlcpcb.com/capabilities/pcb-capabilities",
+    "cita_verificada": true,
+    "cita_textual": "FR4(4-layer): 663 × 593 mm ... FR4/Rogers/PTFE: 3 × 3 mm",
+    "confianza": "alta",
+    "notas": "Tabla Maximum Dimensions / Minimum Dimensions. Consultado 2026-11-09. La skill del perfil decia 500x400 mm para 2 capas y 6x6 mm minimo: ambos datos estan desactualizados."
+  },
+  {
+    "id": "E02",
+    "claim": "Con 1 oz el minimo es 0.09/0.09 mm en multicapa; con 2 oz sube a 0.15/0.15 mm. El espesor de cobre cambia la regla de diseno, no solo el precio.",
+    "tipo": "regla_diseno",
+    "fuente": "https://jlcpcb.com/capabilities/pcb-capabilities",
+    "cita_verificada": true,
+    "cita_textual": "Multilayer: 0.09 / 0.09 mm (3.5 / 3.5 mil). 3 mil is acceptable in BGA fan-outs.",
+    "confianza": "alta",
+    "notas": "Seccion Traces. Para 2 oz: 'Multilayer: 0.15 / 0.15 mm (6 / 6 mil)'. Critico para el V7 si se opta por 2 oz en la etapa de potencia."
+  },
+  {
+    "id": "E03",
+    "claim": "El anillo PTH en multicapa con 1 oz es 0.20 mm recomendado y 0.15 mm absoluto; en 2 capas el absoluto es 0.18 mm. La skill citaba 0.125 mm, valor que JLCPCB no garantiza.",
+    "tipo": "regla_diseno",
+    "fuente": "https://jlcpcb.com/capabilities/pcb-capabilities",
+    "cita_verificada": true,
+    "cita_textual": "Multilayer: 1 oz: Recommended 0.20 mm or above; absolute minimum 0.15 mm",
+    "confianza": "alta",
+    "notas": "Seccion Traces, fila PTH annular ring. Es la discrepancia mas peligrosa detectada en la skill actual."
+  },
+  {
+    "id": "E04",
+    "claim": "Economic PCBA admite una sola cara, placas de 2/4/6 capas, paquete minimo 0402, paso de IC 0.4 mm, BGA 0.5 mm y cantidades de 2 a 50 unidades; no admite doble cara ni castellated.",
+    "tipo": "capacidad_pcba",
+    "fuente": "https://jlcpcb.com/capabilities/pcb-assembly-capabilities",
+    "cita_verificada": true,
+    "cita_textual": "Single sided placement (SMT/Thru-hole) ... 2,4,6-layers ... 0402 ... 2 - 50 pcs",
+    "confianza": "alta",
+    "notas": "La combinacion del V7 (4 capas, 1.6 mm, verde, HASL o ENIG) aparece explicitamente en la tabla 'PCB Specs for Economic PCB Assembly' con cantidad 2-50."
+  },
+  {
+    "id": "E05",
+    "claim": "El cargo por parte extended es USD 3.07 en Economic; en Standard se cobra USD 1.53 por cada parte unica, sea basic o extended.",
+    "tipo": "tarifa",
+    "fuente": "https://jlcpcb.com/help/article/40-pcb-assembly-price",
+    "cita_verificada": true,
+    "cita_textual": "Feeder Loading | $3.07 Extend | $1.53 Basic/Extend",
+    "confianza": "alta",
+    "notas": "Pagina actualizada 2026-10-22. El FAQ de ensamble (2026-09-09) aun dice 'USD 3 per extended component' y maneja setup de USD 8.00: usar el tarifario como fuente primaria."
+  },
+  {
+    "id": "E06",
+    "claim": "Cotizacion real: placa 4 capas 100 x 150 mm, 1.6 mm, verde, HASL con plomo, 1 oz, qty 5 = USD 34.30 web (32.30 desktop); qty 10 = USD 43.50; con ENIG qty 5 = USD 52.60; con 2 oz qty 5 = USD 72.40 y qty 10 = USD 86.60.",
+    "tipo": "cotizacion_real",
+    "fuente": "https://cart.jlcpcb.com/quote",
+    "cita_verificada": true,
+    "cita_textual": "Calculated Price ... $34.30 Web Price ... From $32.30 Desktop Price",
+    "confianza": "alta",
+    "notas": "Valores leidos en el cotizador en vivo el 2026-11-09, no son estimaciones. Peso declarado: 0.38 kg (qty 5) y 0.64 kg (qty 10). Panelizar con JLCPCB no cambio el precio."
+  },
+  {
+    "id": "E07",
+    "claim": "El envio a Colombia esta disponible y cotiza: para 0.38 kg, Global Standard Direct Line USD 16.74 (14-18 dias), FedEx USD 37.16, UPS USD 38.68 y DHL USD 42.79; para 0.64 kg, USD 23.17 / 52.79 / 50.60 / 52.80.",
+    "tipo": "cotizacion_real",
+    "fuente": "https://jlcpcb.com/shipping",
+    "cita_verificada": true,
+    "cita_textual": "Global Standard Direct Line $16.74 14-18 business days ... UPS Worldwide Express Saver $38.68",
+    "confianza": "alta",
+    "notas": "Estimador con destino Colombia seleccionado manualmente. No incluye aranceles ni IVA de importacion."
+  },
+  {
+    "id": "E08",
+    "claim": "El BOM debe traer Comment, Designator, Footprint y JLCPCB Part #; el CPL debe traer Designator, Mid X, Mid Y, Rotation y Layer, con coordenadas en milimetros.",
+    "tipo": "formato_archivos",
+    "fuente": "https://jlcpcb.com/help/article/how-to-generate-the-bom-and-centroid-file-from-kicad",
+    "cita_verificada": true,
+    "cita_textual": "JLCPCB expects these columns: Designator, Mid X, Mid Y, Rotation and Layer. Coordinates should be in millimetres.",
+    "confianza": "alta",
+    "notas": "Guia actualizada 2026-09-08 y verificada por JLCPCB sobre KiCad 10.0.3. El plugin Fabrication Toolkit genera ambos archivos ya en formato JLCPCB."
+  }
+]

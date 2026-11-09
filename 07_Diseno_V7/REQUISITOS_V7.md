@@ -22,11 +22,12 @@ IEC 60904 (medición I-V, STC 1000 W/m² · 25 °C · AM1.5) · IEC 60904-1:2020
 | REQ-EL-02 | Isc medible 0–30 A | E |
 | REQ-EL-03 | Error en Pmax (corregida a STC) < 3 % contra referencia trazable, en 200–1000 W/m² | E |
 | REQ-EL-04 | MPP localizado con interpolación (error de cuantización < 0,5 %) | A+E |
-| REQ-EL-05 | ≥ 200 puntos útiles por barrido; barrido ≤ 100 ms (congela G,T) y tasa ≥ 10 kSPS en el peor caso (100 V/30 A) | E |
+| REQ-EL-05 | ≥ 200 puntos útiles por barrido; barrido 20–45 ms según panel (regla conservadora `t ≈ C·Voc/(0,55·Isc)`, no la simple `C·Voc/Isc`), tasa ≥ 5 kSPS en el peor caso | E |
 | REQ-EL-06 | Extrae Isc, Voc, Vmpp, Impp, Pmax, FF por barrido; Rs/Rsh por pendientes en PC | E |
 | REQ-MET-01 | Registra G (celda de referencia o piranómetro, ±2 % o mejor) y Tc backsheet (±1 °C) sincronizados a cada curva | E |
 | REQ-MET-02 | Corrección a STC por IEC 60891 Proc. 1 (simplificada si no hay Rs; documentar) | A+E |
 | REQ-MET-03 | Verifica descarga completa del banco (Vcap≈0) antes de cada barrido; aborta si hay carga residual | E |
+| REQ-MET-04 | Presupuesto de incertidumbre GUM con U(k=2) ≤ 3 % en Pmax; exige G ≤ 1 % y traslado a STC ≤ 1,0 % (con G ±2 % el presupuesto da 3,88 % y no cumple) | A+E |
 
 ## 4. Seguridad (P1; el salto a 1500 V lo exige todo)
 

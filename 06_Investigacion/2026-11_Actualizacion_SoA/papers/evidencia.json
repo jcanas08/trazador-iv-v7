@@ -1,0 +1,82 @@
+[
+  {
+    "id": "E01",
+    "claim": "El trazador capacitivo open-source de Cáceres et al. cubre 0–100 V y 0–12 A con 163 € de materiales.",
+    "tipo": "dato_cuantitativo",
+    "fuente": "Cáceres et al. 2020, Energies 13(17):4320, Tabla 3",
+    "cita_verificada": true,
+    "cita_textual": "Total Project Price 163.00 €",
+    "confianza": "alta",
+    "notas": "Rango verificado en Tabla 2 (0–12 A, 0–100 V). El coste excluye fabricación, montaje y calibración. PDF local: Caceres2020_lowcost-tracer.pdf."
+  },
+  {
+    "id": "E02",
+    "claim": "El trazador portátil en línea de De Riso et al. (40 V/10 A) declara error relativo medio inferior al 3 % en condiciones reales.",
+    "tipo": "dato_cuantitativo",
+    "fuente": "De Riso et al. 2024, Micromachines 15(7):896, resumen",
+    "cita_verificada": true,
+    "cita_textual": "an estimated mean relative error less than 3%",
+    "confianza": "alta",
+    "notas": "El error se estima contra valores teóricos, no contra un patrón certificado. PDF local: DeRiso2024_portatil-linea.pdf."
+  },
+  {
+    "id": "E03",
+    "claim": "El banco resistivo conmutado de 35 V/5 A cuesta <100 USD y obtiene MAPE 4,40 % frente a los datos del fabricante.",
+    "tipo": "dato_cuantitativo",
+    "fuente": "Machado et al. 2025, Appl. Sci. 15(15):8186, resumen y Tabla comparativa",
+    "cita_verificada": true,
+    "cita_textual": "a mean absolute percentage error (MAPE) of 4.40% against the manufacturer's data",
+    "confianza": "alta",
+    "notas": "La Tabla comparativa declara 'Estimated Cost [USD] <100 US $', 0–35 V, hasta 5 A, ±0,5 % en tensión y ±2 % en corriente. PDF local: Machado2025_arduino-load.pdf."
+  },
+  {
+    "id": "E04",
+    "claim": "Un trazador capacitivo con 220 µF/450 V mide simultáneamente cuatro strings de 228,61 V y 1,86 A.",
+    "tipo": "dato_cuantitativo",
+    "fuente": "Rivai et al. 2025, J. Phys. Conf. Ser. 2942:012001",
+    "cita_verificada": true,
+    "cita_textual": "can measure I-V characteristics of multiple PV string simultaneously",
+    "confianza": "alta",
+    "notas": "Tabla 2: Voc 228,61 V, Isc 1,86 A, Pmax 308,6 W por string; cuatro strings de 11 módulos. No reporta exactitud. PDF local: Rivai2025_multistring.pdf."
+  },
+  {
+    "id": "E05",
+    "claim": "El trazador en línea con IGBT dual alcanza 1500 V/20 A, barre en <1 s y desvía <2 % del modelo de Shockley.",
+    "tipo": "dato_cuantitativo",
+    "fuente": "Appana et al. 2026, Int. Trans. Electr. Energy Syst. 2026:8769951, resumen",
+    "cita_verificada": true,
+    "cita_textual": "PV strings up to 1500-V open-circuit voltage and 20-A short-circuit current",
+    "confianza": "alta",
+    "notas": "Validado en string de 15 módulos (3,6 kW), con sombreado parcial y cambios de Rs/Rsh. Coste declarado <35 000 INR. PDF no descargado (Wiley); resumen completo en OpenAlex."
+  },
+  {
+    "id": "E06",
+    "claim": "PV-Scope usa MOSFET lineal e INA260 (16 bit) con rango 0–36 V/±15 A/540 W y exactitud <1 %, por ~700 USD.",
+    "tipo": "dato_cuantitativo",
+    "fuente": "Madsen y Jiang 2025, Electronics 14(21):4305, Tabla 2 y §3.3",
+    "cita_verificada": true,
+    "cita_textual": "Range: 0–36 V, ±15 A, 0–540 W",
+    "confianza": "media",
+    "notas": "El <1 % es la exactitud declarada del módulo INA260, no la del sistema completo; el coste de ~700 USD incluye sensores ambientales. PDF local: Madsen2025_pvscope.pdf."
+  },
+  {
+    "id": "E07",
+    "claim": "Los trazadores capacitivos de 2023 no obtienen Isc real porque el lazo no alcanza R=0; el Isc debe extrapolarse.",
+    "tipo": "resultado_negativo",
+    "fuente": "Xiao et al. 2023, J. Instrum. 18(09):P09028, resumen",
+    "cita_verificada": true,
+    "cita_textual": "neither can obtain short-circuit current due to the inability to achieve a load resistance of zero",
+    "confianza": "alta",
+    "notas": "Los dos sistemas comparados (Raspberry Pi + ADC vs tarjeta DAQ) comparten la limitación; mayor C y menor R de muestreo mejoran la curva. Solo resumen (paywall)."
+  },
+  {
+    "id": "E08",
+    "claim": "El DOI 10.1016/j.solener.2015.07.041 citado por el proyecto no corresponde a Spertino et al.; el correcto es 10.1016/j.solener.2015.06.032 (Solar Energy 119:461–473, con Murtaza y Chiaberge).",
+    "tipo": "metadato",
+    "fuente": "Crossref, DOI 10.1016/j.solener.2015.06.032; IRIS PoliTo 11583/2620407",
+    "cita_verificada": true,
+    "cita_textual": "Spertino, Filippo; Ahmad, Jawad; Ciocia, Alessandro; Di Leo, Paolo; Murtaza, Ali F.; Chiaberge, Marcello",
+    "confianza": "alta",
+    "notas": "El DOI erróneo resuelve a Ajanovic y Haas, 'Driving with the sun', Solar Energy 121:169–180. El proyecto también atribuye el artículo a Mwangi y Russo, que no son autores."
+  }
+]
