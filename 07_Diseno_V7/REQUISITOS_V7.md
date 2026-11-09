@@ -37,11 +37,13 @@ IEC 60904 (medición I-V, STC 1000 W/m² · 25 °C · AM1.5) · IEC 60904-1:2020
 | REQ-SEG-02 | Descarga automática del banco al terminar/abortar/apagar + bleed permanente + testigo de "banco cargado" (E máx. ≈ 34,5 J a 100 V con 6900 µF) | E |
 | REQ-SEG-03 | Fusible serie, protección de polaridad inversa y TVS/sobretensión en entrada HV | I+E |
 | REQ-SEG-04 | Conectores MC4, envolvente IP67 (P3: IP65 mínimo aceptable en prototipo), sin partes HV accesibles | I |
-| REQ-SEG-05 | Estudio de energía del banco (E=½CV²) y dimensionado C por rango: t ≈ C·Voc/Isc ≥ 20 ms con E acotada y descarga segura | A |
+| REQ-SEG-05 | Estudio de energía del banco (E=½CV²) y dimensionado C por rango: t ≈ C·Voc/(0,55·Isc) ≥ 20 ms con E acotada y descarga segura | A |
+| REQ-SEG-06 | Si el instrumento se usa para evaluar conformidad (dictamen RETIE), calibración trazable a patrones nacionales (INM) con laboratorio acreditado ONAC y certificado con U y k=2 | I |
+| REQ-SEG-07 | Procedimiento escrito de trabajo con tensión (Res. 5018/2019, ≥25 V) y de trabajo en alturas >2 m (Res. 4272/2021), con EPP dieléctrico y permiso | I |
 
 ## 5. Hardware (P1 salvo nota)
 
-REQ-HW-01: banco capacitivo conmutado 2200/4700 µF (combinable ≈ 6900 µF), 100 V, para t ≈ 6–28 ms según panel; un solo valor queda descartado (P1) (A+E). REQ-HW-02: cadena aislada 2× AMC3301 (I por shunt 2 mΩ, V por divisor) + ADS131M04 por SPI aislado (ISO7741); alternativa low-side INA239 solo si el costo aprieta; INA228 descartado a 100 V (bus 85 V) (P1) (E). REQ-HW-03: XIAO ESP32-S3 (dual-core + GDMA para muestreo SPI + cálculo en paralelo); TFT IPS 2,4" SPI como pantalla principal, OLED 0,96" secundario/opcional (P1) (E). REQ-HW-04: almacenamiento local CSV crudo (V,I,G,T,timestamp) + transmisión a PC (P1) (E). REQ-HW-05: alimentación portátil por batería con autonomía ≥ 50 barridos (P2) (E). REQ-HW-06: telemetría MQTT ligera (P3).
+REQ-HW-01: banco capacitivo **fijo de 6,6 mF (3×2200 µF) a 160 V** (derating 1,6× sobre 100 V), para t ≈ 10–67 ms según panel. Se descarta el banco conmutado 2200/4700 µF: a 30 A/40 V daría 3,4–7,2 ms (84–180 puntos a 25 kSPS), insuficiente para 200 puntos, y el banco grande reduce el error de desfase I–V y el de capacidad del módulo (P1) (A+E). REQ-HW-02: cadena aislada 2× AMC3301 (I por shunt 2 mΩ, V por divisor) + ADS131M04 por SPI aislado (ISO7741); alternativa low-side INA239 solo si el costo aprieta; INA228 descartado a 100 V (bus 85 V) (P1) (E). REQ-HW-03: XIAO ESP32-S3 (dual-core + GDMA para muestreo SPI + cálculo en paralelo); TFT IPS 2,4" SPI como pantalla principal, OLED 0,96" secundario/opcional (P1) (E). REQ-HW-04: almacenamiento local CSV crudo (V,I,G,T,timestamp) + transmisión a PC (P1) (E). REQ-HW-05: alimentación portátil por batería con autonomía ≥ 50 barridos (P2) (E). REQ-HW-06: telemetría MQTT ligera (P3).
 
 ## 6. Firmware (P1 salvo nota)
 
@@ -53,7 +55,7 @@ REQ-SW-01: curvas I-V/P-V, parámetros STC, informe exportable con veredicto (sa
 
 ## 8. Costo, validación y entrega
 
-REQ-COST-01 (P1): BOM < 100 USD/placa sin gabinete (I). REQ-VAL-01 (P1): protocolo publicable — calibración contra patrón, N ≥ 30 curvas en ≥ 3 irradiancias, MAPE/RMSE vs modelo un diodo y vs datasheet, budget de error documentado término a término (E). REQ-VAL-02 (P1): dossier RREDSI con resultados. REQ-DOC-01 (P2): guía de usuario + BOM + PCB abiertos estilo IV Swinger.
+REQ-COST-01 (P1): BOM < 100 USD/placa sin gabinete (I). **Conflicto documentado (2026-11-09):** con 100 V/30 A, IP65/67 y MC4, el BOM de partes no baja de ~110–180 USD según el alcance (PVTrace 2026: 161 USD sin PCB con un instrumento de 20 A; ver `06_Investigacion/2026-11_Actualizacion_SoA/pvtrace/`). El techo de 100 USD exige recortar alcance (sin batería, sin seccionador DC, caja IP20) o subirlo. Decisión pendiente del solicitante. REQ-VAL-01 (P1): protocolo publicable — calibración contra patrón, N ≥ 30 curvas en ≥ 3 irradiancias, MAPE/RMSE vs modelo un diodo y vs datasheet, budget de error documentado término a término (E). REQ-VAL-02 (P1): dossier RREDSI con resultados. REQ-DOC-01 (P2): guía de usuario + BOM + PCB abiertos estilo IV Swinger.
 
 ## 9. Riesgos asumidos
 

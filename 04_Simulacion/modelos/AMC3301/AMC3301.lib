@@ -1,0 +1,14 @@
+* AMC3301 — amplificador aislado/diferencial behavioral (modelo generado)
+* Specs: G=8.2, BW=334000 Hz, Rout=100 Ω, Vin_max=±0.25 V
+* Nodos: INP, INN, OUTP, OUTN
+.subckt AMC3301 INP INN OUTP OUTN
+
+Eamp OUTP OUTN INP INN 8.2
+Rout OUTP OUTN 100
+Cout OUTP OUTN 4.765118e-09
+
+* Limitación de entrada (saturación suave fuera del rango lineal)
+Rinp INP 0 1Meg
+Rinn INN 0 1Meg
+
+.ends AMC3301

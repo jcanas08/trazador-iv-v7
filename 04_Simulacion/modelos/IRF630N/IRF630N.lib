@@ -1,0 +1,18 @@
+* IRF630N — MOSFET N-channel behavioral (modelo generado, nivel B/C)
+* Specs: Vds=200 V, Id=9.3 A, Rds_on=0.3 Ω, Ciss=5.75e-10 F,
+*        Coss=8.9e-11 F, Crss=2.5e-11 F, Vgs_th=3.0 V, Qg=3.5e-08 C
+* Nodos: D, G, S
+.subckt IRF630N D G S
+
+* Canal: resistencia controlada por Vgs (transición suave alrededor de Vth)
+Bcanal D S I = { V(D,S) / ( 0.3 + 1 / (1e-6 + 50*max(V(G,S)-3.0,0)) ) }
+
+* Capacidades parásitas
+Cgs G S 5.5e-10
+Cgd G D 2.5e-11
+Cds D S 6.4e-11
+
+* Fuga en apagado
+Roff D S 10Meg
+
+.ends IRF630N

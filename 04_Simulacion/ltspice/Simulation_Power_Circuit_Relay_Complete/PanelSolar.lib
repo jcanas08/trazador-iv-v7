@@ -1,34 +1,74 @@
-* Modelo de Precisión para Panel Solar (ReneSola JC310M) - Anti-Inrush
-* Nodos: A (Anodo/Positivo), K (Catodo/Negativo)
+* ============================================================================
+* panel_fv.lib — Modelo de panel fotovoltaico de un diodo con G, T, Rs, Rsh
+* ----------------------------------------------------------------------------
+* Compatible con LTspice XVII/24 y ngspice 45+. La primera línea es el título.
+* Nodos: A (positivo), K (negativo).
+*
+* Parámetros: Voc, Isc, Ns, n, Rs, Rsh, Csh, G, T, alphaIsc, Eg.
+* Calcular Rs, Rsh, n y Eg con panel_params.py a partir del datasheet.
+*
+* Ejemplo:
+*   Xpanel pv+ pv- PanelSolar Voc=45 Isc=8.8 Ns=72 n=0.9 Rs=0.351 Rsh=1775 G=800 T=45 Eg=1.264
+*
+* RANGO VÁLIDO: 0 ≤ V ≤ Voc. Por encima de Voc el modelo no representa la
+* ruptura inversa del módulo; el trazador nunca opera ahí.
+* No incluye diodos de bypass: para sombreado usar PanelSolarBypass.
+* ============================================================================
 
-.subckt PanelSolar A K params: Voc=45.0 Isc=8.80 Vmp=37.0 Imp=8.38 Ns=72
-+ Vth={0.02585} n=1.41
+.subckt PanelSolar A K params: Voc=45 Isc=8.8 Ns=72 n=1.2 Rs=0.25 Rsh=1000
++ Csh=1u G=1000 T=25 alphaIsc=0.05 Eg=1.12
 
-* --- Cálculos de parámetros matemáticos ---
-.param n_total = {n * Ns}
-.param Isat = {Isc / (exp(Voc / (n_total * Vth)) - 1)}
-.param Rs_val = {(Voc - Vmp) / Imp}
-.param Rp_val = {Vmp / (Isc - Imp)}
+* Fotocorriente: escala con G y con T
+B1 K Ai I = {Isc*(G/1000)*(1+alphaIsc/100*(T-25))}
 
-* --- Circuito Interno Robusto ---
-* En lugar de una fuente ideal que puede generar picos transitorios de miles de amperios,
-* usamos una fuente que imita el límite físico estricto del panel fotovoltaico.
-B1 K A_int I={limit(Isc, 0, Isc)}
+* Diodo equivalente como fuente de comportamiento: T y Eg se evalúan en el
+* contexto del subckt (un .model con {T} no es portable entre simuladores).
+Bd Ai K I = {((Isc - Voc/Rsh)/(exp(Voc/(n*Ns*0.025852)) - 1))
++ * ((T+273.15)/298.15)**3
++ * exp((Eg/(n*1.380649e-23*(T+273.15)/1.602176634e-19))*(1 - 298.15/(T+273.15)))
++ * (exp(min(V(Ai,K)/(n*Ns*1.380649e-23*(T+273.15)/1.602176634e-19), 40)) - 1)}
 
-* Diodo principal del panel
-D1 A_int K Dpanel
-
-* Resistencias Parásitas
-Rp A_int K {Rp_val}
-Rs A_int A_out {Rs_val}
-
-* --- Bloqueo de Picos Inversos y Limitador de Salida ---
-* Un panel real no absorbe corriente (salvo picos oscilatorios muy rápidos que ignoramos aquí)
-* El diodo D_bloqueo asegura que la corriente solo salga, y el límite final protege al simulador.
-D_bloqueo A_out A Dideal
-
-* Modelos
-.model Dpanel D(Is={Isat} N={n_total} Cjo=1n)  ; Cjo=1n ayuda a la convergencia en conmutación
-.model Dideal D(Ron=1m Roff=10Meg Vfwd=0)     ; Diodo ideal sin caída de voltaje
+* Resistencias parásitas y capacitancia del módulo
+Rpar Ai K {Rsh}
+Rserie Ai A {Rs*(1+0.004*(T-25))}
+Cmod A K {Csh}
 
 .ends PanelSolar
+
+* ============================================================================
+* PanelSolarBlock — PanelSolar + diodo Schottky de bloqueo en serie
+* ============================================================================
+.subckt PanelSolarBlock A K params: Voc=45 Isc=8.8 Ns=72 n=1.2 Rs=0.25 Rsh=1000
++ Csh=1u G=1000 T=25 alphaIsc=0.05 Eg=1.12
+Xint Ai K PanelSolar Voc={Voc} Isc={Isc} Ns={Ns} n={n} Rs={Rs} Rsh={Rsh}
++ Csh={Csh} G={G} T={T} alphaIsc={alphaIsc} Eg={Eg}
+Dblk Ai A Dblock
+.model Dblock D(Is=2e-6 N=1.05 Rs=0.01 Cjo=100p)
+.ends PanelSolarBlock
+
+* ============================================================================
+* PanelSolarBypass — 3 substrings con diodo de bypass (solo sombreado)
+* Ns debe ser múltiplo de 3. Para el barrido normal usar PanelSolar.
+* ============================================================================
+.subckt PanelSolarBypass A K params: Voc=45 Isc=8.8 Ns=72 n=1.2 Rs=0.25 Rsh=1000
++ Csh=1u G=1000 T=25 alphaIsc=0.05 Eg=1.12
+
+X1 A M1 PanelSolar Voc={Voc/3} Isc={Isc} Ns={Ns/3} n={n}
++ Rs={Rs/3} Rsh={Rsh/3} Csh={Csh/3} G={G} T={T} alphaIsc={alphaIsc} Eg={Eg}
+Dby1 M1 A Dby
+X2 M1 M2 PanelSolar Voc={Voc/3} Isc={Isc} Ns={Ns/3} n={n}
++ Rs={Rs/3} Rsh={Rsh/3} Csh={Csh/3} G={G} T={T} alphaIsc={alphaIsc} Eg={Eg}
+Dby2 M2 M1 Dby
+X3 M2 K PanelSolar Voc={Voc/3} Isc={Isc} Ns={Ns/3} n={n}
++ Rs={Rs/3} Rsh={Rsh/3} Csh={Csh/3} G={G} T={T} alphaIsc={alphaIsc} Eg={Eg}
+Dby3 K M2 Dby
+.model Dby D(Is=1e-12 N=1.1 Rs=0.01 Cjo=10p)
+.ends PanelSolarBypass
+
+* ============================================================================
+* PanelSolarSimple — sin G/T, para compatibilidad con netlists antiguos
+* ============================================================================
+.subckt PanelSolarSimple A K params: Voc=45 Isc=8.8 Ns=72 n=1.2 Rs=0.25 Rsh=1000
+Xint A K PanelSolar Voc={Voc} Isc={Isc} Ns={Ns} n={n} Rs={Rs} Rsh={Rsh}
++ Csh=1u G=1000 T=25
+.ends PanelSolarSimple

@@ -22,11 +22,11 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
 
 ## D-003 · Sensor de tensión/corriente
 
-- **Fecha:** abierta desde 2026-09-12 · **Estado:** RECOMENDADA (2026-11-09), pendiente de confirmar el alcance
-- **Recomendación a 100 V:** 2× AMC3301DWER + ADS131M04IPWR con shunt 2 mΩ (13,22 USD, ≤0,2 % tras
-  calibración, 200 pts en 6,25 ms, aislamiento 4,25 kVrms, muestreo simultáneo).
-- **Recomendación a 72 V:** INA228 directo con shunt 1 mΩ (8,71 USD), sin divisor y con tierra
-  común. Es un cost-down legítimo solo si el operador no toca USB/debug con el panel conectado.
+- **Fecha:** cerrada el 2026-11-09 · **Estado:** CERRADA — alcance 100 V confirmado por el usuario
+- **Decisión:** 2× AMC3301DWER + ADS131M04IPWR con shunt 2 mΩ (13,22 USD q1 / 10,19 q100;
+  ≤0,2 % tras calibración, 200 pts en 6,25 ms, aislamiento 4,25 kVrms, muestreo simultáneo).
+- **Descartado:** INA228 directo a 72 V (8,71 USD). Era un cost-down válido solo con tierra común
+  y 72 V; el usuario priorizó cubrir cualquier panel y el aislamiento.
 - **Razón técnica:** el INA228 convierte V e I en secuencia (50 µs); con `dV/dt = I/C` eso
   sobreestima P en 2,3 % a 30 V, del orden del presupuesto de 3 %. El ADS131M04 muestrea 4 canales
   a la vez y elimina el desfase. A 100 V el bus de 85 V del INA228 obliga a divisor y no aísla.
@@ -34,9 +34,11 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
 
 ## D-004 · MCU: ESP32-C3 o ESP32-S3
 
-- **Fecha:** abierta desde 2026-09-12 · **Estado:** ABIERTA
-- **Recomendación vigente:** S3 (doble núcleo, PSRAM, USB-OTG, GDMA) por +3 USD.
-- **Restricción:** el footprint XIAO es compatible entre C3 y S3; el PCB puede admitir ambos.
+- **Fecha:** 2026-11-09 · **Estado:** RECOMENDADA — S3
+- **Decisión:** XIAO ESP32-S3 (doble núcleo, 512 KB SRAM + 8 MB PSRAM, USB-OTG, GDMA) por +3 USD.
+- **Razón:** el barrido de 6,25 ms con ADS131M04 exige GDMA y doble buffer; el C3 se queda corto
+  de pines y de RAM para TFT + SD + SPI del ADC. El footprint XIAO es común, así que el PCB puede
+  admitir ambos como plan B.
 
 ## D-005 · Proveedor de fabricación y partes
 
@@ -75,3 +77,25 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
   (C2976768) es además de bobina 5 V, no 12 V. El HF49FD a 100 VDC solo corta 0,3 A. El
   VS-25TTS16 está sin stock en las 6 variantes.
 - **Documento:** `07_Diseno_V7/DECISION_SENSOR_2026-11-09.md` §3.
+
+## D-010 · Banco capacitivo fijo de 6,6 mF / 160 V
+
+- **Fecha:** 2026-11-09 · **Estado:** RECOMENDADA
+- **Decisión:** 3×2200 µF/160 V en paralelo (6,6 mF), sin conmutación de valores.
+- **Razón:** a 30 A/40 V un banco de 2200 µF da 3,4 ms (84 puntos a 25 kSPS) y uno de 4700 µF
+  7,2 ms (180 puntos): ninguno llega a 200. El banco grande da 10–67 ms en 22–100 V y reduce el
+  error de desfase I–V (de 2,3 % a 0,13–0,3 %) y el de capacidad del módulo. Derating 1,6× sobre
+  100 V, como PVTrace.
+- **Consecuencia:** el BOM cambia (3 condensadores de 2200 µF/160 V en vez de 2200+4700/100 V y
+  3 relés). Se elimina la conmutación de banco y su lógica.
+
+## D-011 · Cumplimiento normativo colombiano
+
+- **Fecha:** 2026-11-09 · **Estado:** CERRADA (informativa)
+- **Decisión:** el V7 no es producto RETIE (no está en la tabla de 56 productos) ni está sujeto a
+  control metrológico legal de la SIC. Pero si sus curvas se usan para un dictamen RETIE, la
+  calibración trazable es exigible; y medir un arreglo energizado es trabajo con tensión
+  (Res. 5018/2019, ≥25 V).
+- **Consecuencia:** añadir REQ-SEG-06 y REQ-SEG-07; citar las NTC vigentes (NTC 5513:2010,
+  NTC 5678:2025, NTC 5679:2011), no las IEC genéricas, en los documentos para Colombia.
+- **Documento:** `06_Investigacion/2026-11_Actualizacion_SoA/normativa_colombia/`.

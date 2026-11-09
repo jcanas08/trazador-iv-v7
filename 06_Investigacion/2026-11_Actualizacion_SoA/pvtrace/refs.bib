@@ -1,0 +1,153 @@
+% refs.bib — PVTrace 2026: auditoría técnica para el Trazador I-V V7
+% Generado 2026-11-09. Claves alineadas con las citas [n] de INFORME.md.
+
+@misc{pvtrace2026,
+  author       = {Chadha, Amish},
+  title        = {{PVTrace}: handheld solar panel {I-V} curve tracer},
+  year         = {2026},
+  howpublished = {GitHub, Design Molecule},
+  note         = {Commit 9c3c64a, 2026-10-03. Licencia hardware CERN-OHL-S-2.0, software MIT. TRL 3},
+  url          = {https://github.com/BoujeeEnjinia1701/pvtrace}
+}
+
+@misc{pvtrace_zenodo2026,
+  author       = {Chadha, Amish},
+  title        = {{PVTrace} (v0.3.2)},
+  year         = {2026},
+  howpublished = {Zenodo},
+  doi          = {10.5281/zenodo.23048582},
+  url          = {https://doi.org/10.5281/zenodo.23048582}
+}
+
+@misc{pvtrace_bom2026,
+  author       = {Chadha, Amish},
+  title        = {{PVTrace} --- bill of materials and BOM notes},
+  year         = {2026},
+  howpublished = {Repositorio PVTrace, \texttt{bom/bom.csv} y \texttt{bom/bom-notes.md}},
+  note         = {18 líneas, 192.00 USD, precios indicativos de septiembre de 2026},
+  url          = {https://github.com/BoujeeEnjinia1701/pvtrace/blob/main/bom/bom.csv}
+}
+
+@misc{pvtrace_req2026,
+  author       = {Chadha, Amish},
+  title        = {{PVT-REQ-001} v0.8 --- {PVTrace} requirements},
+  year         = {2026},
+  howpublished = {Repositorio PVTrace, \texttt{docs/03-requirements.md}},
+  url          = {https://github.com/BoujeeEnjinia1701/pvtrace/blob/main/docs/03-requirements.md}
+}
+
+@misc{pvtrace_cal2026,
+  author       = {Chadha, Amish},
+  title        = {{PVT-CAL-001} v0.6 --- {PVTrace} sizing calculations},
+  year         = {2026},
+  howpublished = {Repositorio PVTrace, \texttt{docs/04-calcs/}},
+  note         = {Incluye \texttt{sizing.py} y \texttt{results.csv}; reproducible},
+  url          = {https://github.com/BoujeeEnjinia1701/pvtrace/blob/main/docs/04-calcs/01-sizing.md}
+}
+
+@misc{pvtrace_bld2026,
+  author       = {Chadha, Amish},
+  title        = {{PVT-BLD-001} v0.4 --- {PVTrace} prototype build plan},
+  year         = {2026},
+  howpublished = {Repositorio PVTrace, \texttt{docs/05-build-plan.md}, \S3.4.1},
+  note         = {Única descripción de la topología eléctrica; no hay esquemático},
+  url          = {https://github.com/BoujeeEnjinia1701/pvtrace/blob/main/docs/05-build-plan.md}
+}
+
+@misc{pvtrace_dec2026,
+  author       = {Chadha, Amish},
+  title        = {{PVT-DEC-001} v0.4 --- {PVTrace} design decisions register},
+  year         = {2026},
+  howpublished = {Repositorio PVTrace, \texttt{docs/06-design-decisions.md}},
+  url          = {https://github.com/BoujeeEnjinia1701/pvtrace/blob/main/docs/06-design-decisions.md}
+}
+
+@misc{designmolecule_labs2026,
+  author       = {{Design Molecule}},
+  title        = {Labs --- {PVTrace}},
+  year         = {2026},
+  howpublished = {\url{https://designmolecule.com/labs}},
+  note         = {Ficha del proyecto: TRL 3, ``Build envelope \$165''. Consultado 2026-11-09}
+}
+
+@manual{ti_ina240,
+  organization = {Texas Instruments},
+  title        = {{INA240} 80-V, Low-/High-Side, Bi-Directional, Zero-Drift, Current Sense Amplifier with Enhanced {PWM} Rejection},
+  year         = {2024},
+  note         = {Rango de modo común $-4$~V a $80$~V},
+  url          = {https://www.ti.com/product/INA240}
+}
+
+@manual{ti_ina241,
+  organization = {Texas Instruments},
+  title        = {{INA241x} $-5$~V to $110$~V, Bidirectional, Ultra-Precise Current Sense Amplifier},
+  year         = {2024},
+  note         = {Sustituto válido para shunt de alto lado a 100 V},
+  url          = {https://www.ti.com/product/INA241A}
+}
+
+@manual{microchip_mcp3202,
+  organization = {Microchip Technology},
+  title        = {{MCP3202} 2.7~V Dual Channel 12-Bit {A/D} Converter with {SPI} Serial Interface},
+  year         = {2011},
+  number       = {DS21034C},
+  note         = {VDD y VREF comparten pin; dos canales multiplexados},
+  url          = {https://ww1.microchip.com/downloads/en/DeviceDoc/21034c.pdf}
+}
+
+@misc{lcsc_ina240a2,
+  author       = {{LCSC Electronics}},
+  title        = {{INA240A2DR}, C2060768},
+  year         = {2026},
+  howpublished = {\url{https://www.lcsc.com/product-detail/C2060768.html}},
+  note         = {1.6432 USD q1; 2\,517 uds; consultado 2026-11-09}
+}
+
+@misc{lcsc_iso7741,
+  author       = {{LCSC Electronics}},
+  title        = {{ISO7741FDWR}, C485810},
+  year         = {2026},
+  howpublished = {\url{https://www.lcsc.com/product-detail/C485810.html}},
+  note         = {1.7670 USD q1; 711 uds; 5\,000 Vrms; consultado 2026-11-09}
+}
+
+@misc{lcsc_b0505s,
+  author       = {{LCSC Electronics}},
+  title        = {{B0505S-3WR2}, C5369498},
+  year         = {2026},
+  howpublished = {\url{https://www.lcsc.com/product-detail/C5369498.html}},
+  note         = {2.3248 USD; 4\,220 uds; aislamiento 1.5 kV; consultado 2026-11-09}
+}
+
+@misc{lcsc_cap2200,
+  author       = {{LCSC Electronics}},
+  title        = {{RGA222M2ABK-2245G}, 2200~$\mu$F 100~V, C134576},
+  year         = {2026},
+  howpublished = {\url{https://www.lcsc.com/product-detail/C134576.html}},
+  note         = {2.0385 USD q1; 370 uds; consultado 2026-11-09}
+}
+
+@misc{lcsc_mcp3204,
+  author       = {{LCSC Electronics}},
+  title        = {{MCP3204-BI/SL}, C107363},
+  year         = {2026},
+  howpublished = {\url{https://www.lcsc.com/product-detail/C107363.html}},
+  note         = {5.8693 USD q1; 140 uds; SOIC-14; consultado 2026-11-09}
+}
+
+@misc{lcsc_shunt4m,
+  author       = {{LCSC Electronics}},
+  title        = {{HoYLR2512-3W-4mR-1\%}, C5375460},
+  year         = {2026},
+  howpublished = {\url{https://www.lcsc.com/product-detail/C5375460.html}},
+  note         = {0.0489 USD; 4\,413 uds; 4~m$\Omega$ 3~W; consultado 2026-11-09}
+}
+
+@standard{iec60904_1_2020,
+  organization = {International Electrotechnical Commission},
+  title        = {Photovoltaic devices --- Part 1: Measurement of photovoltaic current-voltage characteristics},
+  number       = {IEC 60904-1:2020},
+  year         = {2020},
+  address      = {Ginebra},
+  note         = {Exige medida a 4 hilos; incertidumbre $\leq 0{,}2\,\%$ de Voc e Isc}
+}

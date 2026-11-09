@@ -1,6 +1,6 @@
 # Biblioteca del Trazador I-V
 
-Documentos catalogados: **57**. Generado el 2026-11-09.
+Documentos catalogados: **60**. Generado el 2026-11-09.
 
 | ID | Año | Tipo | Título | Uso |
 |---|---|---|---|---|
@@ -16,6 +16,8 @@ Documentos catalogados: **57**. Generado el 2026-11-09.
 | D-0002 | 2022 | datasheet | INA228: 85-V, 20-Bit, Ultra-Precise Power/Energy/Charge Monitor With I2C Interface | Sensor del V6 y candidato del V7; fuente de LSB, calibración y límites de bus. |
 | D-0010 | 2023 | datasheet | XIAO ESP32-C3 — ESP32-C3-based microcontroller module | MCU del V6; línea base de comparación con el S3. |
 | D-0003 | 2024 | datasheet | XIAO ESP32-S3 — ESP32-S3-based microcontroller module | MCU candidato del V7: doble núcleo, PSRAM, USB-OTG, GDMA. |
+| N-0009 | 2010 | norma | NTC 5513:2010 | Adopción colombiana de IEC 60904-1. Procedimiento de medida de la curva I-V de m |
+| N-0011 | 2011 | norma | NTC 5679:2011 | Adopción colombiana de IEC 60891. Corrección de curvas I-V medidas a STC. Vigent |
 | N-0004 | 2015 | norma | IEC 61829:2015 | Norma específica de medición en campo: exactitud ±1 % de Voc e Isc, sensado en t |
 | N-0008 | 2016 | norma | IEC 61010-1:2010+AMD1:2016 | Seguridad del equipo de medida: distancias, categoría de medida, aislamiento a 1 |
 | N-0006 | 2018 | norma | IEC 62446-1:2016+AMD1:2018 | Comisionado y documentación; la curva I-V es evidencia del acta. |
@@ -24,6 +26,7 @@ Documentos catalogados: **57**. Generado el 2026-11-09.
 | N-0005 | 2021 | norma | IEC 60891:2021 | Procedimientos 1, 2 y 3 de traslado a STC; el proyecto implementa el Procedimien |
 | N-0007 | 2021 | norma | IEC 61724-1:2021 | Clases de exactitud de monitorización; referencia para la metrología de irradian |
 | N-0003 | 2022 | norma | IEC 60904-10:2022 | Linealidad de la respuesta con la irradiancia; base para justificar el uso de la |
+| N-0010 | 2025 | norma | NTC 5678:2025 | Adopción colombiana de IEC 61829. Medida de curvas I-V de arreglos fotovoltaicos |
 | P-0001 | 1982 | paper | Photovoltaic I-V Curve Measurement Techniques | Origen del método capacitivo; base histórica de la topología del trazador. |
 | P-0024 | 1982 | paper | A high power current-voltage curve tracer employing a capacitive load | Alta 2026-11-09; pendiente de clasificar |
 | P-0018 | 2015 | paper | Capacitor charging method for I–V curve tracer and MPPT in photovoltaic systems | Alta 2026-11-09; pendiente de clasificar |

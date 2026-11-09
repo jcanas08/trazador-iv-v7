@@ -1,0 +1,82 @@
+[
+  {
+    "id": "EV-CO-01",
+    "claim": "El RETIE excluye del reglamento los productos que no se clasifican en la Tabla 2.1.2.1.a, donde no figura ningún instrumento de medida; por tanto el V7 no requiere certificado de conformidad de producto.",
+    "tipo": "reglamento_tecnico",
+    "fuente": "Resolución 40284 de 2026, Libro 2, num. 2.1.2.3 (MinMinas)",
+    "cita_verificada": true,
+    "cita_textual": "se excluyen del RETIE los productos que por sus especificaciones técnicas no se clasifican en la Tabla 2.1.2.1. a.",
+    "confianza": "alta",
+    "notas": "Verificado en el PDF compilado de los cuatro libros publicado por minenergia.gov.co. La Tabla 2.1.2.1.a contiene 56 productos de instalaciones eléctricas; ninguno es instrumento de medida."
+  },
+  {
+    "id": "EV-CO-02",
+    "claim": "El único requisito de curva I-V del RETIE recae sobre el módulo fotovoltaico (producto ≥100 W), no sobre el instrumento que la mide.",
+    "tipo": "reglamento_tecnico",
+    "fuente": "Resolución 40284 de 2026, Libro 2, art. 2.3.25.2.a",
+    "cita_verificada": true,
+    "cita_textual": "Determinación de la característica corriente-tensión, (curva I-V), de acuerdo con norma de fabricación.",
+    "confianza": "alta",
+    "notas": "El artículo 2.3.25 aplica a paneles solares y excluye los menores de 100 W. El V7 puede aportar la evidencia, pero no sustituye el certificado del módulo."
+  },
+  {
+    "id": "EV-CO-03",
+    "claim": "Si el trazador alimenta un dictamen de inspección RETIE, sus mediciones deben provenir de equipos calibrados en laboratorios acreditados.",
+    "tipo": "reglamento_tecnico",
+    "fuente": "Resolución 40284 de 2026, Libro 4, requisitos de los organismos de inspección, literal i",
+    "cita_verificada": true,
+    "cita_textual": "realizar las medidas, pruebas y ensayos eléctricos con equipos calibrados en laboratorios acreditados",
+    "confianza": "alta",
+    "notas": "Obligación dirigida al organismo de inspección; en la práctica se traslada al proveedor del servicio de medición."
+  },
+  {
+    "id": "EV-CO-04",
+    "claim": "El control metrológico legal de la SIC exige un reglamento técnico metrológico o, en su defecto, una recomendación OIML aplicable al tipo de instrumento; no existe ninguno para trazadores I-V.",
+    "tipo": "decreto",
+    "fuente": "Decreto 1074 de 2015, art. 2.2.1.7.14.2, citado en Resolución SIC 37337 de 2022",
+    "cita_verificada": true,
+    "cita_textual": "deberán cumplir las disposiciones y los requisitos establecidos en el presente capítulo y con los reglamentos técnicos metrológicos",
+    "confianza": "alta",
+    "notas": "La SIC ha expedido reglamentos para balanzas, surtidores, taxímetros y medidores de agua, gas y energía; no para analizadores de curvas I-V. La ausencia se verificó por búsqueda de resoluciones SIC, no por un listado único oficial."
+  },
+  {
+    "id": "EV-CO-05",
+    "claim": "Un instrumento de medición vendido para uso privado fuera de las actividades del art. 2.2.1.7.14.3 puede comercializarse libremente solo si lleva una etiqueta que declare que no está sujeto a control metrológico.",
+    "tipo": "resolucion",
+    "fuente": "Resolución SIC 64190 de 2015, num. 3.2",
+    "cita_verificada": true,
+    "cita_textual": "no podrá ser utilizado en actividades comerciales, y que no está sometido a control metrológico",
+    "confianza": "alta",
+    "notas": "La etiqueta debe ser indeleble, en castellano, sobre al menos el 30 % del área, con fondo blanco y borde negro."
+  },
+  {
+    "id": "EV-CO-06",
+    "claim": "Medir la curva I-V de un arreglo energizado es trabajo con tensión conforme a la Resolución 5018 de 2019, porque la norma admite expresamente la medición de corriente como caso que lo justifica.",
+    "tipo": "resolucion",
+    "fuente": "Resolución 5018 de 2019, art. 6 (MinTrabajo)",
+    "cita_verificada": true,
+    "cita_textual": "Se considera trabajo con tensión todo aquel que se ejecute sobre una instalación o equipo energizado con tensión eléctrica igual o superior a 25 voltios",
+    "confianza": "alta",
+    "notas": "El artículo enumera la 'medición de una intensidad o corriente' entre las maniobras que justifican el trabajo con tensión. Exige personal habilitado y procedimiento escrito."
+  },
+  {
+    "id": "EV-CO-07",
+    "claim": "El trabajo en cubiertas activa la Resolución 4272 de 2021 solo cuando la caída supera 2,0 m; por debajo no hay obligación de programa de alturas, aunque el análisis de riesgo puede exigir medidas.",
+    "tipo": "resolucion",
+    "fuente": "Resolución 4272 de 2021, definición de trabajo en alturas (MinTrabajo)",
+    "cita_verificada": true,
+    "cita_textual": "riesgo de caída, mayor a 2.0 metros, con relación del plano de los pies del trabajador al plano horizontal inferior",
+    "confianza": "alta",
+    "notas": "Verificado en el normograma de Cancillería. El art. 61 fija las obligaciones del empleador (programa, permiso, rescate, aptitud médica)."
+  },
+  {
+    "id": "EV-CO-08",
+    "claim": "La importación del trazador como instrumento de medida de magnitudes eléctricas tiene gravamen arancelario del 0 % en la subpartida 9030.89.00.00, sin perjuicio del IVA del 19 %.",
+    "tipo": "decreto",
+    "fuente": "Decreto 1881 de 2021, Arancel de Aduanas, subpartida 9030.89.00.00",
+    "cita_verificada": true,
+    "cita_textual": "9030.89.00.00 - - Los demás 0",
+    "confianza": "media",
+    "notas": "La clasificación es sensible: 9030.33.00.00 (multímetro sin registrador) paga 5 % y 9030.84.00.00 (con registrador) paga 0 %. La competencia de clasificación es de la DIAN."
+  }
+]

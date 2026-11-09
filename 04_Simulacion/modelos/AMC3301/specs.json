@@ -1,0 +1,16 @@
+{
+  "mpn": "AMC3301",
+  "familia": "amplificador",
+  "fabricante": "Texas Instruments",
+  "lcsc": "C2869778",
+  "datasheet": "05_Biblioteca/datasheets/D-0004_instruments2021_amc3301-reinforced-isolated-amplifier-with-in.pdf",
+  "confianza": "B",
+  "specs": {
+    "Ganancia": 8.2,
+    "BW_Hz": 334000,
+    "Rout": 100,
+    "Vin_max": 0.25,
+    "Aislamiento_kVrms": 4.25
+  },
+  "notas": "Modelo diferencial de primer orden: ganancia 8.2, BW 334 kHz. No modela el DC/DC integrado ni el aislamiento (eso es layout, no SPICE). La entrada se limita a ±250 mV; fuera de ese rango el modelo sigue lineal, así que no usar para saturación."
+}

@@ -17,7 +17,7 @@ RECTANGLE Normal 41 56 -40 -56
 TEXT 0 -96 Center 2 SolarPanel_45V_Default
 SYMATTR Prefix X
 SYMATTR Value PanelSolar
-SYMATTR Value2 Voc=45.0 Isc=8.80 Vmp=37.0 Imp=8.38
+SYMATTR Value2 Voc=45 Isc=8.8 Ns=72 n=0.9 Rs=0.35063 Rsh=1774.8 G=1000 T=25 Eg=1.2636
 SYMATTR ModelFile PanelSolar.lib
 PIN 48 -32 LEFT 8
 PINATTR PinName A

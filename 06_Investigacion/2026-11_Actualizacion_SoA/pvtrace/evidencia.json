@@ -1,0 +1,82 @@
+[
+  {
+    "id": "E01",
+    "claim": "El repositorio de PVTrace no contiene esquemático, PCB ni firmware: el diseño es solo documentación y CAD. Es un concepto TRL 3, no un artefacto replicable.",
+    "tipo": "hecho_verificable",
+    "fuente": "S01, S05",
+    "cita_verificada": true,
+    "cita_textual": "Design review (no firmware at TRL 3)",
+    "confianza": "alta",
+    "notas": "git ls-tree -r HEAD: electronics/ y firmware/ contienen solo .gitkeep de 0 bytes (blob e69de29). El árbol no tiene ningún .kicad_sch, .kicad_pcb, .ino, .c ni .cpp; solo Python de CAD y de cálculo. El README promete 'KiCad schematics and PCB layouts' y 'Microcontroller code' que no existen."
+  },
+  {
+    "id": "E02",
+    "claim": "El costo declarado de 192 USD corresponde a partes unitarias a precio indicativo, sin PCB, envío, impuestos, ensamble ni calibración.",
+    "tipo": "hecho_verificable",
+    "fuente": "S03, S04",
+    "cita_verificada": true,
+    "cita_textual": "Costs are indicative single-unit prices in USD. They are estimates, not quotes.",
+    "confianza": "alta",
+    "notas": "Suma exacta de bom/bom.csv verificada con script propio (18 líneas, 192.00 USD) y reproducida por docs/04-calcs/sizing.py. La placa de medida se declara 'perfboard 44 x 56 mm': no hay PCB que fabricar."
+  },
+  {
+    "id": "E03",
+    "claim": "La cadena de medida es solo el 8,3 % del BOM (16 de 192 USD); mecánica e interfaz son el 48 %. El costo no lo domina el sensor.",
+    "tipo": "calculo_propio",
+    "fuente": "S03",
+    "cita_verificada": true,
+    "cita_textual": "4 milliohm 3 W four-terminal shunt, INA240A2-class current-sense amplifier, 1 Mohm and 39 kohm 0.1 % divider, dual-channel 12-bit 100 kS/s SPI ADC",
+    "confianza": "alta",
+    "notas": "Cálculo propio sobre bom.csv: electrónica (líneas 3,4,5,6,7,12,14) = 99 USD (51,6 %); mecánica, conectores, batería e interfaz (1,2,8,9,10,11,13,15,16,17,18) = 93 USD (48,4 %). Línea 4 (placa de medida) = 16 USD."
+  },
+  {
+    "id": "E04",
+    "claim": "El INA240A2 admite de -4 a 80 V de modo común y el shunt está en la línea PV+, de modo que a 100 V la medida de corriente queda fuera de especificación.",
+    "tipo": "hecho_verificable",
+    "fuente": "S09, S11, S07",
+    "cita_verificada": true,
+    "cita_textual": "80V, Low-/High-Side, Bi-Directional, Zero-Drift, Current Sense Amp w/Enhanced PWM Rejection",
+    "confianza": "alta",
+    "notas": "El plan de construcción §3.4.1, paso 3, sitúa el shunt entre el polo 1 del seccionador (PV+) y el positivo del banco: es alto lado. La descripción de LCSC del mismo part number confirma '-4V~80V'. Sustituto correcto: INA241A2 (-5 a 110 V). El diseño no puede entregar su rango de 100 V con esa parte."
+  },
+  {
+    "id": "E05",
+    "claim": "La incertidumbre declarada de PVTrace en Pmax corregido a STC es ±3,7 a ±5,4 %, superior al requisito de <3 % del V7. No sirve como referencia de exactitud.",
+    "tipo": "hecho_verificable",
+    "fuente": "S05, S06",
+    "cita_verificada": true,
+    "cita_textual": "±3.7 to ±5.4 % (needs reference cell within ±4.5 %)",
+    "confianza": "alta",
+    "notas": "results.csv, fila R8, estado 'At risk'. El término dominante es la calibración de la celda de referencia (±3 a ±5 %), no el ADC. El presupuesto ±0,17 %/±0,21 % que publica es solo de los canales de V e I, no de Pmax a STC."
+  },
+  {
+    "id": "E06",
+    "claim": "La tensión se mide a 2 hilos: el divisor está aguas abajo de 21,6 mΩ (cables, MC4, fusible, seccionador y shunt), lo que a 20 A introduce 432 mV, es decir 1,0-1,4 % de Vmp, no contabilizado en su presupuesto de error.",
+    "tipo": "calculo_propio",
+    "fuente": "S07, S03",
+    "cita_verificada": true,
+    "cita_textual": "Isolator pole 1 to the measurement board's shunt, and from the shunt to the capacitors' positive pins: 4 mm².",
+    "confianza": "alta",
+    "notas": "R = 8,6 (cables) + 2,0 (MC4) + 5,0 (fusible) + 2,0 (seccionador) + 4,0 (shunt) = 21,6 mΩ. 20 A x 21,6 mΩ = 432 mV; sobre Vmp de 31,4 / 41,5 / 75 V da 1,38 / 1,04 / 0,58 %. El BOM solo compra 2 conductores de 1 m y 4 mm²: no hay hilos de sensado Kelvin, que IEC 60904-1 exige. Es corregible por firmware (V_mod = V_cap + I·R_lazo) pero no está previsto."
+  },
+  {
+    "id": "E07",
+    "claim": "El banco conmutado del V7 es un lastre: con 30 A y 40 V, 2200 µF barrerían en 3,4 ms (84 puntos a 25 kS/s) y 4700 µF en 7,2 ms (180 puntos); ninguno alcanza el requisito de 200. Solo el banco completo de 6,9 mF cumple, así que la conmutación no aporta.",
+    "tipo": "calculo_propio",
+    "fuente": "S06, S05",
+    "cita_verificada": true,
+    "cita_textual": "200 or more V-I pairs per sweep",
+    "confianza": "alta",
+    "notas": "t = C·Voc/Isc·1,15 (factor de forma del modelo monodiodo de PVTrace). 2,2 mF, 40 V, 30 A -> 3,37 ms -> 84 puntos a 25 kS/s (108 a 32 kS/s). 4,7 mF -> 7,21 ms -> 180 (231 a 32 kS/s). 6,9 mF -> 10,6 ms -> 264 (339). El punto de corte para 200 puntos a 25 kS/s con 30 A y 40 V es C >= 5,2 mF."
+  },
+  {
+    "id": "E08",
+    "claim": "Un banco fijo de 6,6 mF cubre todo el rango 22-100 V con barridos de 20,5 a 81 ms y 501 a 1687 pares, sin conmutación. PVTrace lo demuestra en cálculo, no en banco.",
+    "tipo": "calculo_propio",
+    "fuente": "S06, S01",
+    "cita_verificada": true,
+    "cita_textual": "TRL: 3 of 9 (proof of concept on paper)",
+    "confianza": "alta",
+    "notas": "Reproducido ejecutando docs/04-calcs/sizing.py con Python 3.12 + scipy: 20,1 ms en el caso de alta corriente con banco de 6,45 mF, 501 pares, 33 J a 100 V, 1 494 g, 192.00 USD. Los números del autor son internos y reproducibles; lo que no existe es el prototipo."
+  }
+]

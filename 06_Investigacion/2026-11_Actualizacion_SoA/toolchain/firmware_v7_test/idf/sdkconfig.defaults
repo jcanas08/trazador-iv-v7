@@ -1,0 +1,25 @@
+# ---------------------------------------------------------------------------
+# sdkconfig.defaults — Trazador I-V V7, ESP32-S3 (8 MB flash + 8 MB PSRAM OPI)
+# Se aplica al hacer `idf.py set-target esp32s3` por primera vez.
+# ---------------------------------------------------------------------------
+CONFIG_IDF_TARGET="esp32s3"
+
+# Flash 8 MB (XIAO ESP32-S3 Sense)
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+
+# PSRAM octal 8 MB (variante Sense). En un S3 sin PSRAM: comentar estas 3.
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+
+# Consola y depuración
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+CONFIG_FREERTOS_HZ=1000
+
+# USB-Serial-JTAG (para `idf.py monitor` por USB y OpenOCD integrado)
+CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG=y
+
+# OpenOCD/gdb: sin watchdog agresivo durante halting
+CONFIG_ESP_INT_WDT=n
+CONFIG_ESP_TASK_WDT_EN=n

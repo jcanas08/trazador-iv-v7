@@ -1,0 +1,19 @@
+{
+  "mpn": "IRF630N",
+  "familia": "mosfet",
+  "fabricante": "Infineon / International Rectifier",
+  "lcsc": "",
+  "datasheet": "08_Informes/2026-11_Informe_V6_V7/anexos/datasheets/Q1-Q2_IRF630N.pdf",
+  "confianza": "B",
+  "specs": {
+    "Vds": 200,
+    "Id": 9.3,
+    "Rds_on": 0.30,
+    "Vgs_th": 3.0,
+    "Qg": 35e-9,
+    "Ciss": 575e-12,
+    "Coss": 89e-12,
+    "Crss": 25e-12
+  },
+  "notas": "Specs extraídas del datasheet (Vds 200 V, Id 9.3 A, Rds_on 0.30 Ω, Ciss 575 pF, Coss 89 pF, Crss 25 pF, Qg 35 nC, Vgs_th 2-4 V). El modelo es de conmutación de primer orden: no modela la curva de salida ni el avalancha."
+}

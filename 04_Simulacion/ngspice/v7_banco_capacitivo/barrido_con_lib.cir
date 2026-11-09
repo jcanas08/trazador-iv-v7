@@ -1,0 +1,18 @@
+* Trazador I-V V7 — barrido capacitivo usando panel_fv.lib (modelo validado)
+* Panel 45 V / 8.8 A, banco 6900 µF, ESR 50 mΩ, cable 100 mΩ
+.include ../../modelos/panel_fv.lib
+Xpanel p 0 PanelSolar Voc=45 Isc=8.8 Ns=72 n=0.9 Rs=0.35063 Rsh=1774.8
++ Csh=1u G=1000 T=25 Eg=1.2636
+Rcable p c 0.1
+C1 c cint 6900u IC=0
+Resr cint 0 0.05
+Rbleed c 0 1meg
+Vsense p c 0
+.tran 5u 300m 0 5u uic
+.control
+run
+set wr_singlescale
+set wr_vecnames
+wrdata salida_lib.txt v(c) i(Vsense)
+.endc
+.end

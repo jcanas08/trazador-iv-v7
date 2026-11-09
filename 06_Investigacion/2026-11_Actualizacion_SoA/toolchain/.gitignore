@@ -1,0 +1,10 @@
+# Artefactos de build — no versionar
+.pio/
+build/
+sdkconfig
+sdkconfig.old
+host_test/host_test
+*.bin
+*.elf
+*.map
+__pycache__/

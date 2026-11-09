@@ -9,16 +9,22 @@
 - [x] Verificar el estado del arte 2023–2026, proyectos, comerciales y normativa.
 - [x] Verificar stock y precio de la cadena de sensado (AMC3301 + ADS131M04 recomendada).
 - [x] Verificar capacidades y precios de JLCPCB (4L 100×150 qty5 = 34,30 USD).
-- [ ] **Decidir el alcance: 72 V (INA228, 8,71 USD) vs 100 V (AMC3301+ADS131M04, 13,22 USD).**
-- [ ] Reescribir el BOM con las partes verificadas y los sustitutos (HF105F → IRFP4568PBF,
-      VS-25TTS16 → TYN1225RG-JSM, HFD4 sin stock).
+- [x] **Alcance decidido: 100 V** con 2× AMC3301 + ADS131M04 (D-003).
+- [x] Banco decidido: fijo de 6,6 mF/160 V, sin conmutación (D-010).
+- [x] MCU recomendada: XIAO ESP32-S3 (D-004).
+- [x] Normativa colombiana revisada (D-011): no es producto RETIE ni control SIC; sí calibración trazable si hay dictamen.
+- [x] Modelo SPICE del panel reescrito y validado; pipeline de modelos de chips (`spice-model-builder`).
+- [x] Toolchain ESP32 verificado (PlatformIO + ESP-IDF), compila y depura sin placa.
+- [ ] **Resolver el conflicto del techo de 100 USD** (REQ-COST-01): recortar alcance o subir el techo.
+- [x] BOM D-010 generado con el banco fijo y el MOSFET de seguridad (`BOM_B_V7A_D010.csv`).
+- [ ] Verificar stock y precio de los 3 condensadores de 2200 µF/160 V y del gate driver TLP5702.
 - [ ] Integrar la lista de piezas confirmadas al BOM y eliminar los 6 `EST`.
 - **Salida:** `DECISIONES.md` sin entradas ABIERTAS y BOM con todos los LCSC verificados.
 
 ## Fase 1 · Esquemático V7-A (dic 2026)
 
 - [ ] Crear proyecto KiCad V7 (`03_Hardware/V7/`).
-- [ ] Esquemático: banco conmutado, cadena de medida, aislamiento, alimentación, MCU, TFT/RTC.
+- [ ] Esquemático: banco fijo 6,6 mF, cadena de medida aislada, interruptor MOSFET, alimentación, MCU, TFT/RTC.
 - [ ] ERC 0 errores y revisión con las skills `kicad` + `emc`.
 - [ ] Simulación: barrido capacitivo (`spice/pv_sweep.py`), snubber, inrush, divisores.
 - [ ] Presupuesto de incertidumbre con `error-budget` (objetivo U ≤ 3 % k=2).
@@ -60,7 +66,7 @@
 | Riesgo | Mitigación |
 |---|---|
 | El sensor a 100 V no cierra en costo | Bajar a 72 V con INA228 directo, o aceptar 2 placas (medida + aislamiento) |
-| El banco de 6900 µF no cabe o cuesta | 2200 µF cubre 22 ms a 100 V/10 A; el barrido sigue siendo válido |
+| El banco de 6,6 mF/160 V no cabe o cuesta | 2200 µF cubre 22 ms a 100 V/10 A; el barrido sigue siendo válido, pero pierde puntos |
 | La irradiancia domina el error | Celda de referencia calibrada o piranómetro con certificado |
 | El firmware del V6 no sirve | Reescribir la FSM con `micros()` y tests en host |
 | JLCPCB sin stock de una parte | Segunda fuente en LCSC o cambio de MPN antes de congelar |

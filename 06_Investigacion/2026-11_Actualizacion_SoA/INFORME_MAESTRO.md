@@ -315,3 +315,89 @@ Standard **más componentes**; es una estimación, no una cotización.
 | Decisión de sensor | `07_Diseno_V7/DECISION_SENSOR_2026-11-09.md` |
 | Registro de decisiones | `00_Gestion/DECISIONES.md` |
 | Roadmap | `00_Gestion/ROADMAP.md` |
+
+---
+
+# Addendum — segunda ola (2026-11-09, tarde)
+
+Cuatro frentes nuevos: normativa colombiana, PVTrace a fondo, toolchain ESP32 y modelos de
+simulación. Cambian tres cosas del diseño y una del discurso.
+
+## 1. Normativa colombiana (nuevo eje `normativa_colombia/`)
+
+- **RETIE vigente: Resolución 40284 de 2026** (DO 53.539 del 1-jul-2026), que derogó la 40117 de
+  2024. El V7 **no es producto RETIE**: no está en la tabla de 56 productos y el num. 2.1.2.3
+  excluye lo no clasificado. No requiere certificado de producto.
+- **No está sujeto al control metrológico legal de la SIC**: no hay reglamento técnico metrológico
+  ni recomendación OIML para trazadores I-V. Pero si sus curvas se usan para evaluar conformidad
+  (dictamen RETIE), la calibración trazable sí es exigible (Libro 4 del RETIE).
+- **NTC aplicables:** NTC 5513:2010 (IEC 60904-1), NTC 5678:2025 (IEC 61829), NTC 5679:2011
+  (IEC 60891). No se hallaron NTC para 61010-1, 62446-1 ni 62109-1.
+- **Importación:** partida 9030.89.00.00, arancel 0 %, IVA 19 %. Etiquetado por Ley 1480 (no
+  RETIQ). RAEE: el V7 es AEE (Ley 1672/2013); obligación RPCAEE [NO VERIFICADO].
+- **SST:** medir un arreglo energizado es trabajo con tensión (Res. 5018/2019, ≥25 V) y exige
+  procedimiento, EPP dieléctrico y personal competente; alturas >2 m, Res. 4272/2021.
+
+**Acción:** citar las NTC colombianas en los documentos para Colombia, no solo las IEC; añadir
+REQ-SEG-06 (calibración trazable si hay dictamen) y REQ-SEG-07 (procedimiento de trabajo).
+
+## 2. PVTrace 2026: es un plan en papel, no un diseño
+
+- El repositorio tiene **20 commits, 0 estrellas, 2 releases y ningún esquemático, PCB o
+  firmware**. `electronics/` y `firmware/` contienen solo un `.gitkeep` de 0 bytes. Es TRL 3
+  declarado ("proof of concept on paper").
+- Costo: **192 USD** de partes sin PCB (precios indicativos de septiembre), **160,93 USD**
+  recalculado con LCSC y **≈171 USD** con PCB 4L y envío. No incluye ensamble ni calibración.
+- Arquitectura: 2 MOSFET 150 V, banco fijo 6,6 mF/160 V, shunt 4 mΩ + INA240A2 (80 V CM),
+  divisor 1 MΩ/39 kΩ, MCP3202 12 bits **secuencial** (20 µs entre V e I), ISO7741 5 kVrms + DC-DC
+  de 1,5 kV, ESP32-2432S028.
+- **Adoptar:** banco fijo de 6,6 mF a 160 V (derating 1,6×), selección de condensadores medida en
+  el ensamble, abrir el circuito solo por debajo de 0,5 A, disciplina documental con script.
+- **No adoptar:** MCP3202 (12 bits, secuencial, fuera de LCSC), INA240A2 a 80 V CM, perfboard,
+  IP54 sin TVS ni protección de polaridad.
+- **Requisitos:** el rango 100 V se confirma; el banco pasa a 6,6 mF/160 V (D-010); la
+  justificación del sensor se matiza (con banco grande el desfase cae a 0,13–0,3 %, así que al
+  ADS131M04 lo sostienen el aislamiento, los 24 bits y el rango, no solo la simultaneidad).
+
+**El techo de 100 USD no cierra con 100 V/30 A e IP65/67.** PVTrace demuestra 161 USD con LCSC
+para un instrumento de 20 A y sin PCB. Con el 8,3 % del costo en la cadena de medida y el 48 % en
+mecánica e interfaz, el techo no se rompe cambiando de sensor sino de producto: (a) ~180 USD con
+IP65/67, MC4, display, batería y aislamiento; (b) ~110 USD sin batería, sin seccionador DC y en
+caja IP20. Hay que elegir.
+
+## 3. Toolchain ESP32 verificado (nuevo eje `toolchain/`)
+
+- **PlatformIO Core 6.2.0** + espressif32 8.0.0 en `~/.local/bin/pio`.
+- **ESP-IDF 5.5.6** en `~/esp/esp-idf`, toolchain Xtensa 14.2.0, OpenOCD 0.12.0 y GDB 17.1.
+- Compilan de verdad: blink S3 y C3, FSM V7 con Arduino (376 816 B) y con ESP-IDF (257 984 B),
+  `hello_world` oficial, y la FSM corre nativa en el PC (6 checks PASS).
+- Depuración: USB-JTAG integrado del S3 (no hace falta ESP-Prog), `idf.py openocd` + `idf.py gdb`,
+  o `pio debug` con `debug_tool = esp-builtin`. Verificado sin placa: OpenOCD arranca y falla con
+  "could not find device", que es lo correcto.
+- El test nativo destapó un bug real: `int16_t` no representa 480 mA en µA → `int32_t`.
+- Coste en disco: ~10,5 GB (`~/.platformio` 5,7 GB + `~/.espressif` 4,1 GB + IDF 674 MB).
+
+## 4. Modelos de simulación (nuevo `04_Simulacion/modelos/`)
+
+- **`panel_fv.lib` reescrita.** La librería original (ReneSola JC310M) tenía cinco problemas:
+  Rs estimada como `(Voc−Vmp)/Imp` (sobreestima), Rsh como `Vmp/(Isc−Imp)` (subestima), sin G/T,
+  sin capacitancia de módulo y con un diodo de bloqueo ideal que podía abrir el circuito.
+- **Nueva versión validada:** un diodo con G, T, Rs, Rsh, Csh y Eg, calibrada con
+  `panel_params.py`. Panel de 45 V/8,8 A: MPP 307,0 W (error −0,76 % en Vmp, −0,23 % en Imp);
+  RESUN 150 W: 148,7 W. Matriz G×T PASS: Isc lineal con G, β = −0,31 %/°C, γ = −0,41 %/°C.
+- **Pipeline de modelos de chips** (`modelo_spice.py` + skill `spice-model-builder`): confirmar
+  MPN → specs.json del datasheet → subckt → validación PASS/FAIL. Casos verificados: AMC3301
+  (ganancia 8,2 → PASS +0,0 %) e IRF630N (Rds_on 0,30 Ω → PASS +1,0 %).
+- **El 3D no da eléctrico:** del STEP salen dimensiones y pines (footprint/símbolo); del datasheet
+  salen ganancia, Rds_on y capacitancias.
+
+## 5. Lo que cambia en el diseño
+
+| Elemento | Antes | Ahora |
+|---|---|---|
+| Banco | 2200/4700 µF conmutado, 100 V | **6,6 mF fijo, 160 V** (3×2200 µF) |
+| Conmutación de banco | 3 relés | **eliminada** (solo el MOSFET de seguridad) |
+| Justificación del sensor | simultaneidad I–V | aislamiento + 24 bits + rango; la simultaneidad pasa a ser secundaria |
+| Citas normativas | IEC genéricas | **NTC 5513, NTC 5678, NTC 5679** para Colombia |
+| SST | no documentado | procedimiento de trabajo con tensión y alturas |
+| Techo de costo | 100 USD sin discusión | **conflicto documentado**: 100 USD no cierra con IP65/30 A |

@@ -1,0 +1,15 @@
+* Test AMC3301: ganancia DC y respuesta AC
+.include AMC3301.lib
+Vinp inp 0 0
+Vinn inn 0 0
+X1 inp inn outp outn AMC3301
+Vcm outn 0 0
+.dc Vinp -0.3 0.3 0.01
+.ac dec 20 1 10Meg
+.control
+run
+set wr_singlescale
+set wr_vecnames
+wrdata test_dc.txt v(outp)
+.endc
+.end

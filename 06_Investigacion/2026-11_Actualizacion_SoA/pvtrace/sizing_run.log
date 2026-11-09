@@ -1,0 +1,114 @@
+# Ejecución de docs/04-calcs/sizing.py de PVTrace (verificación independiente)
+# Fecha: 2026-11-09 · Python 3.12.14 + scipy 1.18.1 (venv temporal en ~/.hermes/cache/scratch/pvvenv)
+# Comando: python docs/04-calcs/sizing.py   (desde pvtrace_repo/)
+# Resultado: reproduce todas las cifras publicadas. git status del clon queda limpio (results.csv se regenera idéntico).
+
+PVT-CAL-001 PVTrace sizing
+
+Load capacitance 3 x 2200 uF = 6.6 mF (tolerance ±20 %)
+Loop resistance 56.6 mohm:
+  Test leads, 2 x 1 m, 4 mm2 copper: 8.6 mohm
+  MC4 contacts, 4 x 0.5 mohm: 2.0 mohm
+  gPV fuse 20 A: 5.0 mohm
+  DC isolator, 2 poles: 2.0 mohm
+  Shunt: 4.0 mohm
+  Load MOSFET on-resistance: 10.0 mohm
+  Capacitor ESR, 3 x 60 mohm in parallel: 20.0 mohm
+  Internal wiring: 5.0 mohm
+
+Sweep, single-diode model, time from 0 V to 99 % of Voc on the capacitor
+Case                                               Rs    Rsh   t nom  t -20%  t 4.4mF  pairs  E (J)   Vm0  I end  pts/V
+36-cell 100 W                                   0.158    212   28.9ms   23.1ms    19.3ms    722    1.6  0.34   0.62   22.0
+108 half-cell 410 W (high current)              0.090    246   20.5ms   16.4ms    13.7ms    513    4.5  0.79   1.71    9.5
+144 half-cell 450 W (reference)                 0.132    263   32.2ms   25.8ms    21.5ms    805    7.9  0.66   1.46   11.4
+2 x 60-cell 250 W in series (high voltage)      0.460    335   67.5ms   54.0ms    45.0ms   1687   18.3  0.50   0.83   14.8
+Rating limit (reference curve scaled to 100 V, 20 A)  0.155    308   37.7ms   30.1ms    25.1ms    942   32.3  1.13   2.51    6.6
+Shortest sweep: 20.5 ms nominal, 16.4 ms with -20 % capacitance; longest with +20 %: 81 ms
+Capacitance for 20 ms on the high-current case: 6.43 mF nominal; 8.04 mF rated if -20 % tolerance must still give 20 ms
+Selected bank: 6.40 mF (decided) gives 19.89 ms on the high-current case; 6.45 mF gives 20.05 ms; shortest sweep with 6.45 mF 20.1 ms
+Module capacitance error: current error ~ C_mod / C_load; 0.5 % needs C_mod <= 26 uF (at -20 % load capacitance)
+Error in Pmax from sequential V and I sampling (uncorrected):
+  36-cell 100 W: dV/dt at MPP 842 V/s, skew 20 us, 0.09 %
+  108 half-cell 410 W (high current): dV/dt at MPP 1979 V/s, skew 20 us, 0.13 %
+  144 half-cell 450 W (reference): dV/dt at MPP 1644 V/s, skew 20 us, 0.08 %
+  2 x 60-cell 250 W in series (high voltage): dV/dt at MPP 1242 V/s, skew 20 us, 0.04 %
+  Rating limit (reference curve scaled to 100 V, 20 A): dV/dt at MPP 2834 V/s, skew 20 us, 0.07 %
+  worst with -20 % capacitance 0.16 %; removed by interpolating V to the I sample time
+
+Range
+Case                                            Voc STC  Voc at -10 °C
+36-cell 100 W                                      22.0           24.3
+108 half-cell 410 W (high current)                 37.5           41.4
+144 half-cell 450 W (reference)                    49.5           54.7
+2 x 60-cell 250 W in series (high voltage)         75.2           83.1
+Two 450 W reference modules in series: 99.0 V at STC, 109.4 V at -10 °C: refused by the 100 V check
+Rating margins at 100 V: capacitors 1.60x, MOSFETs 1.50x
+At 20 A: shunt 1.6 W (3 W part), load MOSFET conduction 0.15 J per sweep
+
+Resolution: voltage full scale 109.1 V, 26.6 mV per count; current full scale 20.48 A, 5.00 mA per count
+Voltage after calibration: ±0.17 % of reading ±0.024 % of full scale
+Current after calibration: ±0.21 % of reading ±0.026 % of full scale (offset before calibration 6.25 mA)
+Instrument contribution to Pmax: ±0.27 %
+Quantization at the reference MPP: 0.079 % of Pmax per sample
+
+STC uncertainty (root sum square)
+  reference cell ±3 %: total ±3.7 %
+  reference cell ±5 %: total ±5.4 %
+  temperature term ±0.7 %; R8 is met if the reference cell is within ±4.5 %
+  R7 irradiance ±5 % is met if the reference cell is within ±4.6 %
+
+Discharge: active tau 145 ms (174 ms at +20 %): 100 V to 30 V in 0.21 s, to 1 V in 0.80 s; passive tau 66 s (79 s at +20 %): 100 V to 60 V in 40 s
+Peak dump power 455 W, peak dump current 4.5 A, bleed draw at 100 V 10 mA (1.0 W)
+Module current at 99 % of Voc: up to 2.51 A, above the 0.5 A opening limit; firmware keeps the load switch closed until the current is below 0.5 A, at most 6 ms more (+20 % C)
+Stored energy at 100 V: 33 J (was 22 J with 4.4 mF); average dump power at one sweep per 5 s: 1.6 W reference, 6.6 W at 100 V
+Case outside area 0.113 m2, lid 0.0286 m2, hA 1.02 W/K
+  light case, reference rate: 11.0 W, inside about 56 °C at 45 °C ambient
+  light case, 100 V rate: 16.0 W, inside about 61 °C at 45 °C ambient
+  dark case, reference rate: 28.2 W, inside about 73 °C at 45 °C ambient
+  dark case, 100 V rate: 33.2 W, inside about 78 °C at 45 °C ambient
+
+Battery: 0.85 W at 5 V, 0.94 W from the cell; 9.7 Wh usable: 10.3 h, about 1853 sweeps at 20 s each
+
+Mass (g)
+  Enclosure body and lid, ABS 3 mm, with bumpers and glands: 402
+  Window, PC 11.7 cm3 at 1.20 g/cm3, and gasket: 16
+  Controller and display: 45
+  Measurement board: 40
+  Load capacitors, 3 x 75 g: 225
+  MOSFETs and bar: 40
+  Dump and bleed resistors: 45
+  Fuse and holder: 40
+  DC isolator: 120
+  Battery, holder, charger: 72
+  Test leads, 2 x 1 m 4 mm2 with MC4: 162
+  Sensor pod with 3 m cable: 150
+  Isolation board: 10
+  Hardware and consumables: 50
+  Display sun hood, PETG 11.6 cm3 at 1.27 g/cm3, with screws: 17
+  Chassis plate, polycarbonate 1.5 mm, 37.8 cm3 at 1.20 g/cm3: 45
+  USB-C charging socket with lead: 8
+  Keypad (membrane, tail), two status LEDs with clips, 6-way lead: 8
+  total 1494 g
+Enclosure 220 x 130 x 80 mm; over bumpers 234 x 144 mm; over glands 244 mm; knob top 98 mm
+
+BOM total USD 192.00: value-engineering target USD 165; over the target by USD 27.00
+
+Results
+  R1   Met (design review)                    0 to 100 V; high-voltage case 83 V at -10 °C; capacitors 160 V, MOSFETs 150 V
+  R2   Met (design review)                    0 to 20.48 A full scale; shunt 1.6 W of 3 W at 20 A
+  R3   Met on paper with a selected bank      20.1 ms high-current case with the bank selected to 6.45 mF (19.9 ms at the decided 6.4 mF); 32 ms reference; up to 81 ms
+  R4   Met                                    501 pairs minimum (high-current case, selected bank 6.45 mF)
+  R5   Met on paper (needs calibration)       V ±0.17 % ±0.024 % FS; I ±0.21 % ±0.026 % FS
+  R6   Not verifiable at TRL 3                Instrument noise 0.08 % per sample; irradiance drift dominates
+  R7   At risk                                Irradiance ±3.6 to ±5.4 %; temperature probe ±2 °C budget
+  R8   At risk                                ±3.7 to ±5.4 % (needs reference cell within ±4.5 %)
+  R9   Not verifiable at TRL 3                7 or more samples per volt; rules drafted
+  R10  Met (design review)                    A, B, C, reject thresholds decided (PVT-DDR-002); editable table
+  R11  Met                                    30 V in 0.21 s; 60 V passive in 40 s; opens below 0.5 A after up to 6 ms more
+  R12  Met                                    1.49 kg; 234 x 144 x 80 mm over bumpers
+  R13  Not met (display); at risk (heat)      Inside about 56 °C (light case) to 73 °C (dark) at 45 °C in sun; TFT with sun hood, readability unproven; IP54 case
+  R14  Met                                    10.3 h, about 1853 sweeps
+  R15  Met (design review)                    CSV fields defined in PVT-PRC-001; no firmware at TRL 3
+  R16  Not met (out of scope)                 No insulation test in this instrument
+  R17  Over the target by USD 27              USD 192 in parts
+wrote docs/04-calcs/results.csv

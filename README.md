@@ -9,8 +9,9 @@ Instrumento portátil de bajo costo para medir la curva I-V de paneles fotovolta
 ## Estado en una línea
 
 V6 construido y ensayado con un panel de 150 W (evidencia débil: sin CSV crudo). **V7-A en
-diseño**: 0–100 V / 0–30 A, banco conmutado 2200/4700 µF, objetivo <3 % en Pmax corregido a STC y
-<100 USD/placa. Sensor y MCU aún sin cerrar.
+diseño**: 0–100 V / 0–30 A, banco **fijo de 6,6 mF/160 V** (D-010), sensor **2× AMC3301 +
+ADS131M04** (D-003), MCU **XIAO ESP32-S3** (D-004). Objetivo <3 % en Pmax corregido a STC. El techo
+de <100 USD/placa está **en conflicto documentado** con 100 V/30 A e IP65 (ver REQ-COST-01).
 
 ## Mapa
 
@@ -20,9 +21,9 @@ diseño**: 0–100 V / 0–30 A, banco conmutado 2200/4700 µF, objetivo <3 % en
 | `01_Documentacion/` | Teoría: proyecto, hardware, firmware, software, referencias |
 | `02_Firmware/` | Código embebido (V6 histórico; V7 en `v7/`) |
 | `03_Hardware/` | V5, V6 (esquemáticos, fabricación, KiCad vivo), V7, librerías |
-| `04_Simulacion/` | LTspice (V5/V6), ngspice (barrido capacitivo V7), modelos, resultados |
-| `05_Biblioteca/` | 37 papers, 12 datasheets, 8 normas IEC (57 documentos), fichas, BibTeX |
-| `06_Investigacion/` | Estado del arte sep-2026 (histórico) y actualización nov-2026 |
+| `04_Simulacion/` | LTspice (V5/V6), ngspice (barrido capacitivo V7), modelos validados y pipeline de chips |
+| `05_Biblioteca/` | 37 papers, 12 datasheets, 11 normas IEC/NTC (60 documentos), fichas, BibTeX |
+| `06_Investigacion/` | Estado del arte sep-2026 (histórico) y nov-2026: papers, proyectos/PVTrace, sensado, normativa, JLCPCB, toolchain |
 | `07_Diseno_V7/` | Requisitos v1.2, factibilidad, notas de arquitectura, BOM |
 | `08_Informes/` | Ensayo 150 W (jul-2026) e informe V6→V7 (nov-2026) |
 | `09_Convocatorias/` | RREDSI 2026 y YCAF 2026 |
@@ -37,8 +38,9 @@ diseño**: 0–100 V / 0–30 A, banco conmutado 2200/4700 µF, objetivo <3 % en
 3. `01_Documentacion/02-DESARROLLO-TEORIA-FIRMWARE.md` — por qué funciona el método y cómo se
    orquesta el barrido.
 4. `05_Biblioteca/INDICE.md` — todo lo que se puede citar, con su ficha.
-5. `06_Investigacion/2026-11_Actualizacion_SoA/` — estado del arte actualizado, sensado,
-   normativa y capacidades de JLCPCB.
+5. `06_Investigacion/2026-11_Actualizacion_SoA/` — estado del arte, PVTrace, sensado, normativa
+   colombiana, capacidades de JLCPCB y toolchain ESP32.
+6. `04_Simulacion/modelos/README.md` — modelos de panel y de chips, con su validación.
 
 ## Hardware vivo (no duplicado, 2,2 GB)
 
@@ -65,14 +67,21 @@ Son symlinks: no borrar los enlaces pensando que son copias.
 # Verificar la biblioteca (PDFs presentes y hashes)
 python3 05_Biblioteca/scripts/biblioteca.py check
 
-# Simular el barrido capacitivo del V7
-python3 ~/.hermes/skills/spice/scripts/pv_sweep.py --isc 10 --voc 100 --c 2200u 4700u 6900u
+# Simular el barrido capacitivo del V7 (banco fijo 6,6 mF)
+python3 ~/.hermes/skills/spice/scripts/pv_sweep.py --isc 10 --voc 100 --c 6600u
+
+# Validar la librería de panel contra el datasheet
+python3 04_Simulacion/modelos/panel_params.py --voc 45 --isc 8.8 --vmp 37 --imp 8.38 --ns 72 --validar
+
+# Generar y validar un modelo de chip desde su datasheet
+python3 04_Simulacion/modelos/modelo_spice.py list
+python3 04_Simulacion/modelos/modelo_spice.py validate --mpn AMC3301
 
 # Presupuesto de incertidumbre
 python3 ~/.hermes/skills/error-budget/scripts/gum_budget.py --caso trazador
 
 # Validar el BOM contra LCSC/JLCPCB
-python3 ~/.hermes/skills/jlcpcb/scripts/verificar_bom_jlc.py 07_Diseno_V7/BOM_B_V7A_valorizado.csv
+python3 ~/.hermes/skills/jlcpcb/scripts/verificar_bom_jlc.py 07_Diseno_V7/BOM_B_V7A_D010.csv
 ```
 
 ## Fuentes originales (no se borraron)
