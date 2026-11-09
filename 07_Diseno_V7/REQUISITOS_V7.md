@@ -55,4 +55,7 @@ REQ-SW-01: curvas I-V/P-V, parámetros STC, informe exportable con veredicto (sa
 
 ## 8. Costo, validación y entrega
 
-REQ-COST-01 (P1): BOM de placa < 100 USD, **sin conectores ni carcaza** (decisión del solicitante, 2026-11-09). Estimación vigente: ≈87 USD con ensamble manual, ≈137-158 USD si se terceriza el PCBA (`07_Diseno_V7/ESTIMACION_COSTO_PLACA.md`). El techo se sostiene solo con ensamble manual o PCBA parcial; si se terceriza, el techo real es ~140-160 USD. R2: la topología V6 (80 V) no escala directa a 1500 V: el diseño debe revalidar método y banco de carga primero. R3: sin celda de referencia calibrada no hay <3 % creíble (el sensor G domina el error).
+REQ-COST-01 (P1): BOM de placa < 100 USD, **sin conectores ni carcaza** (decisión del solicitante, 2026-11-09). Estimación vigente: ≈87 USD con ensamble manual, ≈137-158 USD si se terceriza el PCBA (`07_Diseno_V7/ESTIMACION_COSTO_PLACA.md`). El techo se sostiene solo con ensamble manual o PCBA parcial; si se terceriza, el techo real es ~140-160 USD.
+
+- **R2:** la topología V6 (80 V) no escala directa a 1500 V: el diseño debe revalidar método y banco de carga primero.
+- **R3:** sin celda de referencia calibrada no hay <3 % creíble (el sensor G domina el error).
