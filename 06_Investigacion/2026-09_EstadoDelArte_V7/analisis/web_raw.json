@@ -1,0 +1,404 @@
+{
+ "photovoltaic I-V curve tracer capacitive load review": {
+  "success": true,
+  "data": {
+   "web": [
+    {
+     "url": "https://www.osti.gov/servlets/purl/6764879",
+     "title": "[PDF] PHOTOVOLTAIC I-V CURVE MEASUREMENT TECHNIQUES",
+     "description": "Following a brief review of techniques for measuring the I-V curve, a new, capacitive-based approach is presented. It uses a rapid sweep of the I-V curve that ...",
+     "category": null
+    },
+    {
+     "url": "https://www.sciencedirect.com/science/article/pii/S0038092X22005679",
+     "title": "Capacitive tracer design to mitigate incomplete I-V curves in outdoor tests",
+     "description": "The capacitance technique is the most straightforward and low-cost technique to trace the I-V curve of photovoltaic (PV) modules.",
+     "category": null
+    },
+    {
+     "url": "https://www.appropedia.org/Literature_Review:_I-V_Curve_Tracer",
+     "title": "Literature Review: I-V Curve Tracer - Appropedia",
+     "description": "The obtained IV curves are exploited to investigate the performance of a PV polycrystalline module. Several extraction methods are proposed in ...",
+     "category": null
+    },
+    {
+     "url": "https://iopscience.iop.org/article/10.1088/1748-0221/18/09/P09028",
+     "title": "Two sets of capacitor load based I-V curve tracer for photovoltaic cell",
+     "description": "The conclusions are made: (1) the measurement results of both systems are generally correct, but neither can obtain short-circuit current due to ...",
+     "category": null
+    },
+    {
+     "url": "https://www.mdpi.com/2072-666X/15/7/896",
+     "title": "Design of a Portable Low-Cost I-V Curve Tracer for On-Line and In ...",
+     "description": "# Design of a Portable Low-Cost I-V Curve Tracer for On-Line and In Situ Inspection of PV Modules\n## 1. Introduction\nHowever, since most of them are designed for PV systems with large voltage and current capacities, they are expensive, thus limiting accessibility for some users.\n\nThe major drawback of such an approach is the lack of an embedded power conditioner, thus relying on an expensive and bulky electronic load. In this case, the power conditioner is based on a capacitive load switching between two different PV modules, thus requiring the interruption of energy production for both the tested modules. The I-V tracer presented in [ [11](https://www.mdpi.com/2072-666X/15/7/896#B11-micromachines-15-00896)] is based on two sets of capacitor load and a sampling resistor. Since the capacitive load stores the energy produced by the PV module during the measurement, a massive discharging resistive net is employed, thus leading to a lack of portability.",
+     "category": null
+    },
+    {
+     "url": "https://www.fluke.com/en-us/learn/blog/renewable-energy/i-v-curve-tracing-of-high-efficiency-pv-modules?srsltid=AfmBOooQpvPwbihRAmWIyQu6hZsXOT8fPLmSOxx05GW-dMNj1t1DzX0U",
+     "title": "Analysis: I-V curve tracing of high efficiency solar panels | Fluke",
+     "description": "This application note will describe the physics of high efficiency solar panels and what happens during an I-V curve sweep. It will also discuss proper ...",
+     "category": null
+    },
+    {
+     "url": "https://www.researchgate.net/publication/338325829_A_comprehensive_review_of_topologies_for_photovoltaic_I-V_curve_tracer",
+     "title": "A comprehensive review of topologies for photovoltaic I–V curve tracer",
+     "description": "Two sets of capacitor load based I-V curve tracer for photovoltaic cell are designed and implemented (Test system one includes Raspberry Pi, capacitor ...",
+     "category": null
+    },
+    {
+     "url": "https://www.scribd.com/document/721688306/A-comprehensive-review-of-topologies-for-photovoltaic-I-V-curve-tracer-2020",
+     "title": "I-V Curve Tracer Technologies Review | PDF | Photovoltaics - Scribd",
+     "description": "It provides a classification and analysis of different technologies used to trace I-V characteristics of photovoltaic systems and evaluate their performance.",
+     "category": null
+    },
+    {
+     "url": "https://iris.polito.it/retrieve/handle/11583/2620407/310954/Capacitor%20charging%20pre-print.pdf",
+     "title": "[PDF] Capacitor Charging Method for IV Curve Tracer and MPPT in ...",
+     "description": "During the scanning process, the PV array is isolated from load and is connected to a completely discharged capacitor. Voltage of the array corresponding to MPP ...",
+     "category": null
+    },
+    {
+     "url": "https://www.re-innovation.co.uk/docs/pv-i-v-curve-tracer/",
+     "title": "PV I-V Curve Tracer | Renewable Energy Innovation",
+     "description": "The IV curve tracer will adjust the load which will change the position on the IV curve. It will then read in the current and voltage (averaged values, as ...",
+     "category": null
+    }
+   ]
+  }
+ },
+ "capacitor charging method I-V curve tracer Spertino": {
+  "success": true,
+  "data": {
+   "web": [
+    {
+     "url": "https://www.sciencedirect.com/science/article/abs/pii/S0038092X15003400",
+     "title": "Capacitor charging method for I–V curve tracer and MPPT in ...",
+     "description": "The capacitor charging method can be used in Photovoltaic (PV) systems for two typical applications: a very simple and cheap way (1) to trace the I–V curve ...",
+     "category": null
+    },
+    {
+     "url": "https://www.researchgate.net/publication/280566361_Capacitor_charging_method_for_I-V_curve_tracer_and_MPPT_in_photovoltaic_systems",
+     "title": "(PDF) Capacitor charging method for I–V curve tracer and MPPT in ...",
+     "description": "The capacitor charging method can be used in Photovoltaic (PV) systems for two typical applications: a very simple and cheap way (1) to trace the I–V curve ...",
+     "category": null
+    },
+    {
+     "url": "https://iris.polito.it/retrieve/handle/11583/2620407/310954/Capacitor%20charging%20pre-print.pdf",
+     "title": "[PDF] Capacitor Charging Method for IV Curve Tracer and MPPT in ...",
+     "description": "The capacitor charging method can be used in Photovoltaic (PV) systems for two typical applications: a very simple and cheap way first application a simplified ...",
+     "category": null
+    },
+    {
+     "url": "https://www.sciencedirect.com/science/article/abs/pii/S0196890420310529",
+     "title": "Development of a capacitor charging based quick I-V curve tracer with ...",
+     "description": "The I-V tracer exploits the dynamic capacitor charging to quickly and safely scan the output I-V curve of PV array. Particularly, an adaptive ...",
+     "category": null
+    },
+    {
+     "url": "https://ieeexplore.ieee.org/iel7/6287639/6514899/09427144.pdf",
+     "title": "Design and Development of Low Cost, Portable, On-field I-V Curve ...",
+     "description": "Development of a capacitor charging based quick iv curve tracer with au- tomatic parameter extraction for photovoltaic arrays. Capacitor charging method for i– ...",
+     "category": null
+    },
+    {
+     "url": "https://www.scribd.com/document/1056605498/Capacitorchargingmethod",
+     "title": "Capacitorchargingmethod | PDF | Photovoltaics | Capacitor - Scribd",
+     "description": "CAPACITOR CHARGING METHOD FOR I-V CURVE TRACER. This circuit is easy to implement and shortens the duration needed for scanning the P–V curve of the array.",
+     "category": null
+    },
+    {
+     "url": "https://www.scilit.com/publications/5048f06bcfbec3ed430b5017a2cf42bb",
+     "title": "Capacitor charging method for I–V curve tracer and MPPT in ... - Scilit",
+     "description": "Capacitor charging method for I–V curve tracer and MPPT in photovoltaic systems ; Filippo Spertino ; Alessandro Ciocia ; Paolo Di Leo ; Marcello Chiaberge.",
+     "category": null
+    },
+    {
+     "url": "https://www.appropedia.org/Literature_Review:_I-V_Curve_Tracer",
+     "title": "Literature Review: I-V Curve Tracer - Appropedia",
+     "description": "I-V characteristic used the capacitor charging cycle as an automatic variable load to measure the PV cell I-V curve by about a hundredth of a ...",
+     "category": null
+    },
+    {
+     "url": "https://www.hardware-x.com/article/S2468-0672(22)00007-4/fulltext",
+     "title": "Raspberry Pi based photovoltaic I-V curve tracer - HardwareX",
+     "description": "The complete measurement system includes protections, capacitor charging/discharging power electronics and current, voltage, irradiance and temperature sensors.",
+     "category": null
+    },
+    {
+     "url": "https://patents.google.com/patent/US4456880A/en",
+     "title": "US4456880A - I-V Curve tracer employing parametric sampling",
+     "description": "An I-V curve tracer measures an I-V relationship of an electrical device during transient conditions. In operation, the curve tracer couples across the ...",
+     "category": null
+    }
+   ]
+  }
+ },
+ "low-cost portable photovoltaic I-V curve tracer ESP32 Arduino": {
+  "success": true,
+  "data": {
+   "web": [
+    {
+     "url": "https://www.mdpi.com/2076-3417/15/15/8186",
+     "title": "A Low-Cost Arduino-Based I–V Curve Tracer with Automated Load ... - MDPI",
+     "description": "# A Low-Cost Arduino-Based I–V Curve Tracer with Automated Load Switching for PV Panel Characterization\nby\n\nPedro Leineker Ochoski Machado\n\n![](https://www.mdpi.com/profiles/652235/thumb/Pedro_Leineker_Ochoski_Machado.jpg)Pedro Leineker Ochoski Machado\n\n1 [![](https://pub.mdpi-res.com/img/design/orcid.png?0465bc3812adeb52?1786617101)](https://orcid.org/0000-0003-0141-8081),\n\nLuis V. Gulineli Fachini\n\n![](https://www.mdpi.com/bundles/mdpisciprofileslink/img/unknown-user.png)Luis V. Gulineli Fachini\n\n2 [![](https://pub.mdpi-res.com/img/design/orcid.png?0465bc3812adeb52?1786617101)](https://orcid.org/0000-0001-9814-2805),\n\nErich T. Tiuman\n\n![](https://www.mdpi.com/bundles/mdpisciprofileslink/img/unknown-user.png)Erich T. Tiuman\n\n1 [![](https://pub.mdpi-res.com/img/design/orcid.png?0465bc3812adeb52?1786617101)](https://orcid.org/0000-0001-5673-3295),\n\nTathiana M. Barchi\n\n![](https://www.mdpi.com/bundles/mdpisciprofileslink/img/unknown-user.png)Tathiana M. Barchi\n\n3 [![](https://pub.mdpi-res.com/img/design/orcid.png?0465bc3812adeb52?1786617101)](https://orcid.org/0000-0002-7402-692X),\n\nSergio L. Stevan, Jr.\n\n![](https://www.mdpi.com/bundles/mdpisciprofileslink/img/unknown-user.png)Sergio L. Stevan, Jr.\n\n4 [![](https://pub.mdpi-res.com/img/design/orcid.png?0465bc3812adeb52?1786617101)](https://orcid.org/0000-0002-4783-5350),\n\nHugo V. Siqueira\n\n![](https://www.mdpi.com/profiles/1148332/thumb/Hugo_Valadares_Siqueira.png)Hugo V. Siqueira\n\n4 [![](https://pub.mdpi-res.com/img/design/orcid.png?0465bc3812adeb52?1786617101)](https://orcid.org/0000-0002-1278-4602),\n\nRomeu M. Szmoski\n\n![](https://www.mdpi.com/bundles/mdpisciprofileslink/img/unknown-user.png)Romeu M. Szmoski\n\n5 [![](https://pub.mdpi-res.com/img/design/orcid.png?0465bc3812adeb52?1786617101)](https://orcid.org/0000-0002-0968-7158) and\n\nThiago Antonini Alves\n\n![](https://www.mdpi.com/profiles/1035176/thumb/Thiago_Antonini_Alves.png)Thiago Antonini Alves\n\n1,2,* [![](https://pub.mdpi-res.com/img/design/orcid.png?0465bc3812adeb52?1786617101)](https://orcid.org/0000-0003-2950-7377)\n\n1\n\n2\n\n3\n\n4\n\n5\n\nPhysics Department, Federal University of Technology-Parana (UTFPR), Ponta Grossa 84.017-220, PR, Brazil\n\n*\n\nAuthor to whom correspondence should be addressed.\n\n_Appl._ _Sci._ **2025**, _15_(15), 8186; [[https://doi.org/10.3390/app15158186](https://doi.org/10.3390/app15158186)](https://doi.org/10.3390/app15158186)\n\nSubmission received: 25 June 2025 / Revised: 15 July 2025 / Accepted: 18 July 2025 / Published: 23 July 2025\n\nDownload _keyboard_arrow_down_\n\n[Download PDF](https://www.mdpi.com/2076-3417/15/15/8186/pdf?version=1753272839)\n\n[Download PDF with Cover](https://www.mdpi.com/2076-3417/15/15/8186#)\n\n[Download XML](https://www.mdpi.com/2076-3417/15/15/8186#)\n\n[Download Epub](https://www.mdpi.com/2076-3417/15/15/8186/epub)\n\n[Browse Figures](https://www.mdpi.com/2076-3417/15/15/8186#)\n\n[Versions Notes](https://www.mdpi.com/2076-3417/15/15/8186/notes)\n\n## Institutional Review Board Statement\nNot applicable.\n\n## Informed Consent Statement\nNot applicable.\n\n## References\n| Feature | Arduino-Based | HT I–V500w [ [8](https://www.mdpi.com/2076-3417/15/15/8186#B8-applsci-15-08186)] | Solmetric PVA-1500 [ [52](https://www.mdpi.com/2076-3417/15/15/8186#B52-applsci-15-08186)] |\n|-|-|-|-|\n| Voltage Range [V] | 0–35 | 15–1000 | 20–1500 |\n| Current Range [A] | up to 5 | 0.1–15 | up to 30 |\n| Voltage Accuracy | ±0.5%+0.01 | ±0.5% rdg + 2 dgt | ±0.5% + 0.25 |\n| Current Accuracy | ±2%+0.00001 | ±1.0% rdg + 2 dgt | ±0.5% + 0.04 |\n| Power Accuracy | ±4% | ±1.0% rdg + 6 dgt | ±1.7% + 1.0 W |\n| Full Sweep Time [s] | ∼45 | 5 | 0.05–2 |\n| Irradiance/Temp Sensor | External | Yes | Yes (SolSensor) |\n| IoT/Automation | Manual (expandable to ESP32/Wi-Fi) | USB + SW | Wi-Fi + SW |\n| Estimated Cost [USD] | <100 US $ | 2 k–4 k+ | 10 k+ |\n\n## Article Metrics\nNo\n\nNo\n\n## Share Link\n[Email](mailto:?&subject=From%20MDPI%3A%20%22A%20Low-Cost%20Arduino-Based%20I%E2%80%93V%20Curve%20Tracer%20with%20Automated%20Load%20Switching%20for%20PV%20Panel%20Characterization%22&body=https://www.mdpi.com/3416282%3A%0A%0AA%20Low-Cost%20Arduino-Based%20I%E2%80%93V%20Curve%20Tracer%20with%20Automated%20Load%20Switching%20for%20PV%20Panel%20CharacterizationAccurate%20photovoltaic%20%28PV%29%20panel%20characterization%20is%20critical%20for%20optimizing%20renewable%20energy%20systems%2C%20but%20it%20is%20often%20hindered%20by%20the%20high%20cost%20of%20commercial%20tracers%20or%20the%20slow%2C%20error-prone%20nature%20of%20manual%20methods.%20This%20paper%20presents%20a%20low-cost%2C%20Arduino-based%20I%E2%80%93V%20curve%20tracer%20that%20overcomes%20these%20limitations%20through%20fully%20automated%20resistive%20load%20switching.%20By%20integrating%20a%20relay-controlled%20resistor%20bank%20managed%20by%20a%20single%20microcontroller%2C%20the%20system%20eliminates%20the%20need%20for%20manual%20intervention%2C%20enabling%20rapid%20and%20repeatable%20measurements%20in%20just%2045%20s.%20This%20rapid%20acquisition%20is%20a%20key%20advantage%20over%20manual%20systems%2C%20as%20it%20minimizes%20the%20impact%20of%20fluctuating%20environmental%20conditions%20and%20ensures%20the%20resulting%20I%E2%80%93V%20curve%20represents%20a%20stable%20operating%20point.%20Compared%20to%20commercial%20alternatives%2C%20our%20open-source%20solution%20offers%20significant%20benefits%20in%20cost%2C%20portability%2C%20and%20flexibility%2C%20making%20it%20ideal%20for%20field%20deployment.%20The%20system%E2%80%99s%20use%20of%20fixed%2C%20stable%20resistive%20loads%20for%20each%20measurement%20point%20also%20ensures%20high%20repeatability%20and%20straightforward%20comparison%20with%20theoretical%20models.%20Experimental%20validation%20demonstrated%20high%20agreement%20with%20a%20single-diode%20PV%20model%2C%20achieving%20a%20mean%20absolute[...])[Twitter](https://x.com/intent/tweet?text=A+Low-Cost+Arduino-Based+I%E2%80%93V+Curve+Tracer+with+Automated+Load+Switching+for+PV+Panel+Characterization&hashtags=mdpiapplsci&url=https%3A%2F%2Fwww.mdpi.com%2F3416282&via=Applsci)[LinkedIn](http://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.mdpi.com%2F3416282&title=A%20Low-Cost%20Arduino-Based%20I%E2%80%93V%20Curve%20Tracer%20with%20Automated%20Load%20Switching%20for%20PV%20Panel%20Characterization%26source%3Dhttps%3A%2F%2Fwww.mdpi.com%26summary%3DAccurate%20photovoltaic%20%28PV%29%20panel%20characterization%20is%20critical%20for%20optimizing%20renewable%20energy%20systems%2C%20but%20it%20is%20often%20hindered%20by%20the%20high%20cost%20of%20commercial%20tracers%20or%20the%20slow%2C%20error-prone%20nature%20of%20manual%20methods.%20This%20paper%20presents%20a%20low-cost%2C%20%5B...%5D)[facebook](http://www.facebook.com/sharer.php?u=https://www.mdpi.com/3416282)[Reddit](http://www.reddit.com/submit?url=https://www.mdpi.com/3416282)[Mendeley](http://www.mendeley.com/import/?url=https://www.mdpi.com/3416282)[CiteULike](http://www.citeulike.org/posturl?url=https://www.mdpi.com/3416282)\n\nCopy\n\n_clear_\n\n## Share\n[https://www.mdpi.com/3416282](https://www.mdpi.com/3416282)\n\n_clear_\n\n[Back to TopTop](https://www.mdpi.com/2076-3417/15/15/8186#)",
+     "category": null
+    },
+    {
+     "url": "https://www.preprints.org/manuscript/202507.0222",
+     "title": "Low-Cost Arduino-Based I-V Curve Tracer with Automated Load ...",
+     "description": "This paper presents a low-cost, Arduino-based data acquisition (DAQ) system capable of real-time I-V curve tracing using automated resistive ...",
+     "category": null
+    },
+    {
+     "url": "https://www.researchgate.net/publication/393957015_A_Low-Cost_Arduino-Based_I-V_Curve_Tracer_with_Automated_Load_Switching_for_PV_Panel_Characterization",
+     "title": "(PDF) A Low-Cost Arduino-Based I–V Curve Tracer with Automated Load ...",
+     "description": "This paper presents a low-cost, Arduino-based I–V curve tracer that overcomes these limitations through fully automated resistive load switching ...",
+     "category": null
+    },
+    {
+     "url": "https://forum.allaboutcircuits.com/threads/using-mosfet-and-arduino-for-pv-iv-curve-tracer.178261/",
+     "title": "Using MOSFET and Arduino for PV IV curve tracer. | All About Circuits",
+     "description": "It consists of an IRF520 MOSFET to function as a VCR, an INA260 breakout board to take the measurements and an Arduino to generate a PWM and ...",
+     "category": null
+    },
+    {
+     "url": "https://researchportal.hw.ac.uk/en/publications/a-low-cost-prototype-i-v-and-p-v-curve-tracer-for-pv-modules/",
+     "title": "A Low-Cost Prototype I-V and P-V Curve Tracer for PV Modules",
+     "description": "This paper describes the design, building, and testing of a capacitive-load-based, low-cost autonomous prototype I-V Curve Tracer using an Arduino Uno ...",
+     "category": null
+    },
+    {
+     "url": "https://forum.arduino.cc/t/esp32-photovoltaic-current-voltage-measures/1273676?page=2",
+     "title": "Esp32 Photovoltaic current/voltage measures - Page 2 - Arduino Forum",
+     "description": "Hi all. I need to measure power (voltage, current) on a photovoltaic cell (about 12v, 10A). I read about ACS712 30A and INA226 or INA332.",
+     "category": null
+    },
+    {
+     "url": "https://www.pcbway.com/project/shareproject/W112835ASR3_IV_Swinger_2_module_Rev_B_2019_01_06.html",
+     "title": "IV_Swinger_2_module_Rev_B_...",
+     "description": "This is an Arduino shield PCB that is used to build an IV curve tracer for PV modules. This version uses an external electromechanical relay ( ...",
+     "category": null
+    },
+    {
+     "url": "https://www.ht-instruments.com/en/products/photovoltaic-testers/performance-check/solar-i-ve/",
+     "title": "Solar I-Ve The first multifunction I-V Curve Tracer | HT Instruments",
+     "description": "Solar I-Ve is a multifunction I-V Curve Tracer up to 1500V with Inverter Efficiency measurement. Require a quote ribbon",
+     "category": null
+    },
+    {
+     "url": "https://www.appropedia.org/I-V_Curve_tracer",
+     "title": "I-V Curve tracer - Appropedia, the sustainability wiki",
+     "description": "The I-V curve of a PV device represents all the possible operation points of current and voltage for that device under a certain solar incidence and temperature ...",
+     "category": null
+    },
+    {
+     "url": "https://www.electronics-lab.com/solar-cell-iv-curve-tracer/",
+     "title": "Solar Cell IV Curve Tracer - Electronics-Lab",
+     "description": "Solar Cell IV Curve Tracer. This instructable shows how to build a photovoltaic cell curve tracer using Arduino and OPA549S OPAMPS.",
+     "category": null
+    }
+   ]
+  }
+ },
+ "photovoltaic I-V tracer electronic load vs resistive vs capacitive comparison": {
+  "success": true,
+  "data": {
+   "web": [
+    {
+     "url": "https://www.mdpi.com/2079-9292/10/11/1283",
+     "title": "A Review of I–V Tracers for Photovoltaic Modules: Topologies ...",
+     "description": "I–V curve tracers are present in different topologies and configurations, by means of rheostats, capacitive loads, electronic loads, transistors ...",
+     "category": null
+    },
+    {
+     "url": "https://www.osti.gov/servlets/purl/6764879",
+     "title": "[PDF] PHOTOVOLTAIC I-V CURVE MEASUREMENT TECHNIQUES",
+     "description": "Block diagram of test setup for comparing the I-V curve obtained with the new capacitive tracer and the con ventional load approach. First, I-V curves were ...",
+     "category": null
+    },
+    {
+     "url": "https://www.academia.edu/63049678/Benchmarking_study_between_capacitive_and_electronic_load_technic_to_track_I_V_and_P_V_of_a_solar_panel",
+     "title": "(PDF) Benchmarking study between capacitive and electronic load ...",
+     "description": "The electronic load method using MOSFET provides higher accuracy than the capacitive method. Combining both techniques reduced plotting time to 0.5 seconds,",
+     "category": null
+    },
+    {
+     "url": "https://ieeexplore.ieee.org/iel7/6287639/9312710/09427144.pdf",
+     "title": "Design and Development of Low Cost, Portable, On-Field I-V Curve ...",
+     "description": "This paper outlines a novel design of low-cost, portable, fast, and precise Current-Voltage Curve Tracer (IVCT) varying electronic load methods ...",
+     "category": null
+    },
+    {
+     "url": "https://www.kippzonen.com/blog/what-is-a-pv-module-iv-curve-a-guide-to-understanding-solar-performance",
+     "title": "PV Module IV Curve: A Definitive Guide to Understanding Solar ...",
+     "description": "Learn what a PV module IV curve is, how to interpret it, and why IV curve analysis matters for accurate solar performance diagnostics.",
+     "category": null
+    },
+    {
+     "url": "https://www.dsnsolar.com/info/comprehensive-analysis-of-capacitive-inductiv-17504568707621888.html",
+     "title": "Comprehensive Analysis of Capacitive, Inductive, and Resistive ...",
+     "description": "This paper provides an in-depth analysis of these load types, their characteristics, impacts on PV system performance, and comparative ...",
+     "category": null
+    },
+    {
+     "url": "https://www.researchgate.net/publication/353663677_Benchmarking_study_between_capacitive_and_electronic_load_technic_to_track_I-V_and_P-V_of_a_solar_panel",
+     "title": "(PDF) Benchmarking study between capacitive and electronic load ...",
+     "description": "The electronic load technique, implemented using a MOSFET, was compared with the capacitive load method for tracking the I-V and P-V ...",
+     "category": null
+    },
+    {
+     "url": "https://www.fluke.com/en-us/learn/blog/renewable-energy/iv-curve-tracing?srsltid=AfmBOoqFHV6E6FSwqjjj0wMfsPobG0VU8SG_Q8jSviHsKJoV4csNl387",
+     "title": "What is I-V curve tracing in solar? - Fluke Corporation",
+     "description": "An I-V curve graphically represents the relationship between current (I) and voltage (V) generated by a photovoltaic (PV) module under specific irradiance",
+     "category": null
+    },
+    {
+     "url": "https://www.scribd.com/document/687220315/Development-of-a-string-level-IV-curve-tracer",
+     "title": "Capacitive I-V Curve Tracer for PV Strings | PDF | Photovoltaics - Scribd",
+     "description": "The capacitive load method is faster and more scalable than resistive or electronic load methods. The size of the capacitor determines the charging time and ...",
+     "category": null
+    },
+    {
+     "url": "https://iris.polito.it/retrieve/handle/11583/2620407/310954/Capacitor%20charging%20pre-print.pdf",
+     "title": "[PDF] Capacitor Charging Method for IV Curve Tracer and MPPT in ...",
+     "description": "PV power generation exhibits relatively high installation cost [1] and limited efficiency of solar cells. Photovoltaic (PV) arrays are used to directly convert ...",
+     "category": null
+    }
+   ]
+  }
+ },
+ "PV array I-V P-V curve parameter extraction Voc Isc fill factor": {
+  "success": true,
+  "data": {
+   "web": [
+    {
+     "url": "https://www.kippzonen.com/blog/what-is-a-pv-module-iv-curve-a-guide-to-understanding-solar-performance",
+     "title": "PV Module IV Curve: A Definitive Guide to Understanding Solar ...",
+     "description": "Fill factor (FF) – A dimensionless quality metric: FF = Pmax / (Voc × Isc) . Typical values: High‑quality crystalline silicon modules: 70–85 ...",
+     "category": null
+    },
+    {
+     "url": "https://www.pveducation.org/pvcdrom/solar-cell-operation/iv-curve",
+     "title": "IV Curve - PVEducation.org",
+     "description": "# IV Curve\n## [Ideal Solar Cell (simplified)](https://www.pveducation.org/node/581)\n###### Results\nThe short-circuit current (ISC), the open-circuit voltage (VOC), the fill factor (FF) and the efficiency are all parameters determined from the IV curve.",
+     "category": null
+    },
+    {
+     "url": "https://www.fluke.com/en-us/learn/blog/renewable-energy/how-to-calculate-fill-factor?srsltid=AfmBOop0meQ-VtVEs5F514YElsQ7-ukOWHgCD4yj9CwiRrXG4KsC8xmG",
+     "title": "How to Calculate Fill Factor | Fluke",
+     "description": "Simply multiply the maximum power current (Imp) by the maximum power voltage (Vmp) and divide by short circuit current (Isc) times open circuit voltage (Voc) or ...",
+     "category": null
+    },
+    {
+     "url": "https://www.slideshare.net/slideshow/iv-curve-parameters-231048694/231048694",
+     "title": "Iv curve parameters | PPTX - Slideshare",
+     "description": "Fill factor and efficiency indicate optimal power output. FillFactor is the ratio of the maximum power from the solar cell to the product of Voc and Isc.",
+     "category": null
+    },
+    {
+     "url": "https://www.physicsforums.com/threads/how-to-define-pv-module-iv-curve-using-given-parameters.1002725/",
+     "title": "How to define PV module IV curve using given parameters",
+     "description": "I have Isc, Voc, Imp, and Vmp from the datasheet so I can get the fill factor. Here is a link to a PV module",
+     "category": null
+    },
+    {
+     "url": "https://eureka.patsnap.com/article/fill-factor-demystified-how-it-impacts-pv-module-power-output",
+     "title": "Fill Factor Demystified: How It Impacts PV Module Power Output",
+     "description": "Essentially, the fill factor measures the \"squareness\" of the I-V (current-voltage) curve of a solar cell. A higher fill factor indicates a more ...",
+     "category": null
+    },
+    {
+     "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=915586",
+     "title": "[PDF] Solar cell characterization - National Institute of Standards and Technology",
+     "description": "# Solar cell characterization\n## II. I-V Curves: Features and Uses\nSolar cell parameters gained from every I-V curve include the short circuit current, Isc, the open circuit voltage, Voc, the current Imax and voltage Vmax at the maximum power point Pmax, the fill factor (FF), and the power conversion efficiency of the cell, η [2–6].\n\n# where EAM1.5() λ is the spectral irradiance associated=with=AM 1.5 global tilt conditions.= =\nFrom the full set of corrected I0*-V0* data, the four parameters Isc, Voc, Vmax and _I_ max are extracted. The fill factor, FF, is given by:",
+     "category": null
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=tTmsxVP_nrQ",
+     "title": "How to Use Fill Factor for Solar I-V Curve Analysis | Fluke DER Tech Talk",
+     "description": "... solar strings ✔️ How to use it with tools like the SMFT-1000 Understanding Fill Factor helps diagnose system underperformance and optimize ...",
+     "category": null
+    },
+    {
+     "url": "https://www.ooitech.com/how-to-accurately-measure-the-iv-curve-of-a-solar-pv-module.html",
+     "title": "Solar PV Module IV Curve Testing Guide - Ooitech",
+     "description": "It determines key electrical parameters such as short-circuit current, open-circuit voltage, maximum power and fill factor. These values are not ...",
+     "category": null
+    },
+    {
+     "url": "https://www.scribd.com/document/892127617/Solar-Cell-notes-on-i-v-curve-2025",
+     "title": "Solar Cell I-V Characteristics Explained | PDF - Scribd",
+     "description": "... ( VOC x ISC ) This fill factor value gives an idea of the quality of the array and the closer the fill factor is to 1 (unity), the more power the array can ...",
+     "category": null
+    }
+   ]
+  }
+ },
+ "open-source photovoltaic I-V curve tracer HardwareX Raspberry Pi": {
+  "success": true,
+  "data": {
+   "web": [
+    {
+     "url": "https://www.sciencedirect.com/science/article/pii/S2468067222000074",
+     "title": "Raspberry Pi based photovoltaic I-V curve tracer - ScienceDirect.com",
+     "description": "A low-cost and fast PV I-V curve tracer based on an open source platform with M2M communication capabilities for preventive monitoring",
+     "category": null
+    },
+    {
+     "url": "https://www.mdpi.com/2072-666X/15/7/896",
+     "title": "Design of a Portable Low-Cost I-V Curve Tracer for On-Line and In ...",
+     "description": "... Open-Source Hardware and Software I-V Curve Tracer for Photovoltaic Generators. ... Raspberry Pi based photovoltaic I-V curve tracer.",
+     "category": null
+    },
+    {
+     "url": "https://dehesa.unex.es/entities/publication/54233944-d7bf-49ee-b7a3-9d1a2d5cd181",
+     "title": "Configurable IoT Open-Source Hardware and Software I-V Curve ...",
+     "description": "This paper presents a novel I-V curve tracer based on IoT open-source hardware and software. Namely, a Raspberry Pi microcomputer composes the hardware level,",
+     "category": null
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8620002/",
+     "title": "Configurable IoT Open-Source Hardware and Software I-V Curve ...",
+     "description": "This paper presents a novel I-V curve tracer based on IoT open-source hardware and software. Namely, a Raspberry Pi microcomputer composes the ...",
+     "category": null
+    },
+    {
+     "url": "https://www.researchgate.net/publication/357723999_Raspberry_Pi_Based_Photovoltaic_I-V_Curve_Tracer",
+     "title": "(PDF) Raspberry Pi Based Photovoltaic I-V Curve Tracer",
+     "description": "This paper details the design and implementation of a photovoltaic current – voltage (I-V) tracer. The I-V tracer employs a capacitive load ...",
+     "category": null
+    },
+    {
+     "url": "https://www.semanticscholar.org/paper/Raspberry-Pi-based-photovoltaic-I-V-curve-tracer-Casado-Blanes/8375485528412f1ee299139f38ae7dbfdd8e15b3",
+     "title": "Raspberry Pi based photovoltaic I-V curve tracer - Semantic Scholar",
+     "description": "A low-cost and fast PV I-V curve tracer based on an open source platform with M2M communication capabilities for preventive monitoring☆",
+     "category": null
+    },
+    {
+     "url": "https://www.diyaudio.com/community/threads/pypsucurvetrace-a-flexible-open-source-curve-tracer-using-programmable-power-supplies.344199/",
+     "title": "a flexible, open-source curve tracer using programmable power supplies",
+     "description": "You could use a Raspberry Pi and two programmable power supplies to get a standalone curve tracer system. The Voltcraft PPS units have some ...",
+     "category": null
+    },
+    {
+     "url": "https://www.re-innovation.co.uk/docs/pv-i-v-curve-tracer/",
+     "title": "PV I-V Curve Tracer | Renewable Energy Innovation",
+     "description": "Here I shown how I built an I (current) against V (voltage) curve tracer for solar photovotlaic panels which is battery powered and can be used 'in the field'.",
+     "category": null
+    },
+    {
+     "url": "https://www.appropedia.org/Open_source_wireless_IV_curve_tracer_for_long_term_field_testing",
+     "title": "Open source wireless IV curve tracer for long term field testing - Appropedia",
+     "description": "This Wireless IV Curve Tracer for long term solar photovoltaic field testing was first designed and tested by Jason Alderman here.",
+     "category": null
+    },
+    {
+     "url": "https://www.fluke.com/en-us/learn/blog/renewable-energy/iv-curve-tracing?srsltid=AfmBOoqQxKxTlCdmufCElf_F_YEBV_7QTd_TnSa992-G1m6K78cncMAi",
+     "title": "What is I-V curve tracing in solar? - Fluke Corporation",
+     "description": "An I-V curve graphically represents the relationship between current (I) and voltage (V) generated by a photovoltaic (PV) module under specific irradiance ...",
+     "category": null
+    }
+   ]
+  }
+ }
+}

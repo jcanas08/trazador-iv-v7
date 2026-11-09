@@ -1,0 +1,15 @@
+bloque,designador,descripcion,lcsc_pn,cantidad,precio_usd,fuente,rating,notas
+CONTROL,U1,Seeed XIAO ESP32-C3,,1,5.25,https://www.electromaker.io/shop/product/xiao-esp32c3-32-bit-risc-v-tiny-mcu-boardwi-fi-bluetooth-50-battery-charge,A,PVP oficial Seeed $4.99; $5.25 distribuidor stock
+CONTROL,DISP1,OLED 0.96in I2C SSD1306 modulo 128x64,C5248080,1,1.43,https://www.lcsc.com/product-detail/C5248080.html,B,From-price LCSC $1.4234 qty1
+CONTROL,J_SD1,Zocalo microSD push-push SMD SOFNG TF-015,C113206,1,0.10,https://www.lcsc.com/product-detail/SD-Card-Connectors_SOFNG-TF-015_C113206.html,A,From-price $0.094; alt TF-115 C266620 $0.0892
+METROLOGIA,G_IRR1,Celda referencia PV IMT Si-V-1.5TC-T (analogica comp. temp),,1,380.00,https://www.nrgsystems.com/products/solar-met-sensors/detail/imt-pv-reference-cell,C,Sin PVP publico; estimacion distribuidor NRG/IMT 350-450 USD; supera 100 USD
+METROLOGIA,G_IRR1_ALT,Piranometro Apogee SP-110-SS autoalimentado,,1,255.00,https://www.apogeeinstruments.com/sp-110-ss-self-powered-pyranometer/,A,Tambien >100 USD; solo referencia de mercado
+METROLOGIA,D_IRR1_ALT,Fotodiodo Vishay BPW34 (alt. irradiancia + calibracion externa),C85128,1,0.64,https://www.lcsc.com/product-detail/C85128.html,A,De $0.6374; requiere calibracion contra referencia y acondicionamiento TIA
+METROLOGIA,RT1,NTC 10k B3950 backsheet MF52A103F3950,C13879,1,0.03,https://www.lcsc.com/product-detail/C13879.html,A,De $0.025; encapsular con epoxi + cable para backsheet
+METROLOGIA,U_RTD1,MAX31865ATP+T acondicionador RTD SPI,C118474,1,3.11,https://www.lcsc.com/product-detail/C118474.html,A,De $3.1033; mas sonda PT1000 discreta ~2-3 USD
+METROLOGIA,MOD_RTD1_ALT,Modulo MAX31865 + sonda PT1000 (alt. ensamblada Adafruit),,1,14.95,https://www.adafruit.com/product/3328,B,PID 3328 es version PT100; equivalente PT1000 al mismo precio
+MECANICA,BOX1,Gabinete ABS IP65 150x110x70mm,,1,4.53,https://www.aliexpress.com/item/1005006632133088.html,B,Sin prensaestopas; equivalente Amazon LeMotech ~9-12 USD
+MECANICA,CG1+CG2,Prensaestopas nylon M20 IP68,,2,0.80,https://products.lappgroup.com/online-catalogue/cable-glands.html,C,Precio unitario estimado generico nylon; laton LAPP mucho mas caro
+MECANICA,HS1,Disipador aluminio p/ R descarga TO-247,,1,3.23,https://www.lcsc.com/category/202.html,C,Precio volumen LCSC ~$3.23; qty1 ~$8.09 segun modelo
+FABRICACION,PCB1,PCB 4L 100x150mm prorrateo 1 de 5 uds JLCPCB,,1,7.00,https://jlcpcb.com/news/discount-on-quality-4-layer-pcbs,C,5 uds 4L 100x150 ~35 USD + envio; ref 100x100 5 uds ~$7 segun foro
+FABRICACION,SMT1,Ensamble SMT ~60 partes estimado por placa,,1,18.00,https://jlcpcb.com/pcb-assembly,C,Estimado sin setup; partes no incluidas; ref foro ~$24/10 placas solo mano de obra

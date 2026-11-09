@@ -1,0 +1,44 @@
+PRESUPUESTO DE INCERTIDUMBRE - TRAZADOR I-V V7-A (UAM Manizales)
+========================================================================
+1. DIMENSIONAMIENTO DEL BANCO CAPACITIVO
+  C = 6900 uF, Voc = 100 V, Isc = 30 A
+  t = C*Voc/Isc (corriente constante)      = 23.0 ms
+  t = C*Voc/(0,55*Isc) (Caceres 2020)      = 41.8 ms
+  Energia almacenada E = 1/2 C V^2          = 34.50 J
+  dV/dt = Isc/C                             = 4348 V/s
+  Para 200 puntos en 23.0 ms se requieren 8696 muestras/s
+  Caso 6800 uF / 74 V / 13 A: t = 38.7 ms (Caceres: 70.4 ms)
+
+2. SESGO DEL METODO Rs ~ -dV/dI EN Voc
+  Modulo 60 celulas, n=1,2, Isc=8,82 A: rd = Ns*n*kT/q/Isc = 210 mOhm
+  String 180 celulas, Isc=30 A:          rd = 185 mOhm
+  => Rs calculada por esa pendiente sobreestima Rs en ese valor.
+
+--- ESCENARIO A: tal como se especifica (G +-2 %, traslado 1,5 %) ---
+Fuente                                        u (%)  varianza (%)    peso
+Traslado IEC 60891 (modelo)                   1.500         2.250   59.6%
+Irradiancia                                   1.155         1.333   35.3%
+Corriente (shunt+INA228)                      0.303         0.092    2.4%
+Temperatura NTC (gamma 0,35 %/C)              0.202         0.041    1.1%
+Interpolacion del MPP                         0.173         0.030    0.8%
+Repetibilidad (tipo A)                        0.150         0.022    0.6%
+Tension (divisor+INA228)                      0.065         0.004    0.1%
+COMBINADA uc                                  1.942         3.773  100.0%
+EXPANDIDA U (k=2, 95 %)                       3.885
+
+--- ESCENARIO B: G calibrada (+-1 %), traslado 1,0 % ---
+Fuente                                        u (%)  varianza (%)    peso
+Traslado IEC 60891 (modelo)                   1.000         1.000   67.0%
+Irradiancia                                   0.577         0.333   22.3%
+Corriente (shunt+INA228)                      0.303         0.092    6.1%
+Interpolacion del MPP                         0.173         0.030    2.0%
+Repetibilidad (tipo A)                        0.150         0.022    1.5%
+Temperatura NTC (gamma 0,35 %/C)              0.101         0.010    0.7%
+Tension (divisor+INA228)                      0.065         0.004    0.3%
+COMBINADA uc                                  1.221         1.492  100.0%
+EXPANDIDA U (k=2, 95 %)                       2.443
+
+3. VEREDICTO
+  A: U = 3.88 %  -> NO cumple el objetivo < 3 % en Pmax.
+  B: U = 2.44 %  -> cumple < 3 % solo con G calibrada y traslado <= 1 %.
+  Contribucion dominante (A): Traslado IEC 60891 (modelo) = 1.50 %

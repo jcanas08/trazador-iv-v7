@@ -1,0 +1,82 @@
+[
+  {
+    "id": "E01",
+    "claim": "IEC 61829:2015 exige que el trazador mida Voc e Isc con exactitud de ±1 % usando cables independientes desde los terminales del array; con solo dos cables, el error debe incluirse en la incertidumbre.",
+    "tipo": "norma",
+    "fuente": "IEC 61829:2015, 4.3 (N02)",
+    "cita_verificada": true,
+    "cita_textual": "measure voltages and currents with an accuracy of ±1 % of the open-circuit voltage and short-circuit current using independent leads",
+    "confianza": "alta",
+    "notas": "Aplica a modulos, strings y arrays (Introduccion: 'modules, strings and arrays'). Verificado en vista previa oficial; la clausula continua: 'If only two leads are used, the error introduced shall be included in the uncertainty analysis'."
+  },
+  {
+    "id": "E02",
+    "claim": "El umbral de 700 W/m2 para trasladar a STC es normativo en IEC 61829:2015, no una practica comercial.",
+    "tipo": "norma",
+    "fuente": "IEC 61829:2015, 5.3 (N02)",
+    "cita_verificada": true,
+    "cita_textual": "the total in-plane irradiance shall be at least 700 W/m2",
+    "confianza": "alta",
+    "notas": "La clausula completa anade: 'and the incident sun beam shall be within a cone of 45 full-aperture angle around the module normal'. Aplica solo a mediciones que se extrapolan a STC."
+  },
+  {
+    "id": "E03",
+    "claim": "IEC 61829:2015 no fija un tiempo de barrido: exige que sea rapido frente a la variacion de irradiancia y lento frente al establecimiento del modulo.",
+    "tipo": "norma",
+    "fuente": "IEC 61829:2015, 4.3 (N02)",
+    "cita_verificada": true,
+    "cita_textual": "fast enough to avoid changes in irradiance during the curve but slow enough to ensure that the PV modules are achieving steady state conditions",
+    "confianza": "alta",
+    "notas": "El criterio es cualitativo y debe justificarse en el informe; no hay numero de puntos ni duracion normativa."
+  },
+  {
+    "id": "E04",
+    "claim": "IEC 60904-1:2020 exige instrumentacion de tension y corriente con incertidumbre ≤0,2 % de Voc e Isc, mas estricta que el ±1 % de campo de IEC 61829.",
+    "tipo": "norma",
+    "fuente": "IEC 60904-1:2020, 5 d) (N01)",
+    "cita_verificada": true,
+    "cita_textual": "instrumentation with instrumental measurement uncertainty of 0,2 % or less of the open-circuit voltage and short-circuit current",
+    "confianza": "alta",
+    "notas": "Aplica a la medicion de laboratorio/modulo; para el trazador de campo rige 61829 (1 %). Corroborado por kpt-bj y EPJ PV 2025."
+  },
+  {
+    "id": "E05",
+    "claim": "Cuando se informa a STC, IEC 60904-1:2020 exige medir con irradiancia media en el plano entre 800 y 1200 W/m2, no con el umbral de 700 W/m2 de campo.",
+    "tipo": "norma",
+    "fuente": "IEC 60904-1:2020, 4.2 a) (N01)",
+    "cita_verificada": true,
+    "cita_textual": "the in-plane average irradiance during measurement shall be between 800 W∙m−2 and 1 200 W∙m−2",
+    "confianza": "alta",
+    "notas": "'to minimise errors arising from large corrections'. El 700 W/m2 es la excepcion de campo de 61829 5.3, no de 60904-1."
+  },
+  {
+    "id": "E06",
+    "claim": "IEC 60904-1:2020 no impone un 0,5 % explicito: exige equivalencia a regimen permanente y que los efectos transitorios (capacitancia) entren en la incertidumbre; el desarrollo esta en el Anexo B informativo.",
+    "tipo": "norma",
+    "fuente": "IEC 60904-1:2020, 4.4 (N01)",
+    "cita_verificada": true,
+    "cita_textual": "The contribution of transient effects to the overall measurement uncertainty shall be considered.",
+    "confianza": "alta",
+    "notas": "El 0,5 % aparece como limite de histeresis en fuentes secundarias (W04, W05) y no se pudo leer en el texto normativo: marcar [NO VERIFICADO] para el criterio 'doble velocidad'. W05 (guia ALMM, India) cita 'hysteresis shall less than 0.5%' atribuyendolo a IEC 60904-1:2020."
+  },
+  {
+    "id": "E07",
+    "claim": "IEC 60891:2021 define cuatro procedimientos; el procedimiento 1 es valido para correcciones de irradiancia dentro de ±40 % de la irradiancia objetivo, no +-30 %.",
+    "tipo": "norma",
+    "fuente": "IEC 60891:2021, 4.1 (N03)",
+    "cita_verificada": true,
+    "cita_textual": "best applicable for irradiance corrections within ±40% of the target irradiance",
+    "confianza": "alta",
+    "notas": "El texto enumera tambien el procedimiento 2 (correcciones >40 %), el 3 (interpolacion con 2-4 curvas) y el 4 (modelo de un diodo, 300-1200 W/m2). Piliougine 2024 aun cita ±30 %; la referencia primaria (4.1, vista previa oficial) dice ±40 %."
+  },
+  {
+    "id": "E08",
+    "claim": "IEC 61010-1:2010 no asigna categoria de medida a los circuitos fotovoltaicos; su Tabla 6 regula separaciones (CLEARANCES) de circuitos secundarios derivados de red CAT II hasta 300 V.",
+    "tipo": "norma",
+    "fuente": "IEC 61010-1:2010/COR1:2011, Tabla 6 (N07)",
+    "cita_verificada": true,
+    "cita_textual": "Table 6 – CLEARANCES and test voltages for secondary circuits derived from MAINS CIRCUITS of OVERVOLTAGE CATEGORY II up to 300 V",
+    "confianza": "media",
+    "notas": "Fila 100 V r.m.s./140 V DC: 0,13 mm (red <=150 V) y 0,61 mm (150-300 V); tension de ensayo 540/900 V. La CAT del trazador la declara el fabricante (equipos PV comerciales: CAT III 1000 V DC, PD2)."
+  }
+]

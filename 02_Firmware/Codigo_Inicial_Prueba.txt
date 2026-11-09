@@ -1,0 +1,209 @@
+Código Principal Del Proyecto
+// Configuración INA 228 para muestreo rápido
+#define INA228_VBUS_CT    INA228_TIME_150_us    // Tiempo conversión bus
+#define INA228_VSHUNT_CT  INA228_TIME_150_us    // Tiempo conversión shunt
+#define INA228_AVERAGING  INA228_COUNT_4        // Promedio 4×
+
+// Tiempo total por muestra
+T_sample = (150µs + 150µs) × 4 = 1.2 ms
+
+// Estado de la máquina de estados
+typedef enum {
+    STATE_IDLE,
+    STATE_DISCHARGE_CAP,
+    STATE_WAIT_STABLE,
+    STATE_CHARGE_MEASURE,
+    STATE_PROCESS_DATA,
+    STATE_CALCULATE_MPP
+} mppt_state_t;
+
+// Estructura de datos de medición
+typedef struct {
+    float voltage[MAX_SAMPLES];
+    float current[MAX_SAMPLES];
+    float power[MAX_SAMPLES];
+    uint16_t num_samples;
+    uint32_t timestamp_us[MAX_SAMPLES];
+} iv_curve_data_t;
+
+void capacitive_mppt_cycle() {
+    static mppt_state_t state = STATE_IDLE;
+    static iv_curve_data_t iv_data;
+    
+    switch(state) {
+        case STATE_IDLE:
+            // Esperar comando de inicio
+            if (start_measurement) {
+                state = STATE_DISCHARGE_CAP;
+            }
+            break;
+            
+        case STATE_DISCHARGE_CAP:
+            // Descargar capacitor completamente
+            gpio_set_level(DISCHARGE_PIN, HIGH);
+            delay_us(DISCHARGE_TIME);
+            gpio_set_level(DISCHARGE_PIN, LOW);
+            state = STATE_WAIT_STABLE;
+            break;
+            
+        case STATE_WAIT_STABLE:
+            // Esperar estabilización del panel
+            delay_us(SETTLE_TIME);
+            iv_data.num_samples = 0;
+            state = STATE_CHARGE_MEASURE;
+            break;
+            
+        case STATE_CHARGE_MEASURE:
+            // Conectar capacitor y medir
+            gpio_set_level(CHARGE_SWITCH_PIN, HIGH);
+            
+            // Muestreo de alta velocidad
+            uint32_t start_time = esp_timer_get_time();
+            
+            while (iv_data.num_samples < MAX_SAMPLES) {
+                // Leer INA228 vía I²C
+                float voltage = ina228_read_bus_voltage();
+                float current = ina228_read_current();
+                
+                iv_data.voltage[iv_data.num_samples] = voltage;
+                iv_data.current[iv_data.num_samples] = current;
+                iv_data.power[iv_data.num_samples] = voltage * current;
+                iv_data.timestamp_us[iv_data.num_samples] = 
+                    esp_timer_get_time() - start_time;
+                
+                iv_data.num_samples++;
+                
+                // Condición de terminación
+                if (voltage >= (Voc * 0.98)) {
+                    break;
+                }
+                
+                // Esperar siguiente muestra
+                vTaskDelay(pdMS_TO_TICKS(1)); // ~1ms entre muestras
+            }
+            
+            gpio_set_level(CHARGE_SWITCH_PIN, LOW);
+            state = STATE_PROCESS_DATA;
+            break;
+            
+        case STATE_PROCESS_DATA:
+            // Procesar curva I-V
+            process_iv_curve(&iv_data);
+            state = STATE_CALCULATE_MPP;
+            break;
+            
+        case STATE_CALCULATE_MPP:
+            // Encontrar MPP
+            mpp_point_t mpp = find_maximum_power_point(&iv_data);
+            
+            // Actualizar control del convertidor DC-DC
+            update_mppt_reference(mpp.voltage, mpp.current);
+            
+            state = STATE_IDLE;
+            break;
+    }
+}
+
+mpp_point_t find_maximum_power_point(iv_curve_data_t* data) {
+    mpp_point_t mpp;
+    float max_power = 0;
+    uint16_t mpp_index = 0;
+    
+    // Buscar potencia máxima
+    for (uint16_t i = 0; i < data->num_samples; i++) {
+        if (data->power[i] > max_power) {
+            max_power = data->power[i];
+            mpp_index = i;
+        }
+    }
+    
+    // Interpolar para mayor precisión
+    if (mpp_index > 0 && mpp_index < data->num_samples - 1) {
+        // Interpolación cuadrática
+        float v_prev = data->voltage[mpp_index - 1];
+        float v_curr = data->voltage[mpp_index];
+        float v_next = data->voltage[mpp_index + 1];
+        
+        float p_prev = data->power[mpp_index - 1];
+        float p_curr = data->power[mpp_index];
+        float p_next = data->power[mpp_index + 1];
+        
+        // Coeficientes parabólicos
+        float denom = (v_prev - v_curr) * (v_prev - v_next) * 
+                      (v_curr - v_next);
+        float a = (v_next * (p_curr - p_prev) + 
+                   v_curr * (p_prev - p_next) + 
+                   v_prev * (p_next - p_curr)) / denom;
+        float b = (v_next*v_next * (p_prev - p_curr) + 
+                   v_curr*v_curr * (p_next - p_prev) + 
+                   v_prev*v_prev * (p_curr - p_next)) / denom;
+        
+        // Vértice de la parábola
+        mpp.voltage = -b / (2 * a);
+        mpp.power = a * mpp.voltage * mpp.voltage + 
+                    b * mpp.voltage + 
+                    (p_curr - a * v_curr * v_curr - b * v_curr);
+    } else {
+        mpp.voltage = data->voltage[mpp_index];
+        mpp.power = max_power;
+    }
+    
+    // Calcular corriente correspondiente
+    mpp.current = mpp.power / mpp.voltage;
+    
+    return mpp;
+}
+
+i2c_config_t conf = {
+    .mode = I2C_MODE_MASTER,
+    .sda_io_num = GPIO_SDA,
+    .scl_io_num = GPIO_SCL,
+    .sda_pullup_en = GPIO_PULLUP_ENABLE,
+    .scl_pullup_en = GPIO_PULLUP_ENABLE,
+    .master.clk_speed = 1000000,  // 1 MHz (modo Fast-Plus)
+};
+
+// Configurar ALERT para conversión completa
+ina228_set_alert_on_conversion_ready(true);
+
+// ISR de GPIO para captura precisa
+void IRAM_ATTR ina228_alert_isr(void* arg) {
+    // Timestamp de alta precisión
+    uint64_t timestamp = esp_timer_get_time();
+    
+    // Señalizar tarea de lectura
+    xTaskNotifyFromISR(read_task_handle, timestamp, eSetValueWithOverwrite, NULL);
+}
+
+typedef struct {
+    float voltage_offset;
+    float voltage_gain;
+    float current_offset;
+    float current_gain;
+} ina228_calibration_t;
+
+ina228_calibration_t calibrate_ina228() {
+    ina228_calibration_t cal;
+    
+    // 1. Calibración de offset (sin carga)
+    float v_sum = 0, i_sum = 0;
+    for (int i = 0; i < 1000; i++) {
+        v_sum += ina228_read_bus_voltage_raw();
+        i_sum += ina228_read_current_raw();
+        vTaskDelay(pdMS_TO_TICKS(1));
+    }
+    cal.voltage_offset = v_sum / 1000.0;
+    cal.current_offset = i_sum / 1000.0;
+    
+    // 2. Calibración de ganancia (voltaje conocido)
+    float known_voltage = 20.0; // Aplicar voltaje calibrado
+    float measured_voltage = ina228_read_bus_voltage_raw() - cal.voltage_offset;
+    cal.voltage_gain = known_voltage / measured_voltage;
+    
+    // 3. Calibración de corriente (corriente conocida)
+    float known_current = 5.0; // Aplicar corriente calibrada
+    float measured_current = ina228_read_current_raw() - cal.current_offset;
+    cal.current_gain = known_current / measured_current;
+    
+    return cal;
+}

@@ -1,0 +1,89 @@
+#include <Wire.h>
+#include <Adafruit_LiquidCrystal.h>
+#include <SPI.h>
+#include <SD.h>
+
+// LCD I2C en XIAO ESP32C3
+#define LCD_SDA 20  // D4
+#define LCD_SCL 21  // D5
+Adafruit_LiquidCrystal lcd(0x27); // cambia si tu LCD tiene otra dirección
+
+// SD en XIAO ESP32C3
+#define SD_SCK   8   // D8
+#define SD_MISO  9   // D9
+#define SD_MOSI 10   // D10
+#define SD_CS    5   // D3 (GPIO5), cámbialo si usas otro pin
+
+SPIClass spiSD(HSPI);
+
+void setup() {
+  Serial.begin(115200);
+  delay(500);
+
+  // ----- LCD -----
+  Wire.begin(LCD_SDA, LCD_SCL);
+  lcd.begin(16, 2);
+  lcd.setBacklight(HIGH);
+  lcd.clear();
+  lcd.setCursor(0,0);
+  lcd.print("XIAO ESP32C3");
+  lcd.setCursor(0,1);
+  lcd.print("LCD+SD Test");
+
+  // ----- SD -----
+  spiSD.begin(SD_SCK, SD_MISO, SD_MOSI, SD_CS);
+  Serial.println("Inicializando SD...");
+  lcd.clear();
+  lcd.setCursor(0,0);
+  lcd.print("Init SD...");
+
+  if (!SD.begin(SD_CS, spiSD)) {
+    Serial.println("ERROR SD");
+    lcd.setCursor(0,1);
+    lcd.print("ERROR SD");
+    while (1) {
+      delay(1000);
+    }
+  }
+
+  Serial.println("SD OK");
+  lcd.setCursor(0,1);
+  lcd.print("SD OK");
+
+  delay(1500);
+  lcd.clear();
+}
+
+void loop() {
+  static uint32_t t0 = 0;
+  static uint32_t contador = 0;
+
+  if (millis() - t0 >= 1000) {
+    t0 = millis();
+    contador++;
+
+    // Muestra en LCD
+    lcd.clear();
+    lcd.setCursor(0,0);
+    lcd.print("Tiempo:");
+    lcd.print(contador);
+    lcd.print("s");
+
+    lcd.setCursor(0,1);
+    lcd.print("Guardando log...");
+
+    // Crea/apende un archivo simple
+    File f = SD.open("/lcd_sd_log.txt", FILE_APPEND);
+    if (f) {
+      f.print("t=");
+      f.print(contador);
+      f.println("s -> prueba LCD+SD");
+      f.close();
+      Serial.println("Linea escrita en lcd_sd_log.txt");
+    } else {
+      Serial.println("Error abriendo lcd_sd_log.txt");
+      lcd.setCursor(0,1);
+      lcd.print("Err write SD  ");
+    }
+  }
+}

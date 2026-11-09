@@ -1,0 +1,17 @@
+LTspice 24.1.10 for Windows
+Circuit: C:\Users\JC\Documents\KiCad\9.0\projects\Curve_Tracer\Simulaciones_LTSpice\Simulation_High_side\Simulation1.net
+Start Time: Fri Mar 13 07:24:51 2026
+solver = Normal
+Maximum thread count: 8
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration for .op point succeeded.
+Total elapsed time: 0.564 seconds.
+
+Files loaded:
+C:\Users\JC\Documents\KiCad\9.0\projects\Curve_Tracer\Simulaciones_LTSpice\Simulation_High_side\Simulation1.net
+C:\Users\JC\AppData\Local\LTspice\lib\cmp\standard.dio
+C:\Users\JC\AppData\Local\LTspice\lib\cmp\standard.bjt
+C:\Users\JC\AppData\Local\LTspice\lib\cmp\standard.mos
+

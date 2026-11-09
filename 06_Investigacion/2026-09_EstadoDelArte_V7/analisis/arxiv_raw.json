@@ -1,0 +1,249 @@
+{
+ "all:\"photovoltaic I-V curve tracer\"": [],
+ "all:\"capacitor charging\" photovoltaic I-V": [
+  {
+   "id": "2110.13597v1",
+   "title": "Crossover between bulk and interface photovoltaic mechanisms in ferroelectric vertical heterostructure",
+   "authors": "Amr Abdelsamie, Lu You, Le Wang, Shuzhou Li, Mingqiang Gu, Junling Wang",
+   "published": "2021-10-26",
+   "abstract": "Bulk photovoltaic (BPVE) effect in crystals lacking inversion symmetry offers great potential for optoelectronic applications due to its unique properties such as above bandgap photovoltage and switchable photocurrent. Because of their large spontaneous polarizations, ferroelectric materials are ideal platforms for studying BPVE. However, identifying the origin of experimentally observed photovoltaic response is often challenging due to the entanglement between bulk and interface effects, leadin",
+   "pdf": "https://arxiv.org/pdf/2110.13597v1"
+  },
+  {
+   "id": "1808.05847v1",
+   "title": "Tuning photovoltaic response in Bi2FeCrO6 films by ferroelectric poling",
+   "authors": "A. Quattropani, A. S. Makhort, M. V. Rastei, G. Versini, G. Schmerber, S. Barre",
+   "published": "2018-08-17",
+   "abstract": "Ferroelectric materials are interesting candidates for future photovoltaic applications due to their potential to overcome the fundamental limits of conventional single bandgap semiconductor-based solar cells. Although a more efficient charge separation and above bandgap photovoltages are advantageous in these materials, tailoring their photovoltaic response using ferroelectric functionalities remains puzzling. Here we address this issue by reporting a clear hysteretic character of the photovolt",
+   "pdf": "https://arxiv.org/pdf/1808.05847v1"
+  },
+  {
+   "id": "1908.04112v1",
+   "title": "Voltage plateaus on V(I) curves of long quasi-one-dimensional superconducting wires (without microwave irradiation)",
+   "authors": "V. I. Kuznetsov, A. A. Firsov",
+   "published": "2019-08-12",
+   "abstract": "Almost constant voltage plateaus on the V(I) curves of long quasi-one-dimensional superconducting aluminum wires placed in magnetic field at temperatures T slightly below the critical superconducting temperature Tc were found which were unexpected for the sample geometry and parameters of the experiment. The plateaus are assumed to be subharmonics of a superconducting gap and arise due to the multiple Andreev reflection and strong quasiparticle overheating in the wire nonequilibrium region. The ",
+   "pdf": "https://arxiv.org/pdf/1908.04112v1"
+  },
+  {
+   "id": "1801.04870v1",
+   "title": "Photovoltaic effect and photopolarization in Pb[(Mg1/3Nb2/3)0.68Ti0.32]O3 crystal",
+   "authors": "A. S. Makhort, F. Chevrier, D. Kundys, B. Doudin, B. Kundys",
+   "published": "2018-01-15",
+   "abstract": "Ferroelectric photovoltaic materials are an alternative to semiconductor-based photovoltaics and offer the advantage of above bandgap photovoltage generation. However, there are few known compounds, and photovoltaic efficiencies remain low. Here, we report the discovery of a photovoltaic effect in undoped lead magnesium niobate-lead titanate crystal and a significant improvement in the photovoltaic response under suitable electric fields and temperatures. The photovoltaic effect is maximum near ",
+   "pdf": "https://arxiv.org/pdf/1801.04870v1"
+  },
+  {
+   "id": "1801.07586v5",
+   "title": "Larger photovoltaic effect and hysteretic photocarrier dynamics in Pb[(Mg1/3Nb2/3)0.70Ti0.30]O3 crystal",
+   "authors": "A. S. Makhort, G. Schmerber, B. Kundys",
+   "published": "2018-01-23",
+   "abstract": "Following the recent discovery of a bulk photovoltaic effect in the Pb[(Mg1/3Nb2/3)0.68Ti0.32]O3 crystal, we report here more than one order of magnitude improvement of photovoltaicity as well as its poling dependence in the related composition of lead magnesium niobate-lead titanate noted Pb[(Mg1/3Nb2/3)0.7Ti0.30]O3. Photocurrent measurements versus light intensity reveal a fascinating hysteretic charge carriers dynamics clearly demonstrating charge generation, trapping and release processes.",
+   "pdf": "https://arxiv.org/pdf/1801.07586v5"
+  },
+  {
+   "id": "1012.0721v1",
+   "title": "Photovoltaic Power Generation in the Stellar Environments",
+   "authors": "T. E. Girish, S. Aranya",
+   "published": "2010-12-03",
+   "abstract": "In this paper we have studied the problem of photovoltaic power generation near selected stars in the solar neighborhood. The nature of the optical radiation from a star will depend on its luminosity,HR classification and spectral characteristics. The solar celloperation in the habitable zones of the stars is similar to AM1.0 operation near earth.Thecurrent space solar cell technology can be adopted for power generation near G,K and Mtype stars. Silicon solar cells with good near IR response are",
+   "pdf": "https://arxiv.org/pdf/1012.0721v1"
+  },
+  {
+   "id": "2308.08596v5",
+   "title": "Anomalous shift and optical vorticity in the steady photovoltaic current",
+   "authors": "Penghao Zhu, A. Alexandradinata",
+   "published": "2023-08-16",
+   "abstract": "Steady illumination of a non-centrosymmetric semiconductor results in a bulk photovoltaic current, which is contributed by real-space displacements (`shifts') of charged quasiparticles as they transit between Bloch states. The shift induced by interband excitation via absorption of photons has received the prevailing attention. However, this excitation-induced shift can be far outweighed ($\\ll$) by the shift induced by intraband relaxation, or by the shift induced by radiative recombination of e",
+   "pdf": "https://arxiv.org/pdf/2308.08596v5"
+  },
+  {
+   "id": "2209.10689v1",
+   "title": "The Effects of Electronic and Photonic Coupling on the Performance of a Photothermionic-Photovoltaic Hybrid Solar Device",
+   "authors": "Ehsanur Rahman, Alireza Nojeh",
+   "published": "2022-09-21",
+   "abstract": "This work presents a detailed analysis of the photothermionic-photovoltaic hybrid solar device. The electrons in this hybrid device gain energy from both the solar photons and thermophotons generated within the device, and hence the device has the potential to offer a voltage boost compared to individual photothermionic or photovoltaic devices. We show that the gap size between the photothermionic emitter and the photovoltaic collector crucially affects the device performance due to the strong d",
+   "pdf": "https://arxiv.org/pdf/2209.10689v1"
+  },
+  {
+   "id": "2008.10378v4",
+   "title": "Photovoltaic Self-Powered Gas Sensing: A Review",
+   "authors": "Xiao-Long Liu, Yang Zhao, Wen-Jing Wang, Sheng-Xiang Ma, Xi-Jing Ning, Li Zhao",
+   "published": "2020-08-21",
+   "abstract": "The self-powered sensing system could harness ambient energy to power the sensor without the need for external electrical energy. Recently, the concept of photovoltaic (PV) self-powered gas sensing has aroused wider attentions due to room-temperature operation, low power consumption, small size and potential applications. The PV self-powered gas sensors integrate the photovoltaic effects and the gas sensing function into a single chip, which could truly achieve the goal of zero power consumption",
+   "pdf": "https://arxiv.org/pdf/2008.10378v4"
+  },
+  {
+   "id": "1504.07729v1",
+   "title": "Theoretical limit of power conversion efficiency for organic and hybrid halide perovskite photovoltaics",
+   "authors": "Kazuhiko Seki, Akihiro Furube, Yuji Yoshida",
+   "published": "2015-04-29",
+   "abstract": "We calculated the maximum power conversion efficiency as a function of the optical band gap for organic photovoltaic (PV) cells by assuming that charge separation is accompanied by the energy loss required to dissociate strongly bound charge pairs. The dissociation energy can be estimated from the relationship between the open circuit voltage (VOC) and the optical band gap (Eg). By analyzing the published data on VOC and Eg, the dissociation energy can be estimated. The result could be used as a",
+   "pdf": "https://arxiv.org/pdf/1504.07729v1"
+  }
+ ],
+ "all:\"PV curve tracer\" low cost portable": [
+  {
+   "id": "cond-mat/0106135v2",
+   "title": "Superstructures at low spin - high spin transitions",
+   "authors": "D. I. Khomskii, U. Löw",
+   "published": "2001-06-07",
+   "abstract": "In many transition metal compounds, in particular those containing Fe^{2+} and Co^{3+}, there occur spin-state transitions between low-spin and high-spin (or intermediate-spin) states. We show that typical interactions between similar spin-state ions are short-range repulsion, and long-range interaction which can have different sign depending on the elastic anisotropy of the lattice and on the direction between respective ions. Due to such character of effective interactions at the spin-state tr",
+   "pdf": "https://arxiv.org/pdf/cond-mat/0106135v2"
+  },
+  {
+   "id": "1411.4510v1",
+   "title": "Parallel Gaussian Process Regression for Big Data: Low-Rank Representation Meets Markov Approximation",
+   "authors": "Kian Hsiang Low, Jiangbo Yu, Jie Chen, Patrick Jaillet",
+   "published": "2014-11-17",
+   "abstract": "The expressive power of a Gaussian process (GP) model comes at a cost of poor scalability in the data size. To improve its scalability, this paper presents a low-rank-cum-Markov approximation (LMA) of the GP model that is novel in leveraging the dual computational advantages stemming from complementing a low-rank approximate representation of the full-rank GP based on a support set of inputs with a Markov approximation of the resulting residual process; the latter approximation is guaranteed to ",
+   "pdf": "https://arxiv.org/pdf/1411.4510v1"
+  },
+  {
+   "id": "1412.6158v1",
+   "title": "Field topologies in ideal and near ideal magnetohydrodynamics and vortex dynamics",
+   "authors": "B. C. Low",
+   "published": "2014-12-18",
+   "abstract": "Magnetic field topology frozen in ideal magnetohydrodynamics (MHD) and its breakage in near ideal MHD are reviewed in two parts. The first part gives a physically complete description of the frozen in field topology, taking magnetic flux conservation as fundamental and treating four topics, Eulerian and Lagrangian descriptions of MHD, Chandrasekhar-Kendall and Euler-potential field representations, magnetic helicity, and inviscid vortex dynamics in comparison to ideal MHD. A corollary clarifies ",
+   "pdf": "https://arxiv.org/pdf/1412.6158v1"
+  },
+  {
+   "id": "1410.0637v2",
+   "title": "Bounds on the attractor dimension for magnetohydrodynamic channel flow with parallel magnetic field at low magnetic Reynolds number",
+   "authors": "Robert Low, Alban Potherat",
+   "published": "2014-10-02",
+   "abstract": "We investigate aspects of low-magnetic-Reynolds-number flow between two parallel, perfectly insulating walls, in the presence of an imposed magnetic field parallel to the bounding walls. We find a functional basis to describe the flow, well adapted to the problem of finding the attractor dimension, and which is also used in subsequent direct numerical simulation of these flows. For given Reynolds and Hartmann numbers, we obtain an upper bound for the dimension of the attractor by means of known ",
+   "pdf": "https://arxiv.org/pdf/1410.0637v2"
+  },
+  {
+   "id": "2007.03702v1",
+   "title": "The Role of Stellar Feedback in the Chemical Evolution of a Low Mass Dwarf Galaxy",
+   "authors": "Andrew Emerick, Greg L. Bryan, Mordecai-Mark Mac Low",
+   "published": "2020-07-07",
+   "abstract": "We investigate how each aspect of a multi-channel stellar feedback model drives the chemodynamical evolution of a low-mass, isolated dwarf galaxy using a suite of high-resolution simulations. Our model follows individual star particles sampled randomly from an adopted initial mass function, considering independently feedback from: supernovae; stellar radiation causing photoelectric heating of dust grains, ionization and associated heating, Lyman-Werner (LW) dissociation of H$_2$, and radiation p",
+   "pdf": "https://arxiv.org/pdf/2007.03702v1"
+  },
+  {
+   "id": "2409.17988v1",
+   "title": "Deblur e-NeRF: NeRF from Motion-Blurred Events under High-speed or Low-light Conditions",
+   "authors": "Weng Fei Low, Gim Hee Lee",
+   "published": "2024-09-26",
+   "abstract": "The stark contrast in the design philosophy of an event camera makes it particularly ideal for operating under high-speed, high dynamic range and low-light conditions, where standard cameras underperform. Nonetheless, event cameras still suffer from some amount of motion blur, especially under these challenging conditions, in contrary to what most think. This is attributed to the limited bandwidth of the event sensor pixel, which is mostly proportional to the light intensity. Thus, to ensure tha",
+   "pdf": "https://arxiv.org/pdf/2409.17988v1"
+  },
+  {
+   "id": "1605.02746v1",
+   "title": "Gas Loss by Ram Pressure Stripping and Internal Feedback From Low Mass Milky Way Satellites",
+   "authors": "Andrew Emerick, Mordecai-Mark Mac Low, Jana Grcevich, Andrea Gatto",
+   "published": "2016-05-09",
+   "abstract": "The evolution of dwarf satellites of the Milky Way is affected by the combination of ram pressure and tidal stripping, and internal feedback from massive stars. We investigate gas loss processes in the smallest satellites of the Milky Way using three-dimensional, high resolution, idealized wind tunnel simulations, accounting for gas loss through both ram pressure stripping and expulsion by supernova feedback. Using initial conditions appropriate for a dwarf galaxy like Leo T, we investigate whet",
+   "pdf": "https://arxiv.org/pdf/1605.02746v1"
+  },
+  {
+   "id": "1305.5826v1",
+   "title": "Parallel Gaussian Process Regression with Low-Rank Covariance Matrix Approximations",
+   "authors": "Jie Chen, Nannan Cao, Kian Hsiang Low, Ruofei Ouyang, Colin Keng-Yan Tan, Patrick Jaillet",
+   "published": "2013-05-24",
+   "abstract": "Gaussian processes (GP) are Bayesian non-parametric models that are widely used for probabilistic regression. Unfortunately, it cannot scale well with large data nor perform real-time predictions due to its cubic time cost in the data size. This paper presents two parallel GP regression methods that exploit low-rank covariance matrix approximations for distributing the computational load among parallel machines to achieve time efficiency and scalability. We theoretically guarantee the predictive",
+   "pdf": "https://arxiv.org/pdf/1305.5826v1"
+  },
+  {
+   "id": "2112.06424v1",
+   "title": "A Benchmark for Low-Switching-Cost Reinforcement Learning",
+   "authors": "Shusheng Xu, Yancheng Liang, Yunfei Li, Simon Shaolei Du, Yi Wu",
+   "published": "2021-12-13",
+   "abstract": "A ubiquitous requirement in many practical reinforcement learning (RL) applications, including medical treatment, recommendation system, education and robotics, is that the deployed policy that actually interacts with the environment cannot change frequently. Such an RL setting is called low-switching-cost RL, i.e., achieving the highest reward while reducing the number of policy switches during training. Despite the recent trend of theoretical studies aiming to design provably efficient RL algo",
+   "pdf": "https://arxiv.org/pdf/2112.06424v1"
+  },
+  {
+   "id": "1909.04695v2",
+   "title": "Simulating Metal Mixing of Both Common and Rare Enrichment Sources in a Low Mass Dwarf Galaxy",
+   "authors": "Andrew Emerick, Greg L. Bryan, Mordecai-Mark Mac Low",
+   "published": "2019-09-10",
+   "abstract": "One-zone models constructed to match observed stellar abundance patterns have been used extensively to constrain the sites of nucleosynthesis with sophisticated libraries of stellar evolution and stellar yields. The metal mixing included in these models is usually highly simplified, although it is likely to be a significant driver of abundance evolution. In this work we use high-resolution hydrodynamics simulations to investigate how metals from individual enrichment events with varying source e",
+   "pdf": "https://arxiv.org/pdf/1909.04695v2"
+  }
+ ],
+ "ti:\"I-V curve\" photovoltaic measurement": [
+  {
+   "id": "2110.13597v1",
+   "title": "Crossover between bulk and interface photovoltaic mechanisms in ferroelectric vertical heterostructure",
+   "authors": "Amr Abdelsamie, Lu You, Le Wang, Shuzhou Li, Mingqiang Gu, Junling Wang",
+   "published": "2021-10-26",
+   "abstract": "Bulk photovoltaic (BPVE) effect in crystals lacking inversion symmetry offers great potential for optoelectronic applications due to its unique properties such as above bandgap photovoltage and switchable photocurrent. Because of their large spontaneous polarizations, ferroelectric materials are ideal platforms for studying BPVE. However, identifying the origin of experimentally observed photovoltaic response is often challenging due to the entanglement between bulk and interface effects, leadin",
+   "pdf": "https://arxiv.org/pdf/2110.13597v1"
+  },
+  {
+   "id": "1808.05847v1",
+   "title": "Tuning photovoltaic response in Bi2FeCrO6 films by ferroelectric poling",
+   "authors": "A. Quattropani, A. S. Makhort, M. V. Rastei, G. Versini, G. Schmerber, S. Barre",
+   "published": "2018-08-17",
+   "abstract": "Ferroelectric materials are interesting candidates for future photovoltaic applications due to their potential to overcome the fundamental limits of conventional single bandgap semiconductor-based solar cells. Although a more efficient charge separation and above bandgap photovoltages are advantageous in these materials, tailoring their photovoltaic response using ferroelectric functionalities remains puzzling. Here we address this issue by reporting a clear hysteretic character of the photovolt",
+   "pdf": "https://arxiv.org/pdf/1808.05847v1"
+  },
+  {
+   "id": "1801.04870v1",
+   "title": "Photovoltaic effect and photopolarization in Pb[(Mg1/3Nb2/3)0.68Ti0.32]O3 crystal",
+   "authors": "A. S. Makhort, F. Chevrier, D. Kundys, B. Doudin, B. Kundys",
+   "published": "2018-01-15",
+   "abstract": "Ferroelectric photovoltaic materials are an alternative to semiconductor-based photovoltaics and offer the advantage of above bandgap photovoltage generation. However, there are few known compounds, and photovoltaic efficiencies remain low. Here, we report the discovery of a photovoltaic effect in undoped lead magnesium niobate-lead titanate crystal and a significant improvement in the photovoltaic response under suitable electric fields and temperatures. The photovoltaic effect is maximum near ",
+   "pdf": "https://arxiv.org/pdf/1801.04870v1"
+  },
+  {
+   "id": "1801.07586v5",
+   "title": "Larger photovoltaic effect and hysteretic photocarrier dynamics in Pb[(Mg1/3Nb2/3)0.70Ti0.30]O3 crystal",
+   "authors": "A. S. Makhort, G. Schmerber, B. Kundys",
+   "published": "2018-01-23",
+   "abstract": "Following the recent discovery of a bulk photovoltaic effect in the Pb[(Mg1/3Nb2/3)0.68Ti0.32]O3 crystal, we report here more than one order of magnitude improvement of photovoltaicity as well as its poling dependence in the related composition of lead magnesium niobate-lead titanate noted Pb[(Mg1/3Nb2/3)0.7Ti0.30]O3. Photocurrent measurements versus light intensity reveal a fascinating hysteretic charge carriers dynamics clearly demonstrating charge generation, trapping and release processes.",
+   "pdf": "https://arxiv.org/pdf/1801.07586v5"
+  },
+  {
+   "id": "2101.07005v2",
+   "title": "Optical Flow Method for Measuring Deformation of Soil Specimen Subjected to Torsional Shearing",
+   "authors": "Piotr E. Srokosz, Marcin Bujko, Marta Bocheńska, Rafał Ossowski",
+   "published": "2021-01-18",
+   "abstract": "In this study optical flow method was used for soil small deformation measurement in laboratory tests. The main objective was to observe how the deformation distributes along the whole height of cylindrical soil specimen subjected to torsional shearing (TS test). The experiments were conducted on dry non-cohesive soil specimens under two values of isotropic pressure. Specimens were loaded with low-amplitude cyclic torque to analyze the deformation within the small strain range (0.001-0.01%). Opt",
+   "pdf": "https://arxiv.org/pdf/2101.07005v2"
+  },
+  {
+   "id": "1506.02689v1",
+   "title": "Identification of Error Sources in High Precision Weight Measurements of Gyroscopes",
+   "authors": "I. Lőrincz, M. Tajmar",
+   "published": "2015-06-02",
+   "abstract": "A number of weight anomalies have been reported in the past with respect to gyroscopes. Much attention was gained from a paper in Physical Review Letters, when Japanese scientists announced that a gyroscope loses weight up to $0.005\\%$ when spinning only in the clockwise rotation with the gyroscope's axis in the vertical direction. Immediately afterwards, a number of other teams tried to replicate the effect, obtaining a null result. It was suggested that the reported effect by the Japanese was ",
+   "pdf": "https://arxiv.org/pdf/1506.02689v1"
+  },
+  {
+   "id": "2305.11782v2",
+   "title": "Real-time and Robust Feature Detection of Continuous Marker Pattern for Dense 3-D Deformation Measurement",
+   "authors": "Mingxuan Li, Yen Hang Zhou, Liemin Li, Yao Jiang",
+   "published": "2023-05-19",
+   "abstract": "Visuotactile sensing technology has received much attention in recent years. This article proposes a feature detection method applicable to visuotactile sensors based on continuous marker patterns (CMP) to measure 3-d deformation. First, we construct the feature model of checkerboard-like corners under contact deformation, and design a novel double-layer circular sampler. Then, we propose the judging criteria and response function of corner features by analyzing sampling signals' amplitude-frequ",
+   "pdf": "https://arxiv.org/pdf/2305.11782v2"
+  },
+  {
+   "id": "2305.07943v1",
+   "title": "Illumination-insensitive Binary Descriptor for Visual Measurement Based on Local Inter-patch Invariance",
+   "authors": "Xinyu Lin, Yingjie Zhou, Xun Zhang, Yipeng Liu, Ce Zhu",
+   "published": "2023-05-13",
+   "abstract": "Binary feature descriptors have been widely used in various visual measurement tasks, particularly those with limited computing resources and storage capacities. Existing binary descriptors may not perform well for long-term visual measurement tasks due to their sensitivity to illumination variations. It can be observed that when image illumination changes dramatically, the relative relationship among local patches mostly remains intact. Based on the observation, consequently, this study present",
+   "pdf": "https://arxiv.org/pdf/2305.07943v1"
+  },
+  {
+   "id": "1012.0721v1",
+   "title": "Photovoltaic Power Generation in the Stellar Environments",
+   "authors": "T. E. Girish, S. Aranya",
+   "published": "2010-12-03",
+   "abstract": "In this paper we have studied the problem of photovoltaic power generation near selected stars in the solar neighborhood. The nature of the optical radiation from a star will depend on its luminosity,HR classification and spectral characteristics. The solar celloperation in the habitable zones of the stars is similar to AM1.0 operation near earth.Thecurrent space solar cell technology can be adopted for power generation near G,K and Mtype stars. Silicon solar cells with good near IR response are",
+   "pdf": "https://arxiv.org/pdf/1012.0721v1"
+  },
+  {
+   "id": "2308.03953v2",
+   "title": "PMU measurements based short-term voltage stability assessment of power systems via deep transfer learning",
+   "authors": "Yang Li, Shitu Zhang, Yuanzheng Li, Jiting Cao, Shuyue Jia",
+   "published": "2023-08-07",
+   "abstract": "Deep learning has emerged as an effective solution for addressing the challenges of short-term voltage stability assessment (STVSA) in power systems. However, existing deep learning-based STVSA approaches face limitations in adapting to topological changes, sample labeling, and handling small datasets. To overcome these challenges, this paper proposes a novel phasor measurement unit (PMU) measurements-based STVSA method by using deep transfer learning. The method leverages the real-time dynamic ",
+   "pdf": "https://arxiv.org/pdf/2308.03953v2"
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+#include <stdio.h>
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "driver/gpio.h"
+#include "esp_timer.h"
+#include "esp_log.h"
+
+static const char *TAG = "SWITCH_SQUARE_MAX";
+
+#define PIN_POS   3   // D1: señal positiva (carga)
+#define PIN_NEG   4   // D2: señal negativa (descarga)
+
+#define T_CHARGE_MS      210
+#define T_DISCHARGE_MS   280
+
+#define T_DEAD_US        10000   // 10 ms = 10000 us
+#define PAUSE_MS         1000
+
+// Inicializa GPIOs como salida digital pura
+static void init_gpios(void) {
+    gpio_config_t io_conf = {
+        .intr_type = GPIO_INTR_DISABLE,
+        .mode = GPIO_MODE_OUTPUT,
+        .pin_bit_mask = (1ULL << PIN_POS) | (1ULL << PIN_NEG),
+        .pull_down_en = GPIO_PULLDOWN_DISABLE,
+        .pull_up_en = GPIO_PULLUP_DISABLE
+    };
+
+    gpio_config(&io_conf);
+
+    // Estado inicial = bajo (0 V)
+    gpio_set_level(PIN_POS, 0);
+    gpio_set_level(PIN_NEG, 0);
+
+    // Máxima capacidad de drive para bordes más cuadrados
+    gpio_set_drive_capability(PIN_POS, GPIO_DRIVE_CAP_3);
+    gpio_set_drive_capability(PIN_NEG, GPIO_DRIVE_CAP_3);
+}
+
+// Delay preciso en us
+static void delay_us(uint32_t us) {
+    int64_t start = esp_timer_get_time();
+    while ((esp_timer_get_time() - start) < us) {
+        ; // busy wait
+    }
+}
+
+// Tarea principal de switcheo
+static void pwm_task(void *arg) {
+    while (1) {
+        // Ambos OFF
+        gpio_set_level(PIN_POS, 0);
+        gpio_set_level(PIN_NEG, 0);
+
+        // --- Pulso positivo ---
+        gpio_set_level(PIN_POS, 1);  // HIGH = 3.3V
+        vTaskDelay(pdMS_TO_TICKS(T_CHARGE_MS));
+        gpio_set_level(PIN_POS, 0);  // OFF
+
+        // Dead-time
+        delay_us(T_DEAD_US);
+
+        // --- Pulso negativo ---
+        gpio_set_level(PIN_NEG, 1);  // HIGH = 3.3V
+        vTaskDelay(pdMS_TO_TICKS(T_DISCHARGE_MS));
+        gpio_set_level(PIN_NEG, 0);  // OFF
+
+        // Pausa entre ciclos
+        vTaskDelay(pdMS_TO_TICKS(PAUSE_MS));
+    }
+}
+
+void app_main(void) {
+    init_gpios();
+    xTaskCreatePinnedToCore(pwm_task, "pwm_task", 2048, NULL, 5, NULL, 0);
+}
+

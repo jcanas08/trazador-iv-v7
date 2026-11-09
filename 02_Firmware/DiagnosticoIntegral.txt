@@ -1,0 +1,126 @@
+#include <SPI.h>
+#include <SD.h>
+
+// Pines SPI para XIAO ESP32-C3
+#define SD_SCK   8   // D8 - GPIO8
+#define SD_MISO  9   // D9 - GPIO9
+#define SD_MOSI  10  // D10 - GPIO10
+#define SD_CS    4   // D2 - GPIO4
+
+SPIClass spiSD(HSPI);
+
+void setup() {
+  Serial.begin(115200);
+  delay(1500);
+
+  Serial.println("\n====== DIAGNÓSTICO INTENSIVO SD - XIAO ESP32-C3 ======\n");
+
+  // Reporte y prueba de pines
+  Serial.println("=== PINES Y CONFIGURACIÓN ===");
+  Serial.printf("SCK(GPIO%d), MISO(GPIO%d), MOSI(GPIO%d), CS(GPIO%d)\n", SD_SCK, SD_MISO, SD_MOSI, SD_CS);
+  pinMode(SD_CS, OUTPUT);
+  digitalWrite(SD_CS, HIGH);
+  Serial.println("- Pin CS configurado como OUTPUT y puesto en HIGH.");
+  
+  // Inicializar bus SPI con frecuencia baja diagnóstica
+  spiSD.begin(SD_SCK, SD_MISO, SD_MOSI, SD_CS);
+  Serial.println("- Bus SPI inicializado a 400kHz.\n");
+
+  // Multiples intentos de inicialización SD en dos velocidades
+  Serial.println("=== INICIALIZACIÓN TARJETA SD ===");
+  bool sdStatus = SD.begin(SD_CS, spiSD, 400000);
+  if (!sdStatus) {
+    Serial.println("❌ ERROR en 400kHz. Probando a 4MHz...");
+    sdStatus = SD.begin(SD_CS, spiSD, 4000000);
+  }
+  if (!sdStatus) {
+    Serial.println("❌ ERROR: La SD no se inicializó en ambas frecuencias.\n");
+
+    // Checklist y diagnóstico rápido
+    Serial.println("=== CHECKLIST DIAGNÓSTICO ===");
+    Serial.println("1) Conexiones:");
+    Serial.println("   - Verifica cables: MOSI -> D10, MISO -> D9, SCK -> D8, CS -> D2");
+    Serial.println("   - VCC -> 3V3. GND -> GND.");
+    Serial.println("2) Tarjeta SD:");
+    Serial.println("   - ¿Insertada totalmente?");
+    Serial.println("   - ¿FAT16/FAT32? ¿Menos de 32GB?");
+    Serial.println("   - ¿Sin protección de escritura?");
+    Serial.println("3) Módulo y voltaje:");
+    Serial.println("   - ¿Regulador a 3.3V interno? ¿Se mide 3.3V en VCC/GND?");
+    Serial.println("4) Pruebas físicas:");
+    Serial.println("   - ¿Test de continuidad del cable?");
+    Serial.println("   - ¿Prueba con otra tarjeta SD?");
+    Serial.println("   - ¿Prueba con otro módulo SD?");
+    Serial.println("5) SI TIENE LED - ¿ENCENDIDO?");
+    Serial.println("\nCorrige problemas detectados y vuelve a intentar.");
+    return;
+  }
+
+  // Si inicializa, información técnica y pruebas avanzadas
+  Serial.println("✅ SD INICIALIZADA CORRECTAMENTE!\n");
+
+  // Reporte avanzado información de tarjeta
+  Serial.println("=== INFORMACIÓN AVANZADA SD ===");
+  uint8_t cardType = SD.cardType();
+  Serial.print("Tipo: ");
+  switch(cardType){
+    case CARD_NONE: Serial.println("Sin tarjeta encontrada (error)"); break;
+    case CARD_MMC: Serial.println("MMC"); break;
+    case CARD_SD: Serial.println("SDSC (normal)"); break;
+    case CARD_SDHC: Serial.println("SDHC"); break;
+    default: Serial.println("DESCONOCIDO"); break;
+  }
+  Serial.printf("Capacidad bruta: %llu MB\n", SD.cardSize() / 1024 / 1024);
+  Serial.printf("Espacio total:   %llu MB\n", SD.totalBytes() / 1024 / 1024);
+  Serial.printf("Espacio usado:   %llu MB\n", SD.usedBytes()  / 1024 / 1024);
+
+  // Prueba existencia de directorio raíz
+  Serial.println("\n=== LECTURA DIRECTORIO ROOT ===");
+  File root = SD.open("/");
+  if (!root) Serial.println("❌ No se pudo abrir raíz!");
+  else {
+    Serial.println("Archivos existentes:");
+    while (true) {
+      File entry = root.openNextFile();
+      if (!entry) break;
+      Serial.print("  - ");
+      Serial.print(entry.name());
+      if (entry.isDirectory()) Serial.println("  <DIR>");
+      else Serial.printf(" (%u bytes)\n", entry.size());
+      entry.close();
+    }
+    root.close();
+  }
+
+  // Prueba de escritura y borrado seguro
+  Serial.println("\n=== ESCRITURA Y LECTURA TEST.TXT ===");
+  File testFile = SD.open("/test.txt", FILE_WRITE);
+  if (testFile) {
+    testFile.println("DIAGNÓSTICO AVANZADO XIAO ESP32-C3 SD");
+    testFile.printf("Timestamp: %lu\n", millis());
+    testFile.close();
+    Serial.println("Test.txt creado y escrito OK.");
+  } else Serial.println("❌ Falló escritura archivo test.txt.");
+
+  // Lectura de archivo creado
+  testFile = SD.open("/test.txt");
+  if (testFile) {
+    Serial.println("Contenido leído de test.txt:");
+    Serial.println("---");
+    while (testFile.available()) Serial.write(testFile.read());
+    Serial.println("---");
+    testFile.close();
+    Serial.println("Lectura OK.");
+  } else Serial.println("❌ Error al leer test.txt.");
+
+  // Prueba de borrado archivo
+  Serial.println("\n=== BORRADO DE TEST.TXT ===");
+  if (SD.remove("/test.txt")) Serial.println("Archivo test.txt borrado OK.");
+  else Serial.println("❌ Falló el borrado de test.txt.");
+
+  Serial.println("\n==== DIAGNÓSTICO TOTAL COMPLETADO ====");
+}
+
+void loop() {
+  delay(2000);
+}

@@ -1,0 +1,287 @@
+{
+ "TIM2024_enhanced": {
+  "is_oa": true,
+  "status": "hybrid",
+  "locs": [
+   [
+    "https://doi.org/10.1109/tim.2024.3484517",
+    "publisher",
+    "publishedVersion"
+   ]
+  ]
+ },
+ "TIE2024_wireless": {
+  "is_oa": true,
+  "status": "hybrid",
+  "locs": [
+   [
+    "https://ieeexplore.ieee.org/ielx7/41/4387790/10380121.pdf",
+    "publisher",
+    "publishedVersion"
+   ]
+  ]
+ },
+ "SE2025_selfpowered": {
+  "is_oa": false,
+  "status": "closed",
+  "locs": []
+ },
+ "Electronics2024_indoor": {
+  "is_oa": true,
+  "status": "gold",
+  "locs": [
+   [
+    "https://www.mdpi.com/2079-9292/13/24/4932/pdf?version=1734098651",
+    "publisher",
+    "publishedVersion"
+   ]
+  ]
+ },
+ "ApplSci2025_arduino": {
+  "is_oa": true,
+  "status": "gold",
+  "locs": [
+   [
+    "https://doi.org/10.3390/app15158186",
+    "publisher",
+    "publishedVersion"
+   ],
+   [
+    "https://www.preprints.org/frontend/manuscript/382ecf00482ea2ab57f40d43e9094adb/download_pub",
+    "repository",
+    "acceptedVersion"
+   ],
+   [
+    "https://doaj.org/article/959a1f228ce142ac897ead2a1dc19a4e",
+    "repository",
+    "submittedVersion"
+   ]
+  ]
+ },
+ "ApplSci2025_review": {
+  "is_oa": true,
+  "status": "gold",
+  "locs": [
+   [
+    "https://www.mdpi.com/2076-3417/15/17/9300/pdf?version=1756043761",
+    "publisher",
+    "publishedVersion"
+   ],
+   [
+    "https://doaj.org/article/8da6d822b66a4b29b91c5d8ed9c0de85",
+    "repository",
+    "submittedVersion"
+   ]
+  ]
+ },
+ "JINST2023_twocap": {
+  "is_oa": false,
+  "status": "closed",
+  "locs": []
+ },
+ "ERX2024_inductor": {
+  "is_oa": true,
+  "status": "green",
+  "locs": [
+   [
+    "https://www.researchsquare.com/article/rs-2791207/latest.pdf",
+    "repository",
+    "acceptedVersion"
+   ]
+  ]
+ },
+ "ApplSolar2023_dcdc": {
+  "is_oa": false,
+  "status": "closed",
+  "locs": []
+ },
+ "ICEPE2024_igbt": {
+  "is_oa": false,
+  "status": "closed",
+  "locs": []
+ },
+ "COLCOM2025_mosfet": {
+  "is_oa": false,
+  "status": "closed",
+  "locs": []
+ },
+ "Energies2024_sensorless": {
+  "is_oa": true,
+  "status": "gold",
+  "locs": [
+   [
+    "https://www.mdpi.com/1996-1073/17/19/4971/pdf?version=1728378061",
+    "publisher",
+    "publishedVersion"
+   ],
+   [
+    "https://doaj.org/article/b32c76a76bcd47259aca95d85a059761",
+    "repository",
+    "submittedVersion"
+   ]
+  ]
+ },
+ "SciRep2026_converter": {
+  "is_oa": true,
+  "status": "gold",
+  "locs": [
+   [
+    "https://www.nature.com/articles/s41598-026-39626-w.pdf",
+    "publisher",
+    "publishedVersion"
+   ],
+   [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12953775/pdf/41598_2026_Article_39626.pdf",
+    "repository",
+    "publishedVersion"
+   ],
+   [
+    "https://hal.science/hal-05543375v1/document",
+    "repository",
+    "submittedVersion"
+   ],
+   [
+    "https://doaj.org/article/a511b40fe94d4cf4a56a20ab22055318",
+    "repository",
+    "submittedVersion"
+   ]
+  ]
+ },
+ "Electronics2025_pvscope": {
+  "is_oa": true,
+  "status": "gold",
+  "locs": [
+   [
+    "https://www.mdpi.com/2079-9292/14/21/4305/pdf?version=1762153580",
+    "publisher",
+    "publishedVersion"
+   ]
+  ]
+ },
+ "JPCS2025_multistring": {
+  "is_oa": true,
+  "status": "gold",
+  "locs": [
+   [
+    "https://doi.org/10.1088/1742-6596/2942/1/012001",
+    "publisher",
+    "publishedVersion"
+   ]
+  ]
+ },
+ "SAS2026_embedded": {
+  "is_oa": true,
+  "status": "hybrid",
+  "locs": [
+   [
+    "https://doi.org/10.1109/sas70013.2026.11744188",
+    "publisher",
+    "publishedVersion"
+   ]
+  ]
+ },
+ "RS2024_wirelessstring": {
+  "is_oa": true,
+  "status": "green",
+  "locs": [
+   [
+    "https://doi.org/10.21203/rs.3.rs-5298838/v1",
+    "repository",
+    "acceptedVersion"
+   ]
+  ]
+ },
+ "SSRN2024_diy": {
+  "is_oa": true,
+  "status": "green",
+  "locs": [
+   [
+    "https://doi.org/10.2139/ssrn.5061658",
+    "repository",
+    "acceptedVersion"
+   ]
+  ]
+ },
+ "Springer2026_cap": {
+  "is_oa": false,
+  "status": "closed",
+  "locs": []
+ },
+ "Springer2026_lowcost": {
+  "is_oa": false,
+  "status": "closed",
+  "locs": []
+ },
+ "Springer2025_prototype": {
+  "is_oa": false,
+  "status": "closed",
+  "locs": []
+ },
+ "SciRep2025_ai": {
+  "is_oa": true,
+  "status": "gold",
+  "locs": [
+   [
+    "https://www.nature.com/articles/s41598-024-84365-5.pdf",
+    "publisher",
+    "publishedVersion"
+   ],
+   [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11697571/pdf/41598_2024_Article_84365.pdf",
+    "repository",
+    "publishedVersion"
+   ],
+   [
+    "https://doaj.org/article/91c1de625b6b43f39fcbe2dae885e209",
+    "repository",
+    "submittedVersion"
+   ]
+  ]
+ },
+ "ICELIE2024_edu": {
+  "is_oa": false,
+  "status": "closed",
+  "locs": []
+ },
+ "PEAD2024_reverse": {
+  "is_oa": true,
+  "status": "gold",
+  "locs": [
+   [
+    "https://doi.org/10.2478/pead-2024-0027",
+    "publisher",
+    "publishedVersion"
+   ],
+   [
+    "https://dbc.wroc.pl/Content/144143/peod_2024_25.pdf",
+    "repository",
+    "submittedVersion"
+   ],
+   [
+    "https://doaj.org/article/d3976001406749dba8c817a4c2871a00",
+    "repository",
+    "submittedVersion"
+   ]
+  ]
+ },
+ "Splitech2024_hotspot": {
+  "is_oa": false,
+  "status": "closed",
+  "locs": []
+ },
+ "WCNPS2023_tracer": {
+  "is_oa": false,
+  "status": "closed",
+  "locs": []
+ },
+ "ISAI2023_lowvoltage": {
+  "is_oa": false,
+  "status": "closed",
+  "locs": []
+ },
+ "SEFET2024_iot": {
+  "is_oa": false,
+  "status": "closed",
+  "locs": []
+ }
+}

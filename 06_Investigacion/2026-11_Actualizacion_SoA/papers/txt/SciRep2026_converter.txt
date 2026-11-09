@@ -1,0 +1,1132 @@
+                                                                                                   www.nature.com/scientificreports
+
+
+
+
+                OPEN             An innovative power converter
+                                 based technique for on-site
+                                 photovoltaic I-V characterization
+                                 under natural irradiance
+                                 Mohammed Rhiat1,2, Firyal Latrache3, Mustapha Melhaoui4, Ilias Atmane1,2,6, Imane Ihsane5,
+                                 Mostafa El Ouariachi1, Kamal Hirech1,2,6, Mourad Yessef7, Z. M.S. El-Barbary8,9,10,
+                                 Saad A. Alqahtani9,10 & Badre Bossoufi11
+                                 This paper presents a standalone PV curve tracer designed to extract current-voltage (I-V) and power-
+                                 voltage (P-V) characteristics, as well as the five parameters of a Multiple-Diode Model (MDM) with
+                                 identical diodes, effectively reducing it to a single-diode model for parameter extraction, under real
+                                 sunlight conditions. The system consists of a custom-built synchronous boost converter operating
+                                 as a programmable electronic load, where the duty cycle of the PWM signal regulates the equivalent
+                                 resistance. Integrated with voltage and current sensors, along with external solar irradiance and
+                                 temperature sensors, the system enables the automatic extraction of I-V and P-V curves for PV panels
+                                 up to 300 W. Experiments were conducted on a 12-cell ET-M53630WW PV panel (VOC = 21.52 V, ISC
+                                 = 1.8 A, VMP = 17.72 V, IMP = 1.69 A and PMP = 30 W), demonstrating the system’s performance under
+                                 realistic operating conditions. A nonlinear least squares fitting algorithm based on the Levenberg-
+                                 Marquardt method processes the extracted curves to determine the five key parameters of the PV
+                                 panel with high precision. Experimental validation demonstrated that the estimated and measured
+                                 I-V curves are nearly identical, with a worst-case current deviation of only 41.5 mA. The reconstructed
+                                 P-V curve at standard test conditions (G = 1000 W/m², T = 298.15 K) closely matched the manufacturer’s
+                                 datasheet, yielding a maximum power of 27 W compared to the rated 30 W. These results highlight
+                                 the accuracy of the proposed methodology in parameter extraction and its potential application in PV
+                                 performance monitoring, degradation analysis, and educational use.
+
+                                 Keywords PV, Trace, I-V, Boost, Weather, Extraction, Five parameters
+
+                                  The growing global demand for clean and sustainable energy has accelerated the adoption of renewable energy
+                                 sources, with solar photovoltaic (PV) technology playing a pivotal role in the transition away from fossil fuels.
+                                 Solar energy offers an abundant and environmentally friendly alternative, making PV systems a key component of
+                                 modern energy infrastructure1–3. The advantages of PV systems, such as their scalability, modularity, and ability
+                                 to harness sunlight directly, make them one of the most promising solutions for achieving energy sustainability4.
+                                 However, maximizing the efficiency and reliability of PV panels requires a thorough understanding of their
+                                 electrical characteristics and how they respond to varying environmental conditions5–7.
+                                     One of the most widely used models for characterizing PV cells is the Single Diode Model (SDM)8, which
+                                 provides a simplified yet effective representation of the electrical behavior of a PV cell. This model considers
+                                 the PV cell as a current source in parallel with a diode, incorporating series and shunt resistances to account
+
+
+                                 1LGEM Laboratory, Mohammed First University, Oujda, Morocco. 2Higher School of Education and Training,
+
+                                 Mohammed First University, Oujda, Morocco. 3Mechanics, Energetics, Systems and Signals Team, Laboratory of
+                                 Modeling and Scientific Calculus, National School of Applied Sciences, University Mohammed I, BP 696, Oujda,
+                                 Morocco. 4Faculty of Sciences & Technics - LSEET Laboratory, Cadi Ayyad University, Marrakech, Morocco.
+                                 5CESI LINEACT, Campus Saint-Nazaire, Saint-Nazaire, France. 6EHEI School, Oujda, Morocco. 7Higher School of
+
+                                 Technology of Nador, Mohammed First University, Nador 62000, Morocco. 8Electrical Department, College of
+                                 Engineering, Kafrelsheikh University, Kafrelsheikh 33511, Egypt. 9Department of Electrical Engineering, College
+                                 of Engineering, King Khalid University, Abha 61421, Saudi Arabia. 10Center for Engineering and Technology
+                                 Innovations, King Khalid University, Abha 61421, Saudi Arabia. 11LIMAS Laboratory, Fcaulty of Sciences Dhar
+                                 Elmahraz, Sidi Mohamed Ben Abdellah University, Fez 30000, Morocco. email: badre.bossoufi@usmba.ac.ma
+
+
+Scientific Reports |   (2026) 16:7902               | https://doi.org/10.1038/s41598-026-39626-w                                                1
+www.nature.com/scientificreports/
+
+
+                                 for internal losses. The SDM is particularly suitable for analyzing and predicting the behavior of a single PV
+                                 cell, enabling the extraction of five key parameters (photocurrent, diode ideality factor, series resistance, shunt
+                                 resistance, and reverse saturation current). These parameters are essential for accurately simulating I-V and P-V
+                                 characteristics under varying irradiance and temperature conditions9–11.
+                                     However, PV panels typically consist of multiple cells connected in series, and modeling them using the
+                                 SDM requires adjusting parameters for each individual cell. To account for this, our study employs a Multiple-
+                                 Diode Model (MDM) with identical diodes, effectively incorporating the number of series-connected cells while
+                                 maintaining the same set of parameters for each diode. This approach combines the flexibility of the MDM with
+                                 the simplicity of the SDM, allowing for accurate extraction of panel-level characteristics without complicating
+                                 the fitting process.
+                                     Other models reported in the literature include the two-diode model, which introduces an additional diode
+                                 to better capture recombination losses in low-voltage regions, and empirical or semi-empirical models that fit
+                                 I-V curves based on measured data without relying on physical parameters. While these models can provide
+                                 increased accuracy under specific conditions, they often require more complex parameter extraction procedures
+                                 or extensive experimental data, making them less practical for rapid, in-field characterization12,13.
+                                     Accurate PV characterization relies not only on modeling but also on the ability to acquire high-quality
+                                 experimental data. A PV curve tracer is an indispensable tool for this purpose, as it enables the measurement of
+                                 I-V and P-V curves, revealing the non-linear behavior of PV panels and their sensitivity to external influences
+                                 such as solar irradiance and ambient temperature14–16. These measurements provide valuable insights into
+                                 operational dynamics, efficiency losses, and degradation mechanisms, all of which are essential for optimizing
+                                 PV system performance over time. However, commercial PV tracers are often prohibitively expensive, making
+                                 them inaccessible for many researchers and small-scale solar energy projects. These high costs stem from the
+                                 complexity of precision electronics, advanced measurement capabilities, and specialized software required to
+                                 analyze the data effectively.
+                                     DC-to-DC power converters play a fundamental role in PV applications, serving as an interface between
+                                 PV modules and loads to ensure efficient power transfer and voltage regulation17–21. By dynamically adjusting
+                                 the electrical load seen by the PV panel using Maximum Power Point Tracking (MPPT), these converters help
+                                 extract maximum power under fluctuating environmental conditions. Additionally, a DC-to-DC converter can
+                                 act as a variable load when connected to a fixed-value resistor, allowing for precise control over the power drawn
+                                 from the PV panel. Among various converter topologies, the synchronous boost converter stands out for its
+                                 efficiency and ability to maintain stable power conversion with minimal losses.
+                                     Several hardware approaches have been proposed in the literature to obtain I-V and P-V curves from PV
+                                 panels. Early methods relied on resistive or capacitive loads to sweep the PV operating point, which are simple
+                                 to implement but often suffer from limited resolution, poor repeatability, and slow measurement times22–24.
+                                 Commercial electronic loads provide precise and fast curve acquisition, but they are expensive and typically
+                                 confined to laboratory environments14. Some studies also integrated basic voltage and current sensors to monitor
+                                 the panel output during the sweep, while a few considered irradiance and temperature measurements to improve
+                                 measurement accuracy. Despite these advances, most reported systems focus on single curves under standard
+                                 test conditions and do not provide continuous or automated outdoor measurements, limiting their applicability
+                                 for real-world PV performance analysis.
+                                     Many existing studies25–28 rely on a single I-V curve measured under standard test conditions (STC), typically
+                                 at an irradiance of 1000 W/m² and a given temperature, to extract the five parameters of the SDM. However,
+                                 this approach overlooks the significant impact of varying irradiance and temperature on key parameters such
+                                 as the photocurrent and the diode’s reverse saturation current. In reality, the photocurrent is directly influenced
+                                 by irradiance and temperature levels, while the reverse saturation current is highly temperature-dependent.
+                                 By assuming a photocurrent and a reverse saturation current without considering weather influences, these
+                                 studies introduce inaccuracies into the extracted SDM parameters, regardless of the extraction algorithm used.
+                                 For example, the authors of26,28 extracted five parameters of a PV panel using only one I-V curve without
+                                 incorporating the effects of irradiance and temperature on the photocurrent and reverse saturation current.
+                                 They obtained different results each time, which is invalid because there can only be one set of five parameters,
+                                 not multiple sets with varying values. Even if the extracted parameters from these studies perfectly fit the I-V
+                                 curve they were derived from, they absolutely do not match the I-V curves under different solar irradiance
+                                 and temperature conditions. Moreover, achieving STC conditions in real-life outdoor environments is nearly
+                                 impossible without investing thousands of dollars in a laboratory with highly controlled environmental
+                                 conditions. This limitation underscores the need for a more detailed SDM, leading to the adoption of MDM and
+                                 a comprehensive approach that considers various environmental conditions for accurate parameter estimation
+                                 and enhanced PV modeling.
+                                     To bridge this gap, this work presents a standalone PV curve tracer that combines a locally designed
+                                 synchronous boost converter with voltage, current, irradiance, and temperature sensors to enable accurate real-
+                                 time extraction of I-V and P-V curves under dynamic weather conditions. The system is capable of determining
+                                 the five parameters of a multiple-diode model with identical diodes, allowing for accurate simulation and
+                                 prediction of PV panel behavior under any environmental scenario. The proposed approach provides a cost-
+                                 effective, accessible, and reliable solution for both research and educational purposes.
+                                     The originality and contributions of the paper are summarized as follows:
+
+                                 • Design of a synchronous boost-converter-based PV curve tracer that operates as a programmable electronic
+                                   load, enabling rapid and reliable acquisition of I–V and P–V characteristics without the need for commercial
+                                   electronic loads or laboratory-grade instrumentation.
+
+
+
+Scientific Reports |   (2026) 16:7902                | https://doi.org/10.1038/s41598-026-39626-w                                                 2
+www.nature.com/scientificreports/
+
+
+                                 • Development of an automated measurement framework integrating electrical, irradiance, and temperature
+                                   sensing to ensure synchronized data acquisition under quasi-static environmental conditions.
+                                 • Implementation of a nonlinear parameter extraction methodology based on the Levenberg-Marquardt al-
+                                   gorithm, allowing accurate estimation of the five parameters of a multiple-diode PV model with identical
+                                   diodes, effectively reduced to a single-diode representation.
+                                 • Experimental validation under real sunlight conditions, demonstrating high agreement between measured
+                                   and reconstructed I–V and P–V curves.
+                                 • Reconstruction of PV characteristics at standard test conditions, enabling comparison with manufacturer
+                                   datasheet values and highlighting the potential of the proposed system for PV performance assessment and
+                                   degradation analysis.
+
+                                  This paper is structured into eight sections, each contributing to a comprehensive understanding of the
+                                 developed PV tracer and its applications. Section 1 outlines the motivation behind this work, emphasizing the
+                                 need for a cost-effective PV curve tracer using a boost converter. Section 2 presents the theoretical foundation
+                                 of PV panel behavior through the MDM and its five key parameters. Section 3 details how a synchronous boost
+                                 converter functions as a programmable load to extract I-V and P-V curves. Section 4 explains the proposed
+                                 data acquisition process, utilizing solar irradiance and temperature sensors. Section 5 introduces the nonlinear
+                                 least squares fitting algorithm used to determine the MDM parameters from measured data. Section 6 describes
+                                 the experimental setup, including hardware and software components. Section 7 presents the extracted PV
+                                 characteristics, evaluates the accuracy of parameter estimation, and compares reconstructed I-V and P-V curves
+                                 with datasheet values. Finally, Sect. 8 summarizes the findings, discusses the reliability of the proposed method,
+                                 and suggests future improvements for PV panel characterization.
+
+                                 PV panel modeling
+                                 A PV panel is a semiconductor-based device that converts solar radiation into electrical energy through the
+                                 photovoltaic effect. It consists of multiple photovoltaic cells generally connected in series to achieve the desired
+                                 voltage and current characteristics. Its electrical behavior is represented by the MDM under the condition
+                                 that all diodes are identical, which simplifies parameter extraction. The equivalent circuit represented in Fig. 1
+                                 consists of:
+
+                                 • A photocurrent source ( Iph ​) that depends on solar irradiance.
+                                 • A set of diodes, equal to the number of series-connected PV cells, representing recombination losses within
+                                   the semiconductor junction.
+                                 • A series resistance ( Rs ) accounting for internal resistive losses.
+                                 • A shunt resistance ( Rsh ​) representing leakage currents due to defects.
+
+                                 The output current IP V of a PV panel based on the MDM is given by:
+                                                                               [     ( ( VP V               ) )]
+                                                                                        q        +IP V Rs              VP V
+                                                                                                                            +IP V Rs
+                                                 IP V = Iph (G, T ) − I0 (T ) exp                                                      (1)
+                                                                                            Ns                          Ns
+                                                                                                 nkT
+                                                                                                                   −       Rsh
+
+
+
+                                 Where:
+
+                                 •   VP V represents the voltage of the PV panel.
+                                 •   Ns the number of PV cell connected in series.
+                                 •   q is the absolute charge of an electron.
+                                 •   k is Boltzmann’s constant.
+
+                                 The other five key parameters are responsible of defining the electrical behavior of the panel:
+                                    1) Photocurrent [Iph (G, T )] represents the light-generated current in the PV cell, which is directly
+                                 proportional to solar irradiance and temperature:
+
+
+
+
+                                 Fig. 1. Electrical model of a PV panel.
+
+
+Scientific Reports |   (2026) 16:7902                | https://doi.org/10.1038/s41598-026-39626-w                                                  3
+www.nature.com/scientificreports/
+
+
+                                                               Iph (G, T ) = Iph,ref [1 + α I (T − Tref )] GG
+                                                                                                            ref
+                                                                                                                (2)
+
+                                    where:
+                                 • Iph,ref ​represents the photocurrent at (STC) and serves as the primary parameter of a PV panel.
+                                    • α I ​is the temperature coefficient of short circuit current in (%/K).
+                                    • T is the cell temperature in (K).
+                                    • Tref is the reference temperature (298.15 K).
+                                    • G is the incident solar irradiance in (W/m²).
+                                    • Gref ​is the reference irradiance (1000 W/m²).
+                                    Since Iph increases with irradiance, PV panels generate more current on sunny days. However, higher
+                                 temperatures slightly increase I ph while reducing voltage, affecting overall efficiency.
+                                    2) Diode reverse saturation current [I0 (T )] represents the reverse leakage current of the diode, which
+                                 increases exponentially with temperature:
+                                                                               (          )3         [              (               )]
+                                                                                                                         1
+                                                            I0 (T ) = I0,ref                                                 − T1
+                                                                                                         Eg,ref
+                                                                                    T
+                                                                                   Tref
+                                                                                               exp         k            Tref
+                                                                                                                                          (3)
+
+                                    where:
+                                 • I0,ref is the diode saturation current at (STC) and represents the second key parameter of a PV panel.
+                                    • Eg,ref is the bandgap energy of the semiconductor at reference temperature. (1.12eV)
+                                    A higher I0 (T ) leads to increased recombination losses, reducing the open-circuit voltage ( V oc ). This
+                                    explains why PV panels experience voltage drop at high temperatures.
+                                 3) Diode ideality factor ( n), the third parameter, indicates how closely the diode behaves like an ideal device,
+                                 influencing the exponential term in the diode equation. Its value is typically greater than 1 and varies based on
+                                 the cell material and fabrication quality.
+                                     4) Series resistance ( Rs ), the fourth parameter, represents the internal resistance of the PV panel, including:
+                                     • Contact resistance of the metal-semiconductor junction.
+                                     • Resistance of the semiconductor material.
+                                     • Interconnect resistance between PV cells.
+                                    A high Rs limits the maximum power output. It is most noticeable in the steepness of the I-V curve near
+                                    V oc .
+                                 5) Shunt resistance ( Rsh ), the fifth parameter, accounts for leakage currents due to manufacturing defects,
+                                 microcracks, or impurities in the semiconductor. A Rsh minimizes leakage, improving efficiency, whereas a low
+                                 Rsh leads to higher recombination losses, significantly affecting the short-circuit current I sc .
+                                    Extracting these five key parameters enables the estimation of the PV panel’s generated current under any
+                                 weather conditions. However, even with these parameters known, directly plotting the current as a function of
+                                 voltage using Eq. (1) is infeasible due to its non-linear nature. The only viable approach is to employ a numerical
+                                 method to solve the following equation:
+                                                                                     [         ( ( VP V                      ) )]
+                                                                                                 q            +IP V Rs                  VP V
+                                                                                                                                             +IP V Rs
+                                   f (VP V , IP V , G, T ) = Iph (G, T ) − I0 (T ) exp                                                                  − IP V = 0 (4)
+                                                                                                         Ns                              Ns
+                                                                                                              nkT
+                                                                                                                                    −       Rsh
+
+
+
+                                 Figure 2 illustrates the typical Current-Voltage (I-V) and Power-Voltage (P-V) characteristics of a PV panel
+                                 under varying solar irradiance and temperature conditions, estimated using Eq. (4). It is evident from the figures
+                                 that solar irradiance has a minimal impact on the open-circuit voltage but significantly increases both the short-
+                                 circuit current and the power output of the PV panel, as confirmed by Eq. (2). Conversely, temperature has a
+                                 negligible effect on the short-circuit current but moderately reduces the open-circuit voltage and overall power
+                                 generation.
+                                     This highlights the importance of incorporating data from various weather conditions to accurately extract
+                                 the five key parameters of a PV panel.
+
+                                 Boost converter as PV tracer
+                                 When a resistor is connected to a PV panel, as illustrated in Fig. 3, the panel operates at a single operating
+                                 point, as shown in Fig. 4. This point is determined by the intersection of the curves from Eq. 1, the line from
+                                 Eq. 5, and the prevailing solar irradiance and temperature conditions. To modify the slope of the load line and
+                                 explore different operating points, the load resistance RLoad , must be varied. A low resistance (close to 0Ω)
+                                 forces the panel into short-circuit operation, while a high resistance drives it toward open-circuit conditions.
+                                 This adjustment can be achieved using a mechanical variable resistor, but the process is labor-intensive, time-
+                                 consuming, and prone to significant errors in parameter extraction.
+                                     A more precise and efficient alternative is to use a DC/DC boost converter with a fixed load resistor RLoad ,
+                                 as shown in Fig. 5. The converter effectively acts as an electronic variable resistor, governed by Eq. 6, where the
+                                 duty cycle d controls the equivalent resistance RDC/DC . As d varies from 0 to 1, RDC/DC transitions from
+                                  RLoad ​to nearly 0Ω. To capture all possible operating points covered in red under specific weather conditions
+                                 (Fig. 6), RLoad must be sufficiently high. However, if RLoad is too large, the output voltage may exceed the safe
+
+
+Scientific Reports |   (2026) 16:7902                | https://doi.org/10.1038/s41598-026-39626-w                                                                    4
+www.nature.com/scientificreports/
+
+
+
+
+                                 Fig. 2. Typical Current-Voltage and Power-Voltage characteristics of a PV panel (A) For fixed temperature and
+                                 variable solar irradiance (B) For fixed solar irradiance and variable temperature.
+
+
+
+
+                                 Fig. 3. PV connected to fixed value resistor Rload .
+
+
+
+
+                                 Fig. 4. Operating points of PV panel when connected to fixed value resistor Rload .
+
+
+
+
+Scientific Reports |   (2026) 16:7902               | https://doi.org/10.1038/s41598-026-39626-w                                            5
+www.nature.com/scientificreports/
+
+
+
+
+                                 Fig. 5. Equivalent schematic of DC/DC based variable resistor.
+
+
+
+
+                                 Fig. 6. Accessible operating points using a Boost converter.
+
+
+
+                                 limits of the MOSFETs and output capacitor, potentially leading to converter failure and leaving some operating
+                                 points unreachable.
+                                     Fortunately, PV panels exhibit near-linear behavior at the two extremes (short-circuit current and open-
+                                 circuit voltage). This allows for the approximation of missing blue points using tangent extrapolation at these
+                                 extremes, ensuring a more complete characterization of the system.
+                                                                                       1
+                                                                              IP V = RLoad VP V (5)
+
+                                                                         RDC/DC = Rload (1 − d)2 (6)
+
+                                 Proposed methodology for extracting pv characteristics using a boost converter
+                                 Figure 7 provides an overview of the main components of the PV tracer, with the detailed specifications of each
+                                 block summarized in Table 1.
+                                     • A PV Panel: The source from which the PV characteristics are extracted.
+                                     • A DC/DC Power Converter formed by:
+                                     o A synchronous boost converter for voltage regulation.
+                                     o A driver circuit to control the MOSFET switching.
+                                     o An acquisition and control circuit with an ESP8266 microcontroller (80 MHz, Wi-Fi enabled).
+                                     • Sensors for measuring voltage, current, irradiance, and temperature.
+                                     • Power Resistor: Serves as a fixed load for the system.
+                                     The PV panel under test is connected to the input of the boost converter, as shown in Fig. 7. The microcontroller
+                                 is connected to a computer using TCP (Transmission Control Protocol), a standard network protocol that
+                                 ensures reliable, ordered, and error-checked delivery of data between devices. In this setup, the microcontroller
+                                 acts as a TCP server and the computer functions as a TCP client, communicating with each other at predefined
+                                 intervals. (Fig. 8).
+                                     The TCP client was implemented on a personal computer equipped with an Intel Core i5 processor, 8 GB of
+                                 RAM, and running a 64-bit Windows 10. The client application was developed using Python, utilizing standard
+                                 socket libraries for TCP communication and spreadsheet libraries for data logging and storage.
+                                     Every sampling period of ​tS = 5 min, the computer commands the microcontroller to gradually adjust
+                                 the duty cycle from 5% to 95% in 1% steps. For each step, the microcontroller records the PV panel’s voltage
+                                 and current, along with the irradiance and temperature conditions. This process is executed within a few
+                                 seconds, ensuring that environmental variations have minimal impact and can be considered constant. The
+
+
+Scientific Reports |   (2026) 16:7902                | https://doi.org/10.1038/s41598-026-39626-w                                                   6
+www.nature.com/scientificreports/
+
+
+
+
+                                 Fig. 7. Schematic of the PV curve tracer and parameters extraction.
+
+
+
+                                  Solar Irradiance Sensor       Spektron 210
+                                  Temperature Sensor            LM35DZ
+                                  Current Sensor                ACS712 20 A
+                                  Voltage Sensor                Resistive Voltage Divider
+                                  Analog to digital Converter   ADS1115
+                                  Max power conversion          300 W
+                                  MOSFETs                       IRF3808S
+                                  Capacitors (Input/Output)     High Frequency Low ESR 100 V 1000uF
+                                  Inductor                      High Frequency 1mH
+                                  MOSFET Driver                 IR2186
+                                  Switching Frequency           80 kHz
+
+
+                                 Table 1. Components specification of sensors and power converter.
+
+
+
+
+                                 Fig. 8. Timing of PV curve extraction.
+
+
+
+                                 microcontroller then structures the collected data which represents a single I-V curve and transmits it back
+                                 to the computer, which timestamps and stores it in a spreadsheet. This cycle repeats continuously until the
+                                 experiment is complete.
+                                     A detailed flowchart of the computer and microcontroller algorithms is provided in Fig. 9.
+
+                                 Methodology of extraction and evaluation of five parameters
+                                 After generating an extensive set of PV characteristic curves using the previous methodology, the acquired
+                                 operating points each consisting of four key measurements (solar irradiance G, temperature , PV voltage VP V ,
+                                 and PV current IP V ​) are processed using a nonlinear least square fitting algorithm.
+
+
+Scientific Reports |   (2026) 16:7902                    | https://doi.org/10.1038/s41598-026-39626-w                                        7
+www.nature.com/scientificreports/
+
+
+
+
+                                 Fig. 9. PV curves extraction algorithm.
+
+
+
+                                     This optimization is based on the Levenberg-Marquardt algorithm, which iteratively minimizes the difference
+                                 between the measured and modeled current. The algorithm relies on:
+                                     • A residual function (Eq. 7) that quantifies the deviation between the measured and modeled current values.
+                                     • The Jacobian matrix (Eq. 8), which contains the partial derivatives of the residuals with respect to each
+                                 of the five parameters ( Iph,ref , I0,ref , n , RS , Rsh ) calculated using Eqs. 9,10,11,12,13 forming an N×5
+                                 matrix.
+                                     • Each iteration updates the five parameters using the update equation (Eq. 14). To ensure physically
+                                 meaningful results and prevent unrealistic parameter values, lower and upper bounds are imposed on the
+                                 parameters, restricting them to reasonable intervals.
+                                     The overall parameter extraction algorithm, including all iterative steps and constraints, is illustrated in
+                                 Fig. 10.
+                                     To evaluate the accuracy of the estimated current values derived from the five extracted parameters, Absolute
+                                 Error (AE) (Eq. 15), Mean Absolute Error (MAE) (Eq. 16), and Root Mean Square Error (RMSE) (Eq. 17) are
+                                 used to compare the estimated values against the measured ones. This evaluation not only assesses the accuracy
+                                 of the estimated current but also indicates how closely the extracted parameters approximate the true values.
+                                                       [                        [      ( ( VP V i                ) )]       VP V i
+                                                                                                                                                ]
+                                                                                         q          +IP V i Rs                     +IP V i Rs
+                                         ri = IP V i − Iph (Gi , Ti ) − I0 (Ti ) exp                                                                (7)
+                                                                                             Ns                              Ns
+                                                                                                  nkTi
+                                                                                                                        −         Rsh
+
+
+
+
+Scientific Reports |   (2026) 16:7902               | https://doi.org/10.1038/s41598-026-39626-w                                                       8
+www.nature.com/scientificreports/
+
+
+
+
+                                 Fig. 10. Five parameters extraction algorithm.
+
+
+
+                                                                                                Ji,j = ∂∂ βri (8)
+                                                                                                                j
+
+
+                                                                  Ji,1 = ∂ I∂ph,ref
+                                                                               ri
+                                                                                    = − (1 + α I (Ti − Tref )) GGref
+                                                                                                                  i
+                                                                                                                     (9)
+                                                                                                                                       (V                         )         
+                                                             (          )3         [            (                   )]                      q
+                                                                                                                                                 P Vi
+                                                                                                                                                Ncell
+                                                                                                                                                      +IP Vi Rs
+                                                                                                     1
+                                        Ji,2 = ∂ I∂0,ref =                                                 − T1i                                                       − 1 (10)
+                                                                                       Eg,ref
+                                                    ri            Ti
+                                                                 Tref
+                                                                             exp         k          Tref
+                                                                                                                         exp                         nkTi
+
+
+                                                                                                                              (V                       ) (V                        )
+                                                            (          )3                       (                  )       q
+                                                                                                                                 P Vi
+                                                                                                                                Ncell
+                                                                                                                                      +IP Vi Rs               q
+                                                                                                                                                                    P Vi
+                                                                                                                                                                   Ncell
+                                                                                                                                                                         +IP Vi Rs
+                                                                                                     1
+                                   Ji,3 = ∂∂ rni = I0,ref                                                  − T1i       +
+                                                                                      Eg,ref
+                                                                 Ti
+                                                                Tref
+                                                                            exp        k           Tref                                nkTi
+                                                                                                                                                         
+                                                                                                                                                                      n2 kTi
+                                                                                                                                                                                         (11)
+
+                                                                                                                                      (V                     )
+                                                                  (          )3                      (                   )         q
+                                                                                                                                         P Vi
+                                                                                                                                        Ncell
+                                                                                                                                              +IP Vi Rs
+                                                                                                          1
+                                        Ji,4 = ∂∂ Rris = I0,ref                                                 − T1i          +                                   InkT   + IRP V (12)
+                                                                                           Eg,ref
+                                                                       Ti
+                                                                      Tref
+                                                                                  exp       k           Tref                                   nkTi
+                                                                                                                                                                      P Vi
+                                                                                                                                                                        i      sh
+
+
+
+                                                                                                             VP V i
+                                                                                                                    +IP Vi Rs
+                                                                              Ji,5 = ∂∂Rrsh
+                                                                                         i
+                                                                                            =−
+                                                                                                             Ncell
+                                                                                                                                        (13)
+                                                                                                                    R2
+                                                                                                                     sh
+
+
+
+
+Scientific Reports |   (2026) 16:7902                  | https://doi.org/10.1038/s41598-026-39626-w                                                                                         9
+www.nature.com/scientificreports/
+
+
+
+
+                                 Fig. 11. PV curves extraction bench.
+
+
+
+
+                                 Fig. 12. Power Converter.
+
+
+                                                                                       (               )−1
+                                                                 β (k+1) = β (k) + J T J + λ I               J T r (14)
+                                                                                                  
+                                                                             AEk = IM
+                                                                                     k    k
+                                                                                       − IE  (15)
+                                                                                     N  k      
+                                                                       M AE = N1                k
+                                                                                          IM − IE
+                                                                                           k=1
+                                                                                                    (16)
+                                                                                √ ∑   ( k                    )2
+                                                                                 1
+                                                                    RM SE =                                       (17)
+                                                                                    N                   k
+                                                                                   N        k=1
+                                                                                                  IM − IE
+
+                                 PV tracer test bench
+                                 To evaluate the effectiveness of the methodologies used in this work, we developed a test bench, as shown in
+                                 Fig. 11. The setup includes a 30Wc PV panel, whose characteristics at STC are listed in Table 1. A solar irradiance
+                                 sensor, connected in parallel to the panel, measures the incident irradiance, while a temperature sensor, glued
+                                 to the back of the panel, monitors its temperature. The PV panel is connected to the input of a power converter
+                                 illustrated in Fig. 12, which integrates voltage and current sensors for real-time measurements, these sensors
+                                 were already calibrated using external lab multimeters. At the output, a 160Ω resistive load is connected to safely
+                                 dissipate the energy generated by the PV.
+                                     The entire system is wirelessly connected to a computer via TCP protocol, enabling remote control and data
+                                 exchange. A 12 V power supply powers the MOSFET driver and is also stepped down to 5 V and 3.3 V to supply
+                                 other components, including the current sensor, the analog-to-digital converter, and the microcontroller (Table
+                                 2).
+
+
+
+
+Scientific Reports |   (2026) 16:7902                | https://doi.org/10.1038/s41598-026-39626-w                                                10
+www.nature.com/scientificreports/
+
+
+                                  Model Type                                          ET-M53630WW
+                                  Dimensions (Height x Width x Depth)                 633 × 427 × 35 mm
+                                  Number of PV Cells Ns                               12
+                                  Peak Power Pmp                                      30 W
+                                  Open circuit voltage Voc                            21.52 V
+                                  Short circuit current Isc                           1.8 A
+                                  Maximum Power Voltage Vmp                           17.72 V
+                                  Maximum Power Current Imp                           1.69 A
+                                  Temp coefficient of the short circuit current α I   0.06%
+
+
+                                 Table 2. PV panel specification at STC.
+
+
+
+                                 Experimentation and results
+                                 The experiment was conducted on May 29, 2024, in Oujda, a clear and stable day. The PV panel was placed
+                                 on the rooftop of the laboratory facing south. The experiment began at 08:21 AM, and every 5 min, the PV
+                                 converter measured solar irradiance, temperature, voltage, and current for each duty cycle value from 5% to
+                                 95% in 1% increments, resulting in a total of 91 operating points under nearly identical weather conditions. The
+                                 recorded data were then transmitted to the computer for storage. This process continued until 13:36, when solar
+                                 irradiance reached its peak value, marking the conclusion of the experiment.
+                                     However, TCP communication failures occasionally occurred due to network congestion, causing some data
+                                 curves to be skipped. As a result, only 55 curves were successfully extracted, capturing a total of 5005 operating
+                                 points under various weather conditions.
+                                     Table 3 presents a sample of the extracted data, with one dataset recorded at the beginning and another at
+                                 the end of the experiment. Additionally, Fig. 13 illustrates the Current-Voltage (I-V) and Power-Voltage (P-V)
+                                 characteristics for five selected curves from the 55 recorded curves, ensuring clarity in data presentation.
+                                     All 55 curves were processed using the algorithm described in Fig. 10, which utilizes solar irradiance (G),
+                                 temperature (T), PV voltage (VPV), PV current (IPV) and initial five parameters’ values in Table 4 to extract the
+                                 five parameters listed in Table 5. These parameters were then used to estimate the current for each curve from
+                                 Fig. 13, represented by circles in Fig. 14. Detailed estimated current values and absolute error calculations are
+                                 provided in Table 6,
+                                      Table A1 and Fig. 15, while Table 7 presents the Mean Absolute Error and Root Mean Square Error between
+                                 the measured and estimated currents. Additionally, Figs. 16 and 17 illustrate the reconstructed I-V and P-V
+                                 curves: the first with fixed temperature and variable irradiance, and the second with fixed irradiance and variable
+                                 temperature.
+                                     • The power converter effectively captured all critical operating points around the maximum power point
+                                 region of the I-V curve for each weather condition. However, data points below 3 V and above 18 V were
+                                 missing due to the duty cycle limitation (5% to 95%), which was set to protect the MOSFETs from short circuits
+                                 that could potentially damage the converter. The absence of certain points is also attributed to the low value of
+                                 the load resistor; however, increasing this resistance would raise the output voltage, potentially exceeding the
+                                 MOSFET’s and output capacitor rated voltage and causing failure. Despite these constraints, the extracted curves
+                                 remained highly detailed, even with a 1% duty cycle step.
+                                     • Figure 13 clearly illustrate that an increase in solar irradiance from 188 W/m² to 968 W/m² significantly
+                                 boosted the short-circuit current, leading to a higher power output from the PV panel. Conversely, an increase in
+                                 temperature from 302 K to 326 K caused a slight drop in voltage, which subsequently reduced the power output.
+                                 These results align with the reconstructed curves in Figs. 15 and 16, confirming that higher irradiance enhances
+                                 PV performance, while elevated temperatures reduce efficiency.
+                                     • The closest extracted curve to STC conditions (G = 1000 W/m², T = 298.15 K) from Fig. 13 corresponds
+                                 to the curve recorded at 13:36, near the end of the experiment. At this time, the solar irradiance was 968 W/
+                                 m², and the temperature reached 326 K. Under these conditions, the PV panel generated a maximum power of
+                                 21.97 W at a 76% duty cycle. However, this value is lower than the 30 W specified by the manufacturer in Table 1
+                                 for standard test conditions. This discrepancy can be attributed to several factors. First, the solar irradiance was
+                                 slightly below 1000 W/m². Second, the higher temperature (326 K vs. 298.15 K) caused a voltage drop, reducing
+                                 power output. The reconstructed curve at STC in Fig. 16 or 17 shows this is exactly the case where the maximum
+                                 power reached 27 W, still lower than the expected 30 W. However, this can be explained by the fact that PV panel
+                                 had been in use for several years, suggesting that performance degradation over time may have contributed to
+                                 the lower power generation.
+                                     • Figure 14 provides a direct comparison between measured and estimated I-V curves under identical weather
+                                 conditions, while Fig. 15 illustrates the absolute error between them, demonstrating remarkable accuracy with
+                                 a worst-case scenario of 41.5 mA at 968 W/m2 and 326 K. This confirms that the calculated five parameters
+                                 are sufficiently accurate to reconstruct curves under any weather condition. Table 6 and Table A1 provides a
+                                 detailed version of Figs. 14 and 15, including absolute error calculations, further validating the accuracy of the
+                                 estimation.
+                                     • Table 7 provides valuable insights, showing that the MAE and RMSE achieve their lowest values around
+                                 576 W/m², which represents the midpoint of the solar irradiance measurement range. These error metrics
+
+
+Scientific Reports |   (2026) 16:7902                     | https://doi.org/10.1038/s41598-026-39626-w                                           11
+www.nature.com/scientificreports/
+
+
+                                  Start (08:21)                                               End (13:36)
+                                              G        T       VPV     IPV    PPV    RDC/DC              G        T       VPV     IPV    PPV     RDC/DC
+                                  Duty (%)    (W/m2)   (K)     (V)     (A)    (W)    (Ω)      Duty (%)   (W/m2)   (K)     (V)     (A)    (W)     (Ω)
+                                  5           188      302.8   18.55   0.14   2.59   132.8     5         968      326.4   18.70   0.14    2.66   131.6
+                                  6           188      302.3   18.52   0.14   2.66   129.1     6         968      326.4   18.69   0.15    2.73   128.1
+                                  7           188      302.3   18.52   0.14   2.66   128.9     7         968      326.9   18.69   0.15    2.73   127.9
+                                  8           188      302.9   18.48   0.15   2.73   125.3     8         967      326.1   18.68   0.15    2.81   124.3
+                                  9           188      303.1   18.45   0.15   2.79   122.2     9         968      326.5   18.67   0.15    2.87   121.3
+                                  10          188      303.0   18.41   0.16   2.86   118.7    10         966      326.9   18.66   0.16    2.96   117.8
+                                  11          188      302.7   18.41   0.16   2.86   118.3    11         968      326.2   18.66   0.16    2.96   117.5
+                                  12          188      302.8   18.37   0.16   2.94   114.8    12         966      326.9   18.65   0.16    3.05   114.0
+                                  13          188      302.7   18.32   0.16   3.02   111.3    13         967      326.2   18.64   0.17    3.14   110.7
+                                  14          188      302.5   18.32   0.17   3.02   111.0    14         966      326.3   18.63   0.17    3.15   110.3
+                                  15          188      302.3   18.27   0.17   3.09   108.1    15         966      326.7   18.62   0.17    3.23   107.4
+                                  16          188      302.6   18.22   0.17   3.17   104.7    16         967      326.4   18.61   0.18    3.33   104.1
+                                  17          188      302.5   18.22   0.17   3.18   104.3    17         965      326.1   18.61   0.18    3.34   103.7
+                                  18          188      302.3   18.16   0.18   3.27   101.0    18         965      326.8   18.59   0.19    3.44   100.5
+                                  19          188      302.9   18.10   0.19   3.35    97.8    19         968      327.0   18.58   0.19    3.55    97.3
+                                  20          188      302.5   18.05   0.19   3.42    95.2    20         966      326.6   18.57   0.20    3.64    94.7
+                                  21          188      302.1   18.04   0.19   3.44    94.7    21         966      326.0   18.57   0.20    3.66    94.2
+                                  22          188      302.6   17.96   0.20   3.52    91.5    22         966      326.8   18.55   0.20    3.78    91.1
+                                  23          188      302.4   17.88   0.20   3.61    88.5    23         965      326.4   18.54   0.21    3.90    88.2
+                                  24          188      302.7   17.87   0.20   3.63    88.0    24         965      327.0   18.53   0.21    3.92    87.7
+                                  25          188      303.0   17.79   0.21   3.72    85.1    25         966      326.2   18.52   0.22    4.04    84.8
+                                  26          188      302.4   17.70   0.21   3.79    82.6    26         966      326.2   18.50   0.22    4.15    82.4
+                                  27          188      303.0   17.61   0.22   3.88    79.8    27         966      326.6   18.48   0.23    4.29    79.6
+                                  28          188      303.0   17.59   0.22   3.90    79.3    28         967      326.4   18.48   0.23    4.32    79.0
+                                  29          188      302.5   17.46   0.23   3.99    76.5    29         967      326.8   18.46   0.24    4.47    76.3
+                                  30          188      302.4   17.34   0.23   4.07    73.8    30         966      326.6   18.44   0.25    4.61    73.7
+                                  31          188      303.0   16.99   0.25   4.25    67.9    31         968      326.1   18.40   0.27    4.99    67.8
+                                  32          188      302.1   16.91   0.25   4.30    66.5    32         967      326.9   18.38   0.28    5.09    66.4
+                                  33          188      302.5   16.74   0.26   4.33    64.7    33         966      327.0   18.36   0.28    5.21    64.7
+                                  34          188      302.8   16.63   0.26   4.38    63.2    34         968      326.4   18.34   0.29    5.34    63.0
+                                  35          188      303.0   16.45   0.27   4.42    61.2    35         966      326.1   18.33   0.30    5.51    61.0
+                                  36          188      302.5   16.26   0.27   4.43    59.7    36         967      326.5   18.32   0.31    5.65    59.4
+                                  37          188      302.3   16.07   0.28   4.45    58.0    37         966      326.4   18.30   0.32    5.80    57.8
+                                  38          188      302.6   15.85   0.28   4.46    56.4    38         967      326.4   18.28   0.33    5.96    56.0
+                                  39          188      302.6   15.59   0.28   4.44    54.7    39         967      326.4   18.26   0.33    6.11    54.5
+                                  40          188      302.8   15.36   0.29   4.43    53.3    40         967      326.3   18.23   0.35    6.29    52.8
+                                  41          188      302.7   15.06   0.29   4.39    51.7    41         966      326.5   18.21   0.36    6.47    51.3
+                                  42          188      303.1   14.72   0.29   4.33    50.0    42         967      326.4   18.19   0.37    6.65    49.8
+                                  43          189      302.6   14.42   0.30   4.28    48.7    43         967      326.6   18.17   0.38    6.83    48.3
+                                  44          189      302.3   14.06   0.30   4.19    47.1    44         966      326.6   18.14   0.39    7.06    46.6
+                                  45          189      302.4   13.76   0.30   4.12    45.9    45         965      326.0   18.11   0.40    7.26    45.2
+                                  46          189      302.9   13.27   0.30   3.98    44.2    46         968      326.5   18.09   0.41    7.50    43.6
+                                  47          189      302.2   12.87   0.30   3.86    42.9    47         967      327.0   18.05   0.43    7.72    42.2
+                                  48          188      302.1   12.45   0.30   3.74    41.5    48         967      326.4   18.02   0.44    7.99    40.7
+                                  49          188      302.8   12.04   0.30   3.62    40.1    49         967      327.0   17.98   0.46    8.24    39.2
+                                  50          188      302.3   11.64   0.30   3.50    38.7    50         966      326.3   17.94   0.47    8.47    38.0
+                                  51          189      302.4   11.32   0.30   3.41    37.6    51         968      326.3   17.91   0.49    8.75    36.6
+                                  52          189      302.9   10.94   0.30   3.30    36.3    52         967      326.5   17.87   0.51    9.06    35.2
+                                  53          189      302.5   10.56   0.30   3.19    35.0    53         967      326.9   17.83   0.53    9.37    33.9
+                                  54          189      302.1   10.20   0.30   3.08    33.7    54         967      326.1   17.76   0.54    9.67    32.6
+                                  55          189      302.6    9.75   0.30   2.95    32.2    55         967      326.8   17.73   0.57   10.04    31.3
+                                  56          189      302.7    9.46   0.30   2.87    31.2    56         968      326.7   17.74   0.59   10.42    30.2
+                                  57          189      303.0    9.09   0.30   2.76    29.9    57         968      326.1   17.63   0.61   10.77    28.9
+                                  58          189      302.9    8.72   0.30   2.65    28.7    58         968      326.5   17.55   0.64   11.17    27.6
+                                  Continued
+
+
+
+
+Scientific Reports |   (2026) 16:7902                   | https://doi.org/10.1038/s41598-026-39626-w                                                      12
+www.nature.com/scientificreports/
+
+
+                                  Start (08:21)                                             End (13:36)
+                                             G        T       VPV    IPV    PPV    RDC/DC              G        T       VPV     IPV    PPV     RDC/DC
+                                  Duty (%)   (W/m2)   (K)     (V)    (A)    (W)    (Ω)      Duty (%)   (W/m2)   (K)     (V)     (A)    (W)     (Ω)
+                                  59         189      302.5   8.45   0.30   2.57   27.8     59         968      326.7   17.48   0.66   11.56   26.4
+                                  60         189      302.8   8.13   0.30   2.48   26.7     60         968      326.5   17.51   0.69   12.07   25.4
+                                  61         189      302.6   7.79   0.30   2.37   25.5     61         968      326.8   17.35   0.72   12.52   24.1
+                                  62         189      302.5   7.44   0.31   2.27   24.4     62         968      326.5   17.26   0.75   12.97   23.0
+                                  63         189      302.7   7.19   0.31   2.20   23.5     63         968      326.6   17.20   0.78   13.44   22.0
+                                  64         189      302.3   6.87   0.31   2.10   22.5     64         969      326.7   17.10   0.82   13.98   20.9
+                                  65         189      302.4   6.57   0.31   2.01   21.5     65         967      326.6   17.01   0.85   14.54   19.9
+                                  66         189      302.5   6.23   0.31   1.91   20.4     66         969      326.5   16.88   0.90   15.16   18.8
+                                  67         189      303.0   5.94   0.31   1.82   19.4     67         968      326.0   16.77   0.94   15.74   17.9
+                                  68         189      302.4   5.67   0.31   1.74   18.5     68         970      326.5   16.64   0.98   16.32   17.0
+                                  69         189      302.8   5.45   0.31   1.67   17.8     69         968      326.9   16.52   1.02   16.90   16.2
+                                  70         189      302.5   4.76   0.31   1.46   15.5     70         969      326.7   15.92   1.19   18.89   13.4
+                                  71         189      302.5   4.33   0.31   1.33   14.1     71         969      326.2   15.69   1.26   19.82   12.4
+                                  72         189      302.4   4.04   0.31   1.24   13.2     72         969      326.2   15.31   1.35   20.62   11.4
+                                  73         189      302.1   3.89   0.31   1.19   12.7     73         969      326.6   15.25   1.37   20.82   11.2
+                                  74         189      302.4   3.65   0.31   1.12   11.9     74         969      326.2   14.73   1.45   21.42   10.1
+                                  75         189      302.1   3.38   0.31   1.04   11.0     75         969      326.9   14.35   1.53   21.90    9.4
+                                  76         189      302.4   3.26   0.31   1.00   10.6     76         967      326.9   14.24   1.54   21.97    9.2
+                                  77         189      302.9   3.02   0.31   0.93    9.8     77         968      326.7   13.58   1.62   21.93    8.4
+                                  78         189      302.5   2.75   0.31   0.85    8.9     78         969      326.4   12.81   1.67   21.41    7.7
+                                  79         189      302.4   2.48   0.31   0.76    8.1     79         968      326.8   11.90   1.70   20.27    7.0
+                                  80         189      302.5   2.40   0.31   0.74    7.8     80         968      326.9   11.56   1.71   19.74    6.8
+                                  81         189      302.3   2.24   0.31   0.69    7.3     81         969      326.6   10.89   1.72   18.71    6.3
+                                  82         189      302.4   2.01   0.31   0.62    6.5     82         970      327.0    9.63   1.72   16.58    5.6
+                                  83         189      302.4   1.91   0.31   0.59    6.2     83         971      326.6    9.40   1.72   16.20    5.5
+                                  84         189      302.5   1.75   0.31   0.54    5.7     84         971      326.5    8.51   1.72   14.68    4.9
+                                  85         189      302.3   1.53   0.31   0.47    5.0     85         971      326.8    7.46   1.73   12.87    4.3
+                                  86         189      302.6   1.46   0.31   0.45    4.7     86         971      326.1    7.27   1.73   12.55    4.2
+                                  87         189      302.2   1.31   0.31   0.41    4.3     87         971      326.5    6.65   1.73   11.48    3.8
+                                  88         189      302.9   1.14   0.31   0.35    3.7     88         972      326.4    5.79   1.73   10.00    3.4
+                                  89         189      302.6   0.94   0.31   0.29    3.1     89         970      326.1    4.96   1.73    8.58    2.9
+                                  90         189      302.3   0.92   0.31   0.28    3.0     90         971      326.6    4.68   1.73    8.10    2.7
+                                  91         189      302.8   0.80   0.31   0.25    2.6     91         971      327.0    4.02   1.73    6.95    2.3
+                                  92         189      302.9   0.66   0.31   0.20    2.1     92         970      326.5    3.41   1.73    5.90    2.0
+                                  93         189      302.7   0.56   0.31   0.17    1.8     93         971      326.4    2.84   1.73    4.92    1.6
+                                  94         189      302.7   0.51   0.31   0.16    1.7     94         971      326.3    2.63   1.73    4.56    1.5
+                                  95         189      302.7   0.43   0.31   0.13    1.4     95         971      326.3    2.20   1.73    3.80    1.3
+
+
+                                 Table 3. Sample of the extracted data at the beginning and end of the experiment.
+
+
+
+                                 increase as G deviates from 576 W/m², either higher or lower, as clearly illustrated in Figs. 14 and 15. This trend
+                                 can be attributed to the higher number of extracted curves near the center of the irradiance range, whereas fewer
+                                 curves are available at the extreme values.
+                                    • Finally, Table 8 presents a comparison between the PV panel’s datasheet specifications at STC and the values
+                                 calculated from the reconstructed I-V and P-V curves at STC. The results show a close match between both
+                                 datasets, considering that the experiment was conducted under real sunlight rather than a controlled laboratory
+                                 environment. Additionally, measurements were obtained using a lab-made power converter instead of high-
+                                 precision laboratory-grade multimeters. Given these conditions, the accuracy of the results demonstrates the
+                                 impressive performance of the lab-made power converter.
+
+                                 Conclusion and perspectives
+                                 In this study, we developed and tested a standalone, lab-made power converter operating in PV tracer mode
+                                 to extract I-V and P-V curves from a PV panel under real sunlight conditions. The system incorporated solar
+                                 irradiance and temperature sensors, eliminating the need for expensive laboratory multimeters. The extracted
+                                 curves were then processed using a nonlinear least squares fitting algorithm based on the Levenberg-Marquardt
+                                 method to determine the five parameters of the PV panel using the irradiance and temperature dependent
+                                 multiple-diode model.
+
+Scientific Reports |   (2026) 16:7902                  | https://doi.org/10.1038/s41598-026-39626-w                                                     13
+www.nature.com/scientificreports/
+
+
+
+
+                                 Fig. 13. Extracted PV current-voltage and power-voltage characteristics at different weather conditions.
+
+
+
+                                  Iph,ref (A)   I0,ref (A)         RS (Ω )     Rsh (Ω )
+                                                               n
+                                  1             1E-6           1   1           100
+
+
+                                 Table 4. Initial values of five key parameters.
+
+
+
+                                  Iph,ref (A)   I0,ref (A)                 RS (Ω )       Rsh (Ω )
+                                                               n
+                                  1.7437657     7.685043E-09   3.7082174   0.107265067   54.726789
+
+
+                                 Table 5. Calculated five key parameters of the tested PV panel.
+
+
+
+                                     The experimental results demonstrated the effectiveness of the power converter in accurately capturing I-V
+                                 and P-V characteristics of a 30 W PV panel across various weather conditions. The analysis highlighted the
+                                 influence of solar irradiance and temperature on the panel’s performance, confirming that the estimated and
+                                 measured I-V and P-V curves were nearly identical, with a worst-case deviation of only 41.5 mA.
+                                     Furthermore, the reconstructed I-V and P-V curves at standard test conditions (G = 1000 W/m², T = 298.15 K)
+                                 closely matched the manufacturer’s datasheet values, with a maximum power of 27 W compared to the specified
+                                 30 W. This discrepancy is likely due to the natural degradation of the PV panel over time. This insight suggests
+                                 that power converters could be utilized to assess PV panel degradation and estimate their operational lifespan,
+                                 paving the way for further research in PV aging diagnostics.
+                                     Building on this work, future research could extend the PV tracer’s capabilities to a wider range of PV
+                                 technologies, including bifacial and perovskite solar cells, under real-world conditions. While the current study
+                                 focused on uniform irradiance, partial shading conditions (PSC) represent a significant practical challenge, as
+                                 they cause multiple local maxima in the P–V curve and complicate parameter extraction. The proposed hardware
+                                 is capable of acquiring I-V curves under PSC, but the modeling and extraction methodology would need to
+                                 be adapted to account for multiple local maxima and non-uniform irradiance effects. Incorporating machine
+                                 learning algorithms into the parameter extraction process could improve accuracy and enable predictive insights
+                                 under both uniform and shaded conditions.
+                                     Additionally, real-time wireless data transmission and cloud-based storage would facilitate remote
+                                 monitoring and large-scale field deployment. Advancements in converter design could enhance measurement
+                                 accuracy while enabling energy harvesting applications. Validating this methodology across diverse PV panels,
+                                 environmental conditions, and shading scenarios would strengthen its applicability for long-term performance
+                                 analysis, predictive maintenance, and broader PV diagnostics in real-world systems.
+
+
+
+
+Scientific Reports |   (2026) 16:7902                  | https://doi.org/10.1038/s41598-026-39626-w                                            14
+www.nature.com/scientificreports/
+
+
+
+
+                                 Fig. 14. Estimated and measured PV current-voltage and power-voltage characteristics at different weather
+                                 conditions.
+
+
+
+
+Scientific Reports |   (2026) 16:7902               | https://doi.org/10.1038/s41598-026-39626-w                                             15
+www.nature.com/scientificreports/
+
+
+                                  G = 188 W/m2/T = 302 K                         G = 968 W/m2/T = 326 K
+                                  Measured    Measured     Estimated   AE        Measured   Measured      Estimated   AE
+                                  VPV (V)     IPV (A)      IPV (A)     (A)       VPV (V)    IPV (A)       IPV (A)     (A)
+                                  18.55       0.1397       0.1395      2.3E-04   18.70      0.1421        0.1335      8.6E-03
+                                  18.52       0.1434       0.1497      6.2E-03   18.69      0.1459        0.1386      7.3E-03
+                                  18.52       0.1437       0.1510      7.3E-03   18.69      0.1461        0.1140      3.2E-02
+                                  18.48       0.1476       0.1463      1.3E-03   18.68      0.1503        0.1601      9.9E-03
+                                  18.45       0.1510       0.1481      2.9E-03   18.67      0.1539        0.1451      8.8E-03
+                                  18.41       0.1552       0.1535      1.6E-03   18.66      0.1584        0.1284      3.0E-02
+                                  18.41       0.1556       0.1577      2.1E-03   18.66      0.1588        0.1651      6.3E-03
+                                  18.37       0.1601       0.1608      7.2E-04   18.65      0.1635        0.1313      3.2E-02
+                                  18.32       0.1646       0.1666      2.1E-03   18.64      0.1684        0.1739      5.5E-03
+                                  18.32       0.1651       0.1689      3.8E-03   18.63      0.1689        0.1691      1.6E-04
+                                  18.27       0.1691       0.1752      6.1E-03   18.62      0.1734        0.1572      1.6E-02
+                                  18.22       0.1740       0.1773      3.4E-03   18.61      0.1787        0.1745      4.2E-03
+                                  18.22       0.1746       0.1793      4.6E-03   18.61      0.1794        0.1895      1.0E-02
+                                  18.16       0.1798       0.1864      6.6E-03   18.59      0.1851        0.1645      2.1E-02
+                                  18.10       0.1850       0.1853      2.3E-04   18.58      0.1909        0.1634      2.8E-02
+                                  18.05       0.1896       0.1943      4.7E-03   18.57      0.1960        0.1840      1.2E-02
+                                  18.04       0.1905       0.1987      8.2E-03   18.57      0.1970        0.2149      1.8E-02
+                                  17.96       0.1962       0.2005      4.2E-03   18.55      0.2036        0.1860      1.8E-02
+                                  17.88       0.2020       0.2082      6.1E-03   18.54      0.2102        0.2098      4.2E-04
+                                  17.87       0.2030       0.2063      3.3E-03   18.53      0.2113        0.1834      2.8E-02
+                                  17.79       0.2089       0.2104      1.5E-03   18.52      0.2183        0.2301      1.2E-02
+                                  17.70       0.2142       0.2202      6.0E-03   18.50      0.2245        0.2353      1.1E-02
+                                  17.61       0.2205       0.2221      1.5E-03   18.48      0.2323        0.2256      6.7E-03
+                                  17.59       0.2219       0.2233      1.4E-03   18.48      0.2339        0.2355      1.7E-03
+                                  17.46       0.2283       0.2343      5.9E-03   18.46      0.2420        0.2277      1.4E-02
+                                  17.34       0.2349       0.2414      6.6E-03   18.44      0.2502        0.2435      6.6E-03
+                                  16.99       0.2503       0.2545      4.2E-03   18.40      0.2715        0.2903      1.9E-02
+                                  16.91       0.2543       0.2611      6.8E-03   18.38      0.2770        0.2598      1.7E-02
+                                  16.74       0.2587       0.2655      6.8E-03   18.36      0.2839        0.2603      2.4E-02
+                                  16.63       0.2632       0.2678      4.6E-03   18.34      0.2910        0.3038      1.3E-02
+                                  16.45       0.2687       0.2728      4.2E-03   18.33      0.3007        0.3193      1.9E-02
+                                  16.26       0.2726       0.2789      6.2E-03   18.32      0.3082        0.3092      9.6E-04
+                                  16.07       0.2772       0.2831      5.9E-03   18.30      0.3167        0.3204      3.7E-03
+                                  15.85       0.2811       0.2864      5.4E-03   18.28      0.3263        0.3274      1.2E-03
+                                  15.59       0.2850       0.2906      5.6E-03   18.26      0.3348        0.3361      1.3E-03
+                                  15.36       0.2883       0.2933      5.0E-03   18.23      0.3451        0.3578      1.3E-02
+                                  15.06       0.2915       0.2968      5.3E-03   18.21      0.3553        0.3537      1.7E-03
+                                  14.72       0.2942       0.2993      5.1E-03   18.19      0.3654        0.3674      2.0E-03
+                                  14.42       0.2964       0.3018      5.4E-03   18.17      0.3762        0.3683      7.8E-03
+                                  14.06       0.2984       0.3042      5.7E-03   18.14      0.3891        0.3805      8.6E-03
+                                  13.76       0.2995       0.3052      5.8E-03   18.11      0.4010        0.4201      1.9E-02
+                                  13.27       0.2999       0.3069      7.0E-03   18.09      0.4145        0.4139      5.8E-04
+                                  12.87       0.3001       0.3080      7.9E-03   18.05      0.4277        0.4028      2.5E-02
+                                  12.45       0.3002       0.3089      8.7E-03   18.02      0.4432        0.4443      1.1E-03
+                                  12.04       0.3005       0.3099      9.4E-03   17.98      0.4583        0.4348      2.3E-02
+                                  11.64       0.3009       0.3107      9.7E-03   17.94      0.4724        0.4837      1.1E-02
+                                  11.32       0.3010       0.3115      1.0E-02   17.91      0.4890        0.5022      1.3E-02
+                                  10.94       0.3014       0.3122      1.1E-02   17.87      0.5071        0.5049      2.2E-03
+                                  10.56       0.3019       0.3129      1.1E-02   17.83      0.5258        0.5040      2.2E-02
+                                  10.20       0.3022       0.3134      1.1E-02   17.76      0.5445        0.5689      2.4E-02
+                                  9.75        0.3028       0.3146      1.2E-02   17.73      0.5663        0.5474      1.9E-02
+                                  9.46        0.3032       0.3150      1.2E-02   17.74      0.5877        0.5536      3.4E-02
+                                  9.09        0.3034       0.3159      1.2E-02   17.63      0.6110        0.6236      1.3E-02
+                                  8.72        0.3040       0.3165      1.3E-02   17.55      0.6366        0.6381      1.5E-03
+                                  Continued
+
+
+
+
+Scientific Reports |   (2026) 16:7902                    | https://doi.org/10.1038/s41598-026-39626-w                           16
+www.nature.com/scientificreports/
+
+
+                                  G = 188 W/m2/T = 302 K                         G = 968 W/m2/T = 326 K
+                                  Measured   Measured      Estimated   AE        Measured   Measured      Estimated   AE
+                                  VPV (V)    IPV (A)       IPV (A)     (A)       VPV (V)    IPV (A)       IPV (A)     (A)
+                                  8.45       0.3042        0.3168      1.3E-02   17.48      0.6612        0.6560      5.1E-03
+                                  8.13       0.3045        0.3173      1.3E-02   17.51      0.6892        0.6558      3.3E-02
+                                  7.79       0.3049        0.3180      1.3E-02   17.35      0.7216        0.7038      1.8E-02
+                                  7.44       0.3051        0.3184      1.3E-02   17.26      0.7517        0.7536      1.9E-03
+                                  7.19       0.3054        0.3190      1.4E-02   17.20      0.7813        0.7741      7.3E-03
+                                  6.87       0.3056        0.3192      1.4E-02   17.10      0.8174        0.8027      1.5E-02
+                                  6.57       0.3057        0.3197      1.4E-02   17.01      0.8550        0.8419      1.3E-02
+                                  6.23       0.3059        0.3201      1.4E-02   16.88      0.8976        0.8909      6.7E-03
+                                  5.94       0.3060        0.3206      1.5E-02   16.77      0.9383        0.9460      7.7E-03
+                                  5.67       0.3062        0.3210      1.5E-02   16.64      0.9807        0.9755      5.2E-03
+                                  5.45       0.3064        0.3214      1.5E-02   16.52      1.0228        0.9992      2.4E-02
+                                  4.76       0.3067        0.3226      1.6E-02   15.92      1.1860        1.1824      3.6E-03
+                                  4.33       0.3069        0.3230      1.6E-02   15.69      1.2634        1.2573      6.1E-03
+                                  4.04       0.3070        0.3235      1.6E-02   15.31      1.3469        1.3422      4.8E-03
+                                  3.89       0.3071        0.3238      1.7E-02   15.25      1.3654        1.3447      2.1E-02
+                                  3.65       0.3072        0.3242      1.7E-02   14.73      1.4538        1.4454      8.3E-03
+                                  3.38       0.3074        0.3246      1.7E-02   14.35      1.5266        1.4912      3.5E-02
+                                  3.26       0.3075        0.3248      1.7E-02   14.24      1.5433        1.5028      4.1E-02
+                                  3.02       0.3075        0.3253      1.8E-02   13.58      1.6152        1.5761      3.9E-02
+                                  2.75       0.3078        0.3256      1.8E-02   12.81      1.6708        1.6310      4.0E-02
+                                  2.48       0.3079        0.3264      1.8E-02   11.90      1.7037        1.6625      4.1E-02
+                                  2.40       0.3080        0.3264      1.8E-02   11.56      1.7081        1.6696      3.9E-02
+                                  2.24       0.3081        0.3265      1.8E-02   10.89      1.7186        1.6833      3.5E-02
+                                  2.01       0.3084        0.3271      1.9E-02    9.63      1.7226        1.6962      2.6E-02
+                                  1.91       0.3082        0.3272      1.9E-02    9.40      1.7236        1.7000      2.4E-02
+                                  1.75       0.3084        0.3275      1.9E-02    8.51      1.7242        1.7033      2.1E-02
+                                  1.53       0.3085        0.3278      1.9E-02    7.46      1.7254        1.7062      1.9E-02
+                                  1.46       0.3085        0.3279      1.9E-02    7.27      1.7263        1.7065      2.0E-02
+                                  1.31       0.3086        0.3282      2.0E-02    6.65      1.7270        1.7086      1.8E-02
+                                  1.14       0.3086        0.3286      2.0E-02    5.79      1.7276        1.7112      1.6E-02
+                                  0.94       0.3086        0.3287      2.0E-02    4.96      1.7290        1.7092      2.0E-02
+                                  0.92       0.3087        0.3286      2.0E-02    4.68      1.7279        1.7120      1.6E-02
+                                  0.80       0.3088        0.3290      2.0E-02    4.02      1.7291        1.7134      1.6E-02
+                                  0.66       0.3089        0.3293      2.0E-02    3.41      1.7298        1.7115      1.8E-02
+                                  0.56       0.3088        0.3293      2.0E-02    2.84      1.7300        1.7138      1.6E-02
+                                  0.51       0.3088        0.3294      2.1E-02    2.63      1.7307        1.7147      1.6E-02
+                                  0.43       0.3089        0.3296      2.1E-02    2.20      1.7309        1.7144      1.7E-02
+
+
+                                 Table 6. Estimated, measured and absolute error currents using the computed five parameters.
+
+
+
+
+Scientific Reports |   (2026) 16:7902                   | https://doi.org/10.1038/s41598-026-39626-w                            17
+www.nature.com/scientificreports/
+
+
+
+
+                                 Fig. 15. Absolute Error between the estimated and measured currents as a function of voltage.
+
+
+
+                                  G (W/m2)   T (K)   MAE (A)    RMSE (A)
+                                  188        302     1.045E-2   1.221E-2
+                                  378        310     1.149E-2   1.355E-2
+                                  576        316     8.396E-3   9.744E-3
+                                  760        319     1.255E-2   1.526–2.526
+                                  968        326     1.541E-2   1.887E-2
+
+
+                                 Table 7. MAE and RMSE of between the measured and estimated PV current for different weather conditions.
+
+
+
+
+Scientific Reports |   (2026) 16:7902                  | https://doi.org/10.1038/s41598-026-39626-w                                   18
+www.nature.com/scientificreports/
+
+
+
+
+                                 Fig. 16. Reconstructed PV current-voltage and power-voltage characteristics for a fixed temperature of
+                                 298.15 K and variable irradiances values using the calculated five parameters.
+
+
+
+
+                                 Fig. 17. Reconstructed PV current-voltage and power-voltage characteristics for a fixed solar irradiance of
+                                 1000 W/m2 and varying temperature values using the calculated five parameters.
+
+
+
+
+Scientific Reports |   (2026) 16:7902               | https://doi.org/10.1038/s41598-026-39626-w                                               19
+www.nature.com/scientificreports/
+
+
+                                                                           Datasheet       Estimated      Relative Error
+                                  Peak Power Pmp                           30 W            27 W           10%
+                                  Open circuit voltage Voc                 21.52 V         21.95 V        2%
+                                  Short circuit current Isc                1.8 A           1.747 A        3%
+                                  Maximum Power Voltage Vmp                17.72 V         17.05 V        3.8%
+                                  Maximum Power Current Imp                1.69 A          1.58 A         6.5%
+
+
+                                 Table 8. Comparison between PV panel specification from the datasheet and estimated values at STC
+                                 (G = 1000 W/m2, T = 298.15 K).
+
+
+
+                                 Data availability
+                                 The datasets used and/or analyzed during the current study available from the corresponding author on reason-
+                                 able request. In the event of communication, the corresponding author Badre Bossoufi, E-mail: badre.bossoufi@
+                                 usmba.ac.ma) will respond to any inquiry or request.
+
+                                 Received: 23 December 2025; Accepted: 6 February 2026
+
+
+                                 References
+                                  1. Kannan, N. & Vakeesan, D. Solar energy for future world: - A review. Renew. Sustain. Energy Rev. 62, 1092–1105. ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​
+                                     0​.​1​0​1​6​/​j​.​r​s​e​r​.​2​0​1​6​.​0​5​.​0​2​2​​​​ (Sep. 2016).
+                                  2. Victoria, M. et al. Solar photovoltaics is ready to power a sustainable future. Joule 5 (5), 1041–1056. ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​j​o​u​l​e​
+                                     .​2​0​2​1​.​0​3​.​0​0​5​​​​ (May 2021).
+                                  3. Osei Opoku, E. E., Acheampong, A. O., Dogah, K. E. & Koomson, I. Energy innovation investment and renewable energy in OECD
+                                     countries. Energy Strategy Reviews. 54, 101462. https://doi.org/10.1016/j.esr.2024.101462 (Jul. 2024).
+                                  4. Liu, L. et al. Optimizing wind/solar combinations at finer scales to mitigate renewable energy variability in China. Renew. Sustain.
+                                     Energy Rev. 132, 110151. https://doi.org/10.1016/j.rser.2020.110151 (Oct. 2020).
+                                  5. Rhiat, M. et al. Design and simulation of a low-cost solar irradiance meter for PV applications. E3S Web Conferences. 469, 00076.
+                                     https://doi.org/10.1051/E3SCONF/202346900076 (2023).
+                                  6. Al-Taani, H. & Arabasi, S. Solar irradiance measurements using smart devices: A cost-effective technique for Estimation of solar
+                                     irradiance for sustainable energy systems. Sustain. (Switzerland). 10 (2). https://doi.org/10.3390/SU10020508 (Feb. 2018).
+                                  7. Kumar, D. S., Yagli, G. M., Kashyap, M. & Srinivasan, D. Solar irradiance resource and forecasting: a comprehensive review, IET
+                                     Renewable Power Generation, vol. 14, no. 10, pp. 1641–1656, Jul. (2020). https://doi.org/10.1049/iet-rpg.2019.1227
+                                  8. Nguyen-Duc, T., Nguyen-Duc, H., Le-Viet, T. & Takano, H. Single-diode models of PV modules: A comparison of conventional
+                                     approaches and propose a novel model. Eng. Preprint Mar. https://doi.org/10.20944/preprints202003.0084.v1 (2020).
+                                  9. Hara, S. Parameter extraction of Single-Diode model from module datasheet information using temperature coefficients. IEEE J.
+                                     Photovoltaics. 11 (1), 213–218. https://doi.org/10.1109/JPHOTOV.2020.3035116 (Jan. 2021).
+                                 10. Hao, X., Liu, P., Deng, Y. & Meng, X. A MIC-LSTM based parameter extraction method for single-diode PV model. Front. Energy
+                                     Res. 11, 1349887. https://doi.org/10.3389/fenrg.2023.1349887 (Jan. 2024).
+                                 11. Song, Z. et al. An effective method to accurately extract the parameters of single diode model of solar cells. Nanomaterials 11 (10),
+                                     2615. https://doi.org/10.3390/nano11102615 (Oct. 2021).
+                                 12. Ishaque, K., Salam, Z. & Taheri, H. Simple, fast and accurate two-diode model for photovoltaic modules. Sol. Energy Mater. Sol.
+                                     Cells. 95 (2), 586–594. https://doi.org/10.1016/j.solmat.2010.09.023 (Feb. 2011).
+                                 13. Humada, A. M., Hojabri, M., Mekhilef, S. & Hamada, H. M. Solar cell parameters extraction based on single and double-diode
+                                     models: A review. Renew. Sustain. Energy Rev. 56, 494–509. https://doi.org/10.1016/j.rser.2015.11.051 (Apr. 2016).
+                                 14. Morales-Aragonés, J. I. et al. A review of I–V tracers for photovoltaic modules: topologies and challenges. Electronics 10 (11), 1283.
+                                     https://doi.org/10.3390/electronics10111283 (May 2021).
+                                 15. De Riso, M., Dhimish, M., Guerriero, P. & Daliento, S. Design of a portable Low-Cost I-V curve tracer for On-Line and in situ
+                                     inspection of PV modules. Micromachines 15 (7), 896. https://doi.org/10.3390/mi15070896 (Jul. 2024).
+                                 16. Rhiat, M. et al. Educational High Power Photovoltaic Curve Tracer Using an IoT DC to DC Power Converter with Smartphone
+                                     Integration, in IEEE 11th International Conference on E-Learning in Industrial Electronics (ICELIE), Chicago, IL, USA: IEEE, Nov.
+                                     2024, pp. 1–6., Chicago, IL, USA: IEEE, Nov. 2024, pp. 1–6. (2024). https://doi.org/10.1109/ICELIE62250.2024.10814775
+                                 17. Rhiat, M. et al. Maximizing solar energy efficiency: optimized DC power conversion for resistive loads. Comput. Electr. Eng. 120,
+                                     109867. https://doi.org/10.1016/j.compeleceng.2024.109867 (Dec. 2024).
+                                 18. Makar, M. & Abdellatif, S. O. Low-power DC-DC converters for smart and environmentally-friendly electric vehicles: design,
+                                     simulation, and fabrication on a glass substrate. e-Prime - Adv. Electr. Eng. Electron. Energy. 8, 100629. ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​p​r​
+                                     i​m​e​.​2​0​2​4​.​1​0​0​6​2​9​​​​ (Jun. 2024).
+                                 19. National Superior School of Arts and Crafts & Department, A. E. E. E. Moulay Ismail University of Meknès, Moroccoo, M. F.
+                                     Yaden, M. Melhaoui, E. H. Baghaz, and K. Hirech, Enhanced Converter Control of a Stand-Alone Multilevel Photovoltaic System
+                                     Featuring a Protection and Supervision System, ijeetc, pp. 194–202, (2023). https://doi.org/10.18178/ijeetc.12.3.194-202
+                                 20. Yaden, M. F., Baghaz, E. H., Melhaoui, M. & Hirech, K. Contribution to the Control of the Power Switches of DC-DC Converters
+                                     with two stages of a Photovoltaic System, E3S Web Conf., vol. 336, p. 00024, (2022). https://doi.org/10.1051/e3sconf/202233600024
+                                 21. Zakaria, A., Marei, M. I. & Mashaly, H. M. A modular Non-Inverting Buck-Boost DC-DC converter. Renew. Energy Focus. 47,
+                                     100507. https://doi.org/10.1016/j.ref.2023.100507 (Dec. 2023).
+                                 22. Willoughby, A. A., Omotosho, T. V. & Aizebeokhai, A. P. A simple resistive load I-V curve tracer for monitoring photovoltaic
+                                     module characteristics. In 2014 5th International Renewable Energy Congress (IREC) 1–6 (IEEE, Mar, 2014). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​
+                                     0​9​/​I​R​E​C​.​2​0​1​4​.​6​8​2​7​0​2​8​​​​.​​​
+                                 23. Spertino, F. et al. Capacitor charging method for I–V curve tracer and MPPT in photovoltaic systems. Sol. Energy. 119, 461–473.
+                                     https://doi.org/10.1016/j.solener.2015.06.032 (Sep. 2015).
+                                 24. Londoño, C. D., Cano, J. B. & Velilla, E. Capacitive tracer design to mitigate incomplete I-V curves in outdoor tests, Solar Energy,
+                                     vol. 243, pp. 361–369, Sep. (2022). https://doi.org/10.1016/j.solener.2022.08.021
+                                 25. Ben Hmamou, D. et al. Particle swarm optimization approach to determine all parameters of the photovoltaic cell. Mater. Today:
+                                     Proc. 52, 7–12. https://doi.org/10.1016/j.matpr.2021.10.083 (2022).
+
+
+Scientific Reports |   (2026) 16:7902                          | https://doi.org/10.1038/s41598-026-39626-w                                                                                            20
+www.nature.com/scientificreports/
+
+
+                                 26. Chermite, C. & Douiri, M. R. Hybrid Tiki Taka and mean differential evolution based Weibull distribution: A comprehensive
+                                     approach for solar PV modules parameter extraction with Newton-Raphson optimization. Energy. Conv. Manag. 314, 118705.
+                                     https://doi.org/10.1016/j.enconman.2024.118705 (Aug. 2024).
+                                 27. Touabi, C. & Bentarzi, H. Photovoltaic Panel Parameters Estimation Using Grey Wolf Optimization Technique, in The 1st
+                                     International Conference on Computational Engineering and Intelligent Systems, MDPI, Jan. p. 3. (2022). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​3​3​9​0​/​e​n​
+                                     g​p​r​o​c​2​0​2​2​0​1​4​0​0​3​​​​
+                                 28. Abdel-Basset, M., Mohamed, R., Chakrabortty, R. K., Sallam, K. & Ryan, M. J. An efficient teaching-learning-based optimization
+                                     algorithm for parameters identification of photovoltaic models: analysis and validations. Energy. Conv. Manag. 227, 113614.
+                                     https://doi.org/10.1016/j.enconman.2020.113614 (Jan. 2021).
+
+                                 Acknowledgements
+                                 The authors extend their appreciation to the Deanship of Research and Graduate Studies at King Khalid Univer-
+                                 sity for funding this work through Large Research Project under grant number RGP1/8/46.
+
+                                 Author contributions
+                                 Mohammed Rhiat, Firyal Latrache : Conceptualization, Methodology, Software, Data curation, Writing- Orig-
+                                 inal draft preparation. Mustapha Melhaoui, Ilias Atmane, Imane Ihsane, Mostafa El Ouariachi, Kamal Hirech:
+                                 Project Administration, Visualization, Investigation, Funding, Writing- Reviewing and Editing, Z.M.S. El-Bar-
+                                 bary, Saad A Alqahtani and Mourad Yessef: Supervision, Software, Validation.
+
+                                 Funding
+                                 This research received no funding.
+
+                                 Declarations
+
+                                 Competing interests
+                                 The authors declare no competing interests.
+
+                                 Additional information
+                                 Supplementary Information The online version contains supplementary material available at ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​
+                                 0​.​1​0​3​8​/​s​4​1​5​9​8​-​0​2​6​-​3​9​6​2​6​-​w​​​​.​​
+                                 Correspondence and requests for materials should be addressed to B.B.
+                                 Reprints and permissions information is available at www.nature.com/reprints.
+                                 Publisher’s note Springer Nature remains neutral with regard to jurisdictional claims in published maps and
+                                 institutional affiliations.
+                                 Open Access This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives
+                                 4.0 International License, which permits any non-commercial use, sharing, distribution and reproduction in
+                                 any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide
+                                 a link to the Creative Commons licence, and indicate if you modified the licensed material. You do not have
+                                 permission under this licence to share adapted material derived from this article or parts of it. The images or
+                                 other third party material in this article are included in the article’s Creative Commons licence, unless indicated
+                                 otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence
+                                 and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to
+                                 obtain permission directly from the copyright holder. To view a copy of this licence, visit ​h​t​t​p​:​/​/​c​r​e​a​t​i​v​e​c​o​m​m​o​
+                                 n​s​.​o​r​g​/​l​i​c​e​n​s​e​s​/​b​y​-​n​c​-​n​d​/​4​.​0​/​​​​.​​
+
+                                 © The Author(s) 2026
+
+
+
+
+Scientific Reports |   (2026) 16:7902                        | https://doi.org/10.1038/s41598-026-39626-w                                                                                    21
+

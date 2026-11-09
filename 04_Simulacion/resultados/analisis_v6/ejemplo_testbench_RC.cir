@@ -1,0 +1,17 @@
+* Auto-generated testbench for RC filter: R1/C1
+* Type: RC-network, expected fc = 15915.5 Hz
+* Model: ideal passives (exact for RC)
+
+
+R1 __unnamed_26 Battery 100
+
+C1 Battery 0 100n
+
+* AC stimulus
+VAC __unnamed_26 0 DC 0 AC 1
+
+.ac dec 100 159.2 1.592Meg
+.meas ac fc_sim when db(V(Battery))=-3
+.meas ac phase_fc find ph(V(Battery)) at=fc_sim
+
+.end

@@ -1,0 +1,95 @@
+% Diagrama de bloques de la versión 7 — mismo lenguaje gráfico que el diagrama de la V5
+\documentclass[border=3pt,10pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage[helvet]{sfmath}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+\renewcommand{\familydefault}{\sfdefault}
+
+\definecolor{Ablue}{RGB}{74,155,203}
+\definecolor{Bgreen}{RGB}{26,179,18}
+\definecolor{Crose}{RGB}{175,67,103}
+\definecolor{Gpio}{RGB}{193,167,243}
+\definecolor{BusI2C}{RGB}{243,240,160}
+\definecolor{Carga}{RGB}{255,160,172}
+\definecolor{Descarga}{RGB}{255,163,255}
+\definecolor{Pwr}{RGB}{169,0,255}
+\definecolor{NotaR}{RGB}{255,0,0}
+\definecolor{NotaG}{RGB}{224,224,224}
+\definecolor{NotaY}{RGB}{250,236,0}
+
+\tikzset{
+  head/.style={draw=black!55, line width=0.5pt, minimum height=7.5mm, align=center,
+    font=\fontsize{7.6}{8.6}\selectfont\bfseries, text=black, inner sep=1pt},
+  iface/.style={draw=black!45, line width=0.45pt, minimum height=6.2mm, align=center,
+    font=\fontsize{6.4}{7.4}\selectfont, text=black!92, inner sep=1.2pt},
+  nota/.style={draw=black!55, line width=0.45pt, align=left, font=\fontsize{6.0}{7.0}\selectfont,
+    inner sep=1.8pt, text=black!92},
+  flecha/.style={-{Stealth[length=3.8pt,width=2.8pt]}, line width=0.5pt, draw=black!65},
+  pag/.style={font=\fontsize{5.8}{6.6}\selectfont, text=black!70, inner sep=0.5pt},
+}
+
+\begin{document}
+\begin{tikzpicture}
+
+%==================== COLUMNA A: adquisición
+\node[head, fill=Ablue, text width=4.4cm] (hA) at (2.3,10) {ADQUISICIÓN AISLADA};
+\node[iface, fill=Ablue!22, text width=4.4cm] (a1) at (2.3,8.75) {AMC3301 \(\times\)2\\[1pt]{\fontsize{6.0}{7.0}\selectfont tensión y corriente}};
+\node[iface, fill=Ablue!22, text width=4.4cm] (a2) at (2.3,7.60) {ADS131M04\\[1pt]{\fontsize{6.0}{7.0}\selectfont 24 bits \textperiodcentered\ 32~kSPS}};
+\node[iface, fill=Ablue!22, text width=4.4cm] (a3) at (2.3,6.45) {ISO7741\\[1pt]{\fontsize{6.0}{7.0}\selectfont SPI aislado}};
+
+%==================== COLUMNA B: microcontrolador
+\node[head, fill=Bgreen!85, text width=5.2cm] (hB) at (7.8,10) {XIAO ESP32-S3};
+\node[iface, fill=Gpio, text width=5.2cm] (b1) at (7.8,8.75) {SPI\_ADC\\[1pt]{\fontsize{6.0}{7.0}\selectfont 32~kSPS, DMA}};
+\node[iface, fill=Gpio, text width=5.2cm] (b2) at (7.8,7.80) {SPI\_TFT\\[1pt]{\fontsize{6.0}{7.0}\selectfont CS dedicado}};
+\node[iface, fill=BusI2C, text width=5.2cm] (b3) at (7.8,6.85) {I2C\_BUS\\[1pt]{\fontsize{6.0}{7.0}\selectfont reloj de tiempo real}};
+\node[iface, fill=Gpio, text width=5.2cm] (b4) at (7.8,5.90) {SPI\_SD\\[1pt]{\fontsize{6.0}{7.0}\selectfont registro CSV}};
+\node[iface, fill=Carga, text width=5.2cm] (b5) at (7.8,4.95) {GPIO\_RELÉS\\[1pt]{\fontsize{6.0}{7.0}\selectfont carga y descarga}};
+
+%==================== COLUMNA C: periféricos
+\node[head, fill=Crose, text width=4.6cm] (hC) at (13.4,10) {PERIFÉRICOS};
+\node[iface, fill=Crose!22, text width=4.6cm] (c1) at (13.4,8.75) {TFT 2,4''\\[1pt]{\fontsize{6.0}{7.0}\selectfont 320\(\times\)240, ST7789}};
+\node[iface, fill=Crose!22, text width=4.6cm] (c2) at (13.4,7.60) {RTC FRTC1337S\\[1pt]{\fontsize{6.0}{7.0}\selectfont I\textsuperscript{2}C, dos alarmas}};
+\node[iface, fill=Crose!22, text width=4.6cm] (c3) at (13.4,6.45) {microSD\\[1pt]{\fontsize{6.0}{7.0}\selectfont CSV por barrido}};
+\node[iface, fill=Crose!22, text width=4.6cm] (c4) at (13.4,5.30) {BPW34 + NTC\\[1pt]{\fontsize{6.0}{7.0}\selectfont irradiancia y temperatura}};
+
+%==================== conexiones entre columnas
+\draw[flecha] (a3.east) -- (b1.west);
+\draw[flecha] (b2.east) -- (c1.west);
+\draw[flecha] (b3.east) -- (c2.west);
+\draw[flecha] (b4.east) -- (c3.west);
+\draw[flecha, dash pattern=on 2.2pt off 1.6pt] (b1.south east) -- (c4.west);
+
+%==================== circuito de potencia
+\node[head, fill=Pwr, text width=13.9cm, text=white] (hP) at (6.95,3.30) {CIRCUITO DE POTENCIA \textperiodcentered\ DOMINIO AISLADO};
+\node[iface, fill=Pwr!18, text width=2.10cm] (p1) at (1.15,2.15) {Módulo FV\\[1pt]{\fontsize{6.0}{7.0}\selectfont \(\leq\) 100~V / 30~A}};
+\node[iface, fill=Pwr!18, text width=2.10cm] (p2) at (3.55,2.15) {Fusible + TVS\\[1pt]{\fontsize{6.0}{7.0}\selectfont MIDI + SMBJ90A}};
+\node[iface, fill=Pwr!18, text width=2.10cm] (p3) at (5.95,2.15) {Relé de carga\\[1pt]{\fontsize{6.0}{7.0}\selectfont HF105F}};
+\node[iface, fill=Pwr!18, text width=2.10cm] (p4) at (8.35,2.15) {Banco conmutado\\[1pt]{\fontsize{6.0}{7.0}\selectfont 2200 / 4700~\(\mu\)F}};
+\node[iface, fill=Pwr!18, text width=2.10cm] (p5) at (10.75,2.15) {Descarga\\[1pt]{\fontsize{6.0}{7.0}\selectfont relé + 10~\(\Omega\)/100~W}};
+\node[iface, fill=Pwr!18, text width=2.10cm] (p6) at (13.15,2.15) {Shunt\\[1pt]{\fontsize{6.0}{7.0}\selectfont 2~m\(\Omega\)}};
+\node[iface, fill=Pwr!18, text width=2.10cm] (p7) at (1.15,1.15) {PC817 \(\times\)2\\[1pt]{\fontsize{6.0}{7.0}\selectfont disparo}};
+\node[iface, fill=Pwr!18, text width=2.10cm] (p8) at (3.55,1.15) {TLP5702\\[1pt]{\fontsize{6.0}{7.0}\selectfont 2,5~A}};
+\node[iface, fill=Pwr!18, text width=2.10cm] (p9) at (5.95,1.15) {B0505S\\[1pt]{\fontsize{6.0}{7.0}\selectfont 1~W aislado}};
+\node[iface, fill=Pwr!18, text width=2.10cm] (p10) at (8.35,1.15) {B1212S\\[1pt]{\fontsize{6.0}{7.0}\selectfont compuertas}};
+\foreach \a/\b in {p1/p2,p2/p3,p3/p4,p4/p5,p5/p6} {\draw[flecha] (\a.east) -- (\b.west);}
+\draw[flecha] (b5.south) -- (hP.north);
+\node[font=\fontsize{5.9}{6.8}\selectfont, text=black!65, anchor=west] at ($(b5.south)+(0.10,-0.35)$) {señales de control};
+
+%==================== notas
+\node[nota, fill=NotaG, text width=6.30cm, anchor=north west] (n1) at (0.20,0.15)
+  {\textbf{REQUISITOS:} 0--100~V y 0--30~A por módulo; error en \(P_{max}\) menor al 3\,\% corregido a condiciones estándar.};
+\node[nota, fill=NotaY, text width=6.30cm, anchor=north west] (n2) at (6.95,0.15)
+  {\textbf{SEGURIDAD:} \(E=\tfrac{1}{2}CV^{2}\) llega a 34,5~J con el banco completo a 100~V; descarga automática y sangrado permanente.
+  \textbf{CANDIDATOS:} cadena de medida (AMC3301 + ADS131M04 o INA228 con divisor) y microcontrolador (S3 o C3).};
+
+%==================== referencias de página
+\node[pag] at (4.6,10.55) {Hoja 2};
+\node[pag] at (10.4,10.55) {Hoja 3};
+\node[pag] at (15.9,10.55) {Hoja 4};
+
+\end{tikzpicture}
+\end{document}

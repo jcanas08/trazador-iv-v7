@@ -1,0 +1,646 @@
+/*
+ * ============================================================================
+ * SISTEMA TRAZADOR DE CURVA I-V CON INA228
+ * ============================================================================
+ * Microcontrolador: XIAO ESP32-C3
+ * Sensor de potencia: INA228 (I2C @ 0x40)
+ * Pantalla: LCD 20x4 I2C (@ 0x27)
+ * Almacenamiento: Módulo SD SPI (hasta 32GB)
+ * 
+ * Autor: Juan Esteban Cañas - Juan Jose Muñoz
+ * Fecha: Noviembre 2025
+ * 
+ * Descripción:
+ * Sistema completo para medición y registro de parámetros eléctricos
+ * incluyendo voltaje, corriente, potencia y temperatura. Los datos se
+ * muestran en tiempo real en una pantalla LCD 20x4 y se registran en
+ * una tarjeta SD para análisis posterior.
+ * ============================================================================
+ */
+
+// ============================================================================
+// LIBRERÍAS
+// ============================================================================
+#include <Wire.h>                    // Comunicación I2C
+#include <SPI.h>                     // Comunicación SPI
+#include <SD.h>                      // Manejo de tarjeta SD
+#include <LiquidCrystal_I2C.h>       // Control LCD I2C
+
+// ============================================================================
+// CONFIGURACIÓN DE PINES - XIAO ESP32-C3
+// ============================================================================
+
+// Pines I2C (compartidos por INA228 y LCD)
+#define SDA_PIN 6                    // GPIO6 - I2C Data
+#define SCL_PIN 7                    // GPIO7 - I2C Clock
+
+// Pines SPI (tarjeta SD)
+#define SD_SCK  8                    // GPIO8  - SPI Clock
+#define SD_MISO 9                    // GPIO9  - SPI MISO
+#define SD_MOSI 10                   // GPIO10 - SPI MOSI
+#define SD_CS   4                    // GPIO4  - Chip Select
+
+// ============================================================================
+// DIRECCIONES I2C
+// ============================================================================
+#define INA228_ADDRESS  0x40         // Dirección del INA228
+#define LCD_ADDRESS     0x27         // Dirección del LCD 20x4
+
+// ============================================================================
+// REGISTROS DEL INA228
+// ============================================================================
+#define INA228_REG_CONFIG           0x00
+#define INA228_REG_ADC_CONFIG       0x01
+#define INA228_REG_SHUNT_CAL        0x02
+#define INA228_REG_SHUNT_VOLT       0x04
+#define INA228_REG_BUS_VOLT         0x05
+#define INA228_REG_DIETEMP          0x06
+#define INA228_REG_CURRENT          0x07
+#define INA228_REG_POWER            0x08
+#define INA228_REG_ENERGY           0x09
+#define INA228_REG_CHARGE           0x0A
+#define INA228_REG_MANUFACTURER     0x3E
+#define INA228_REG_DEVICE_ID        0x3F
+
+// ============================================================================
+// CONFIGURACIÓN DEL SHUNT
+// ============================================================================
+#define SHUNT_RESISTOR  0.001        // 1mΩ (ajustar según tu resistencia)
+#define MAX_CURRENT     20.0         // 20A máximo (ajustar según necesidad)
+
+// ============================================================================
+// OBJETOS GLOBALES
+// ============================================================================
+LiquidCrystal_I2C lcd(LCD_ADDRESS, 20, 4);  // LCD 20 columnas x 4 filas
+SPIClass spiSD(HSPI);                       // Objeto SPI para SD
+
+// ============================================================================
+// VARIABLES GLOBALES
+// ============================================================================
+bool ina228_ok = false;              // Estado del INA228
+bool lcd_ok = false;                 // Estado del LCD
+bool sd_ok = false;                  // Estado de la tarjeta SD
+bool system_ready = false;           // Sistema completamente inicializado
+
+float current_lsb = 0.0;             // LSB de corriente calculado
+unsigned long sampleCount = 0;       // Contador de muestras
+unsigned long lastDisplayUpdate = 0; // Tiempo última actualización LCD
+unsigned long lastSDWrite = 0;       // Tiempo última escritura SD
+int displayMode = 0;                 // Modo de visualización LCD
+
+String dataFileName = "";            // Nombre del archivo de datos
+
+// ============================================================================
+// ESTRUCTURA PARA DATOS DE MEDICIÓN
+// ============================================================================
+struct MeasurementData {
+    float busVoltage;                // Voltaje del bus (V)
+    float shuntVoltage;              // Voltaje del shunt (µV)
+    float current;                   // Corriente (A)
+    float power;                     // Potencia (W)
+    float temperature;               // Temperatura (°C)
+    unsigned long timestamp;         // Marca de tiempo (ms)
+};
+
+MeasurementData currentData;         // Datos actuales
+
+// ============================================================================
+// FUNCIONES AUXILIARES I2C - INA228
+// ============================================================================
+
+/**
+ * Lee un registro de 16 bits del INA228
+ */
+uint16_t leerRegistro16(uint8_t reg) {
+    Wire.beginTransmission(INA228_ADDRESS);
+    Wire.write(reg);
+    Wire.endTransmission(false);
+    Wire.requestFrom(INA228_ADDRESS, (uint8_t)2);
+    
+    if (Wire.available() >= 2) {
+        uint16_t value = (uint16_t)Wire.read() << 8;
+        value |= Wire.read();
+        return value;
+    }
+    return 0xFFFF;
+}
+
+/**
+ * Lee un registro de 24 bits del INA228 (con signo)
+ */
+int32_t leerRegistro24(uint8_t reg) {
+    Wire.beginTransmission(INA228_ADDRESS);
+    Wire.write(reg);
+    Wire.endTransmission(false);
+    Wire.requestFrom(INA228_ADDRESS, (uint8_t)3);
+    
+    if (Wire.available() >= 3) {
+        int32_t value = (int32_t)Wire.read() << 16;
+        value |= (int32_t)Wire.read() << 8;
+        value |= Wire.read();
+        
+        // Extender signo si es negativo (bit 23 = 1)
+        if (value & 0x800000) {
+            value |= 0xFF000000;
+        }
+        return value;
+    }
+    return 0;
+}
+
+/**
+ * Escribe un registro de 16 bits en el INA228
+ */
+void escribirRegistro16(uint8_t reg, uint16_t value) {
+    Wire.beginTransmission(INA228_ADDRESS);
+    Wire.write(reg);
+    Wire.write((value >> 8) & 0xFF);  // MSB primero
+    Wire.write(value & 0xFF);         // LSB
+    Wire.endTransmission();
+}
+
+// ============================================================================
+// FUNCIONES LCD
+// ============================================================================
+
+/**
+ * Muestra un mensaje en el LCD (centrado si se desea)
+ */
+void mostrarMensajeLCD(const char* linea1, const char* linea2 = "", 
+                       const char* linea3 = "", const char* linea4 = "", 
+                       bool clear = true) {
+    if (clear) lcd.clear();
+    
+    if (strlen(linea1) > 0) {
+        lcd.setCursor(0, 0);
+        lcd.print(linea1);
+    }
+    if (strlen(linea2) > 0) {
+        lcd.setCursor(0, 1);
+        lcd.print(linea2);
+    }
+    if (strlen(linea3) > 0) {
+        lcd.setCursor(0, 2);
+        lcd.print(linea3);
+    }
+    if (strlen(linea4) > 0) {
+        lcd.setCursor(0, 3);
+        lcd.print(linea4);
+    }
+}
+
+// ============================================================================
+// FUNCIONES DE VERIFICACIÓN Y CONFIGURACIÓN
+// ============================================================================
+
+/**
+ * Verifica la conexión I2C con un dispositivo
+ */
+bool verificarI2C(uint8_t address) {
+    Wire.beginTransmission(address);
+    byte error = Wire.endTransmission();
+    return (error == 0);
+}
+
+/**
+ * Verifica y configura el LCD
+ */
+bool inicializarLCD() {
+    Serial.println("Inicializando LCD...");
+    
+    lcd.init();
+    lcd.backlight();
+    delay(100);
+    
+    if (verificarI2C(LCD_ADDRESS)) {
+        Serial.println("  LCD OK en 0x27");
+        mostrarMensajeLCD("SISTEMA TRAZADOR IV", "Iniciando...", "", "");
+        return true;
+    } else {
+        Serial.println("  ERROR: LCD no detectado");
+        return false;
+    }
+}
+
+/**
+ * Verifica el Device ID del INA228
+ */
+bool validarDeviceID() {
+    Serial.println("Validando Device ID del INA228...");
+    
+    uint16_t deviceID = leerRegistro16(INA228_REG_DEVICE_ID);
+    uint16_t chipID = (deviceID >> 4) & 0x0FFF;
+    uint8_t revision = deviceID & 0x000F;
+    
+    Serial.print("  Device ID: 0x");
+    Serial.print(deviceID, HEX);
+    Serial.print(" | Chip ID: 0x");
+    Serial.print(chipID, HEX);
+    Serial.print(" | Rev: ");
+    Serial.println(revision);
+    
+    if (chipID == 0x228) {
+        Serial.println("  INA228 autentico confirmado");
+        return true;
+    } else {
+        Serial.println("  ERROR: No es un INA228");
+        return false;
+    }
+}
+
+/**
+ * Verifica el Manufacturer ID del INA228
+ */
+bool validarManufacturer() {
+    Serial.println("Validando Manufacturer ID...");
+    
+    uint16_t mfgID = leerRegistro16(INA228_REG_MANUFACTURER);
+    
+    Serial.print("  Manufacturer ID: 0x");
+    Serial.println(mfgID, HEX);
+    
+    if (mfgID == 0x5449) {  // "TI" en ASCII
+        Serial.println("  Texas Instruments confirmado");
+        return true;
+    } else {
+        Serial.println("  ADVERTENCIA: Manufacturer ID no reconocido");
+        return false;
+    }
+}
+
+/**
+ * Configura el INA228 con los parámetros especificados
+ */
+bool configurarINA228() {
+    Serial.println("Configurando INA228...");
+    
+    // Reset del dispositivo
+    Serial.println("  Reseteando INA228...");
+    escribirRegistro16(INA228_REG_CONFIG, 0x8000);
+    delay(10);
+    
+    // Configurar ADC (modo continuo por defecto)
+    Serial.println("  Configurando ADC...");
+    uint16_t adc_config = 0x0000;  // Usar configuración por defecto
+    escribirRegistro16(INA228_REG_ADC_CONFIG, adc_config);
+    delay(5);
+    
+    // Calcular y configurar SHUNT_CAL
+    Serial.println("  Calculando calibracion shunt...");
+    current_lsb = MAX_CURRENT / 524288.0;  // 2^19
+    uint16_t shunt_cal = (uint16_t)((13107.2 * 1000000.0 * current_lsb * SHUNT_RESISTOR) / 4.0);
+    
+    Serial.print("  Current LSB: ");
+    Serial.print(current_lsb * 1000000, 6);
+    Serial.println(" uA/bit");
+    Serial.print("  SHUNT_CAL: 0x");
+    Serial.println(shunt_cal, HEX);
+    
+    escribirRegistro16(INA228_REG_SHUNT_CAL, shunt_cal);
+    delay(10);
+    
+    Serial.println("  Configuracion INA228 completada");
+    return true;
+}
+
+/**
+ * Inicializa completamente el INA228
+ */
+bool inicializarINA228() {
+    Serial.println("Inicializando INA228...");
+    
+    mostrarMensajeLCD("SISTEMA TRAZADOR IV", "Verificando I2C...", "", "");
+    delay(1000);
+    
+    // Verificar conexión I2C
+    if (!verificarI2C(INA228_ADDRESS)) {
+        Serial.println("  ERROR: INA228 no responde en 0x40");
+        mostrarMensajeLCD("SISTEMA TRAZADOR IV", "INA228: ERROR", "No detectado 0x40", "");
+        delay(2000);
+        return false;
+    }
+    
+    Serial.println("  INA228 responde en 0x40");
+    mostrarMensajeLCD("SISTEMA TRAZADOR IV", "INA228: Detectado", "Validando...", "");
+    delay(1000);
+    
+    // Validar Device ID
+    if (!validarDeviceID()) {
+        mostrarMensajeLCD("SISTEMA TRAZADOR IV", "INA228: ERROR", "ID invalido", "");
+        delay(2000);
+        return false;
+    }
+    
+    mostrarMensajeLCD("SISTEMA TRAZADOR IV", "INA228: OK", "Device ID valido", "");
+    delay(1000);
+    
+    // Validar Manufacturer
+    validarManufacturer();  // No crítico
+    
+    // Configurar
+    if (!configurarINA228()) {
+        mostrarMensajeLCD("SISTEMA TRAZADOR IV", "INA228: ERROR", "Config fallida", "");
+        delay(2000);
+        return false;
+    }
+    
+    mostrarMensajeLCD("SISTEMA TRAZADOR IV", "INA228: OK", "Configurado", "");
+    delay(1000);
+    
+    return true;
+}
+
+/**
+ * Inicializa la tarjeta SD
+ */
+bool inicializarSD() {
+    Serial.println("Inicializando tarjeta SD...");
+    
+    mostrarMensajeLCD("SISTEMA TRAZADOR IV", "Inicializando SD...", "", "");
+    delay(1000);
+    
+    // Configurar pines
+    pinMode(SD_CS, OUTPUT);
+    digitalWrite(SD_CS, HIGH);
+    
+    // Inicializar bus SPI
+    spiSD.begin(SD_SCK, SD_MISO, SD_MOSI, SD_CS);
+    Serial.println("  Bus SPI inicializado");
+    
+    // Intentar inicializar SD a 400kHz
+    bool sdStatus = SD.begin(SD_CS, spiSD, 400000);
+    
+    if (!sdStatus) {
+        Serial.println("  Fallo a 400kHz, probando 4MHz...");
+        sdStatus = SD.begin(SD_CS, spiSD, 4000000);
+        
+        if (!sdStatus) {
+            Serial.println("  ERROR: SD no inicializada");
+            mostrarMensajeLCD("SISTEMA TRAZADOR IV", "SD: ERROR", "No inicializada", "Verifica conexion");
+            delay(2000);
+            return false;
+        }
+    }
+    
+    Serial.println("  SD inicializada correctamente");
+    
+    // Mostrar información de la tarjeta
+    uint8_t cardType = SD.cardType();
+    uint64_t cardSize = SD.cardSize() / (1024 * 1024);
+    
+    Serial.print("  Tipo: ");
+    switch(cardType) {
+        case CARD_MMC:  Serial.println("MMC"); break;
+        case CARD_SD:   Serial.println("SDSC"); break;
+        case CARD_SDHC: Serial.println("SDHC"); break;
+        default:        Serial.println("DESCONOCIDO"); break;
+    }
+    
+    Serial.print("  Capacidad: ");
+    Serial.print(cardSize);
+    Serial.println(" MB");
+    
+    char infoLine[21];
+    snprintf(infoLine, 21, "Capacidad: %llu MB", cardSize);
+    mostrarMensajeLCD("SISTEMA TRAZADOR IV", "SD: OK", infoLine, "");
+    delay(1500);
+    
+    // Crear nombre de archivo con timestamp simple
+    dataFileName = "/ivdata.csv";
+    
+    // Verificar si el archivo existe, si no, crear encabezado
+    if (!SD.exists(dataFileName.c_str())) {
+        Serial.println("  Creando archivo de datos...");
+        File dataFile = SD.open(dataFileName.c_str(), FILE_WRITE);
+        if (dataFile) {
+            dataFile.println("timestamp_ms,vbus_V,current_A,power_W,vshunt_uV,temp_C");
+            dataFile.close();
+            Serial.println("  Archivo creado con encabezado");
+        } else {
+            Serial.println("  ERROR: No se pudo crear archivo");
+            mostrarMensajeLCD("SISTEMA TRAZADOR IV", "SD: ERROR", "Fallo crear archivo", "");
+            delay(2000);
+            return false;
+        }
+    }
+    
+    mostrarMensajeLCD("SISTEMA TRAZADOR IV", "SD: OK", "Archivo listo", "");
+    delay(1000);
+    
+    return true;
+}
+
+// ============================================================================
+// FUNCIONES DE MEDICIÓN
+// ============================================================================
+
+/**
+ * Lee todos los datos del INA228
+ */
+void leerDatosINA228() {
+    // Leer voltaje de shunt (24 bits con signo)
+    int32_t shunt_raw = leerRegistro24(INA228_REG_SHUNT_VOLT);
+    currentData.shuntVoltage = shunt_raw * 0.0003125;  // LSB = 312.5 nV -> µV
+    
+    // Leer voltaje de bus (24 bits)
+    int32_t bus_raw = leerRegistro24(INA228_REG_BUS_VOLT);
+    currentData.busVoltage = bus_raw * 0.0001953125 / 1000.0;  // LSB = 195.3125 µV -> V
+    
+    // Leer temperatura (16 bits con signo)
+    int16_t temp_raw = (int16_t)leerRegistro16(INA228_REG_DIETEMP);
+    currentData.temperature = temp_raw * 0.0078125;  // LSB = 7.8125 m°C
+    
+    // Leer corriente (24 bits con signo)
+    int32_t current_raw = leerRegistro24(INA228_REG_CURRENT);
+    currentData.current = current_raw * current_lsb;
+    
+    // Leer potencia (24 bits)
+    uint32_t power_raw = leerRegistro24(INA228_REG_POWER);
+    currentData.power = power_raw * 0.2 * current_lsb;  // Power LSB = 0.2 * current_lsb
+    
+    // Timestamp
+    currentData.timestamp = millis();
+    
+    // Debug por serial
+    Serial.print("V: ");
+    Serial.print(currentData.busVoltage, 3);
+    Serial.print("V | I: ");
+    Serial.print(currentData.current, 4);
+    Serial.print("A | P: ");
+    Serial.print(currentData.power, 3);
+    Serial.print("W | T: ");
+    Serial.print(currentData.temperature, 1);
+    Serial.println("C");
+}
+
+/**
+ * Guarda los datos en la tarjeta SD
+ */
+void guardarDatosSD() {
+    if (!sd_ok) return;
+    
+    File dataFile = SD.open(dataFileName.c_str(), FILE_APPEND);
+    if (dataFile) {
+        // Formato: timestamp,vbus,current,power,vshunt,temp
+        dataFile.print(currentData.timestamp);
+        dataFile.print(",");
+        dataFile.print(currentData.busVoltage, 4);
+        dataFile.print(",");
+        dataFile.print(currentData.current, 5);
+        dataFile.print(",");
+        dataFile.print(currentData.power, 4);
+        dataFile.print(",");
+        dataFile.print(currentData.shuntVoltage, 2);
+        dataFile.print(",");
+        dataFile.println(currentData.temperature, 2);
+        dataFile.close();
+        
+        sampleCount++;
+    } else {
+        Serial.println("ERROR: No se pudo abrir archivo SD");
+    }
+}
+
+/**
+ * Actualiza la pantalla LCD con los datos actuales
+ */
+void actualizarLCD() {
+    char linea1[21], linea2[21], linea3[21], linea4[21];
+    
+    // Alternar entre dos modos de visualización
+    if (displayMode == 0) {
+        // Pantalla 1: Datos principales
+        snprintf(linea1, 21, "V: %.3f V", currentData.busVoltage);
+        snprintf(linea2, 21, "I: %.4f A", currentData.current);
+        snprintf(linea3, 21, "P: %.3f W", currentData.power);
+        snprintf(linea4, 21, "T: %.1fC | OK", currentData.temperature);
+    } else {
+        // Pantalla 2: Datos secundarios
+        snprintf(linea1, 21, "Vsh: %.1f uV", currentData.shuntVoltage);
+        snprintf(linea2, 21, "Tiempo: %lu s", currentData.timestamp / 1000);
+        snprintf(linea3, 21, "Muestras: %lu", sampleCount);
+        snprintf(linea4, 21, "Sistema: Activo");
+    }
+    
+    mostrarMensajeLCD(linea1, linea2, linea3, linea4, true);
+}
+
+// ============================================================================
+// SETUP - INICIALIZACIÓN DEL SISTEMA
+// ============================================================================
+
+void setup() {
+    // Inicializar comunicación serial para debug
+    Serial.begin(115200);
+    delay(1500);
+    
+    Serial.println("\n");
+    Serial.println("============================================");
+    Serial.println("  SISTEMA TRAZADOR DE CURVA I-V");
+    Serial.println("  XIAO ESP32-C3 + INA228 + LCD + SD");
+    Serial.println("============================================");
+    Serial.println();
+    
+    // Inicializar I2C
+    Wire.begin(SDA_PIN, SCL_PIN);
+    Wire.setClock(100000);  // 100kHz
+    delay(100);
+    
+    Serial.println("Bus I2C inicializado (100kHz)");
+    Serial.println();
+    
+    // 1. Inicializar LCD primero (para mostrar mensajes)
+    lcd_ok = inicializarLCD();
+    delay(1000);
+    
+    if (!lcd_ok) {
+        Serial.println("ADVERTENCIA: Sistema continua sin LCD");
+    }
+    
+    // 2. Inicializar INA228
+    ina228_ok = inicializarINA228();
+    
+    if (!ina228_ok) {
+        Serial.println("ERROR CRITICO: INA228 no inicializado");
+        mostrarMensajeLCD("ERROR CRITICO", "INA228 no detectado", "Sistema detenido", "");
+        while(1) {
+            delay(1000);  // Detener ejecución
+        }
+    }
+    
+    // 3. Inicializar tarjeta SD
+    sd_ok = inicializarSD();
+    
+    if (!sd_ok) {
+        Serial.println("ADVERTENCIA: Sistema continua sin SD");
+        mostrarMensajeLCD("ADVERTENCIA", "SD no disponible", "Datos no se guardan", "Continuando...");
+        delay(2000);
+    }
+    
+    // Resumen del sistema
+    Serial.println();
+    Serial.println("============================================");
+    Serial.println("  RESUMEN INICIALIZACION");
+    Serial.println("============================================");
+    Serial.print("  LCD 20x4:  "); Serial.println(lcd_ok ? "OK" : "FALLO");
+    Serial.print("  INA228:    "); Serial.println(ina228_ok ? "OK" : "FALLO");
+    Serial.print("  SD Card:   "); Serial.println(sd_ok ? "OK" : "FALLO");
+    Serial.println("============================================");
+    Serial.println();
+    
+    // Sistema listo
+    if (ina228_ok) {
+        system_ready = true;
+        Serial.println("SISTEMA LISTO - Iniciando mediciones");
+        Serial.println();
+        
+        mostrarMensajeLCD("SISTEMA LISTO", "Todos los sistemas", "operacionales", "Iniciando...");
+        delay(2000);
+        
+        // Limpiar LCD para la primera lectura
+        lcd.clear();
+    }
+}
+
+// ============================================================================
+// LOOP - BUCLE PRINCIPAL
+// ============================================================================
+
+void loop() {
+    if (!system_ready) {
+        delay(1000);
+        return;
+    }
+    
+    unsigned long currentTime = millis();
+    
+    // Leer datos del INA228 cada segundo
+    static unsigned long lastRead = 0;
+    if (currentTime - lastRead >= 1000) {
+        lastRead = currentTime;
+        
+        // Leer datos
+        leerDatosINA228();
+        
+        // Guardar en SD si está disponible
+        if (sd_ok) {
+            guardarDatosSD();
+        }
+    }
+    
+    // Actualizar LCD cada 3 segundos y alternar modo
+    if (currentTime - lastDisplayUpdate >= 3000) {
+        lastDisplayUpdate = currentTime;
+        
+        if (lcd_ok) {
+            actualizarLCD();
+            displayMode = (displayMode + 1) % 2;  // Alternar entre 0 y 1
+        }
+    }
+    
+    delay(100);  // Pequeña pausa para no saturar el procesador
+}
+
+// ============================================================================
+// FIN DEL CÓDIGO
+// ============================================================================

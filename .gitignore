@@ -1,0 +1,34 @@
+# Binarios pesados e inmutables: viven en disco y en el respaldo, no en git
+*.pdf
+*.rar
+*.zip
+*.7z
+*.raw
+*.step
+*.stp
+*.wrl
+*.stl
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.mp4
+
+# Builds y cachés
+tools/*/target/
+**/build/*.aux
+**/build/*.log
+**/build/*.out
+**/build/*.toc
+**/build/*.bbl
+**/build/*.blg
+**/build/*.synctex.gz
+__pycache__/
+*.pyc
+
+# Credenciales y sesiones
+.moodle_cookies.txt
+*uamjar*
+
+# ivx es un repo independiente con su propio .git
+tools/ivx/

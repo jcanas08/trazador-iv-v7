@@ -1,0 +1,376 @@
+{
+  "analyzer_type": "spice",
+  "schema_version": "1.4.0",
+  "summary": {
+    "total": 16,
+    "total_findings": 0,
+    "pass": 5,
+    "warn": 0,
+    "fail": 0,
+    "skip": 11,
+    "by_severity": {
+      "error": 0,
+      "warning": 0,
+      "info": 16
+    }
+  },
+  "findings": [],
+  "simulation_results": [
+    {
+      "subcircuit_type": "rc_filter",
+      "components": [
+        "R1",
+        "C1"
+      ],
+      "filter_type": "RC-network",
+      "expected": {
+        "cutoff_hz": 15915.49,
+        "type": "RC-network"
+      },
+      "simulated": {
+        "cutoff_hz": 15877.7386095,
+        "phase_at_fc_deg": 33.0508080221
+      },
+      "delta": {
+        "fc_error_pct": 0.24
+      },
+      "status": "pass",
+      "cir_file": "/tmp/spice_work_trazador5/rc-filter_R1_C1.cir",
+      "log_file": "/tmp/spice_work_trazador5/rc-filter_R1_C1.log",
+      "elapsed_s": 10.995,
+      "reference": "R1/C1"
+    },
+    {
+      "subcircuit_type": "rc_filter",
+      "components": [
+        "R30",
+        "C10"
+      ],
+      "filter_type": "RC-network",
+      "expected": {
+        "cutoff_hz": 397.21,
+        "type": "RC-network"
+      },
+      "simulated": {
+        "cutoff_hz": 396.269825632,
+        "phase_at_fc_deg": 33.0508395091
+      },
+      "delta": {
+        "fc_error_pct": 0.24
+      },
+      "status": "pass",
+      "cir_file": "/tmp/spice_work_trazador5/rc-filter_R30_C10.cir",
+      "log_file": "/tmp/spice_work_trazador5/rc-filter_R30_C10.log",
+      "elapsed_s": 10.908,
+      "reference": "R30/C10"
+    },
+    {
+      "subcircuit_type": "rc_filter",
+      "components": [
+        "R18",
+        "C16"
+      ],
+      "filter_type": "RC-network",
+      "expected": {
+        "cutoff_hz": 15915.49,
+        "type": "RC-network"
+      },
+      "simulated": {
+        "cutoff_hz": 15877.7386095,
+        "phase_at_fc_deg": 33.0508080221
+      },
+      "delta": {
+        "fc_error_pct": 0.24
+      },
+      "status": "pass",
+      "cir_file": "/tmp/spice_work_trazador5/rc-filter_R18_C16.cir",
+      "log_file": "/tmp/spice_work_trazador5/rc-filter_R18_C16.log",
+      "elapsed_s": 10.846,
+      "reference": "R18/C16"
+    },
+    {
+      "subcircuit_type": "rc_filter",
+      "components": [
+        "R19",
+        "C16"
+      ],
+      "filter_type": "RC-network",
+      "expected": {
+        "cutoff_hz": 15915.49,
+        "type": "RC-network"
+      },
+      "simulated": {
+        "cutoff_hz": 15877.7386095,
+        "phase_at_fc_deg": 33.0508080221
+      },
+      "delta": {
+        "fc_error_pct": 0.24
+      },
+      "status": "pass",
+      "cir_file": "/tmp/spice_work_trazador5/rc-filter_R19_C16.cir",
+      "log_file": "/tmp/spice_work_trazador5/rc-filter_R19_C16.log",
+      "elapsed_s": 10.879,
+      "reference": "R19/C16"
+    },
+    {
+      "subcircuit_type": "rc_filter",
+      "components": [
+        "R30",
+        "C8"
+      ],
+      "filter_type": "RC-network",
+      "expected": {
+        "cutoff_hz": 602.86,
+        "type": "RC-network"
+      },
+      "simulated": {
+        "cutoff_hz": 601.429512356,
+        "phase_at_fc_deg": 33.050829606
+      },
+      "delta": {
+        "fc_error_pct": 0.24
+      },
+      "status": "pass",
+      "cir_file": "/tmp/spice_work_trazador5/rc-filter_R30_C8.cir",
+      "log_file": "/tmp/spice_work_trazador5/rc-filter_R30_C8.log",
+      "elapsed_s": 10.908,
+      "reference": "R30/C8"
+    },
+    {
+      "subcircuit_type": "voltage_divider",
+      "components": [
+        "R12",
+        "R14"
+      ],
+      "expected": {
+        "ratio": 0.081509
+      },
+      "simulated": {},
+      "delta": {},
+      "status": "skip",
+      "note": "ngspice operating point failed",
+      "cir_file": "/tmp/spice_work_trazador5/voltage-divider_R12_R14.cir",
+      "log_file": "/tmp/spice_work_trazador5/voltage-divider_R12_R14.log",
+      "elapsed_s": 10.865,
+      "reference": "R12/R14"
+    },
+    {
+      "subcircuit_type": "voltage_divider",
+      "components": [
+        "R17",
+        "R16"
+      ],
+      "expected": {
+        "ratio": 0.101527
+      },
+      "simulated": {},
+      "delta": {},
+      "status": "skip",
+      "note": "ngspice operating point failed",
+      "cir_file": "/tmp/spice_work_trazador5/voltage-divider_R17_R16.cir",
+      "log_file": "/tmp/spice_work_trazador5/voltage-divider_R17_R16.log",
+      "elapsed_s": 10.826,
+      "reference": "R17/R16"
+    },
+    {
+      "subcircuit_type": "transistor_circuit",
+      "components": [
+        "Q1"
+      ],
+      "transistor_type": "mosfet",
+      "value": "IRF630N",
+      "expected": {},
+      "simulated": {},
+      "delta": {},
+      "model_note": "generic NMOS model \u2014 real threshold depends on part",
+      "status": "skip",
+      "note": "ngspice DC sweep measurement failed",
+      "cir_file": "/tmp/spice_work_trazador5/transistor-circuit_Q1.cir",
+      "log_file": "/tmp/spice_work_trazador5/transistor-circuit_Q1.log",
+      "elapsed_s": 10.914,
+      "reference": "Q1"
+    },
+    {
+      "subcircuit_type": "transistor_circuit",
+      "components": [
+        "Q2"
+      ],
+      "transistor_type": "mosfet",
+      "value": "IRF630N",
+      "expected": {},
+      "simulated": {},
+      "delta": {},
+      "model_note": "generic NMOS model \u2014 real threshold depends on part",
+      "status": "skip",
+      "note": "ngspice DC sweep measurement failed",
+      "cir_file": "/tmp/spice_work_trazador5/transistor-circuit_Q2.cir",
+      "log_file": "/tmp/spice_work_trazador5/transistor-circuit_Q2.log",
+      "elapsed_s": 10.853,
+      "reference": "Q2"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C21",
+        "C11",
+        "C22",
+        "C13"
+      ],
+      "rail": "+14V",
+      "cap_count": 4,
+      "expected": {},
+      "simulated": {},
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "skip",
+      "note": "ngspice impedance measurement failed",
+      "cir_file": "/tmp/spice_work_trazador5/decoupling_C21_C11_C22_C13.cir",
+      "log_file": "/tmp/spice_work_trazador5/decoupling_C21_C11_C22_C13.log",
+      "elapsed_s": 10.967,
+      "reference": "C21/C11/C22/C13"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C12",
+        "C14"
+      ],
+      "rail": "+12V",
+      "cap_count": 2,
+      "expected": {},
+      "simulated": {},
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "skip",
+      "note": "ngspice impedance measurement failed",
+      "cir_file": "/tmp/spice_work_trazador5/decoupling_C12_C14.cir",
+      "log_file": "/tmp/spice_work_trazador5/decoupling_C12_C14.log",
+      "elapsed_s": 10.966,
+      "reference": "C12/C14"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C6",
+        "C17",
+        "C15",
+        "C5"
+      ],
+      "rail": "+3.3V_Inso",
+      "cap_count": 4,
+      "expected": {},
+      "simulated": {},
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "skip",
+      "note": "ngspice impedance measurement failed",
+      "cir_file": "/tmp/spice_work_trazador5/decoupling_C6_C17_C15_C5.cir",
+      "log_file": "/tmp/spice_work_trazador5/decoupling_C6_C17_C15_C5.log",
+      "elapsed_s": 10.863,
+      "reference": "C6/C17/C15/C5"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C20",
+        "C19",
+        "C18"
+      ],
+      "rail": "+3.3V",
+      "cap_count": 3,
+      "expected": {},
+      "simulated": {},
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "skip",
+      "note": "ngspice impedance measurement failed",
+      "cir_file": "/tmp/spice_work_trazador5/decoupling_C20_C19_C18.cir",
+      "log_file": "/tmp/spice_work_trazador5/decoupling_C20_C19_C18.log",
+      "elapsed_s": 10.695,
+      "reference": "C20/C19/C18"
+    },
+    {
+      "subcircuit_type": "regulator_feedback",
+      "components": [
+        "R12",
+        "R14"
+      ],
+      "regulator": "U7",
+      "expected": {
+        "ratio": 0.081509,
+        "vref_V": 0.6
+      },
+      "simulated": {},
+      "delta": {},
+      "status": "skip",
+      "note": "ngspice operating point failed",
+      "cir_file": "/tmp/spice_work_trazador5/regulator-feedback_U7_R12_R14.cir",
+      "log_file": "/tmp/spice_work_trazador5/regulator-feedback_U7_R12_R14.log",
+      "elapsed_s": 10.917,
+      "reference": "R12/R14"
+    },
+    {
+      "subcircuit_type": "inrush",
+      "components": [
+        "C12",
+        "C14"
+      ],
+      "regulator": "U6",
+      "expected": {
+        "estimated_inrush_A": 1.13
+      },
+      "simulated": {},
+      "delta": {},
+      "status": "skip",
+      "note": "ngspice transient measurement failed",
+      "cir_file": "/tmp/spice_work_trazador5/inrush_idx0.cir",
+      "log_file": "/tmp/spice_work_trazador5/inrush_idx0.log",
+      "elapsed_s": 10.868,
+      "reference": "C12/C14"
+    },
+    {
+      "subcircuit_type": "inrush",
+      "components": [
+        "C21",
+        "C11",
+        "C22",
+        "C13"
+      ],
+      "regulator": "U7",
+      "expected": {
+        "estimated_inrush_A": 0.405
+      },
+      "simulated": {},
+      "delta": {},
+      "status": "skip",
+      "note": "ngspice transient measurement failed",
+      "cir_file": "/tmp/spice_work_trazador5/inrush_idx1.cir",
+      "log_file": "/tmp/spice_work_trazador5/inrush_idx1.log",
+      "elapsed_s": 10.853,
+      "reference": "C21/C11/C22/C13"
+    }
+  ],
+  "trust_summary": {
+    "total_findings": 0,
+    "trust_level": "high",
+    "by_confidence": {
+      "deterministic": 0,
+      "heuristic": 0,
+      "datasheet_backed": 0
+    },
+    "by_evidence_source": {
+      "datasheet": 0,
+      "topology": 0,
+      "heuristic_rule": 0,
+      "symbol_footprint": 0,
+      "bom": 0,
+      "geometry": 0,
+      "api_lookup": 0
+    },
+    "provenance_coverage_pct": null
+  },
+  "workdir": "/tmp/spice_work_trazador5",
+  "total_elapsed_s": 174.122,
+  "simulator": "/usr/bin/ngspice",
+  "ngspice": "/usr/bin/ngspice"
+}

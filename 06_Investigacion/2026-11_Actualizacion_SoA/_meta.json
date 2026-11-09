@@ -1,0 +1,581 @@
+{
+ "TIM2024_enhanced": {
+  "doi": "10.1109/tim.2024.3484517",
+  "title": "Enhanced Photovoltaic Panel Diagnostics: Advancing a High-Precision and Low-Cost I – V Curve Tracer",
+  "journal": "IEEE Transactions on Instrumentation and Measurement",
+  "vol": "73",
+  "issue": null,
+  "page": "1-10",
+  "year": 2024,
+  "authors": [
+   "De Riso, Monica",
+   "Hassan, Sharmarke",
+   "Guerriero, Pierluigi",
+   "Dhimish, Mahmoud",
+   "Daliento, Santolo"
+  ],
+  "license": [
+   "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+  ],
+  "type": "journal-article"
+ },
+ "TIE2024_wireless": {
+  "doi": "10.1109/tie.2023.3344843",
+  "title": "A Wireless Self-Powered I-V Curve Tracer for On-Line Characterization of Individual PV Panels",
+  "journal": "IEEE Transactions on Industrial Electronics",
+  "vol": "71",
+  "issue": "9",
+  "page": "11508-11518",
+  "year": 2024,
+  "authors": [
+   "De Riso, Monica",
+   "Matacena, Ilaria",
+   "Guerriero, Pierluigi",
+   "Daliento, Santolo"
+  ],
+  "license": [
+   "https://creativecommons.org/licenses/by/4.0/legalcode"
+  ],
+  "type": "journal-article"
+ },
+ "SE2025_selfpowered": {
+  "doi": "10.1016/j.solener.2025.114097",
+  "title": "Development of a self-powered wireless I-V tracer for online inspection and modelling of individual photovoltaic modules",
+  "journal": "Solar Energy",
+  "vol": "303",
+  "issue": null,
+  "page": "114097",
+  "year": 2026,
+  "authors": [
+   "Chen, Zhicong",
+   "Zheng, Haoxin",
+   "Zhong, Shengquan",
+   "Yang, Jiangtao",
+   "Wu, Lijun",
+   "Cheng, Shuying",
+   "Lin, Peijie",
+   "Long, Chao",
+   "Jiang, Lin"
+  ],
+  "license": [
+   "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "https://www.elsevier.com/legal/tdmrep-license"
+  ],
+  "type": "journal-article"
+ },
+ "Electronics2024_indoor": {
+  "doi": "10.3390/electronics13244932",
+  "title": "Novel Indoor Educational I-V Tracer for Photovoltaic Modules",
+  "journal": "Electronics",
+  "vol": "13",
+  "issue": "24",
+  "page": "4932",
+  "year": 2024,
+  "authors": [
+   "Muñoz, Jose",
+   "Nieto, Luis",
+   "Canalejo, Juan",
+   "Montes-Romero, Jesus",
+   "Gonzalez-Rodriguez, Angel",
+   "Gulkowski, Slawomir"
+  ],
+  "license": [
+   "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "type": "journal-article"
+ },
+ "ApplSci2025_arduino": {
+  "doi": "10.3390/app15158186",
+  "title": "A Low-Cost Arduino-Based I–V Curve Tracer with Automated Load Switching for PV Panel Characterization",
+  "journal": "Applied Sciences",
+  "vol": "15",
+  "issue": "15",
+  "page": "8186",
+  "year": 2025,
+  "authors": [
+   "Machado, Pedro Leineker Ochoski",
+   "Fachini, Luis V. Gulineli",
+   "Tiuman, Erich T.",
+   "Barchi, Tathiana M.",
+   "Stevan, Sergio L.",
+   "Siqueira, Hugo V.",
+   "Szmoski, Romeu M.",
+   "Antonini Alves, Thiago"
+  ],
+  "license": [
+   "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "type": "journal-article"
+ },
+ "ApplSci2025_review": {
+  "doi": "10.3390/app15179300",
+  "title": "Review of I–V Electrical Characterization Techniques for Photovoltaic Modules Under Real Installation Conditions",
+  "journal": "Applied Sciences",
+  "vol": "15",
+  "issue": "17",
+  "page": "9300",
+  "year": 2025,
+  "authors": [
+   "Sani, Lawan",
+   "Tchakpedeou, Abdoul-Baki",
+   "Tepe, Kossi",
+   "Lare, Yendoubé",
+   "Madougou, Saidou"
+  ],
+  "license": [
+   "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "type": "journal-article"
+ },
+ "JINST2023_twocap": {
+  "doi": "10.1088/1748-0221/18/09/p09028",
+  "title": "Two sets of capacitor load based I-V curve tracer for photovoltaic cell",
+  "journal": "Journal of Instrumentation",
+  "vol": "18",
+  "issue": "09",
+  "page": "P09028",
+  "year": 2023,
+  "authors": [
+   "Xiao, Wenbo",
+   "Yan, Youkang",
+   "Wu, Huaming",
+   "Liu, Bin",
+   "Li, Yongbo"
+  ],
+  "license": [
+   "https://iopscience.iop.org/page/copyright",
+   "https://iopscience.iop.org/info/page/text-and-data-mining"
+  ],
+  "type": "journal-article"
+ },
+ "ERX2024_inductor": {
+  "doi": "10.1088/2631-8695/ad21c4",
+  "title": "Inductor based I-V curve measurement method for photovoltaic panels",
+  "journal": "Engineering Research Express",
+  "vol": "6",
+  "issue": "1",
+  "page": "015066",
+  "year": 2024,
+  "authors": [
+   "Borekci, S",
+   "Acar, N C"
+  ],
+  "license": [
+   "https://iopscience.iop.org/page/copyright",
+   "https://iopscience.iop.org/info/page/text-and-data-mining"
+  ],
+  "type": "journal-article"
+ },
+ "ApplSolar2023_dcdc": {
+  "doi": "10.3103/s0003701x23601321",
+  "title": "Design and Realization of a Photovoltaic Tracer using DC/DC Converter",
+  "journal": "Applied Solar Energy",
+  "vol": "59",
+  "issue": "6",
+  "page": "791-802",
+  "year": 2023,
+  "authors": [
+   "Khlifi, Abdelilah",
+   "Khlifi, Yamina",
+   "Elhafyani, Mohamed Larbi"
+  ],
+  "license": [
+   "https://www.springernature.com/gp/researchers/text-and-data-mining",
+   "https://www.springernature.com/gp/researchers/text-and-data-mining"
+  ],
+  "type": "journal-article"
+ },
+ "ICEPE2024_igbt": {
+  "doi": "10.1109/icepe63236.2024.10668943",
+  "title": "Design and Implementation of Cost-Effective PV String I-V and P-V curve tracer by using IGBT as a Power Electronic Load",
+  "journal": "2024 6th International Conference on Energy, Power and Environment (ICEPE)",
+  "vol": null,
+  "issue": null,
+  "page": "1-7",
+  "year": 2024,
+  "authors": [
+   "Suresh, Appana Naga",
+   "Naveen, Basa",
+   "Dusarlapudi, Kalyan"
+  ],
+  "license": [
+   "https://doi.org/10.15223/policy-029",
+   "https://doi.org/10.15223/policy-037"
+  ],
+  "type": "proceedings-article"
+ },
+ "COLCOM2025_mosfet": {
+  "doi": "10.1109/colcom66267.2025.11185776",
+  "title": "Implementation of IoT Curve Tracer based on Programmable Electronic Load using Linear Mosfet",
+  "journal": "2025 IEEE Colombian Conference on Communications and Computing (COLCOM)",
+  "vol": null,
+  "issue": null,
+  "page": "1-6",
+  "year": 2025,
+  "authors": [
+   "Muñoz, Santiago Restrepo",
+   "Sánchez Prisco, Andrés F",
+   "Castro García, Leider F",
+   "Gómez Múnera, John A",
+   "Aristizábal, Stiven García",
+   "Cano Quintero, Juan B",
+   "Hernández, Esteban Velilla"
+  ],
+  "license": [
+   "https://doi.org/10.15223/policy-029",
+   "https://doi.org/10.15223/policy-037"
+  ],
+  "type": "proceedings-article"
+ },
+ "Energies2024_sensorless": {
+  "doi": "10.3390/en17194971",
+  "title": "Current-Sensorless Method for Photovoltaic System Using Capacitor Charging Characteristics",
+  "journal": "Energies",
+  "vol": "17",
+  "issue": "19",
+  "page": "4971",
+  "year": 2024,
+  "authors": [
+   "Ki, Song-Do",
+   "Choi, Cheol-Woong",
+   "Ko, Jae-Sub",
+   "Kim, Dae-Kyong"
+  ],
+  "license": [
+   "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "type": "journal-article"
+ },
+ "SciRep2026_converter": {
+  "doi": "10.1038/s41598-026-39626-w",
+  "title": "An innovative power converter based technique for on-site photovoltaic I-V characterization under natural irradiance",
+  "journal": "Scientific Reports",
+  "vol": "16",
+  "issue": "1",
+  "page": null,
+  "year": 2026,
+  "authors": [
+   "Rhiat, Mohammed",
+   "Latrache, Firyal",
+   "Melhaoui, Mustapha",
+   "Atmane, Ilias",
+   "Ihsane, Imane",
+   "Ouariachi, Mostafa El",
+   "Hirech, Kamal",
+   "Yessef, Mourad",
+   "El-Barbary, Z. M.S.",
+   "Alqahtani, Saad A.",
+   "Bossoufi, Badre"
+  ],
+  "license": [
+   "https://creativecommons.org/licenses/by-nc-nd/4.0",
+   "https://creativecommons.org/licenses/by-nc-nd/4.0"
+  ],
+  "type": "journal-article"
+ },
+ "Electronics2025_pvscope": {
+  "doi": "10.3390/electronics14214305",
+  "title": "PV-Scope Test System: Photovoltaic Module Characterization with Maximum Power, Efficiency, and Environmental Sensing",
+  "journal": "Electronics",
+  "vol": "14",
+  "issue": "21",
+  "page": "4305",
+  "year": 2025,
+  "authors": [
+   "Madsen, Christi K.",
+   "Jiang, Bitian"
+  ],
+  "license": [
+   "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "type": "journal-article"
+ },
+ "JPCS2025_multistring": {
+  "doi": "10.1088/1742-6596/2942/1/012001",
+  "title": "A Multi-String Photovoltaic Current-Voltage (I-V) Curve Tracer",
+  "journal": "Journal of Physics: Conference Series",
+  "vol": "2942",
+  "issue": "1",
+  "page": "012001",
+  "year": 2025,
+  "authors": [
+   "Rivai, A",
+   "Erixno, O",
+   "Rahim, N A",
+   "Elias, M F M",
+   "Jamaludin, J",
+   "Ramadhani, F"
+  ],
+  "license": [
+   "https://creativecommons.org/licenses/by/4.0/",
+   "https://iopscience.iop.org/info/page/text-and-data-mining"
+  ],
+  "type": "journal-article"
+ },
+ "SAS2026_embedded": {
+  "doi": "10.1109/sas70013.2026.11744188",
+  "title": "Embedded Measurement Techniques for in-Situ I-V Characterization of Photovoltaic Modules",
+  "journal": "2026 IEEE Sensors Applications Symposium (SAS)",
+  "vol": null,
+  "issue": null,
+  "page": "1-6",
+  "year": 2026,
+  "authors": [
+   "Michelon, Tommaso",
+   "Peruzzi, Giacomo",
+   "Targa, Andrea",
+   "Caria, Alessandro",
+   "Meneghini, Matteo",
+   "Meneghesso, Gaudenzio",
+   "Pozzebon, Alessandro",
+   "Trivellin, Nicola"
+  ],
+  "license": [
+   "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html",
+   "https://doi.org/10.15223/policy-029",
+   "https://doi.org/10.15223/policy-037",
+   "https://ieeexplore.ieee.org/Xplorehelp/tdmrep.html"
+  ],
+  "type": "proceedings-article"
+ },
+ "RS2024_wirelessstring": {
+  "doi": "10.21203/rs.3.rs-5298838/v1",
+  "title": "A Cost-Effective Wireless Diagnostic Instrument for On-Line Characterization of PV Strings",
+  "journal": "",
+  "vol": null,
+  "issue": null,
+  "page": null,
+  "year": 2024,
+  "authors": [
+   "APPANA, NAGA SURESH",
+   "BASA, NAVEEN",
+   "Dusarlapudi, Kalyan"
+  ],
+  "license": [
+   "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "type": "posted-content"
+ },
+ "SSRN2024_diy": {
+  "doi": "10.2139/ssrn.5061658",
+  "title": "Validation of a Portable Open-Source Diy I-V Curve Tracer",
+  "journal": "",
+  "vol": null,
+  "issue": null,
+  "page": null,
+  "year": 2024,
+  "authors": [
+   "Roy, Riya",
+   "Hayibo, Koami  S.",
+   "Pearce, Joshua M."
+  ],
+  "license": [],
+  "type": "posted-content"
+ },
+ "Springer2026_cap": {
+  "doi": "10.1007/978-981-95-4813-2_38",
+  "title": "Portable, Low-Cost, Capacitor-Loaded On-Field I-V Curve Tracer for Solar Photovoltaic Modules with Low Power Rating",
+  "journal": "Springer Proceedings in Mathematics &amp; Statistics",
+  "vol": null,
+  "issue": null,
+  "page": "495-509",
+  "year": 2026,
+  "authors": [
+   "Chinnappa Naidu, Rani",
+   "Fernando, Awdesh",
+   "Lakshya, T.",
+   "Kumar, Amit",
+   "Dey, Prakriti",
+   "Rajeshkumar, M."
+  ],
+  "license": [
+   "https://www.springernature.com/gp/researchers/text-and-data-mining",
+   "https://www.springernature.com/gp/researchers/text-and-data-mining"
+  ],
+  "type": "book-chapter"
+ },
+ "Springer2026_lowcost": {
+  "doi": "10.1007/978-3-032-17129-0_8",
+  "title": "Design and Implementation of a Low-Cost I–V Tracer for the Electrical Characterization of Photovoltaic Modules",
+  "journal": "Springer Proceedings in Energy",
+  "vol": null,
+  "issue": null,
+  "page": "119-128",
+  "year": 2026,
+  "authors": [
+   "Kata, N’Detigma",
+   "Hounkpati Kossigan, Amemavo",
+   "Samah, Hodo-Abalo"
+  ],
+  "license": [
+   "https://www.springernature.com/gp/researchers/text-and-data-mining",
+   "https://www.springernature.com/gp/researchers/text-and-data-mining"
+  ],
+  "type": "book-chapter"
+ },
+ "Springer2025_prototype": {
+  "doi": "10.1007/978-3-031-90046-4_14",
+  "title": "A Low-Cost Prototype I-V and P-V Curve Tracer for PV Modules",
+  "journal": "Advances in Science, Technology &amp; Innovation",
+  "vol": null,
+  "issue": null,
+  "page": "141-149",
+  "year": 2025,
+  "authors": [
+   "Rashid, Farhan Ahnaf",
+   "Nour, Mutasim"
+  ],
+  "license": [
+   "https://www.springernature.com/gp/researchers/text-and-data-mining",
+   "https://www.springernature.com/gp/researchers/text-and-data-mining"
+  ],
+  "type": "book-chapter"
+ },
+ "SciRep2025_ai": {
+  "doi": "10.1038/s41598-024-84365-5",
+  "title": "Enhanced photovoltaic panel diagnostics through AI integration with experimental DC to DC Buck Boost converter implementation",
+  "journal": "Scientific Reports",
+  "vol": "15",
+  "issue": "1",
+  "page": null,
+  "year": 2025,
+  "authors": [
+   "Labiod, Chouaib",
+   "Meneceur, Redha",
+   "Bebboukha, Ali",
+   "Hechifa, Abdelmoumene",
+   "Srairi, Kamel",
+   "Ghanem, Adel",
+   "Zaitsev, Ievgen",
+   "Bajaj, Mohit"
+  ],
+  "license": [
+   "https://creativecommons.org/licenses/by-nc-nd/4.0",
+   "https://creativecommons.org/licenses/by-nc-nd/4.0"
+  ],
+  "type": "journal-article"
+ },
+ "ICELIE2024_edu": {
+  "doi": "10.1109/icelie62250.2024.10814775",
+  "title": "Educational High Power Photovoltaic Curve Tracer Using an IoT DC to DC Power Converter with Smartphone Integration",
+  "journal": "2024 IEEE 11th International Conference on E-Learning in Industrial Electronics (ICELIE)",
+  "vol": null,
+  "issue": null,
+  "page": "1-6",
+  "year": 2024,
+  "authors": [
+   "Rhiat, Mohammed",
+   "Hassari, Anas",
+   "Karrouchi, Mohammed",
+   "Atmane, Ilias",
+   "Abdellah, Touhafi",
+   "Hirech, Kamal"
+  ],
+  "license": [
+   "https://doi.org/10.15223/policy-029",
+   "https://doi.org/10.15223/policy-037"
+  ],
+  "type": "proceedings-article"
+ },
+ "PEAD2024_reverse": {
+  "doi": "10.2478/pead-2024-0027",
+  "title": "A Novel Method to Obtain Reverse Bias I–V Curves for Single Cells Integrated in Photovoltaic Modules",
+  "journal": "Power Electronics and Drives",
+  "vol": "9",
+  "issue": "1",
+  "page": "412-427",
+  "year": 2024,
+  "authors": [
+   "Drif, Mahmoud",
+   "Bouchelaghem, Ahmed",
+   "Guemache, Abderezak",
+   "Benhamadouche, Djoubair Abdelouahab",
+   "Saigaa, Djamel"
+  ],
+  "license": [
+   "http://creativecommons.org/licenses/by-nc-nd/3.0"
+  ],
+  "type": "journal-article"
+ },
+ "Splitech2024_hotspot": {
+  "doi": "10.23919/splitech61897.2024.10612395",
+  "title": "Photovoltaic I-V Curve Tracer for Hotspot Detection Applications",
+  "journal": "2024 9th International Conference on Smart and Sustainable Technologies (SpliTech)",
+  "vol": null,
+  "issue": null,
+  "page": "1-4",
+  "year": 2024,
+  "authors": [
+   "Čoko, Duje",
+   "Grubišić-Čabo, Filip",
+   "Jurčević, Mišo",
+   "Marinić-Kragić, Ivo",
+   "Nižetić, Sandro"
+  ],
+  "license": [
+   "https://doi.org/10.15223/policy-029",
+   "https://doi.org/10.15223/policy-037"
+  ],
+  "type": "proceedings-article"
+ },
+ "WCNPS2023_tracer": {
+  "doi": "10.1109/wcnps60622.2023.10344918",
+  "title": "I-V Curve Tracer Development For The Performance Analysis Of A Photovoltaic Module",
+  "journal": "2023 Workshop on Communication Networks and Power Systems (WCNPS)",
+  "vol": null,
+  "issue": null,
+  "page": "1-7",
+  "year": 2023,
+  "authors": [
+   "Cavalcante, Valdemar M.",
+   "Caldeira, Carolina A.",
+   "de Souza, Ricardo M.",
+   "Furtado, Artur M. S.",
+   "Bradaschia, Fabricio",
+   "Cavalcanti, Marcelo C."
+  ],
+  "license": [
+   "https://doi.org/10.15223/policy-029",
+   "https://doi.org/10.15223/policy-037"
+  ],
+  "type": "proceedings-article"
+ },
+ "ISAI2023_lowvoltage": {
+  "doi": "10.1109/isai-nlp60301.2023.10354845",
+  "title": "Low-Cost Automatic I–V Curve Tracer for Low Voltage Solar Panel",
+  "journal": "2023 18th International Joint Symposium on Artificial Intelligence and Natural Language Processing (iSAI-NLP)",
+  "vol": null,
+  "issue": null,
+  "page": "1-6",
+  "year": 2023,
+  "authors": [
+   "Sureechainirun, Ned",
+   "Loahavilai, Phatham",
+   "Kongprawechnon, Waree"
+  ],
+  "license": [
+   "https://doi.org/10.15223/policy-029",
+   "https://doi.org/10.15223/policy-037"
+  ],
+  "type": "proceedings-article"
+ },
+ "SEFET2024_iot": {
+  "doi": "10.1109/sefet61574.2024.10718247",
+  "title": "Design and Development of Low-Cost I-V Tracer Using IOT for Photovoltaic System",
+  "journal": "2024 IEEE 4th International Conference on Sustainable Energy and Future Electric Transportation (SEFET)",
+  "vol": null,
+  "issue": null,
+  "page": "1-4",
+  "year": 2024,
+  "authors": [
+   "Daksh, ",
+   "Chauhan, Yash",
+   "Pahadia, Arun Kumar"
+  ],
+  "license": [
+   "https://doi.org/10.15223/policy-029",
+   "https://doi.org/10.15223/policy-037"
+  ],
+  "type": "proceedings-article"
+ }
+}

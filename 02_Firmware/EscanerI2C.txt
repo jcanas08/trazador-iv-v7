@@ -1,0 +1,72 @@
+#include <Wire.h>
+
+// Pines I2C para ESP32-C3
+#define SDA_PIN 6  // GPIO6
+#define SCL_PIN 7  // GPIO7
+
+void setup() {
+  Serial.begin(115200);
+  while (!Serial); // Espera a que se abra el monitor serial
+  
+  delay(1000);
+  Serial.println("\n\n=== I2C Scanner para ESP32-C3 ===");
+  Serial.println("Iniciando escaneo...\n");
+  
+  // Inicializa I2C con los pines especificados
+  Wire.begin(SDA_PIN, SCL_PIN);
+  
+  // Opcional: configura frecuencia I2C (100kHz estándar, 400kHz rápido)
+  Wire.setClock(100000); // 100 kHz
+}
+
+void loop() {
+  byte error, address;
+  int deviceCount = 0;
+  
+  Serial.println("Escaneando direcciones I2C (0x00 - 0x7F)...");
+  Serial.println("-----------------------------------------------");
+  
+  for (address = 1; address < 127; address++) {
+    Wire.beginTransmission(address);
+    error = Wire.endTransmission();
+    
+    if (error == 0) {
+      // Dispositivo encontrado
+      Serial.print("Dispositivo I2C encontrado en: 0x");
+      if (address < 16) Serial.print("0");
+      Serial.print(address, HEX);
+      
+      // Identifica dispositivos conocidos
+      Serial.print(" (");
+      switch(address) {
+        case 0x40:
+        case 0x41:
+        case 0x44:
+        case 0x45:
+          Serial.print("INA228");
+          break;
+        case 0x68:
+          Serial.print("Posible MPU6050/DS1307");
+          break;
+        case 0x76:
+        case 0x77:
+          Serial.print("Posible BMP280/BME280");
+          break;
+        case 0x27:
+          Serial.print("LCD");
+          break;
+        default:
+          Serial.print("Desconocido");
+          break;
+      }
+      Serial.println(")");
+      
+      deviceCount++;
+    } 
+    else if (error == 4) {
+      Serial.print("Error desconocido en dirección 0x");
+      if (address < 16) Serial.print("0");
+      Serial.println(address, HEX);
+    }
+  }
+}

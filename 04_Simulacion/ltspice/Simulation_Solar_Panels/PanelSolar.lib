@@ -1,0 +1,34 @@
+* Modelo de Precisión para Panel Solar (ReneSola JC310M) - Anti-Inrush
+* Nodos: A (Anodo/Positivo), K (Catodo/Negativo)
+
+.subckt PanelSolar A K params: Voc=45.0 Isc=8.80 Vmp=37.0 Imp=8.38 Ns=72
++ Vth={0.02585} n=1.41
+
+* --- Cálculos de parámetros matemáticos ---
+.param n_total = {n * Ns}
+.param Isat = {Isc / (exp(Voc / (n_total * Vth)) - 1)}
+.param Rs_val = {(Voc - Vmp) / Imp}
+.param Rp_val = {Vmp / (Isc - Imp)}
+
+* --- Circuito Interno Robusto ---
+* En lugar de una fuente ideal que puede generar picos transitorios de miles de amperios,
+* usamos una fuente que imita el límite físico estricto del panel fotovoltaico.
+B1 K A_int I={limit(Isc, 0, Isc)}
+
+* Diodo principal del panel
+D1 A_int K Dpanel
+
+* Resistencias Parásitas
+Rp A_int K {Rp_val}
+Rs A_int A_out {Rs_val}
+
+* --- Bloqueo de Picos Inversos y Limitador de Salida ---
+* Un panel real no absorbe corriente (salvo picos oscilatorios muy rápidos que ignoramos aquí)
+* El diodo D_bloqueo asegura que la corriente solo salga, y el límite final protege al simulador.
+D_bloqueo A_out A Dideal
+
+* Modelos
+.model Dpanel D(Is={Isat} N={n_total} Cjo=1n)  ; Cjo=1n ayuda a la convergencia en conmutación
+.model Dideal D(Ron=1m Roff=10Meg Vfwd=0)     ; Diodo ideal sin caída de voltaje
+
+.ends PanelSolar

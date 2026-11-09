@@ -1,0 +1,38 @@
+{
+	"nodes":[
+		{"id":"548a055cb588421e","type":"file","file":"Proyecto Trazador IV/00-PROYECTO-PRINCIPAL.md","x":-270,"y":-560,"width":590,"height":320},
+		{"id":"c1caa428ffc5071d","type":"file","file":"Proyecto Trazador IV/01-DESARROLLO-HARDWARE.md","x":-1150,"y":-80,"width":400,"height":172},
+		{"id":"ef3c03da41e756e3","type":"file","file":"Proyecto Trazador IV/02-DESARROLLO-TEORIA-FIRMWARE.md","x":-670,"y":-80,"width":400,"height":172},
+		{"id":"42d0175823d63d96","type":"file","file":"Proyecto Trazador IV/04-SOFTWARE-ANALYZER.md","x":320,"y":-80,"width":400,"height":172},
+		{"id":"97849a26f50e39e4","type":"file","file":"Proyecto Trazador IV/05-REFERENCIAS-CENTRALIZADAS.md","x":840,"y":-80,"width":400,"height":172},
+		{"id":"5cf4bd9e9680d62a","type":"file","file":"Proyecto Trazador IV/03-CODIGO-FIRMWARE.md","x":-175,"y":-80,"width":400,"height":172},
+		{"id":"daa7a387b83d34e1","type":"file","file":"Proyecto Trazador IV/Obsidian-Setup-Guide.md","x":-1150,"y":-880,"width":400,"height":400},
+		{"id":"b348bae16abe35b6","type":"file","file":"Pasted image 20260630114721.png","x":-670,"y":200,"width":400,"height":267},
+		{"id":"b053ec077aba5abc","type":"file","file":"Pasted image 20260630114917.png","x":-1193,"y":186,"width":486,"height":281},
+		{"id":"85657acf14a9e6b7","type":"file","file":"Pasted image 20260630114810.png","x":-1540,"y":690,"width":540,"height":334},
+		{"id":"9f6df591ab70d631","x":-806,"y":660,"width":672,"height":301,"type":"file","file":"Pasted image 20260630154522.png"},
+		{"id":"05cf3e11006b48d5","type":"file","file":"Pasted image 20260630115606.png","x":-165,"y":337,"width":380,"height":260},
+		{"id":"62e204daddea7dc3","type":"file","file":"Pasted image 20260630115918.png","x":320,"y":241,"width":400,"height":453}
+	],
+	"edges":[
+		{"id":"c2d35ad855a6c238","fromNode":"548a055cb588421e","fromSide":"left","toNode":"c1caa428ffc5071d","toSide":"top"},
+		{"id":"6db455fa951b0916","fromNode":"548a055cb588421e","fromSide":"left","toNode":"ef3c03da41e756e3","toSide":"top"},
+		{"id":"b539c5ad998a690f","fromNode":"548a055cb588421e","fromSide":"bottom","toNode":"5cf4bd9e9680d62a","toSide":"top"},
+		{"id":"6c2d183a026fc974","fromNode":"548a055cb588421e","fromSide":"right","toNode":"42d0175823d63d96","toSide":"top"},
+		{"id":"ed9b7a77e71fd5c6","fromNode":"daa7a387b83d34e1","fromSide":"right","toNode":"548a055cb588421e","toSide":"top"},
+		{"id":"f2011f6141031209","fromNode":"c1caa428ffc5071d","fromSide":"right","toNode":"ef3c03da41e756e3","toSide":"left"},
+		{"id":"433b00ae86630fb4","fromNode":"ef3c03da41e756e3","fromSide":"right","toNode":"5cf4bd9e9680d62a","toSide":"left"},
+		{"id":"5c6b8199bab363b6","fromNode":"5cf4bd9e9680d62a","fromSide":"right","toNode":"42d0175823d63d96","toSide":"left"},
+		{"id":"8b9720a020cda580","fromNode":"42d0175823d63d96","fromSide":"right","toNode":"97849a26f50e39e4","toSide":"left"},
+		{"id":"1a733538f6c853be","fromNode":"ef3c03da41e756e3","fromSide":"bottom","toNode":"b348bae16abe35b6","toSide":"top"},
+		{"id":"6279cc022e38314c","fromNode":"c1caa428ffc5071d","fromSide":"bottom","toNode":"b053ec077aba5abc","toSide":"top"},
+		{"id":"f940f7f45045c149","fromNode":"5cf4bd9e9680d62a","fromSide":"bottom","toNode":"05cf3e11006b48d5","toSide":"top"},
+		{"id":"15d64fd698c1f86b","fromNode":"42d0175823d63d96","fromSide":"bottom","toNode":"62e204daddea7dc3","toSide":"top"},
+		{"id":"ed46053ffde89b1b","fromNode":"05cf3e11006b48d5","fromSide":"right","toNode":"62e204daddea7dc3","toSide":"left"},
+		{"id":"2b7291aba8d79dc6","fromNode":"97849a26f50e39e4","fromSide":"top","toNode":"548a055cb588421e","toSide":"right"},
+		{"id":"8493435f7d6ebc36","fromNode":"b053ec077aba5abc","fromSide":"bottom","toNode":"85657acf14a9e6b7","toSide":"top"},
+		{"id":"29d8c25fdc96856d","fromNode":"b348bae16abe35b6","fromSide":"bottom","toNode":"9f6df591ab70d631","toSide":"top"},
+		{"id":"f179592217fd1cf2","fromNode":"9f6df591ab70d631","fromSide":"right","toNode":"05cf3e11006b48d5","toSide":"bottom"},
+		{"id":"7df580e11d7c78a9","fromNode":"9f6df591ab70d631","fromSide":"left","toNode":"85657acf14a9e6b7","toSide":"right"}
+	]
+}

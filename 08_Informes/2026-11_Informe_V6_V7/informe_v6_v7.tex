@@ -1,0 +1,429 @@
+\documentclass[conference,a4paper,10pt]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Avance del trazador de curvas I-V: de la versión 6 a la versión 7},
+  pdfauthor={Juan Esteban Cañas Gómez, Iván Alberto Arias Galvis, Juan Camilo Velásquez Micolta},
+  pdfsubject={Informe técnico de avance del proyecto de trazador de curvas I-V},
+  pdfkeywords={trazador I-V, fotovoltaica, carga capacitiva, INA228, ESP32-C3}
+}
+\usepackage{url}
+\urlstyle{same}
+
+\definecolor{azul}{HTML}{1F4E79}
+\definecolor{grisclaro}{HTML}{F2F2F2}
+\definecolor{verde}{HTML}{2E6B4F}
+\definecolor{naranja}{HTML}{A65A1E}
+
+\newcommand{\componente}[1]{\texttt{\small #1}}
+
+\addto\captionsspanish{\renewcommand{\tablename}{TABLA}}
+
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=1
+
+\begin{document}
+
+\title{Avance del trazador de curvas I-V\\de la versión 6 a la versión 7}
+
+\author{
+\IEEEauthorblockN{Juan Esteban Cañas Gómez, Iván Alberto Arias Galvis,\\ Juan Camilo Velásquez Micolta}
+\IEEEauthorblockA{Semillero de Energías Renovables\\
+Universidad Autónoma de Manizales\\
+Manizales, Colombia\\
+Noviembre de 2026}
+}
+
+\maketitle
+
+\begin{abstract}
+Se presenta el estado de avance del trazador de curvas corriente--voltaje del Semillero de Energías Renovables, desde la versión 6 (V6) construida y ensayada hasta la definición de la versión 7 (V7). La V6 integra un microcontrolador XIAO ESP32-C3, un monitor de potencia INA228 de 20 bits, un banco capacitivo de 6800~\(\mu\)F y aislamiento galvánico en las señales de disparo; su placa de cuatro capas, de 113,4~\(\times\)~168,8~mm, superó las verificaciones de reglas eléctricas y de diseño sin errores, y las primeras mediciones sobre un módulo policristalino de 150~W reprodujeron la forma de la curva y los parámetros característicos del fabricante. Sobre esa base se congeló el pliego de requisitos de la V7 (0--100~V, 0--30~A, error menor al 3\,\% en potencia máxima y costo inferior a 100~USD), se completó el estudio de factibilidad económica, se definió la arquitectura del banco conmutado de 2200 y 4700~\(\mu\)F y se evaluaron dos alternativas de cadena de medida. El documento reúne la fundamentación teórica, las decisiones de diseño, el estado de selección de cada componente y el plan de trabajo hasta la validación experimental.
+\end{abstract}
+
+\begin{IEEEkeywords}
+trazador de curvas I-V, energía fotovoltaica, carga capacitiva, INA228, ESP32-C3, instrumentación de bajo costo
+\end{IEEEkeywords}
+
+\section{Introducción}
+
+La caracterización de módulos fotovoltaicos en campo depende de la medición de la curva corriente--voltaje, de la que se extraen la corriente de cortocircuito, la tensión de circuito abierto, el punto de máxima potencia y el factor de forma. Estos parámetros permiten detectar sombreado, degradación, aumentos de resistencia serie y pérdidas por polarización, y son la base de los protocolos de comisionado y mantenimiento descritos en las normas IEC~62446-1 e IEC~61829~\cite{iec62446,iec61829}.
+
+Los equipos comerciales que realizan esta medición tienen precios que van de miles a decenas de miles de dólares, lo que restringe su uso en laboratorios universitarios y en instalaciones pequeñas. La literatura reporta trazadores académicos de bajo costo desde 2017, la mayoría basados en carga capacitiva o en cargas conmutadas~\cite{morales2021review,xiao2025,caceres2020,deriso2024}, pero pocos integran aislamiento galvánico, almacenamiento local y corrección a condiciones estándar en un mismo instrumento.
+
+El Semillero de Energías Renovables de la Universidad Autónoma de Manizales desarrolla un trazador abierto que cubre esa brecha. La versión 6 quedó construida y documentada durante el primer semestre de 2026; la versión 7 se definió entre agosto y octubre del mismo año. Este informe describe el avance técnico entre ambas versiones, las decisiones de arquitectura que ya están cerradas, los componentes seleccionados y los que permanecen como candidatos, y el plan de trabajo previsto hasta la validación.
+
+\section{Fundamento teórico y estado del arte}
+
+\subsection{Método de carga capacitiva}
+
+Cuando un condensador descargado se conecta a un módulo fotovoltaico, la tensión del conjunto recorre la curva I-V desde cero hasta la tensión de circuito abierto. Si la capacitancia es suficientemente grande, el transitorio dura decenas de milisegundos y puede muestrearse con un convertidor de alta resolución. El tiempo de barrido se estima con
+\begin{equation}
+t \approx \frac{C\,V_{oc}}{I_{sc}},
+\label{eq:barrido}
+\end{equation}
+y la energía almacenada en el banco, que define las condiciones de seguridad, con
+\begin{equation}
+E = \tfrac{1}{2} C V^{2}.
+\label{eq:energia}
+\end{equation}
+
+El método fue documentado por Cox y Warner~\cite{cox1982} y analizado para aplicaciones de seguimiento del punto de máxima potencia por Spertino \emph{et al.}~\cite{spertino2015}. Su ventaja frente a las cargas resistivas o electrónicas es la velocidad: la curva completa se captura antes de que cambien la irradiancia y la temperatura, condición que la norma IEC~60904-1 exige para que la medición sea representativa~\cite{iec60904}.
+
+\subsection{Normas aplicables}
+
+El diseño se apoya en cinco documentos normativos. La IEC~60904-1:2020 fija el procedimiento de medida y limita el error capacitivo del barrido al 0,5\,\%~\cite{iec60904}. La IEC~61829:2015 regula la medición en campo de curvas I-V de arreglos, con exactitud de \(\pm\)1\,\% en tensión y corriente~\cite{iec61829}. La IEC~60891:2021 define los procedimientos de corrección por temperatura e irradiancia, en particular el procedimiento~1, que se aplica en el software de análisis~\cite{iec60891,piliougine2024}. La IEC~62446-1 describe el uso de la curva en el comisionado de instalaciones~\cite{iec62446} y la IEC~61010-1 establece los requisitos de seguridad del equipo de medida, que gobiernan las distancias de aislamiento y la protección contra contacto directo~\cite{iec61010}. La IEC~61724-1 se toma como referencia para las clases de exactitud de la instrumentación de monitoreo~\cite{iec61724}.
+
+\subsection{Trazadores reportados}
+
+La revisión de Morales-Aragonés \emph{et al.} clasifica los trazadores en resistivos, capacitivos, conmutados y basados en convertidores, y señala que los capacitivos ofrecen la mejor relación entre costo, velocidad y exactitud para potencias medias~\cite{morales2021review}. Xiao compara trazadores basados en convertidores para inspección exterior y concluye que su ventaja aparece en potencias altas, donde el costo del convertidor se justifica~\cite{xiao2025}.
+
+Entre los desarrollos de bajo costo, Cáceres \emph{et al.} reportan un trazador para módulos en operación real~\cite{caceres2020}; De Riso \emph{et al.} presentan un equipo portátil para inspección en sitio~\cite{deriso2024}; Montes-Romero \emph{et al.} validan un sistema abierto contra instrumentos calibrados~\cite{montesromero2017}; Casado \emph{et al.} usan una Raspberry Pi como unidad de adquisición~\cite{casado2022}; Machado \emph{et al.} automatizan la conmutación de carga con Arduino~\cite{machado2025}, y González \emph{et al.} integran el trazador en una plataforma IoT~\cite{gonzalez2021}. El proyecto IV~Swinger~2 se mantiene como referencia de diseño abierto de bajo costo~\cite{satterlee2017}.
+
+La tabla~\ref{tab:comparativa} resume la posición del proyecto. Frente a los trabajos citados, el trazador del semillero se diferencia por integrar aislamiento galvánico, registro local y corrección a condiciones estándar en el mismo equipo, y por mantener un costo de materiales inferior a 100~USD.
+
+\begin{table}[t]
+\centering
+\caption{Comparación con trazadores reportados}
+\label{tab:comparativa}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Trabajo & Aporte principal \\
+\midrule
+Cox y Warner~\cite{cox1982} & Formulación del método capacitivo \\
+Spertino \emph{et al.}~\cite{spertino2015} & Carga capacitiva aplicada a MPPT \\
+Cáceres \emph{et al.}~\cite{caceres2020} & Trazador de bajo costo en operación real \\
+De Riso \emph{et al.}~\cite{deriso2024} & Equipo portátil para inspección en sitio \\
+Casado \emph{et al.}~\cite{casado2022} & Adquisición con Raspberry Pi \\
+Machado \emph{et al.}~\cite{machado2025} & Conmutación automática de carga \\
+González \emph{et al.}~\cite{gonzalez2021} & Integración IoT del trazador \\
+IV Swinger 2~\cite{satterlee2017} & Diseño abierto de referencia \\
+Este trabajo & Aislamiento, registro local y corrección STC integrados \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Diagnóstico y extracción de parámetros}
+
+De la curva I-V se obtiene la potencia y también el estado del módulo. Los fallos de sombreado producen escalones y varios máximos locales en la curva de potencia, y se clasifican con análisis de componentes principales sobre la curva medida~\cite{fadhel2019}. La degradación inducida por potencial desplaza el factor de forma y modifica la rodilla de la curva, efecto que se analiza correlacionando la medida en campo con la simulación del dispositivo~\cite{hasan2022}. La extracción de los parámetros del modelo de un diodo se apoya en la función de Lambert y en optimización numérica~\cite{li2023}, y el seguimiento del punto de máxima potencia se beneficia de las mejoras reportadas al algoritmo de perturbación y observación~\cite{anya2019}.
+
+Estos métodos fijan el requisito de resolución del instrumento: sin una curva con suficiente número de puntos y sin registro simultáneo de irradiancia y temperatura, el diagnóstico se confunde con el cambio de condiciones. De ahí que la versión 7 incorpore metrología de irradiancia y temperatura por curva y que la corrección a condiciones estándar se aplique antes de cualquier veredicto.
+
+\section{Hardware de la versión 6}
+
+\subsection{Arquitectura general}
+
+La V6 separa dos dominios de tierra. El dominio de potencia agrupa el módulo fotovoltaico, el banco capacitivo, los relés, los MOSFET de conmutación, la resistencia de descarga y el shunt de medida. El dominio de control agrupa el microcontrolador, la pantalla, el almacenamiento y la gestión de batería. La comunicación entre ambos se realiza por cuatro barreras: un aislador I\textsuperscript{2}C para los datos, optoacopladores para el disparo de los MOSFET, un convertidor DC-DC aislado para la alimentación del lado de potencia y relés electromecánicos para la conmutación de la carga.
+
+La figura~\ref{fig:v6} muestra la organización por bloques. El módulo se conecta a través de un fusible rearmable y llega al banco de 6800~\(\mu\)F a través del relé de carga. La descarga se realiza sobre una resistencia de 10~\(\Omega\) y 100~W, ubicada fuera de la tarjeta y conectada por los bornes de la placa. El shunt de 10~m\(\Omega\) convierte la corriente en tensión diferencial para el INA228~\cite{pcsr2512}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figuras/fig_v6.pdf}
+\caption{Diagrama de bloques de la versión 6. Las tres columnas agrupan la sensórica, el microcontrolador y los periféricos; la franja inferior reúne la etapa de potencia y sus barreras de aislamiento.}
+\label{fig:v6}
+\end{figure*}
+
+\subsection{Etapa de potencia}
+
+El banco de carga es un condensador electrolítico de 6800~\(\mu\)F. Para el módulo de referencia, la ecuación~\eqref{eq:barrido} predice un barrido de 17,5~ms, suficiente para adquirir varios cientos de muestras con el convertidor configurado en su modo de mayor resolución.
+
+La conmutación se realiza con dos relés G3F-12MV3 de bobina de 12~V, gobernados por MOSFET IRF630N de 200~V a través de optoacopladores PC817~\cite{g3f12mv3,irf630n,pc817}. La tensión de compuerta se genera localmente en el dominio de potencia mediante una resistencia serie y un diodo Zener de 12~V. La resistencia de descarga de 10~\(\Omega\) y 100~W disipa la energía del banco al final de cada ciclo; el tiempo de descarga se fija en 340~ms, equivalentes a cinco constantes de tiempo.
+
+\subsection{Cadena de medida}
+
+El INA228 es un monitor de potencia de 20~bits con bus de hasta 85~V, compensación de offset de 1~\(\mu\)V y coeficiente de ganancia de 0,05\,\%~\cite{ina228}. En la V6 mide la tensión de bus y la caída en un shunt de 10~m\(\Omega\) de precisión, con resolución de corriente del orden de decenas de microamperios en el modo de 20~bits. La comunicación se realiza por I\textsuperscript{2}C a 400~kHz y la señal de alerta se lleva al GPIO20 del microcontrolador.
+
+El aislamiento del bus se resuelve con un ISO1540, aislador bidireccional de 3~kV\(_{rms}\) que permite mantener separadas las tierras de los dos dominios~\cite{iso1540}.
+
+\subsection{Control, interfaz y alimentación}
+
+El control se implementa con un XIAO ESP32-C3 de 160~MHz, 400~KB de RAM y conectividad Wi-Fi y Bluetooth~\cite{xiaoc3}. La interfaz local es una pantalla OLED SSD1306 de 128~\(\times\)~64 píxeles y el registro se hace en una tarjeta microSD en formato CSV. La alimentación proviene de una batería Li-Po de 3,7~V y 600~mAh con protección XB5353A y medidor de carga BQ27421~\cite{xb5353a,bq27421}. La regulación incluye un regulador lineal L7812CV, un convertidor reductor LM5164 y un módulo DC-DC aislado B0303S de 1~W~\cite{l7812,lm5164,b0303s}.
+
+\subsection{Diseño electrónico y fabricación}
+
+El proyecto se desarrolló en KiCad con ocho hojas jerárquicas: raíz, diagrama de bloques, arquitectura del proyecto, circuito de potencia, microcontrolador, periféricos, secuenciación de alimentación e historial de revisiones. La tarjeta ocupa 113,4~\(\times\)~168,8~mm en cuatro capas, con planos de alimentación en las capas internas y reglas de diseño propias para las distancias de aislamiento.
+
+Se generaron los archivos de fabricación para JLCPCB, el modelo tridimensional en STEP, el listado de materiales, el archivo de posiciones y un modelo interactivo de la placa. La figura~\ref{fig:pcb} muestra el render tridimensional superior.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\columnwidth]{figuras/fig_pcb_angled.png}
+\caption{Render tridimensional de la tarjeta de la versión 6. El banco capacitivo y los relés ocupan el extremo izquierdo; el microcontrolador y los periféricos, el derecho.}
+\label{fig:pcb}
+\end{figure}
+
+\subsection{Verificación eléctrica}
+
+La tarjeta se sometió a las verificaciones de reglas eléctricas y de diseño del entorno KiCad el 1 de julio de 2026. El informe de reglas eléctricas registró 123 avisos y ningún error; el de reglas de diseño, 245 avisos y ningún error. Los avisos corresponden a solapamientos de serigrafía, diferencias entre huellas locales y de biblioteca, y terminaciones de pista sin conectar, ninguno de los cuales afecta la continuidad eléctrica.
+
+La etapa de filtrado se verificó en LTspice sobre los cinco filtros RC del diseño. Los cinco casos convergieron y la frecuencia de corte simulada difirió de la calculada en 0,24\,\%, sin fallos.
+
+\subsection{Primeras mediciones}
+
+El ensayo se realizó con un módulo RESUN RS6E-150P de 150~W, 36 células policristalinas, con tensión de circuito abierto de 22,68~V, corriente de cortocircuito de 8,82~A, tensión de máxima potencia de 18,54~V y corriente de máxima potencia de 8,09~A~\cite{resun150}.
+
+La figura~\ref{fig:curvas} reproduce las curvas I-V y P-V del reporte del analizador. La corriente de cortocircuito medida fue de 8,8~A, la tensión de circuito abierto de 22~V y la potencia máxima de 145~W, alcanzada entre 17 y 18~V. La tabla~\ref{tab:ensayo} compara estos valores con los del fabricante.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{figuras/fig_iv.png}\hfill
+\includegraphics[width=0.49\textwidth]{figuras/fig_pv.png}
+\caption{Curvas I-V (izquierda) y P-V (derecha) obtenidas con el prototipo de la versión 6 sobre el módulo RESUN RS6E-150P. Reporte del analizador del 1 de julio de 2026.}
+\label{fig:curvas}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Ensayo con el módulo RESUN RS6E-150P}
+\label{tab:ensayo}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Parámetro & Fabricante & Medido & Desviación \\
+\midrule
+\(I_{sc}\) (A) & 8,82 & 8,8 & \(-\)0,2\,\% \\
+\(V_{oc}\) (V) & 22,68 & 22,0 & \(-\)3,0\,\% \\
+\(P_{max}\) (W) & 150 & 145 & \(-\)3,3\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Las diferencias son compatibles con un ensayo realizado sin corrección por irradiancia ni temperatura, condición que se corrige en la V7 mediante la medida de irradiancia y de temperatura de reverso y la aplicación del procedimiento~1 de la IEC~60891~\cite{iec60891}. El prototipo, construido sobre placa perforada y posteriormente integrado en una caja de campo, se muestra en la figura~\ref{fig:proto}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\columnwidth]{figuras/fig_prototipo.jpg}
+\caption{Prototipo de la versión 6 en operación, con la pantalla OLED, el módulo microSD, los relés y el banco capacitivo.}
+\label{fig:proto}
+\end{figure}
+
+\section{Requisitos y factibilidad de la versión 7}
+
+\subsection{Pliego de requisitos}
+
+El pliego se congeló en septiembre de 2026 y recibió una enmienda en octubre para incorporar las normas IEC~61829 e IEC~60904-1 como referencias normativas. Los requisitos principales se resumen en la tabla~\ref{tab:req}.
+
+\begin{table}[t]
+\centering
+\caption{Requisitos principales de la versión 7}
+\label{tab:req}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}Xc@{}}
+\toprule
+ID & Requisito & Verif. \\
+\midrule
+EL-01 & \(V_{oc}\) medible de 0 a 100~V & Ensayo \\
+EL-02 & \(I_{sc}\) medible de 0 a 30~A & Ensayo \\
+EL-03 & Error en \(P_{max}\) menor al 3\,\% corregido a STC & Ensayo \\
+EL-05 & Al menos 200 puntos por barrido en 1~s o menos & Ensayo \\
+MET-01 & Irradiancia (\(\pm\)2\,\%) y temperatura (\(\pm\)1~\(^{\circ}\)C) por curva & Ensayo \\
+MET-03 & Verificación de descarga completa antes de cada barrido & Ensayo \\
+SEG-02 & Descarga automática y testigo de banco cargado & Ensayo \\
+HW-01 & Banco conmutado de 2200 y 4700~\(\mu\)F a 100~V & Análisis \\
+COST-01 & Materiales por debajo de 100~USD & Inspección \\
+VAL-01 & Protocolo con al menos 30 curvas en tres irradiancias & Ensayo \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Estudio de factibilidad}
+
+El estudio partió de cuarenta cotizaciones unitarias en LCSC, Mouser y DigiKey y se automatizó con un script reproducible sobre el listado de materiales. Para el alcance inicial de 1500~V y 30~A el total ascendió a 261,15~USD, dominado por la conmutación de alta tensión y por el banco de condensadores de película. Una segunda valorización con conmutación por tiristores redujo el total a 159,55~USD, todavía por encima del techo de 100~USD.
+
+El análisis físico explica el resultado: a 1500~V y 30~A, un barrido de 20~ms exige 400~\(\mu\)F a 1500~V, equivalentes a 450~J almacenados, y ese banco no puede cotizarse dentro del presupuesto. Con el banco que sí es cotizable, el barrido dura 2,4~ms y exige una cadencia de muestreo incompatible con la exactitud requerida.
+
+La decisión fue redefinir el alcance. La V7 cubre un módulo individual de hasta 100~V y 30~A; la medición de cadenas de 1500~V se traslada a una versión posterior. Con ese alcance el costo de materiales es de 73,53~USD, con 26,47~USD de margen frente al techo (tabla~\ref{tab:costos}).
+
+\begin{table}[t]
+\centering
+\caption{Costo de materiales de la V7-A}
+\label{tab:costos}
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Bloque & USD & \% \\
+\midrule
+Fabricación (PCB y ensamble) & 25,00 & 34,0 \\
+Mecánica (gabinete, MC4, disipador) & 10,86 & 14,8 \\
+Banco de carga & 10,30 & 14,0 \\
+Descarga & 5,70 & 7,8 \\
+Sensórica & 5,66 & 7,7 \\
+Conmutación & 5,62 & 7,6 \\
+Control & 5,25 & 7,1 \\
+Protecciones & 1,80 & 2,4 \\
+Periféricos & 1,53 & 2,1 \\
+Aislamiento & 1,14 & 1,6 \\
+Metrología & 0,67 & 0,9 \\
+\midrule
+Total & 73,53 & 100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Arquitectura propuesta para la versión 7}
+
+\subsection{Banco conmutado}
+
+El banco se compone de dos condensadores electrolíticos de 2200 y 4700~\(\mu\)F a 100~V, conmutables de forma individual o combinada. La configuración pequeña reduce el tiempo de barrido para módulos de baja corriente y la combinación de 6900~\(\mu\)F lo extiende para módulos de mayor tensión. La tabla~\ref{tab:banco} recoge el tiempo de barrido y la energía almacenada en cada caso, calculados con las ecuaciones~\eqref{eq:barrido} y~\eqref{eq:energia}.
+
+\begin{table}[t]
+\centering
+\caption{Configuraciones del banco de la V7}
+\label{tab:banco}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Configuración & \(C\) (\(\mu\)F) & \(t\) a 22,7~V/8,8~A & \(E\) a 100~V \\
+\midrule
+Rango corto & 2200 & 5,7~ms & 11,0~J \\
+Rango medio & 4700 & 12,1~ms & 23,5~J \\
+Combinado & 6900 & 17,7~ms & 34,5~J \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La descarga se mantiene sobre una resistencia de 10~\(\Omega\) y 100~W con disipador, complementada con una resistencia de sangrado permanente de 2~\(\times\)~47~k\(\Omega\) que garantiza el vaciado del banco ante una falla.
+
+\subsection{Conmutación y protecciones}
+
+La conmutación se resolvió con tres relés: un HF105F de 30~A para la conexión del módulo al banco, un HF49FD de 5~A para la descarga y un HFD4 de señal para la lógica de descarga~\cite{hf105f,hf49fd,hfd4}. La protección de entrada incluye un fusible MIDI de 30~A y 32~V, un supresor de transitorios SMBJ90A y conectores MC4~\cite{smbj90a}.
+
+\subsection{Cadena de medida}
+
+Se evaluaron dos alternativas y la decisión no está cerrada. La primera es una cadena aislada con dos amplificadores AMC3301 y un convertidor delta-sigma ADS131M04 de cuatro canales y 32~kSPS~\cite{amc3301,ads131m04}, que permite completar 200 puntos en 6,3~ms con aislamiento reforzado y error menor al 0,5\,\% tras calibración de un punto. La segunda es el INA228 en configuración de baja tensión con un divisor en la entrada de bus, de menor costo y menor ancho de banda, que fue la base de la valorización de 73,53~USD.
+
+La decisión depende del compromiso entre ancho de banda y costo. La cadena aislada cubre el barrido más corto del banco y elimina la dependencia del modo común; la solución con INA228 reduce el costo en unos 12~USD pero limita la medición a tierra común y a barridos de 20~ms o más. La selección se cerrará en la primera fase del cronograma.
+
+\subsection{Control e interfaz}
+
+Para el control se evalúan dos módulos de la misma familia y huella: el XIAO ESP32-S3, con dos núcleos a 240~MHz, 512~KB de RAM, 8~MB de memoria flash y USB nativo, y el XIAO ESP32-C3 empleado en la V6~\cite{xiaos3,xiaoc3}. El primero ofrece acceso directo a memoria para muestrear el convertidor por SPI mientras el segundo núcleo calcula y actualiza la pantalla; el segundo reduce el costo en unos tres dólares y conserva el ecosistema de la versión anterior. La decisión se tomará junto con la de la cadena de medida, porque ambas comparten el bus SPI.
+
+La pantalla principal será una TFT IPS de 2,4 pulgadas y 320~\(\times\)~240 píxeles con controlador ST7789, ya seleccionada y verificada en existencias~\cite{tft24}. Se mantiene la OLED como pantalla secundaria opcional. La interfaz de campo se completa con tres pulsadores sellados, un pulsador de arranque, un zumbador piezoeléctrico y un LED RGB.
+
+El registro de fecha y hora se resuelve con un reloj de tiempo real FRTC1337S por I\textsuperscript{2}C, con dos alarmas y salida de onda cuadrada, también seleccionado~\cite{rtc1337}. La marca temporal es necesaria para asociar cada curva con la irradiancia y la temperatura del momento.
+
+\subsection{Metrología de irradiancia y temperatura}
+
+Cada curva se acompañará de una medida de irradiancia y de temperatura de reverso. Para la irradiancia se prevé un fotodiodo BPW34 con calibración contra una celda de referencia y, para la temperatura, una resistencia NTC de 10~k\(\Omega\) adherida al reverso del módulo~\cite{bpw34,ntc10k}. Estos dos sensores son los que habilitan la corrección a condiciones estándar y, con ella, la comparación entre campañas.
+
+\subsection{Aislamiento y alimentación}
+
+Las cuatro barreras se diseñaron con componentes de al menos 2,5~kV\(_{rms}\) y distancias de 4~mm entre dominios. La medida usará un aislador digital ISO7741 para SPI y un ISO1540 para los auxiliares lentos~\cite{iso7741,iso1540}; la alimentación del lado de potencia se resuelve con módulos B0505S y B1212S de 1~W, y el disparo de los dispositivos de conmutación con optoacopladores TLP5702 de 2,5~A~\cite{b0505s,b1212s,tlp5702}.
+
+\subsection{Estado de las decisiones}
+
+La tabla~\ref{tab:decisiones} resume, por bloque, qué está decidido y qué permanece como candidato. Esta separación es la que gobierna el cronograma: los bloques decididos pueden entrar al esquemático, los abiertos deben resolverse antes de congelarlo.
+
+\begin{table}[t]
+\centering
+\caption{Estado de decisión por bloque}
+\label{tab:decisiones}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Bloque & Estado \\
+\midrule
+Pantalla & Decidida: TFT HS24S010B, 2,4~pulgadas, ST7789 \\
+Reloj & Decidido: FRTC1337S, I\textsuperscript{2}C \\
+Banco & Decidido: 2200 + 4700~\(\mu\)F, 100~V \\
+Descarga & Decidida: 10~\(\Omega\)/100~W con sangrado \\
+Protecciones & Decididas: fusible MIDI, TVS SMBJ90A, MC4 \\
+Conmutación & Decidida a nivel de relé: HF105F, HF49FD, HFD4 \\
+Aislamiento & Decidido a nivel de componente: ISO7741, B0505S, B1212S, TLP5702 \\
+Medida & Candidatos: AMC3301 + ADS131M04, o INA228 con divisor \\
+Control & Candidatos: XIAO ESP32-S3, o XIAO ESP32-C3 \\
+Irradiancia & Candidato: BPW34 con calibración \\
+Temperatura & Candidata: NTC de 10~k\(\Omega\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La figura~\ref{fig:v7} presenta la arquitectura de referencia con la cadena de medida aislada y el control S3, que es la configuración de mayor prestación de las dos evaluadas.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figuras/fig_v7.pdf}
+\caption{Diagrama de bloques de la versión 7. La cadena de medida aislada alimenta al microcontrolador por SPI; la etapa de potencia conserva el banco conmutado y añade las protecciones de entrada.}
+\label{fig:v7}
+\end{figure*}
+
+\section{Verificación y plan de validación}
+
+La verificación de la V7 conserva el esquema de la V6: reglas eléctricas y de diseño sin errores antes de fabricar, simulación del banco y de la conmutación en LTspice, y ensayo en banco con carga resistiva antes de conectar módulos reales.
+
+La validación experimental sigue el requisito VAL-01. Se prevén al menos treinta curvas sobre tres niveles de irradiancia, con medida simultánea de irradiancia y temperatura, corrección a condiciones estándar por el procedimiento~1 de la IEC~60891 y comparación contra el modelo de un diodo y contra la hoja de datos del fabricante. Los indicadores serán el error medio absoluto porcentual y la raíz del error cuadrático medio en potencia máxima, y el error en los parámetros característicos.
+
+La calibración se hará en dos puntos contra un multímetro de referencia del laboratorio de energías renovables, con registro de la incertidumbre de cada canal. El presupuesto de error se documentará término a término, como exige el requisito de validación publicable.
+
+\section{Trabajo en curso y cronograma}
+
+El trabajo inmediato tiene tres frentes. El primero es el cierre de las dos decisiones abiertas, medida y control, con un documento de comparación que fije costo, ancho de banda y consumo. El segundo es la captura del esquemático de la V7 en KiCad, que reutiliza la jerarquía y las reglas de la V6. El tercero es la simulación del banco conmutado y de la secuencia de conmutación, incluida la descarga y el sangrado.
+
+La figura~\ref{fig:gantt} presenta el cronograma propuesto en doce semanas, con cinco hitos: arquitectura cerrada, esquemático congelado, layout liberado, prototipo operativo y validación completa.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figuras/fig_gantt.pdf}
+\caption{Cronograma propuesto para el desarrollo de la versión 7.}
+\label{fig:gantt}
+\end{figure*}
+
+\section{Conclusiones}
+
+La versión 6 quedó construida, documentada y verificada: la tarjeta de cuatro capas superó las reglas eléctricas y de diseño sin errores, los filtros del diseño se validaron en simulación con un error de 0,24\,\% y las primeras mediciones sobre un módulo de 150~W reprodujeron la curva del fabricante. Esa base permitió fijar el alcance de la versión 7 con datos propios.
+
+La versión 7 está definida en requisitos, factibilidad y arquitectura. El estudio económico descartó el alcance de 1500~V por razones de costo y de energía almacenada, y fijó el de 100~V y 30~A en 73,53~USD de materiales. El banco conmutado, las protecciones, el aislamiento y la metrología de irradiancia y temperatura están resueltos; la cadena de medida y el microcontrolador tienen candidatos identificados y criterios de selección escritos.
+
+El siguiente paso es cerrar esas dos decisiones y congelar el esquemático. Con ello la versión 7 entra en la fase de layout y fabricación, y el proyecto queda en condiciones de iniciar la validación experimental con el protocolo definido.
+
+\footnotesize
+\bibliographystyle{IEEEtran}
+\bibliography{bibliografia}
+
+\onecolumn
+\appendix
+
+\section{Componentes y enlaces verificados}
+
+Las tablas~\ref{tab:componentesv6} y~\ref{tab:componentesv7} reúnen los componentes de las versiones 6 y 7, su función y un enlace de referencia al fabricante o al distribuidor. Las hojas de datos correspondientes se adjuntan en la carpeta de anexos del informe y todos los enlaces se comprobaron al momento de su elaboración.
+
+\input{anexo_componentes}
+
+\section{Documentos del proyecto y repositorios}
+
+\subsection{Documentos técnicos}
+
+\begin{itemize}
+\item Pliego de requisitos de la versión 7, versión 1.2 con enmienda 1.3, septiembre de 2026.
+\item Estudio de factibilidad económica, septiembre de 2026.
+\item Nota de arquitectura de aislamiento, septiembre de 2026.
+\item Nota de selección del sensor de corriente y tensión, septiembre de 2026.
+\item Nota de microcontrolador y periféricos, septiembre de 2026.
+\item Listados de materiales valorizados de los escenarios A, A2 y B.
+\item Reporte del ensayo con el módulo RESUN RS6E-150P, 1 de julio de 2026.
+\item Artículo y exposición presentados en el Encuentro Regional de Semilleros de Investigación, 2026.
+\end{itemize}
+
+\subsection{Repositorios}
+
+El proyecto se mantiene en repositorios Git. La versión 7, en desarrollo, corresponde a \url{https://github.com/jcanas08/Curve_Tracer_IV_V7}; la versión 6 a \url{https://github.com/jcanas08/Curve_Tracer_IV_V6} y la versión 5 a \url{https://github.com/jcanas08/Curve_Tracer_IV}. Los repositorios de las versiones 5 y 6 incluyen el proyecto KiCad, las salidas de fabricación y el código del analizador; el de la versión 7 contiene por ahora la documentación de diseño y se completará con el proyecto KiCad.
+
+\subsection{Literatura}
+
+Los veinte artículos y las dos hojas de datos empleados en la revisión del estado del arte se citan en las referencias con su identificador de objeto digital. Los archivos locales se conservan en el repositorio documental del proyecto.
+
+\end{document}

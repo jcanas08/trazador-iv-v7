@@ -1,0 +1,13 @@
+bloque,designador,descripcion,lcsc_pn,cantidad,precio_usd,fuente,rating,notas
+LV,U1,INA228AIDGSR monitor potencia bus 85V VSSOP-10,C2887910,1,8.44,LCSC qty1 (VERIFICADO 2026-09-12: OUT OF STOCK),85V bus,LCSC $8.44 pero SIN STOCK; usar U1-alt Spirit 4.46 (stock 218)
+LV,U1-alt,INA228AIDGSR alternativa Spirit Electronics,N/A,1,4.46,Spirit Electronics,85V bus,stock 218u verificado en snippet
+LV,K1,Rele potencia Hongfa HF105F 30A (variante 12V: HF105F-1/012DT-1HST Newark 2.24USD),C2976768,1,3.35,LCSC qty1,30A 30VDC (pedir variante 12V),stock 796u verificado en snippet; VERIFICAR variante 12V en LCSC
+LV,K2,Rele Hongfa HF49FD/005-1H11 5V 5A auxiliar/descarga,C28975,1,1.23,LCSC desde,5A 30VDC bobina 5V,stock 2284u verificado en snippet
+LV,K3,Rele senal Hongfa HFD4/5-S1R descarga,C124871,1,1.04,LCSC desde,2A bobina 5V 178ohm,stock 1048u verificado en snippet
+LV,C1,Electrolitico snap-in 2200uF/100V 105C Nichicon LGU (35x30mm ref),N/A,1,4.30,TME ref,100V 2200uF snap-in,stock no verificado
+LV,C2,Electrolitico snap-in 4700uF/100V 105C low-ESR EST,N/A,1,6.00,EST LCSC (Samxon/Rubycon tipico),100V 4700uF snap-in diam 25-30mm EST,stock no verificado EST
+LV,C3,Electrolitico snap-in 6800uF/100V 105C low-ESR EST,N/A,1,8.00,EST LCSC (Samxon/Rubycon tipico),100V 6800uF snap-in diam 30-35mm EST,stock no verificado EST
+LV,RD,Resistencia descarga 10ohm 100W chasis aluminio,N/A,1,5.50,LCSC categoria chassis-mount (rango 4.67-6.50),100W 10ohm,stock no verificado
+LV,F1,Fusible automotor MIDI 30A/32VDC + portafusible EST,N/A,1,1.50,EST,32VDC 30A,stock no verificado EST
+LV,D1,TVS 90-100V unidireccional SMB 600W (p.ej. SMBJ90A) EST,N/A,1,0.30,EST,Vrwm ~90V,stock no verificado EST
+LV,RS,Shunt 1mohm 3W 0.5% 2512 p/INA228 EST,N/A,1,1.20,EST LCSC,1mohm 3W 0.5% bajo TCR,stock no verificado EST

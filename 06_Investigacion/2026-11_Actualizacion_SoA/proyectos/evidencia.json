@@ -1,0 +1,82 @@
+[
+  {
+    "id": "E01",
+    "claim": "El Fluke PVA-1500 mide la curva I-V con carga capacitiva, no con carga electrónica ni convertidor.",
+    "tipo": "arquitectura",
+    "fuente": "F01 — Fluke, PVA-1500 Series PV Analyzer (2026)",
+    "cita_verificada": true,
+    "cita_textual": "The PVA measures the I-V (current versus voltage) curve of a PV string or module using a capacitive load.",
+    "confianza": "alta",
+    "notas": "Define la arquitectura dominante en instrumentos de campo de 1500 V. Recuperado de la página de producto el 2026-11-09."
+  },
+  {
+    "id": "E02",
+    "claim": "Los módulos de alta eficiencia (>19 %) tienen alta capacitancia y limitan a 10 A al PVA-1500T2; por eso existe el HE2.",
+    "tipo": "limitacion_tecnica",
+    "fuente": "F01 — Fluke, PVA-1500 Series PV Analyzer (2026)",
+    "cita_verificada": true,
+    "cita_textual": "Highly efficient modules (>19% module efficiency) possess high capacitance, posing a challenge for some I-V curve tracers",
+    "confianza": "alta",
+    "notas": "Explica por qué el mismo fabricante vende dos variantes con idéntico rango de tensión. Aplicable al dimensionamiento del banco capacitivo de la V7."
+  },
+  {
+    "id": "E03",
+    "claim": "El PVA-1500HE2 sostiene 30 A también en módulos de alta eficiencia, frente a los 10 A del T2.",
+    "tipo": "especificacion",
+    "fuente": "F01 — Fluke, PVA-1500 Series PV Analyzer (2026)",
+    "cita_verificada": true,
+    "cita_textual": "The PVA-1500HE2 is uniquely designed to measure all string types, even those with high efficiency modules, up to 30A.",
+    "confianza": "alta",
+    "notas": "TestEquity (F03) confirma la misma distinción: 30 A DC para módulos <19 % y 10 A DC para ≥19 %."
+  },
+  {
+    "id": "E04",
+    "claim": "El precio de lista del kit PVA-1500T2 es USD 15 051 en MyFlukeStore y USD 13 250 en TestEquity (9-nov-2026).",
+    "tipo": "precio",
+    "fuente": "F02 — MyFlukeStore; F03 — TestEquity",
+    "cita_verificada": true,
+    "cita_textual": "Fluke PVA-1500T2 Solmetric PV Analyzer I-V Curve Tracer Kit ... $15,051.00 USD",
+    "confianza": "alta",
+    "notas": "Discrepancia del 12 % entre distribuidores. El precio de 24 105 USD citado en septiembre corresponde al kit PVA-1500/FPC3, no al HE2 base (18 961 USD)."
+  },
+  {
+    "id": "E05",
+    "claim": "El HT I-V500w entrega 128 puntos por curva y almacena 249 curvas, con exactitud de tensión ±(0,5 % lectura + 2 dígitos).",
+    "tipo": "especificacion",
+    "fuente": "F05 — HT Instruments, I-V500w, ficha técnica rev. 1.09",
+    "cita_verificada": true,
+    "cita_textual": "The Internal Memory can store up to 249 I-V Curves (128 test points) and up to 999 Quick Checks of Voc & Isc.",
+    "confianza": "alta",
+    "notas": "La exactitud de corriente es ±(1,0 % lectura + 2 dígitos); la exactitud global a STC es ±(5,0 % lectura + 1 dígito)."
+  },
+  {
+    "id": "E06",
+    "claim": "El HT I-V600 mide 1500 V/40 A con 6,5 MWh/h sin tiempo de enfriamiento.",
+    "tipo": "especificacion",
+    "fuente": "F08 — HT Instruments, I-V600 (2026)",
+    "cita_verificada": true,
+    "cita_textual": "Measurement throughput up to 6.5 MW/hr with NO cool-down required, independently on the environmental temperature",
+    "confianza": "alta",
+    "notas": "El throughput se declara a Voc = 1500 V e Isc = 40 A. Precio USD 12 000 en TEquipment (F09), sin stock al consultar."
+  },
+  {
+    "id": "E07",
+    "claim": "El IV Swinger 2 está especificado para Voc ≤80 V, Isc ≤10 A y Pmpp ≤450 W, con ADC MCP3202 de 12 bit.",
+    "tipo": "especificacion",
+    "fuente": "F24 — Satterlee, IV Swinger 2: Design and Theory of Operation (2021)",
+    "cita_verificada": true,
+    "cita_textual": "The IV Swinger is designed to handle a single PV solar panel with ISC ≤ 10A, VOC ≤ 80V and Pmpp ≤ 450W.",
+    "confianza": "alta",
+    "notas": "Corrige la línea base de septiembre, que lo citaba como 45 V/10 A: 45 V es el límite de los diodos 15SQ045, no el rango del instrumento."
+  },
+  {
+    "id": "E08",
+    "claim": "Megger no comercializa trazador de curva I-V en 2025–2026; su oferta PV es piranómetro, pinza/multímetro y cables.",
+    "tipo": "hallazgo_negativo",
+    "fuente": "F15 — Megger, PVK320 (2026); F16 — Megger, PVK350 (2026)",
+    "cita_verificada": true,
+    "cita_textual": "PVM210 irradiance meter, a CAT IV 10 A DC AVO410 multimeter, and a kit of specialist solar test leads",
+    "confianza": "media",
+    "notas": "Negativo por ausencia en el catálogo oficial, no por comunicado de descontinuación. Se revisaron las páginas PVK320, PVK350 y la categoría solar de megger.com el 2026-11-09."
+  }
+]

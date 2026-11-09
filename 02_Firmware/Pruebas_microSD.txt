@@ -1,0 +1,60 @@
+#include <SPI.h>
+#include <SD.h>
+
+#define SD_SCK   8   // D8
+#define SD_MISO  9   // D9
+#define SD_MOSI 10   // D10
+#define SD_CS    5   // D3 (GPIO5), ajusta si usas otro
+
+SPIClass spiSD(HSPI);
+
+void setup() {
+  Serial.begin(115200);
+  delay(1000);
+  Serial.println("\n=== TEST MICROSD XIAO ESP32C3 ===");
+
+  spiSD.begin(SD_SCK, SD_MISO, SD_MOSI, SD_CS);
+  Serial.println("Inicializando SD...");
+  if (!SD.begin(SD_CS, spiSD)) {
+    Serial.println("❌ ERROR: No se pudo inicializar la SD");
+    Serial.println("Revisa:");
+    Serial.println("  - Pines SCK/MISO/MOSI/CS");
+    Serial.println("  - Alimentacion 3.3V / 5V segun modulo");
+    Serial.println("  - Tarjeta FAT16/FAT32 (mejor <=32GB)");
+    while (1) delay(1000);
+  }
+
+  Serial.println("✅ SD inicializada correctamente");
+
+  // Crear / sobrescribir archivo
+  File f = SD.open("/test_sd.txt", FILE_WRITE);
+  if (!f) {
+    Serial.println("❌ No se pudo crear test_sd.txt");
+    while (1) delay(1000);
+  }
+
+  Serial.println("Escribiendo en test_sd.txt...");
+  f.println("Linea 1: Prueba SD XIAO ESP32C3");
+  f.println("Linea 2: Guardado correcto si lees esto");
+  f.println("Linea 3: Fin de la prueba");
+  f.close();
+  Serial.println("✅ Escritura completada\n");
+
+  // Lectura del archivo
+  Serial.println("Leyendo test_sd.txt:");
+  f = SD.open("/test_sd.txt", FILE_READ);
+  if (!f) {
+    Serial.println("❌ No se pudo abrir test_sd.txt para lectura");
+    while (1) delay(1000);
+  }
+
+  while (f.available()) {
+    Serial.write(f.read());
+  }
+  f.close();
+  Serial.println("\n✅ Lectura completada");
+}
+
+void loop() {
+  // Nada, ya se hizo el test en setup()
+}

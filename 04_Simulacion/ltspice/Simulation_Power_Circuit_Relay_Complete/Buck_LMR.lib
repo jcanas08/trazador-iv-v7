@@ -1,0 +1,23 @@
+* Modelo Conductual de Convertidor Buck (basado en LMR16006)
+* Nodos: IN (Entrada desde el panel), OUT (Salida 12V), GND (Tierra)
+* Parámetros: Vset = Voltaje de salida deseado, Eff = Eficiencia (0 a 1)
+
+.subckt Buck_LMR IN OUT GND params: Vset=12.0 Eff=0.85
+
+* 1. Regulador de voltaje ideal de salida con límite de dropout
+* La salida será Vset, pero si IN cae por debajo de Vset, la salida sigue a IN
+B_Vout OUT_int GND V={if(V(IN) > Vset, Vset, limit(V(IN), 0, Vset))}
+
+* 2. Resistencia de salida (para darle un poco de impedancia realista al LDO)
+Rout OUT_int OUT 0.05
+
+* 3. Reflejo de corriente en la entrada (Conservación de energía: Pin = Pout / Eff)
+* Esto asegura que el panel "sienta" la carga real que consumen los relés
+* Evita dividir por cero cuando IN es cero.
+B_Iin IN GND I={if(V(IN) > 1.0, (V(OUT)*I(Rout)) / (V(IN)*Eff), 0)}
+
+* 4. Consumo de reposo (Quiescent current, típico de 2mA para el LMR)
+C_stab IN GND 1u
+C_out OUT GND 1u
+
+.ends Buck_LMR

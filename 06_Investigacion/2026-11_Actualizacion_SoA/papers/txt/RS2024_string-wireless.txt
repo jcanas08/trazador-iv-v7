@@ -1,0 +1,922 @@
+A Cost-Effective Wireless Diagnostic Instrument for
+On-Line Characterization of PV Strings
+NAGA SURESH APPANA
+ Koneru Lakshmaiah Education Foundation
+NAVEEN BASA
+ Koneru Lakshmaiah Education Foundation
+Kalyan Dusarlapudi
+
+
+
+ Koneru Lakshmaiah Education Foundation
+
+
+
+Research Article
+
+Keywords: Active load, Diagnostic Instrument, Electronic load, IGBT, In-situ, I-V curve, Kodular, MOSFET,
+Mobile application Mathematical model, Online characterization, PV strings, PV array, PV module, Partial
+shading, STM32, Series resistance effect, Shunt resistance effect, Uniform Irradiance, Wireless
+
+Posted Date: October 31st, 2024
+
+DOI: https://doi.org/10.21203/rs.3.rs-5298838/v1
+
+License:   This work is licensed under a Creative Commons Attribution 4.0 International License.
+Read Full License
+
+Additional Declarations: No competing interests reported.
+            A Cost-Effective Wireless Diagnostic Instrument for On-Line
+                           Characterization of PV Strings.
+                  APPANA NAGA SURESH *, BASA NAVEEN** and Kalyan Dusarlapudi†
+
+
+              Abstract – The I-V curve tracer is a diagnostic instrument for assessing the I-V characteristics of
+              PV strings. It is extensively utilized to gauge power generation efficiency and detect potential issues
+              within PV strings. To enhance the precision and accuracy of data collection, various I-V tracer
+              techniques have been devised. This article presents an innovative and cost-effective Online I-V
+              Tracer Tool (OIVTT) designed specifically for high-power PV strings, The system operates online,
+              allowing I-V tracing without taking the plant offline, while meeting the load's power requirements
+              during the process. The proposed system utilizes an IGBT as a variable load, incorporates wireless
+              data acquisition and Kodular-based mobile App communication module. The embedded control
+              algorithm ensures equal spacing of data points throughout the I-V curve, maintaining a relative
+              standard deviation (RSD) of less than 10%. Comparative analysis between the experimental curve
+              and the standard mathematical model demonstrates the OIVTT’s ability to track real-time
+              performance variations, with an overall deviation below 2%. These results emphasize the OIVTT’s
+              reliability, accuracy, and its potential as a cost-effective alternative to commercial I-V tracers for
+              diagnostics and maintenance in PV systems.
+
+              Keywords: Active load, Diagnostic Instrument, Electronic load, IGBT, In-situ, I-V curve, Kodular,
+              MOSFET, Mobile application Mathematical model, Online characterization, PV strings, PV array,
+              PV module, Partial shading, STM32, Series resistance effect, Shunt resistance effect, Uniform
+              Irradiance, Wireless.
+
+
+
+                     1. Introduction
+                                                                         The former techniques excels in fault detection and
+As the energy crisis intensifies, the demand for renewable           localization but falls short in accurately classifying faults and
+energy sources has surged, with photovoltaic (PV) systems            quantifying energy loss [2]. Alternatively, the latter approach
+becoming increasingly important. To optimize PV field                utilizes an I-V curve tracer to identify faults and quantify the
+performance and accelerate the return on investment,                 energy loss in the malfunctioning panel detected through
+effective monitoring and diagnostic tools are essential. These       imaging solution. However, commercial I-V tracers cannot
+tools should provide capabilities such as fault detection,           perform online measurements. This limitation necessitates
+pinpointing fault locations, classifying the nature of faults,       lengthy and expensive on-site inspections, leading to the
+and assessing the extent of energy loss. Currently, the              shutdown of the PV plant and disassembly of the strings.
+prevalent diagnostic methods include imaging solutions like                  During setup and annual checks of a solar facility, I-
+visual inspections and infrared thermography [1], as well as         V tracers play a crucial role in assessing the condition of
+techniques based on the measurement of electrical                    panels and strings. These procedures require taking the
+parameters such as PV string voltage and current.                    facility offline [3]. An impedance sweep is then performed
+        PV is a scalable technology in which PV modules are          to obtain the I-V curve. Existing I-V tracers that are
+connected in series or parallel configurations to construct          commercially available and portable tend to be costly, and
+large power installations, any fault within these modules can        they necessitate disconnecting the load from the panels to
+negatively impact the efficiency of the entire PV system.            record the I-V curve. The main challenge is to develop an
+Essentially, the PV system's efficiency is limited by its            affordable, online I-V tracer that can capture the I-V curve
+weakest component. Accurately assessing the performance              from a functioning PV system without halting power
+of individual PV modules is essential for ensuring the               delivery to the load. Implementing this method of I-V curve
+optimal operation of photovoltaic systems. However, in               monitoring could significantly enhance preventive
+large-scale PV plants, evaluating overall modules                    inspection strategies, thereby reducing downtime and
+individually is a time-consuming process that could take             increasing overall efficiency.
+days, making it impractical for effective inspection.                    This article introduces a real-time I-V tracer capable of
+Characterizing at the string level simplifies PV system              conducting online measurements at the string level during
+maintenance, reduces the need for time-consuming panel-by-           normal operations. The system employs a disconnecting
+panel assessments, focusing only on degraded strings.                switch to redirect the output current, enabling I-V curve
+acquisition without interrupting the string. The design is self-
+powered and wireless, avoiding extra cabling requirements
+for the monitoring setup. Measurements can be triggered on
+demand through a Kodular-based mobile app, with data
+transmitted via Wi-Fi and stored in the Firebase cloud,
+seamlessly integrated with an STM32 microcontroller.
+         The rest of this article is organized as follows:
+Section II reviews the various methods of I-V tracing found
+in the literature. Section III derives the Mathematical
+modelling of PV strings based on single diode model.
+Section IV details the proposed OIVTT, focusing on the
+circuit topology and the developed algorithm. Section V
+discusses the measurement results obtained from OIVTT.
+Lastly, Section VI offers the conclusion.
+
+                       2. Background
+
+            The fundamental operation of I-V curve tracers              Fig. 2. Circuit Topology for the Variable Resistance Load
+involves altering the output of a photovoltaic (PV) system              Method.
+from open-circuit to short-circuit conditions to monitor
+changes in voltage and current. An effective control strategy           2.1 Variable Resistance Load
+is essential, as it must precisely direct control signals to the
+power controller while accurately recording the I-V data.                          In the variable resistive load approach, the PV
+Fig. 1 illustrates a typical use of an I-V tracer [4], where the        string subjected to a selectable array of resistances as shown
+controller detects current and voltage output during variable           in Fig. 2. Each set resistance value corresponds to a distinct
+load conditions.                                                        operational point for the PV string, ranging from short circuit
+            There are four main techniques to accomplish                to open circuit, which helps capture various points along the
+this: a variable resistive load, a capacitive load, an electronic       I-V curve. [5] The method ensures that the resolution is
+load, and DC-DC converter load.                                         determined by the smallest and largest resistors in the array,
+                                                                        this approach may miss some measurement points near the
+                                                                        open-circuit voltage, and as the number of modules
+                                                                        increases, the gap between the highest measurement point
+                                                                        and the open-circuit voltage becomes larger. Additionally, in
+                                                                        practical scenarios, factors such as irradiance and
+                                                                        temperature impact the shape of the I-V curve, rendering this
+                                                                        method less adaptable for covering the entire voltage source
+                                                                        region with high resolution. It is crucial to note that each
+                                                                        resistor must be capable of handling the maximum output of
+                                                                        the PV string, leading to increased system size and weight.
+                                                                        Consequently, I-V tracers employing variable resistance
+                                                                        methods used only with lower power-rated PV panels [6],
+                                                                        [7].
+
+                                                                        2.2 Capacitive Load
+
+                                                                                    The capacitive load method [8] utilizes
+                                                                        capacitors to trace the I-V characteristics, where the
+                                                                        increasing charge of the capacitor causes a drop in current
+                                                                        and a rise in voltage [9]. This charging process allows for
+                                                                        passive acquisition of the I-V curve. A typical circuit used in
+                                                                        this method involves connecting empty capacitor [10] to the
+                                                                        string terminals, Initially, the capacitive load method
+                                                                        functions as a current source, delivering short-circuit current.
+Fig. 1. Basic Topology for I–V Characterization in a P                  As the capacitor begins to charge, the voltage across it
+Power System.                                                           gradually rises, and the charging current decreases until it
+                                                                        eventually reaches open-circuit voltage.
+
+
+
+
+                                                                    2
+                                                                    2.3 DC-DC Converter Based Load
+                                                                       An active load can be utilized as an alternative to passive
+                                                                    ones, particularly by employing a DC-DC converter to adjust
+                                                                    the input resistance based on the duty cycle. Specifically, a
+                                                                    boost converter can present [11] a lower input resistance
+                                                                    compared to the load resistance, whereas a buck converter can
+                                                                    raise the input impedance relative to the load. By combining
+                                                                    these two characteristics, a buck-boost topology-based DC-
+                                                                    DC converter can be used effectively. The findings in [18]
+Fig. 3. Schematic of Capacitive Load Method for I-V Curve           indicate an I-V tracer using a boost converter struggles to
+Tracing                                                             sweep the section of the I-V curve close to the short circuit
+           This method in Fig. 3 is often found in                  condition. However, the solutions proposed in [18] ,19], which
+commercial portable I-V tracers [11] due to its scalability,        utilize Cuk and SEPIC converters respectively, address this
+low volume, and weight. The capacitor bank can be adjusted
+                                                                    problem. Additionally, its dynamic nature enables rapid
+to match the measurement time and desired resolution. While
+                                                                    sweeping times. However, the switching operation in power
+the capacitive load method is straightforward and can yield
+                                                                    converters naturally causes fluctuations in the operating
+quick measurements, it demands a large capacitance volume,
+especially for large PV arrays, leading to increased physical       voltage and current, which can negatively impact
+size and costs of the capacitors [12]. Moreover, achieving a        measurement accuracy. Reducing this ripple often necessitates
+equal spacing of points throughout the I-V curve is                 the oversizing of reactive components, which can increase the
+challenging since the voltage slope is dependent on the             size and weight of the system and may also affect its dynamic
+charging current.                                                   response.
+                                                                       DC-DC converters used for MPPT [20] can be modified
+2.3 Electronic Load                                                 to carry out I-V curve tracing intermittently, without
+                                                                    requiring extra components. This approach is often
+   The I-V curves of a PV panel can be obtained by                  integrated into commercial inverters to improve MPPT
+employing an electronic load, where transistors operate             performance, particularly [21] when the P-V curve exhibits
+within their linear region, as illustrated in Fig. 4. Transistors   multiple peaks due to mismatches. However, using this
+such as MOSFETs, BJTs, and IGBTs are commonly used as               method for diagnostic purposes may impact the converter's
+electronic loads [13], [14], [15], [16], [17] in this approach.     design [22]. MPPT converters are generally optimized to
+The operating point is defined by where the I-V                     operate near the MPP, offering stable performance within a
+characteristics of the PV panel intersect with the load line,       narrow input voltage range (MPPT range), but they may
+which corresponds to the I-V characteristic of the transistor       encounter stability issues when operating in the current
+at a specific control voltage. This approach enables fast           source region [23].
+measurements under stable conditions, as the device quickly
+adapts its resistance.                                              2.4 Summary
+   However, challenge with this technique is that the
+operating resistance of the transistor changes dynamically          Table 1. Comparison of Various Approaches for Variable
+with the control signal, this results in an uneven spacing of       Load Systems
+data points along the I-V curve during the measurement
+period. A notable drawback of this method is that the                                    Sweep       Online     Power
+transistor dissipates overall power, which can cause it to           Method                                               Resolution
+                                                                                         speed       Tracing    Rating
+overheat, potentially exceeding its thermal tolerance.
+                                                                     Variable     [5]        -         No        Low          Low
+                                                                     Resistance   [6]    1ms/point     No        Low           -
+                                                                     Load         [7]      10s         No        Low           -
+                                                                                  [8]      7ms         No        High       Medium
+                                                                     Capacitive
+                                                                                  [9]     100ms        No       Medium      Medium
+                                                                     Load
+                                                                                  [10]    99ms         No        High         -
+                                                                                  [13]     0.9s        No        High        High
+                                                                     Electronic
+                                                                                  [14]      1s         No        High        High
+                                                                     Load
+                                                                                  [15]     <1s         No        High         -
+                                                                     DC-DC        [20]    200ms        No        High         -
+                                                                     Converter    [21]     0.9s        No        High        High
+Fig. 4. Basic Schematic Diagram of IV Curve Tracer                    Load        [22]       -         No        High        High
+Utilizing MOSFET as Electronic Load.
+                                                                    To provide a summary of the main differences among
+various approaches, as detailed in the previous subsections,                                     𝑉+𝐼𝑅𝑠
+
+Table 1 has been created. This table highlights the key                   𝐼 = 𝐼𝑝𝑣 − 𝐼0 [ 𝑒 𝑉𝑡 − 1]                         (1)
+properties of each method and provides a comparative
+analysis of several factors. Each method's performance is                  The photon current (𝐼𝑝𝑣 ) can be determined using the
+evaluated qualitatively, categorized as High, Medium, and              following equation [24]
+Low.
+              3. Mathematical Modelling                                                 𝐺
+                                                                          𝐼𝑝𝑣 = 𝐼𝑠𝑐 ( ) [ 1 + 𝛼 (𝑇𝑝𝑣 − 𝑇𝑝𝑣𝑟 )]             (2)
+                                                                                       𝐺𝑟
+
+3.1 Single Diode Model of PV String                                        The open circuit voltage (𝑉𝑜𝑐 ) can be computed using the
+                                                                       following expression: [25, 26]
+      To evaluate the performance of PV modules, a reference
+                                                                                            𝐼
+I–V curve is needed for comparison. A PV model is                         𝑉𝑜𝑐 = 𝑉𝑡 𝑙𝑛 ( 𝑝𝑣 + 1)                         (3)
+                                                                                            𝐼𝑜
+employed to estimate the expected I–V curve shape under
+different conditions, allowing deviations from the measured                The voltage at the MPP (𝑉𝑚𝑝 ) can be derived through a
+curve to be identified and analyzed. The model shown in
+                                                                       trial-and-error process using the following [27]:
+Fig. 5 incorporates a current source in parallel with a diode,
+where 𝐼𝑝𝑣 and 𝑉𝑝𝑣 represent the output current and                                                     𝑉
+                                                                          𝑉𝑚𝑝 = 𝑉𝑜𝑐 − 𝑉𝑡 𝑙𝑛 {( 𝑚𝑝 ) + 1}               (4)
+voltage of the PV cell, respectively. 𝑅𝑠 and 𝑅𝑠ℎ denote the                                                𝑉𝑡
+series resistance and shunt resistance of the model, while 𝐼0
+corresponds to the diode current.                                         The current at MPP (𝐼𝑚𝑝 ) and Maximum power point
+    To effectively characterize a PV string as a power source,         (MPP ) of a PV string can be calculated using the following
+it is essential to identify key parameters that indicate its           formula [27]:
+performance. These parameters include open circuit voltage                                       𝑉𝑡
+(𝑉𝑜𝑐 ), short circuit current (𝐼𝑠𝑐 ), voltage at maximum power            𝐼𝑚𝑝 = 𝐼𝑝𝑣 (1 −               )              (5)
+                                                                                                 𝑉𝑚𝑝
+( 𝑉𝑚𝑝 ), current at maximum power ( 𝐼𝑚𝑝 ), fill factor (FF),
+maximum output power (MPP), and efficiency. To simplify                   𝑀𝑃𝑃 = 𝑉𝑚𝑝 𝐼𝑚𝑝                               (6)
+the analysis, certain assumptions are applied.
+                                                                          The fill factor (FF) can be determined using the following
+                                                                       formula:
+    1.   The shunt resistance (𝑅𝑠ℎ ) is assumed to be infinite,
+         allowing the current flowing through it (𝐼𝑠ℎ ) to be
+         considered negligible [24].                                      𝐹𝐹 =
+                                                                                  𝑀𝑃𝑃
+                                                                                                                     (7)
+    2.   The short circuit current (𝐼𝑠𝑐 ) is assumed to be equal                 𝑉𝑜𝑐 𝐼𝑠𝑐
+
+         to the photon current (𝐼𝑝𝑣 ).
+                                                                       The key parameters of the PV string, including 𝑉𝑡 , 𝑇𝑝𝑣𝑟 ,
+    3.   The series resistance (𝑅𝑠 ) is considered constant,
+         unaffected by the levels of solar radiation or the            𝑉𝑜𝑐𝑟 , 𝐺𝑟 and others, are acquired from the module's
+         temperature of the module's surface.                          datasheet under specified reference operating conditions
+                                                                       (G = 1000W/𝑚2 and 𝑇𝑝𝑣 = 25𝑜 𝐶 ).
+    Based on the assumptions mentioned, the output current
+I of a group of PV panels arranged in a series-parallel                                     4. Proposed Methodology
+configuration can be determined using the following
+expression [24]:                                                          The proposed methodology for I-V tracing employs the
+                                                                       power electronic device IGBT as an active load as depicted
+                                                                       in Fig. 6, in contrast to the more commonly used electronic
+                                                                       load MOSFET. Both MOSFET and IGBT topologies operate
+                                                                       on similar principles. In [28] examined the perfomance of
+                                                                       high-power PV strings using a MOSFET along with two
+                                                                       series capacitors. It is important to note that both IGBTs and
+                                                                       MOSFETs are controlled by voltage signals, which are easier
+                                                                       to generate. For effective measurement of PV strings or
+                                                                       arrays, multiple MOSFETs are configured in parallel to
+                                                                       increase the current output capacity.
+ Fig. 5. Equivalent Circuit of the Single-Diode PV Model.
+
+
+
+
+                                                                   4
+Fig. 6. Functional Block Diagram of the Proposed
+                                                                        Fig. 7. User Interface of the Kodular Mobile App to
+Instrument.
+                                                                        monitor and control the I-V Tracing System.
+    Moreover, MOSFETs generally have higher maximum ratings
+and faster switching speeds. A typical linear MOSFET can handle
+                                                                        4.2 Load Control
+up to 1000 V and 520 W. However, standard PV string voltages
+                                                                           The active load integrated into the proposed tool facilitates
+range from 1200 V to 1500 V with even higher power ratings,
+                                                                        the regulation of a variable current through the PV string.
+making the cost of suitable power MOSFETs quite high.
+                                                                        This current is controlled proportionally by an external
+Consequently, using a MOSFET load I-V curve tracer for high
+                                                                        variable voltage source. To grasp the functionality of this
+output PV measurements is not effective. A significant downside of
+                                                                        setup, consider to the circuit shown in Fig. 8.The design
+this method is that MOSFETs consume considerable power,                 comprises one MOSFET as 𝑄1 and one IGBT as 𝑄2 .
+potentially leading to overheating beyond their tolerance limit.        Additionally, the circuit includes a load resistor 𝑅𝐸 and a
+Although heatsinks can mitigate this issue, they add to the bulk and    biasing resistor 𝑅𝐷 , which play key roles in the operation of
+weight of the device. High-power PV strings may not sustain             the active load mechanism.
+prolonged exposure to such conditions in the active zone. Therefore,       The current generated by the photovoltaic (PV) string, 𝐼𝑝𝑣
+substituting MOSFETs with power IGBTs for assessing PV strings          , is influenced by the gate-source voltage applied to the
+or arrays offers advantages like higher voltage and power capacities,   transistor 𝑄1 . This voltage is represented as 𝑉𝐺𝑆 . Using
+lower costs, better thermal management, and smaller size and            Kirchhoff's Voltage Law (KVL)
+weight, enhancing the durability and suitability of power IGBTs for
+high-power PV applications.                                                𝑉𝐸 = 𝑉𝐷𝑆 + 𝑉𝐺𝑆 − 𝑉𝐺𝐸                      (8)
+
+4.1 Mobile Application Development
+                                                                        Table 2: Electrical parameters of PV string under test at STC
+           The mobile application, developed using Kodular              (1000W/𝑚2 , 25° 𝐶 ).
+[29], is designed to control the start and stop of the I-V
+tracing process at various times throughout the day,
+                                                                             Parameter                 Symbol                Value
+especially during peak solar production periods. The app
+provides users with the ability to remotely manage the
+tracing process as shown in Fig. 7, ensuring data collection             Maximum power                 𝑃𝑚𝑎𝑥                 3035 W
+at peak times for performance monitoring. Firebase, a cloud-
+                                                                         Voltage at 𝑷𝒎𝒂𝒙                𝑉𝑚𝑝                  542 V
+based platform developed by Google, serves as an
+intermediary between the mobile app and the microcontroller.             Current at 𝑷𝒎𝒂𝒙                𝐼𝑚𝑝                  5.6 A
+The Firebase Real-time Database is used to store and sync
+data, allowing communication between the app and the                     Short circuit current          𝐼𝑠𝑐                   6A
+hardware. By using Firebase, the system ensures that
+commands initiated from the mobile app are transmitted                   Open circuit
+                                                                                                        𝑉𝑜𝑐                  600 V
+efficiently to the STM32 microcontroller, which in turn                  voltage
+controls the load for generating the I-V curve.
+                                                                        Fig. 10. Output current response (𝐼𝑃𝑉 ) to control signal
+                                                                        (𝑉𝐺𝑆 )at various regions.
+
+                                                                        as the objective is to draw the maximum current that the
+Fig. 8. Power electronic load circuit based on IGBT                     panel can produce to accurately plot the I-V curves. This
+transistor.                                                             method not only simplifies the system design but also
+                                                                        reduces the need for extensive cooling mechanisms. In Fig.
+The emitter current can be assumed to be approximately the              9 the blue line represents control voltage 𝑉𝐺𝑆 applied to the
+same as the collector current in this configuration. As a result,       gate-source of MOSFET 𝑄1 , whereas orange curve shows
+the current flowing through the PV string, 𝐼𝑝𝑣 , is directly            string current 𝐼𝑝𝑣 . The control voltage 𝑉𝐺𝑆 is generated via
+governed by the gate voltage of 𝑄1 .                                    the PWM pin of the STM32 microcontroller with 84Mhz,
+           The external voltage 𝑉𝐺𝑆 allows for linear                   triggered by the start command sent from the Kodular mobile
+control over the current, 𝐼𝑝𝑣 through the string. By varying            app. As the voltage 𝑉𝐺𝑆 increases from 0V to 8V, it enables
+𝑉𝐺𝑆 , the current drawn from the string can be directly                 the sweeping of the I-V curve from 𝑉𝑂𝐶 to 𝐼𝑆𝐶 in under a
+controlled. To clarify this concept, the simulation results of          second. This rapid sweep provides an efficient way to
+the proposed circuit are presented with the specifications of           capture the I-V curve of the PV string at standard test
+the selected PV string for test provided in Table 2.                    conditions (STC).
+    When using an IGBT solely as the load, the total power                  At open-circuit voltage (𝑉𝑂𝐶 ), transistor 𝑄1 operates in
+generated by the PV string would need to be dissipated as               the forward active region, supplying gate voltage 𝑉𝐺𝐸 to
+heat through the power electronic switch. This excessive heat           transistor 𝑄2 , while 𝑄2 remains in the cutoff region until
+dissipation could negatively affect the IGBT's characteristics,         𝑄1 provides its threshold voltage. As the gate-source voltage
+potentially leading to thermal runaway. In such cases, large            𝑉𝐺𝑆 increases, the parameters of the PV string begin to shift
+heatsinks and external cooling systems would be required,               toward the short-circuit condition. When 𝑄2 reaches its
+making the overall system bulky and inefficient.                        threshold voltage, both 𝑄1 and 𝑄2 enter the forward active
+    A more effective approach is to integrate a power resistor          region. As shown in Fig. 10, while 𝑉𝐺𝑆 remains below 2V,
+in series with switch as the load, which can efficiently                𝑄2 stays in the cutoff region, resulting in a PV string current
+dissipate the power as heat. The value of this resistor should          𝐼𝑃𝑉 of 0A. However, at a higher gate-source voltage, such as
+be chosen based on the maximum current and power rating                 𝑉𝐺𝑆 = 6V, 𝐼𝑃𝑉 reaches its saturation point, indicating that the
+of the selected PV string,                                              system has moved toward the short-circuit condition.
+
+
+
+
+Fig. 9. Gate-Source voltage generated by STM 32 to                      Fig. 11. The distribution of measured operating points
+control load.                                                           utilizing single IGBT branch load control circuit.
+
+
+
+
+                                                                    6
+                                                                    proposed with the modified circuit in Fig. 12 involves
+                                                                    connecting two IGBT branches in parallel. This
+                                                                    configuration splits the power dissipation equally between
+                                                                    the two branches, with each branch dissipating half the
+                                                                    power compared to the initial design shown in Fig. 8 This
+                                                                    feature improves the scalability of the proposed OIVTT,
+                                                                    enabling the I-V tracer to handle higher power dissipation
+                                                                    without compromising the components.
+
+                                                                    4.3 Online Measurement
+
+                                                                        A conventional I-V curve tracer necessitates physically
+                                                                    disconnecting the PV string from the String Combiner Box
+                                                                    (SCB), This causes the system to shut down, necessitating a
+Fig. 12. Proposed load circuit of the OIVTT.                        time-intensive and expensive disassembly of the string. In
+                                                                    contrast, the proposed OIVTT enables online I-V tracing,
+            The primary limitation of using the circuit shown       allowing for real-time performance analysis without
+in Fig. 8 for I-V tracing is illustrated in the curve in Fig. 11,   interrupting the operation of the PV strings. For online
+which is derived from a uniformly irradiated solar PV string.       characterization of PV strings, no separate disconnection
+The curve features two distinct regions: a steep vertical           mechanism is required, as all strings are connected in parallel
+section, where minor variations in 𝑉𝑃𝑉 result in substantial        and combined with common positive and negative busbars
+increases in 𝐼𝑃𝑉 , and a flat horizontal section, where             in the String Combiner Box (SCB). The proposed circuit,
+significant changes in 𝑉𝑃𝑉 result in only small increases in        when connected to a selected string, allows the load IGBTs
+𝐼𝑃𝑉 . As a result, the number of data points collected may be       to programmatically sweep the I-V curve from 𝑉𝑂𝐶 to 𝐼𝑆𝐶
+insufficient for accurately capturing the details of the            in less than a second. After completing the I-V tracing, the
+horizontal region, while being overly concentrated in the           string resumes supplying its full current. During the I-V
+vertical region. This imbalance can lead to less precise I-V        tracing operation of a selected string, the other strings remain
+curve tracing in certain sections. To address these limitations,    unaffected and continue their normal operation since all
+the circuit in Fig. 12 can be enhanced by incorporating an          strings are connected in parallel. This parallel configuration
+additional IGBT in parallel with the existing IGBT, 𝑄2 .            ensures that the output from the String Combiner Box (SCB)
+Each transistor functions as an independent load, allowing          remains uninterrupted throughout the tracing process.
+more precise control over the I-V curve tracing. This                   For online characterization of individual PV panels
+adjustment ensures that 𝐼𝑃𝑉 is distributed more evenly              connected within a string, the situation is different because
+across both the vertical and horizontal regions of the curve.       the panels are connected in series.
+As a result, the improved design provides better balance in
+the measurement of data points for both regions. The
+modified load control circuit is shown in Fig. 12.
+            The improved load circuit is composed of two
+separate IGBT branches. In this configuration, the current
+𝐼𝑃𝑉 is split into two currents: 𝐼1 flows through IGBT 𝑄12 ,
+and 𝐼2 flows through 𝑄22 . Branch 1 is responsible for
+measuring the operating points to plot the vertical region of
+the I-V curve, with voltage steps regulated by 𝑉𝐺𝑆1 .
+Meanwhile, Branch 2 measures the operating points for the
+horizontal region, with voltage steps regulated by 𝑉𝐺𝑆2 .
+          The knee point in the curve is essential in
+determining the proper operation of the circuit. When the
+curve’s slope exceeds the knee, the measured points lie in the
+vertical region, requiring an increase in 𝑉𝐺𝑆1 . Conversely,
+when the slope is below the knee point, 𝑉𝐺𝑆2 must be
+increased while keeping 𝑉𝐺𝑆1 constant. This ensures
+accurate I-V tracing across both regions.
+          In the previously reported circuit shown in Fig. 8,
+the design is linear, meaning that the total power generated
+by the PV string is dissipated through the single load resistor
+𝑅𝐸 during the measurement period. As the power generated
+by the PV string increases, especially at the MPP, the amount
+of power to dissipate becomes significant. This can cause the
+IGBT to operate outside its safe operating area. The solution       Fig. 13. Standard Operation of the PV Module Integrated
+                                                                    into the String, with the Disconnecting Circuit Disabled .
+Fig. 14. During the Measurement Phase, the Disconnecting
+Circuit is Engaged
+
+    Interrupting a selected individual panel in this
+configuration would break the circuit, preventing the string
+from supplying current. In such cases, a separate
+disconnecting circuit is required to perform online I-V curve
+measurements without disrupting the overall operation of the
+string. The disconnecting circuit consist of a power
+MOSFET 𝑀1 along with bypass Diode 𝐷1 .
+            During normal operation, as shown in Fig. 13,
+MOSFET 𝑀1 is in the ON state, meaning that the chosen
+PV panel being tested is electrically linked to the string.
+During this phase, 𝑀1 functions like an ideal short circuit
+due to its internal resistance is only few milliohms. Both the
+load circuit and the bypass diode 𝐷1 remain inactive
+(portion highlighted in blue colour), so the current 𝐼𝑃𝑉
+generated by the selected panel is equal to the total string
+current. This configuration ensures the panel continues
+contributing to the overall current supplied by the string
+during normal operation.
+            At the start of the measurement, when the STM32
+receives the start command from the mobile app, the control
+unit disconnects M1 (portion highlighted in blue colour),
+electrically isolating the selected PV panel from the string.
+Instantly, the proposed I-V tracing circuit is activated, and
+the bypass diode 𝐷1 provides a path for the current. The
+bypass diode allows the string current to continue flowing by
+providing an alternate path around the isolated PV module,
+as shown in Fig. 14. During this brief period, the string
+continues to generate power, with only a temporary
+reduction caused by the isolated PV module. This reduction
+lasts for less than a second, and the operating point is quickly
+recovered by the MPPT controller or inverter, ensuring
+minimal impact on overall power production.
+                                                                       Fig. 15. System flow of Control Algorithm
+
+
+
+
+                                                                   8
+4.4 Control Algorithm
+
+    1.   Initially measures 𝐼𝑆𝐶 and 𝑉𝑂𝐶 .
+    2.   The current step size for the vertical branch is
+         computed as
+                           𝐼𝑆𝐶
+           Δ𝐼𝑠𝑡𝑒𝑝 =                         (9)
+                           𝑁⁄2
+
+         The voltage step size for the horizontal branch is
+         computed as
+                           𝑉𝑂𝐶
+           Δ𝑉𝑠𝑡𝑒𝑝 =                        (10)
+                           𝑁⁄2
+
+         where N is the total number of points to be               Fig. 16. Hardware prototype integrated within the SCB
+         measured across the I-V curve.
+    3.   𝑉𝐺𝑆1 is set to match the current step size and 𝑉𝐺𝑆2       4.5 Hardware Prototyping
+         is initialized with a minimal value, corresponding
+         to the horizontal region of the curve.                        The OIVTT developed has been specifically designed for
+    4.   The system records the first data point (x=1) at 𝑉𝑂𝐶      high-voltage PV strings, with short-circuit current ( 𝐼𝑆𝐶 )
+         , with the current 𝐼𝑆𝐶 = 0 and the second data point      exceeding 10 A and an open-circuit voltage (𝑉𝑂𝐶 ) ranging
+         (x=2) is acquired when 𝑉𝐺𝑆1 is incremented,               between 40V to 1500V DC.
+         maintaining 𝑉𝐺𝑆2 at zero. Conversely, the 𝐼𝑆𝐶 is               The hardware prototype, as shown in Fig. 16,
+         assigned to the last point, where x=N.                    incorporates all the components listed in Table 3, mounted
+    5.   For each new data point, the system calculates the        on a Bakelite sheet. Due to its size and weight, this device is
+         slope between the current and previous points as          not portable; instead, it is intended to be integrated into the
+                                                                   String Combiner Box (SCB) for use in large-scale renewable
+                     𝐼 (𝑥−1)−𝐼(𝑥)                                  PV power plants. Its primary function is to remotely trace the
+           slope =                        (11)                     I-V characteristics of PV strings as needed, offering valuable
+                     𝑉(𝑥)−𝑉(𝑥−1)
+                                                                   insights into the performance of individual panels within a
+         This slope is then compared [29] to a reference           string. Compared to commercial portable devices, the
+         slope value, also known as the knee, which is             proposed OIVTT has notable advantages. Commercial
+         calculated as                                             devices, summarized in Table 4, are often limited in terms
+                                                                   of measurement range, resolution, and their ability to
+                     𝐼𝑆𝐶                                           perform real-time, online measurements. These devices also
+           knee =                         (12)
+                     𝑉𝑂𝐶                                           tend to have longer sweep times and higher costs. The data
+                                                                   for this comparison is gathered from product datasheets. The
+          If the current slope is smaller than the knee value,     proposed OIVTT addresses the shortcomings of commercial
+          the system recognizes that it is on the horizontal       I-V tracers by offering real-time performance evaluation
+          part of the I-V curve, and 𝑉𝐺𝑆2 is incremented to        without interrupting the PV string’s operation. Most
+          continue tracing this region and if the current slope    commercial I-V curve tracers typically utilize the capacitive
+          is larger than the knee, the system is in the vertical   load method, which requires capacitors that can handle
+          region, and 𝑉𝐺𝑆1 is incremented while 𝑉𝐺𝑆2               higher voltages.
+          remains constant.
+     6. For each measured point, the system checks the                Table 3. Components to Build Hardware Prototype
+          difference in voltage and current from the last
+          recorded point. If the difference is smaller than the       Component                Model         Quantity         Cost
+          predetermined thresholds Δ𝐼𝑠𝑡𝑒𝑝 or Δ𝑉𝑠𝑡𝑒𝑝 , the
+          point is discarded to avoid redundant or closely          Microcontroller   STM32MP157F-DK2              1      ₹ 13000
+          spaced measurements. The system repeats the               Voltage sensor            HVS203               1       ₹ 3000
+          process until the total number of data points reaches     Current sensor            HA2009               1       ₹ 1500
+          N. Once the final point (x=N) is acquired, the
+          control unit terminates the measurement process           Gate Driver             HCPL-3120              2        ₹ 500
+     This algorithm depicted in Fig. 15 ensures efficient and       Power IGBT             IXGH30N160              2      ₹ 10000
+systematic I-V curve tracing by adjusting the voltage and           MOSFET                   IRFZ44N               2        ₹ 100
+current increments dynamically based on the slope at each           Power
+point of the curve. The use of dual control signals allows for      Resistors               180Ω, 2KW              2       ₹ 5000
+precise control over the vertical and horizontal regions,           (𝑹𝑳𝟏 , 𝑹𝑳𝟐)
+ensuring a smooth and accurate tracing of the I-V                   Resistor 𝑹𝑫𝟏             100 Ω, 1W             2        ₹ 10
+characteristic.
+                                                                    Battery                  12V, 4.5Ah            1       ₹ 1000
+ Table 4. Comparison with existing commercial I-V tracers
+
+                     Measuremen      Sweep     On-line
+  Device Model                                            Cost
+                       Range         speed     Tracing
+
+Proposed (OIVTT)      1500V – 20A      < 1s      Yes      ₹ 35k
+
+Fluke                 1500V – 30A      < 9s      No       ₹ 13L
+PVA -1500
+Solmetric             1500V – 30A       2s       No       ₹ 12L
+PVA-1000S
+Atonometric RDE       250V – 30A        1s       No       ₹ 30k
+300i
+
+Sungrow SG33          1000V – 10A       1s       No       ₹ 17L
+
+Huawei I-V curve      1200V – 10A       2s       No       ₹ 20L        Fig. 17. Experimental curves representing On-line
+tracer                                                                 measurementation.
+
+     This design choice significantly increases their cost, In                    The string was equipped with sensors to
+ contrast, the proposed OIVTT offers a more cost-effective             continuously measure the overall string voltage 𝑉𝑆 and
+ solution to perform measurements on high-voltage PV                   current 𝐼𝑆 during the testing of the individual panel to
+ strings, completing the process in less than a second, making         observe the operation of proposed circuit. The proposed
+ both faster and more economical than traditional commercial           OIVTT, which was connected to the module under test,
+ devices.                                                              includes built-in sensors for measuring the panel's current
+                                                                       ( 𝐼𝑃𝑉 ). The experiment demonstrated that when the I-V
+                    5. Experimentation                                 tracing mode was triggered, the disconnecting switch
+                                                                       successfully activated, creating an alternate path for the
+      The developed prototype was integrated into the                  string current 𝐼𝑆 to flow through the bypass diode without
+ existing String Combiner Box (SCB) to perform I-V curve               any interruption. Despite the temporary diversion, the string
+ tracing, with experiments conducted on an array of 15 mono-           current maintained a steady value of 6A, as all the modules
+ Si PV panels connected in series. Each panel had a 𝑉𝑂𝐶 of             were connected in series. Consequently, the string voltage
+ 40V and 𝐼𝑆𝐶 of 6A, mounted on the rooftop of the                      𝑉𝑆 dropped to around 560V for less than one second during
+ Department of Electrical and Electronics Engineering at KL            the I-V tracing process. However, the string continued to
+ University. The experiments were carried out under different          meet its load requirements throughout the tracing. It ensures
+ conditions, including uniform illumination, partial shading,          that the proposed OIVTT can perform online I-V curve
+ and variations in series and shunt resistance. The                    tracing in under one second, a feature required by standard
+ performance of the proposed OIVTT was evaluated based on              as per IEC60904 [31] guidelines to ensure measurements are
+ its sweeping time, ability to perform online measurements,            taken at constant irradiance and temperature conditions.
+ and capability to uniformly distribute the measured points
+ across the I-V curve. A comparison was also made between
+ the I-V curves obtained from the proposed device and I-V
+ curves derived from the mathematical model discussed in
+ Section III, showing the effectiveness of the prototype.
+
+ 5.1 Validation of Online Measurements
+            An experimental setup was established by using
+ an array of 15 mono-Si PV panels to showcase the
+ effectiveness of the proposed disconnecting circuit. As
+ detailed in section III, the disconnecting circuit is required
+ only when tracing the I-V curve of individual panels within
+ a string. The proposed OIVTT was connected to the
+ terminals of the PV panel being tested, as well as to the
+ terminals of the entire string.
+            Fig. 17 illustrates, both the current of the
+ individual PV module (IPV ) and the total string current (IS )
+ were monitored while tracing the I-V curve of the specific
+                                                                       Fig. 18. I-V curves measured under various intervals in a
+ module.
+                                                                       day.
+
+
+
+
+                                                                  10
+5.2 Uniform Illumination Condition                                leaves, or bird
+
+     The initial test aimed to evaluate the performance of the
+algorithm under uniform illumination conditions. To achieve
+comprehensive results, experiments were repeated
+throughout the day at various times, ensuring that
+measurements were captured under differing levels of solar
+irradiance. For consistency, the number of points, N, was
+fixed at 160 for each data acquisition. The results, depicted
+in Fig. 18, showcase the I-V curves obtained under four
+distinct solar irradiance levels, allowing for a detailed
+comparison of the system's response to varying sunlight
+intensities.
+            All the obtained curves consist of data points
+ranging between 125 to 130. In an ideal scenario, the number
+of measurement points should equal N, which is achievable
+only with a perfectly square-shaped I-V curve. However,
+real-world I-V curves exhibit a rounded shape, particularly
+at the knee point, leading to a slight reduction in the actual    Fig. 19. Voltage and current distances under Uniform
+number of acquired points compared to N. Each data point          irradiance condition.
+represented in Fig. 18 is derived from a moving average
+applied to ten consecutive samples obtained from the ADC.         droppings can create localized hotspots. These hotspots
+This approach enhances the signal-to-noise ratio, resulting in    accelerate the degradation of the PV module, leading to a
+a smoother representation of the curve. As detailed in the        decline in power output.
+preceding section, the implemented algorithm guarantees an             To analyze the partial shading condition, an experimental
+even distribution of measurement points across both the           setup was arranged by partially covering two individual PV
+vertical and horizontal regions of the I-V curve. To              panels within the PV string. The proposed OIVTT was
+demonstrate this, Fig. 19 depicts the current and voltage         connected to trace the I-V characteristics of the respective PV
+distances between adjacent samples along the I-V curve,           string. The resulting curve, illustrated in Fig. 20, presents data
+highlighting the uniformity achieved in the measurement           points measured under partial shading conditions. As observed
+process.                                                          in Fig. 20, the presence of shading causes [32] the current to
+     A total of 128 samples were collected for this analysis.     drop sharply from 𝐼𝑆𝐶 to 1.8 A when the voltage reaches
+In Fig. 19 the orange points illustrate the distances between     approximately 550 V. This sudden drop occurs when the bypass
+adjacent current measurements, while the blue points depict       diode activates, redirecting current around the shaded module.
+the distances between adjacent voltage measurements. The I-       While this protects the string from damage, it also results in a
+V curve is constructed beginning from the open-circuit            decrease in the overall power output.
+condition, with the first 64 samples representing the vertical         The I-V curve clearly reveals that the PV string consists of
+branch of the curve. Upon examining the orange points, the        two submodules, each safeguarded by a bypass diode. Even in
+average      difference    between      consecutive    current    conditions of partial shading, the control algorithm presented
+measurements is 0.094 A, accompanied by a standard                in this study achieves equal spacing of measurement points
+deviation of 0.005 A in the vertical region. This results in a    throughout the curve.
+relative standard deviation (RSD) of less than 5.3%. The low
+RSD demonstrates that the measurements in the vertical
+region exhibit high consistency and accuracy.
+     Similar analysis applies to the blue points representing
+the horizontal region of the I-V curve. The mean voltage
+difference between adjacent samples is 9.297 V, with a
+standard deviation of 0.05 V. This yields a relative standard
+deviation (RSD) of approximately 0.54%.
+
+5.3 Partial Shading Condition
+
+           Monitoring the I-V curve is vital for evaluating the
+condition of PV strings. A visual analysis of the I-V curve can
+reveal partial shading on the panel being tested. When partial
+shading takes place, the bypass diode associated to the
+impacted submodule becomes active, leading to a stepped I-V
+curve. Identifying these events is critical for timely
+maintenance, as persistent shading from sources like dust,
+                                                                  Fig. 20. Resulted I-V curve under partial shading condition
+Fig. 21. Voltage and Current distances under partial
+shading condition.                                                       Fig. 22. Comparison between standard curve and curve
+                                                                         under series resistance effect.
+     Similar to the scenario of uniform irradiance, each data
+point is derived from applying a moving average filter to 10                  As observed in Fig. 22, the introduction of series
+consecutive samples collected by the ADC. In Fig. 21, the blue           resistance resulted in a reduction of current, particularly in
+points depict the voltage difference between successive points,          the higher voltage regions near the MPP and 𝑉𝑂𝐶 . The knee
+while the orange points indicate the current difference between          of the I-V curve, which appears sharp and distinct in the
+consecutive measurements. The left side represents the vertical          standard curve, became more rounded in the experimental
+branch of the curve, and the right side shows the horizontal             curve, indicating a shift in the MPP, thus impeding the
+branch.                                                                  optimal extraction of power. The standard curve exhibited a
+           In Fig. 21, the voltage distance points in the                fill factor of 0.70, while the experimental curve displayed a
+horizontal branch are centered around a mean of 4.38 V, with             reduced FF of 0.59, as outlined in Table 5. This decrease in
+a standard deviation of 0.0316 V. In the vertical branch, the            fill factor reflects a notable loss in efficiency. Higher series
+average current distance between successive points is 0.054              resistance resulted in the Maximum Power Point (MPP) to
+A, accompanied by a standard deviation of 0.0044 A. The                  shift towards lower current and voltage values, it might lead
+relative standard deviation (RSD) for voltage is less than               to further reduction in output power.
+8.78%, while the RSD for current is 8.29%. As previously
+demonstrated in the earlier subsection, both RSD values are              Table 5. Key parameters measured from resulted curves in
+below the 10% threshold.                                                 Fig. 22
+
+5.4 Series Resistance Effect
+                                                                                 Curve        MPP         𝐕𝐌𝐏        𝐈𝐌𝐏        FF
+     The series resistance in a photovoltaic (PV) system,
+whether at the cell, module, or array level, encompasses the               Standard
+total resistance contributed by all series-connected layers,                                 2519W       472.7V     5.33A       0.7
+                                                                           curve
+contacts, and wiring within the system. [33] Since the series              Experimental
+resistance is influenced by variations in resistance from any                                2134W       440.3V     4.85A       0.6
+                                                                           curve
+of these components.
+     To analyze the effect of series resistance on the selected          5.5 Shunt Resistance Effect
+PV string, an experimental setup was arranged by adding
+resistance at the end of the PV string. The proposed OIVTT                 Shunt resistance in a PV cell refers to parasitic effects that
+was connected to trace the I-V characteristics of the                    create unintended current pathways, bypassing the desired
+respective PV string. The resulting curve was compared with              flow through the solar cell. Ideally, the shunt resistance
+the standard curve, as illustrated in Fig. 22. This comparison           should be infinite, ensuring no current bypasses the load [34].
+provided valuable insights into the effects of increased series          However, a decrease in shunt resistance can notably affect
+resistance on the PV string's performance. Fig. 22 presents              the PV string's output parameters, leading to reduced panel
+two distinct curves: the blue curve represents the standard              efficiency.
+characteristics of the PV string, while the orange curve                   An experimental setup was arranged to investigate the
+depicts the characteristics under the effect of series resistance        impact of shunt resistance by introducing a low resistance in
+on the PV string.                                                        parallel with the selected PV string. The proposed OIVTT
+     Additionally, there was a steeper current drop near the             was used to trace the I-V characteristics of the PV string
+VOC region compared to the standard curve. The Fill Factor               under the influence of shunt resistance.
+(FF) was also affected by the increase in series resistance.
+
+
+
+
+                                                                    12
+                                                                  Table 7. Series resistance effect, Comparison between
+                                                                  parameters obtained from experimental curve and model-
+                                                                  based values
+
+                                                                                    Model          OIVTT
+                                                                   Parameter                                         %Deviation
+                                                                                    Values       measurements
+                                                                       𝐕𝐎𝐂           595V              590V                 0.84
+                                                                        𝐈𝐒𝐂          5.82A              5.9A                1.37
+                                                                       𝐕𝐌𝐏          450.63V           440.3V                2.29
+                                                                       𝐈𝐌𝐏           4.8A              4.85A                1.04
+                                                                       𝑷𝐦𝐚𝐱         2163W             2134W                 1.34
+                                                                       FF            0.62               0.61                1.61
+
+                                                                  Table 8. Shunt resistance effect, Comparison between
+Fig. 23. Comparison between standard curve and curve              parameters obtained from experimental curve and model-
+under shunt resistance effect                                     based value
+           A comparison between the resulting curve and the
+                                                                                    Model          OIVTT
+standard I-V curve depicted in Fig. 23 offered important           Parameter                                         %Deviation
+                                                                                    Values       measurements
+insights into how reduced shunt resistance affects the
+                                                                       𝐕𝐎𝐂           590V           592V                  0.34
+performance of the PV string. Fig. 23 illustrates two distinct
+curves: the blue curve represents the PV string characteristics         𝐈𝐒𝐂           5.7A          5.84A                 2.46
+under the influence of shunt resistance, while the green curve         𝐕𝐌𝐏           400V           392.3V                1.93
+depicts the standard characteristics of the PV string. As              𝐈𝐌𝐏           4.55A           4.59A                0.88
+shown in Fig. 23, a lower shunt resistance leads to a                  𝑷𝐦𝐚𝐱         1820W          1800W                  1.10
+decreased slope in the region near 𝐼𝑆𝐶 indicating that some
+                                                                       FF             0.54           0.52                 3.7
+current is being diverted through parallel leakage paths.
+Additionally, at voltage levels close to 𝑉𝑂𝐶 and near the
+                                                                  based I-V curve. As shown in Table 7 the overall deviation
+Maximum Power Point (MPP), the current is significantly
+                                                                  of 1.42% suggests that the experimental measurements are
+lower compared to the standard curve. This is evident from
+                                                                  in close agreement with the mathematical model-based
+the smoother curve transition around the knee region and the
+                                                                  values.
+reduced steepness at lower voltages in the blue curve, which
+                                                                  For the experiment analyzing the effect of low shunt
+ultimately results in a decreased overall fill factor, as
+                                                                  resistance, Table 8 presents a comparison of the output
+presented in Table 6.
+                                                                  parameters resulted from the experimental I-V curve with
+                                                                  those derived from the model-based I-V curve. As shown in
+Table 6. Key parameters measured from resulted curves in
+                                                                  Table 8, the overall deviation of 1.73% demonstrates a
+Fig. 23
+                                                                  strong correlation between the experimental measurements
+                                                                  and the values predicted by the mathematical model. In this
+       Curve        MPP         𝐕𝐌𝐏        𝐈𝐌𝐏        FF          analysis, the overall deviations remain below 2% when
+                                                                  compared to the standard mathematical model of the PV
+  Standard                                                        string. These results underscore the reliability and accuracy
+                    2519W      472.7V     5.33A       0.7
+  curve                                                           of the proposed OIVTT for real-time performance analysis
+  Experimental                                                    of PV strings, positioning it as a cost-effective alternative to
+                    1799W      392.3V     4.59A       0.5
+  curve                                                           the commercial devices discussed in Section IV.
+
+5.6 Accuracy and Reliability of OIVTT                                                    6. Conclusion
+         To validate the reliability and accuracy of the              This article introduces an innovative, cost-effective I-V
+developed prototype, it is essential to compare the resultant     tracer that utilizes power electronic IGBTs as a load for
+output measurements of the PV string under varying                online characterization of high-power PV strings. The
+meteorological conditions. The output parameters measured         OIVTT incorporates advanced features, that enable it to
+under the influence of series and shunt resistance effects        characterize a PV string during normal operation without
+using the experimental setup are then compared with those         disconnecting it from the load, by means of an integrated
+calculated based on the mathematical model discussed in           disconnecting circuit. Additionally, it is equipped with
+Section III, under the same conditions.                           wireless data acquisition and a mobile app communication
+         For the series resistance effect experiment, Table 7     module for real-time monitoring and control. The
+highlights the comparison between the key parameters              implemented control algorithm effectively distributes
+obtained from the experimental I-V curve and the model-           operating points across the I-V curve by utilizing parallel
+branches of IGBTs. The OIVTT prototype was specifically                     410–418, Apr. 2004.
+designed to test high-power PV strings rated for a VOC of                   [12]         T. K. e. al., "“Simplified iv characteristic tester for
+1500V and an ISC of 20A.                                                    photovoltaic modules using a dc-dc boost converter,”,"
+         The effectiveness of the proposed diagnostic                       Sustainability, vol. vol. 9, 2017.
+instrument was evaluated through an experimental campaign                   [13]         Y. K. a. S. Yuvarajan, "“An electronic load for testing
+                                                                            photovoltaic panels,”," J. Power Sources,, p. pp. 308–313, 2006.
+on a 3.6 kW PV string composed of 15 mono-Si 240W
+                                                                            [14]         M. Z. e. al., "“Design and implementation of an IV
+modules connected in series, each with a VOC of 40V and
+                                                                            curve tracer dedicated to characterize PV panels,”," Int. J. Elect.
+ISC of 6A. The I-V characteristics were assessed under                      Comput., vol. 11, Jun. 2021.
+conditions of both uniform illumination and partial shading.                [15]         A.Asbayouetal., "“Utilization of MOSFET transistor
+The collected data points were examined to demonstrate the                  as an electronic load to trace IV and PV curve of a solar panel,”,"
+OIVTT’s ability to distribute the measurements evenly                       in Proc. E3S Web Conf, 2021.
+throughout the I-V curve, ensuring a relative standard                      [16]         A. V. e. al., "“Double sweep tracer for IV curves
+deviation (RSD) of less than 10%. Additionally, I-V                         characterization and continuous monitoring of photovoltaic
+characteristics were measured for PV strings subjected to                   facilities,”," Sol. Energy, vol. vol. 190, p. pp. 622–629, 2019.
+series and shunt resistance degradation, allowing for an                    [17]         R. A. e. al., "“EMC issues in high-power grid-
+analysis of its diagnostic capabilities. The results were                   connected photovoltaic plants,”," IEEE Trans., vol. vol. 51, p. pp.
+compared against parameters derived from a mathematical                     639–648, Aug. 2009,.
+model, with an overall deviation remaining below 2%,                        [18]         E. D. e. al, "“Determination of PV generator IV/PV
+validating the reliability and accuracy of the developed                    characteristic curves using a DC-DC converter controlled by a
+                                                                            virtual instrument,”," Int. J. Photoenergy, 2012.
+prototype. These findings position the proposed OIVTT as a
+                                                                            [19]         T. A. P. e. al., "“Design of a portable photovoltaic I–V
+powerful, cost-effective real-time diagnostic instrument,
+                                                                            curve tracer based on the DC–DC converter method,”,"
+offering a competitive alternative to commercial I-V tracers.               IEEEJ.Photovolt, vol. vol.11, p. pp. 552–560, Mar. 2021.
+                                                                            [20]         S. S. e. al, "“Diagnostic method for photovoltaic
+                           References                                       systems based on light I–V measurements,”," Sol. Energy, vol.
+                                                                            vol. 119, p. pp. 29–44, 2015.
+                                                                            [21]         S. S. e. al., "“Monitoring and fault detection in
+[1] A. K. Vidal de Oliveira et al., "“Aerial infrared
+                                                                            photovoltaic systems based on inverter measured string IV
+thermography for low-cost and fast fault detection in utility-scale
+                                                                            curves,”," in Proc. 31st Eur. Photovoltaic Sol, p. pp. 1667–1674,
+PV power plants,”," Sol. Energy, p. 712–724, 2020.
+                                                                            2015.
+[2] A.W. Kandeal et al., "“Infrared thermography-based                      [22]         C. M. A. D. L. e. al., "“Maximum power point
+condition monitoring of solar photovoltaic systems: A mini
+                                                                            tracking technique based on sweeping the characteristic curve of
+review of recent advances,”," Sol. Energy, p. 33–43, 2021.
+                                                                            the photovoltaic module,”," Sustain. Comput., Inform. Syst., vol.
+[3] Y. H. e. al., "Noncontact electromagnetic induction excited             vol. 33, 2022.
+infrared thermography for photovoltaic cells and modules
+                                                                            [23]         S. S. e. al., "“Implementation of a plug and play I-V
+inspection,”," IEEE Trans, p. 5585–5593, Dec. 2018.
+                                                                            curve tracer dedicated to characterization and diagnosis of PV
+[4] Q. G. e. al., "“Effects of I–V measurement parameters on                modules under realo perating conditions,”," Energy Convers.
+the hysteresis effect and optimization in high-capacitance PV               Manage., vol. vol. 209, 2020.
+module testing,”," IEEE J, p. pp. 710–718, May 2018.
+                                                                            [24]         R. HS, "Solar cell array design handbook: The
+[5] E.E.vanDyketal, "“Monitoring current–voltage                            principles and technology of photovoltaic energy conversion.
+characteristics and energy output of silicon photovoltaic                   New York," 1980.
+modules,”," Renewable Energy, vol. vol. 30, p. pp. 399–411, Mar.
+                                                                            [25]         L. F, "Photovoltaic engineering handbook," Adam
+2005.
+                                                                            Hilger, 1990.
+[6] H. A. e. al., "“Design and implementation of a photovoltaic             [26]         G. MA, "Solar cells operating principles,technology,
+IV curve tracer: Solar modules characterization under real
+                                                                            and system applications," Englewood Cliffs: Prentice-Hall, 1982.
+operating conditions,”," Energy Convers, vol. vol. 169, p. pp.
+206–216, Aug.2018.
+                                                                                [27] A. GE, "Impacts of local meteorological conditions on
+                                                                            the operation and performance of PV panels.," MSc Thesis, Ain
+[7] A. W. e. al., "“A simple resistive load I-V curve tracer for
+                                                                            Shams University, Faculty of Engineering, 1992.
+monitoring photovoltaic module characteristics,”," Renewable
+Energy, pp. 1-6, 2014.
+                                                                           [28]          B. N. a. K. D. A. N. Suresh, ""Design and
+                                                                           Implementation of Cost-Effective PV String I-V and P-V curve
+[8] F. S. e. al., "“Capacitor charging method for I–V curve
+                                                                           tracer by using IGBT as a Power Electronic Load,"," 2024 6th
+tracer and MPPT in photovoltaic systems,”," Sol.Energy, p. pp.
+                                                                           International Conference on Energy, Power and Environment
+461–473, 2015.
+                                                                           (ICEPE), pp. pp. 1-7, 2024.
+[9] M. C. e. al., "“Low-cost I–V tracer for PV modules under
+real operating conditions,”," Energies, vol. vol. 13, 2020.
+                                                                           [29]       A. N. S. B. N. a. K. L. L. K. Dusarlapudi, ""Intelligent
+[10]         J. a. P.Nasikkar, "“Design and development of low
+                                                                           Load Control with Embedded Automation and Mobile
+cost, portable, on-field IV curve tracer based on capacitor loading
+                                                                           Application,"," 2024 International Conference on Distributed
+for high power rated solar photovoltaic modules,”," IEEE Access,
+                                                                           Computing and Optimization Techniques (ICDCOT), pp. 1-7,
+vol. vol. 9, p. pp. 70715–70731, 2021.
+                                                                           2024.
+[11]         K. K. T. e. al., "“A comparative study of maximum-
+                                                                           [30]       Mitsubishi, "120-Watt Solar Panel," PV-MF120EC3.
+power-point trackers for photovoltaic panels using switching-
+frequency modulation scheme,”," IEEE Trans, vol. vol. 51, p. pp.
+                                                                           [31]       F. D. N. P. G. a. S. D. V. d’Alessandro, "“An
+                                                                           automated high-granularity tool for a fast evaluation of the yield
+
+
+
+
+                                                                      14
+of PV plants accounting for shading effects,”," Renewable
+Energy, vol. vol. 83, p. pp. 294–304, 2015.
+[32]        T. G. H. S. a. J. W. M. Hopwood, ""An assessment of
+the value of principal component analysis for photovoltaic IV
+trace classification of physically-induced failures,"," 2020 47th
+IEEE Photovoltaic Specialists Conference, pp. pp. 0798-0802,
+2020.
+[33]        M. L. F. F. a. S. B. S. M. Miraftabzadeh, ""Anomaly
+Detection in Photovoltaic Systems via Deep Learning
+Autoencoder,"," 2023 International Conference on Smart Energy
+Systems and Technologies (SEST), pp. pp. 1-6, 2023.
+[34]        E. Y. S. M. V. G. d. R. a. M. G. V. R. E. Campos, ""A
+Review of the Main Methods to trace the I-V Characteristic
+Curve of PV Sources,"," 2018 13th IEEE International
+Conference on Industry Applications (INDUSCON), pp. pp. 24-
+30, 2018.
+
+                           APPANA NAGA SURESH
+                           He is currently pursuing final year
+                           B. Tech degree in Electrical and
+                           Electronics Engineering from KL
+                           University. His research interests
+                           are Automation in Grid Integrated
+                           Renewable Energy Technologies.
+
+                           BASA NAVEEN
+                           He is currently pursuing final year
+                           B. Tech degree in Electrical and
+                           Electronics Engineering from KL
+                           University. His research interests
+                           are PV system Design, Embedded
+                           Automation in Power systems.
+
+                             Kalyan Dusarlapudi
+                           He received M. Tech degree in
+                           Sensor System Technology from
+                           VIT University and (PhD). His
+                           research       interests     are
+                           Instrumentation,        Embedded
+                           System Design and MEMS
+                           Sensors Design
+

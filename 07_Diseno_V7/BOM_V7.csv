@@ -1,0 +1,29 @@
+bloque,designador,descripcion,lcsc_pn,cantidad,precio_usd,fuente,rating,notas
+HV-Conmutación,K1,Relé/contactor DC carga banco (HV rango string),,,,$,,candidato: buscar ≥1000Vdc / ≥30A o serie de relés
+HV-Conmutación,K2,Relé descarga banco a R potencia,,,,$,,mismo criterio que K1 (puede ser menor V si descarga a tierra)
+HV-Conmutación,Q1/Q2,MOSFET/IGBT + gate drive aislado (si conmutación estado sólido),,,,,,alternativa a K1/K2; cotizar opción
+HV-Banco,C-HV,Condensador film DC-link rango alto (t=C·Voc/Isc),,,,$,,p.ej. 20–100 µF ≥1100Vdc
+HV-Banco,C-MID,Electrolítico rango medio (serie con balanceo si aplica),,,,$,,p.ej. 470–1000 µF 450V
+HV-Banco,C-LOW,Electrolítico rango bajo (módulo individual),,,,$,,p.ej. 6800 µF 100V (heredado V6)
+HV-Descarga,R-DCH,Resistencia potencia descarga banco,,,,$,,p.ej. 10–50 Ω ≥100W + disipador
+HV-Descarga,R-BLEED,Bleed permanente alta tensión,,,,$,,p.ej. 2×470k 1W serie
+Protecciones,F1,Fusible gPV DC alta tensión,,,,$,,p.ej. 30A 1500Vdc 10×85mm
+Protecciones,TVS1,Supresor/MOV entrada HV,,,,$,,p.ej. MOV 1500Vdc + TVS
+Protecciones,D-REV,Protección polaridad inversa (MOSFET ideal o diodo HV),,,,$,,corriente ≥30A
+Sensado-I,RSHUNT,Shunt precisión baja deriva,,,,$,,p.ej. 1–5 mΩ ≥5W ≤0.5%
+Sensado-I,U-ISO-I,Amplificador aislado reforzado canal I,,,,$,,candidato AMC1302/3301
+Sensado-V,RDIV,Divisor HV alta impedancia + protecciones,,,,$,,juego resistencias SMD HV ≥2kV total
+Sensado-V,U-ISO-V,Amplificador aislado canal V,,,,$,,candidato AMC1311
+Sensado-ADC,U-ADC,ADC local lado HV (si no se usa monitor integrado),,,,$,,candidato MCP3461 / ADS868x chico
+Aislamiento,U-ISODIG,Aislador digital I2C/SPI+GPIO,,,,$,,ADuM1250 / ISO1540 / ISO77xx
+Aislamiento,U-DCDC,DC-DC aislado para lado HV,,,,$,,p.ej. 5V→5V reforzado
+Control,U-MCU,XIAO ESP32-C3,,,,$,,precio referencia Seeed/LCSC
+Control,U-DISP,OLED 128×64 I2C,,,,$,,heredado V6
+Control,U-SD,Zócalo microSD + tarjeta,,,,$,,heredado V6
+Metrología,S-G,Celda referencia irradiancia / piranómetro chico,,,,$,,cotizar celda calibrada y alternativa fotodiodo
+Metrología,S-T,NTC/PT1000 backsheet + acondicionamiento,,,,$,,NTC + divisor o MAX31865 si PT100
+Mecánico,J-MC4,Conectores MC4 panel (par),,,,$,,originales Staubli vs genérico
+Mecánico,BOX,Gabinete IP65/67 + prensaestopas,,,,$,,dimensiones según PCB+disipador
+Mecánico,HS,Disipador R descarga + tornillería,,,,$,,según E disipada
+PCB,PCB,PCB 4L alta tensión (creepage) 100×150mm aprox,,,,$,,precio JLCPCB 5 uds prorrateado
+PCB,SMT,Ensamble SMT JLCPCB estimado,,,,$,,estimado según nº partes

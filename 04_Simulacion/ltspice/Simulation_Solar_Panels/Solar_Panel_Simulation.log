@@ -1,0 +1,15 @@
+LTspice 24.1.10 for Windows
+Circuit: C:\Users\JC\Documents\KiCad\9.0\projects\Curve_Tracer_VI\Curve_Tracer_VI\Simulaciones_LTSpice\Simulation_Solar_Panels\Solar_Panel_Simulation.net
+Start Time: Fri Mar 13 07:36:56 2026
+solver = Normal
+Maximum thread count: 8
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration for .op point succeeded.
+Total elapsed time: 0.075 seconds.
+
+Files loaded:
+C:\Users\JC\Documents\KiCad\9.0\projects\Curve_Tracer_VI\Curve_Tracer_VI\Simulaciones_LTSpice\Simulation_Solar_Panels\Solar_Panel_Simulation.net
+C:\Users\JC\Documents\KiCad\9.0\projects\Curve_Tracer_VI\Curve_Tracer_VI\Simulaciones_LTSpice\Simulation_Solar_Panels\PanelSolar.lib
+

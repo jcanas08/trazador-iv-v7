@@ -1,0 +1,892 @@
+{
+ "page": {
+  "width_mm": 210,
+  "height_mm": 297,
+  "margins_mm": {
+   "top": 22,
+   "bottom": 22,
+   "left": 22,
+   "right": 22
+  }
+ },
+ "header": "Documento de análisis — Proyecto JPCC / Convocatoria YCAF 2026",
+ "footer": "Trazador I-V × Convocatoria Jóvenes por el Cambio Climático",
+ "footer_page_numbers": true,
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "Postulación del Trazador de Curvas I-V a la Convocatoria “Jóvenes por el Cambio Climático” (YCAF)",
+   "level": 1
+  },
+  {
+   "type": "paragraph",
+   "runs": [
+    {
+     "text": "Análisis de la convocatoria y justificación detallada de la estrategia de postulación. "
+    },
+    {
+     "text": "Manizales, 3 de septiembre de 2026. Documento de trabajo interno.",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "1. Objeto del documento",
+   "level": 2
+  },
+  {
+   "type": "paragraph",
+   "text": "Este documento consolida, en un solo lugar y con nivel de detalle ampliado, dos productos del análisis realizado sobre la convocatoria municipal “Jóvenes por el Cambio Climático”: (i) la caracterización completa de la convocatoria —qué financia, a quién, con qué requisitos, con qué cronograma y con qué criterios evalúa— y (ii) la justificación razonada de la forma en que el proyecto Trazador de Curvas I-V Capacitivo debe presentarse: categoría, componente del PIGCC, tipología, enfoque, organización de respaldo, alcance y presupuesto. Al final se incluyen borradores de texto listos para copiar en el formulario y en la ficha del proyecto (Anexo F)."
+  },
+  {
+   "type": "heading",
+   "text": "2. Resumen ejecutivo",
+   "level": 2
+  },
+  {
+   "type": "paragraph",
+   "text": "La convocatoria “Jóvenes por el Cambio Climático” es un concurso de microsubvenciones de la Alcaldía de Manizales, financiada por el fondo Youth Climate Action Fund (YCAF) de Bloomberg Philanthropies y Ciudades y Gobiernos Locales Unidos (CGLU), dirigido a jóvenes de 15 a 24 años que lideren proyectos de acción climática alineados con el Plan Integral de Gestión del Cambio Climático (PIGCC) “Manizales por la Acción Climática 2050”. Se otorgarán 15 microsubvenciones en tres categorías: Germina (USD 1.000), Crece (USD 2.000) y Transforma (USD 5.000)."
+  },
+  {
+   "type": "paragraph",
+   "text": "El proyecto recomendado para postular es el Trazador de Curvas I-V Capacitivo, un instrumento abierto de bajo costo (<USD 50 por placa frente a USD 1.000–12.000 de los equipos comerciales) que ya fue diseñado, construido y validado en campo por tres jóvenes del Semillero de Energías Renovables de la Universidad Autónoma de Manizales (UAM)."
+  },
+  {
+   "type": "bullet_list",
+   "items": [
+    "Categoría recomendada: CRECE (USD 2.000) — el prototipo existe y está validado; la convocatoria financiaría su consolidación, replicabilidad y apropiación social.",
+    "Componente PIGCC: N.º 12 Eficiencia Energética y Fuentes No Convencionales (mitigación), complementado con el N.º 18 Cultura Ambiental Territorial (educación).",
+    "Tipología: N.º 3 Investigación e Innovación (prototipos tecnológicos sostenibles y monitoreo ambiental participativo).",
+    "Enfoque: Mitigación.",
+    "Organización de respaldo propuesta: UAM (Semillero de Energías Renovables) como organización patrocinadora, requisito habilitante dado que las personas naturales no pueden recibir la microsubvención.",
+    "Fecha crítica: cierre de inscripción el 11 de septiembre de 2026 (quedan 8 días); entrega de la ficha técnica el 9 de octubre de 2026."
+   ]
+  },
+  {
+   "type": "page_break"
+  },
+  {
+   "type": "heading",
+   "text": "3. Caracterización completa de la convocatoria",
+   "level": 2
+  },
+  {
+   "type": "heading",
+   "text": "3.1 Identificación y objeto",
+   "level": 3
+  },
+  {
+   "type": "table",
+   "header": [
+    "Campo",
+    "Contenido"
+   ],
+   "rows": [
+    [
+     "Convocante",
+     "Alcaldía de Manizales (Secretaría de Medio Ambiente y Secretaría de Planeación)"
+    ],
+    [
+     "Fuente de financiación",
+     "Youth Climate Action Fund (YCAF) — Bloomberg Philanthropies, con Ciudades y Gobiernos Locales Unidos (CGLU)"
+    ],
+    [
+     "Objeto",
+     "Promover, fortalecer y reconocer la participación de la juventud manizaleña en la formulación e implementación de soluciones innovadoras, sostenibles y de alto impacto frente al cambio climático municipal"
+    ],
+    [
+     "Población objetivo",
+     "Jóvenes residentes en Manizales, entre 15 y 24 años, vinculados a organizaciones juveniles, asociaciones comunitarias, colectivos, fundaciones, instituciones educativas o grupos de participación ciudadana"
+    ],
+    [
+     "Modalidad",
+     "Individual o en equipos de hasta cuatro (4) integrantes; el proyecto debe ser propuesto, diseñado y dirigido por jóvenes"
+    ],
+    [
+     "Instrumento de postulación",
+     "Formulario digital único (Google Forms) habilitado por la Alcaldía; el documento Word de los campos es solo guía — solo se aceptan postulaciones digitales"
+    ],
+    [
+     "Marco de política pública",
+     "PIGCC “Manizales por la Acción Climática 2050” — los proyectos deben aportar a sus componentes estratégicos"
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "3.2 Categorías y montos de financiación",
+   "level": 3
+  },
+  {
+   "type": "table",
+   "header": [
+    "Categoría",
+    "Monto",
+    "Proyectos",
+    "Perfil del proyecto",
+    "Tiempo de implementación"
+   ],
+   "rows": [
+    [
+     "I. Germina",
+     "USD 1.000",
+     "5",
+     "Ideas no implementadas, en etapa de formulación o diseño, con propuesta clara, objetivos definidos y potencial de impacto ambiental, social o climático",
+     "Sin implementación previa"
+    ],
+    [
+     "II. Crece",
+     "USD 2.000",
+     "5",
+     "Iniciativas con avances previos y experiencia de ejecución o resultados iniciales que buscan fortalecer, ampliar cobertura, incrementar impacto o mejorar sostenibilidad",
+     "Hasta 2 años de implementación"
+    ],
+    [
+     "III. Transforma",
+     "USD 5.000",
+     "5",
+     "Proyectos consolidados con trayectoria comprobada y resultados demostrables, con soluciones innovadoras de alto impacto, replicables y escalables",
+     "Más de 2 años de implementación"
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "3.3 Cronograma oficial de la convocatoria",
+   "level": 3
+  },
+  {
+   "type": "table",
+   "header": [
+    "Hito",
+    "Fecha",
+    "Observación al 3-sep-2026"
+   ],
+   "rows": [
+    [
+     "Inicio de la convocatoria",
+     "20 de agosto de 2026",
+     "Ya abierta"
+    ],
+    [
+     "CIERRE DE INSCRIPCIÓN",
+     "11 de septiembre de 2026",
+     "Quedan 8 días — fecha crítica"
+    ],
+    [
+     "Revisión de requisitos habilitantes",
+     "15 de septiembre de 2026",
+     "Verificación documental"
+    ],
+    [
+     "Subsanación de observaciones",
+     "16 y 17 de septiembre de 2026",
+     "Única ventana de corrección; luego queda en firme"
+    ],
+    [
+     "Aviso de preseleccionados",
+     "18 de septiembre de 2026",
+     "—"
+    ],
+    [
+     "Proceso de mentorías",
+     "4 talleres: 3 en septiembre y 1 en octubre",
+     "Asistencia de preseleccionados"
+    ],
+    [
+     "Entrega de ficha de proyecto (postulantes)",
+     "9 de octubre de 2026",
+     "Corresponde al Anexo F diligenciado"
+    ],
+    [
+     "Presentación de proyectos y premiación",
+     "16 de octubre de 2026",
+     "Los ganadores se anuncian en el evento"
+    ],
+    [
+     "Inicio de desembolso de recursos",
+     "13 de noviembre de 2026",
+     "Desembolsos parciales"
+    ],
+    [
+     "Periodo de ejecución",
+     "Noviembre de 2026 a abril de 2027",
+     "Máximo 5 meses de ejecución"
+    ],
+    [
+     "Informe de avance",
+     "15 de febrero de 2027",
+     "Estado técnico, presupuestal y evidencias fotográficas"
+    ],
+    [
+     "Finalización de todos los proyectos",
+     "15 de abril de 2027",
+     "Fecha inamovible; condiciona el alcance"
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "3.4 Requisitos habilitantes (condiciones de participación)",
+   "level": 3
+  },
+  {
+   "type": "paragraph",
+   "text": "La inscripción solo es válida si el formulario contiene la totalidad de la información exigida (información del proyecto, del participante o equipo, y de la organización de respaldo). Las condiciones que aplican rigurosamente son:"
+  },
+  {
+   "type": "bullet_list",
+   "items": [
+    "Organización legalmente constituida, con domicilio principal en Manizales y mínimo un (1) año de constitución como persona jurídica (estatutos, cámara de comercio y/o licencia de funcionamiento, según corresponda).",
+    "La organización debe tener cuenta bancaria a su nombre y capacidad para administrar los fondos: las personas naturales NO son beneficiarias elegibles de la microsubvención; tampoco las empresas privadas ni las organizaciones afiliadas a partidos políticos.",
+    "Tipos de organización elegibles: (i) dirigidas por jóvenes, (ii) al servicio de jóvenes, y/o (iii) organizaciones patrocinadoras — p. ej. agencias, instituciones educativas, museos u organizaciones comunitarias.",
+    "El proyecto debe ser liderado por jóvenes de 15 a 24 años al momento de la inscripción, aunque sea administrado por una organización.",
+    "Presupuesto detallado según la categoría (formato proporcionado por la Alcaldía).",
+    "Alineación explícita del proyecto con el PIGCC “Manizales por la Acción Climática 2050” (selección del componente en el Anexo 1 de los términos de referencia).",
+    "Carta de aval o autorización de la organización que respalda la propuesta, con constancia de originalidad y propiedad de la idea.",
+    "Menores de edad: autorización de padres o tutores (Anexo D) y designación de un adulto responsable técnico que acompañe el proceso.",
+    "Carta de compromiso de ejecución, informes y comunicación permanente (Anexo E), reconociendo el cierre el 15 de abril de 2027.",
+    "Información del equipo: nombres, documentos de identidad, fechas de nacimiento, contacto con dirección en Manizales y certificación de residencia (copia de recibo de servicio público).",
+    "Contenido técnico del formulario: nombre, categoría, descripción general, justificación de la problemática ambiental (máximo 300 caracteres), componente PIGCC, objetivo general y hasta 3 específicos, cronograma semanal, presupuesto por categoría, comuna(s)/corregimiento(s) de ejecución e identificación de beneficiarios."
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "3.5 Etapas y criterios de evaluación técnica",
+   "level": 3
+  },
+  {
+   "type": "paragraph",
+   "text": "Etapa 1 — Requisitos habilitantes: el equipo técnico de las secretarías verifica el cumplimiento documental; las propuestas sin soportes quedan descartadas y, tras la subsanación, los resultados quedan en firme. Etapa 2 — Evaluación técnica: un comité evaluador EXTERNO e independiente (expertos en sostenibilidad, cambio climático y participación juvenil; la Alcaldía no hace parte del jurado) califica con la siguiente rúbrica, sobre 100 puntos:"
+  },
+  {
+   "type": "table",
+   "header": [
+    "Criterio",
+    "Puntaje",
+    "Qué valora el jurado (nivel máximo)"
+   ],
+   "rows": [
+    [
+     "Relevancia para el PIGCC",
+     "20",
+     "Aborda directamente las prioridades climáticas de la ciudad con un enfoque claro"
+    ],
+    [
+     "Rol de los y las jóvenes",
+     "20",
+     "Describe con claridad cómo los jóvenes liderarán el proyecto, con roles y responsabilidades detallados"
+    ],
+    [
+     "Innovación del proyecto",
+     "10",
+     "El enfoque es nuevo y experimental"
+    ],
+    [
+     "Viabilidad y planificación",
+     "20",
+     "Plan claro y realista para completar el proyecto antes del 15 de abril de 2027"
+    ],
+    [
+     "Presupuesto",
+     "10",
+     "Presupuesto claro (el presupuesto que “genera dudas” obtiene 4–6)"
+    ],
+    [
+     "Impacto",
+     "20",
+     "Explicación clara del impacto, con al menos un producto y un resultado MEDIBLES"
+    ],
+    [
+     "TOTAL",
+     "100",
+     "—"
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "3.6 Beneficios para los ganadores",
+   "level": 3
+  },
+  {
+   "type": "bullet_list",
+   "items": [
+    "Financiación: microsubvención de la categoría correspondiente, entregada en desembolsos parciales.",
+    "Asistencia técnica: acompañamiento permanente de la Secretaría de Medio Ambiente, la Secretaría de Planeación y aliados estratégicos.",
+    "Fortalecimiento de capacidades: acceso prioritario a talleres y jornadas de capacitación técnica.",
+    "Reconocimiento institucional: mención oficial de la Alcaldía como referente de acción climática juvenil."
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "3.7 Compromisos y restricciones económicas",
+   "level": 3
+  },
+  {
+   "type": "paragraph",
+   "text": "Aceptar los recursos obliga a: usar el presupuesto exclusivamente en las actividades aprobadas (cualquier modificación requiere autorización previa escrita); participar en actos institucionales de socialización; ejecutar en los plazos; conservar facturas, cuentas de cobro y comprobantes válidos bajo normativa colombiana; entregar Informe de Avance (15-feb-2027) e Informe Final con lecciones aprendidas e indicadores; mantener comunicación con el supervisor y permitir auditorías; autorizar el uso institucional de imágenes y registros; e incluir los logos de la Alcaldía y aliados en todo material de divulgación."
+  },
+  {
+   "type": "paragraph",
+   "text": "Restricción estructural clave: no más del cincuenta por ciento (50 %) de la subvención puede destinarse a inversiones de infraestructura, adecuaciones físicas o bienes de capital (maquinaria/equipos permanentes); la mayor parte debe financiar operación y ejecución comunitaria."
+  },
+  {
+   "type": "paragraph",
+   "text": "Gastos NO subvencionables (impuestos por Bloomberg Philanthropies):"
+  },
+  {
+   "type": "bullet_list",
+   "items": [
+    "Servicios ya cubiertos por otros programas institucionales o gubernamentales.",
+    "Arrendamientos permanentes, servicios públicos domiciliarios y gastos operativos de la organización.",
+    "Costos de constitución, registro o formalización jurídica de colectivos o fundaciones.",
+    "Honorarios para conferencistas externos de alto costo.",
+    "Actividades exclusivamente religiosas o de culto.",
+    "Ayudas económicas individuales (becas, subsidios de subsistencia, transferencias en efectivo).",
+    "Gastos imprevistos o no vinculados explícitamente al presupuesto aprobado."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "Las propuestas no pueden tener fines de lucro, carácter proselitista o político-partidista, discriminación, ni causar daños ambientales, sociales o al orden público. El incumplimiento puede llevar a descalificación, cancelación del apoyo y reintegro de los dineros."
+  },
+  {
+   "type": "page_break"
+  },
+  {
+   "type": "heading",
+   "text": "4. El proyecto: Trazador de Curvas I-V Capacitivo",
+   "level": 2
+  },
+  {
+   "type": "heading",
+   "text": "4.1 Qué es y principio de funcionamiento",
+   "level": 3
+  },
+  {
+   "type": "paragraph",
+   "text": "Es un instrumento electrónico de bajo costo (objetivo <USD 50 por placa; cotización de PCB ≈ USD 30,20) que mide automáticamente la curva corriente–voltaje (I-V) de un panel solar fotovoltaico, el ensayo que define cuánta energía puede entregar el panel y si está sano o degradado. Los equipos comerciales que hacen esta medición cuestan entre USD 1.000 y USD 12.000."
+  },
+  {
+   "type": "paragraph",
+   "text": "Principio físico: al conectar un capacitor electrolítico descargado a un panel solar, el capacitor se carga de forma natural desde 0 V hasta el voltaje de circuito abierto (Voc) del panel, recorriendo en ese instante todos los puntos de la curva I-V. Muestreando rápidamente durante la carga (decenas a cientos de milisegundos) se reconstruye la curva completa, sin necesidad de cargas electrónicas programables costosas. El diseño vigente muestrea durante la CARGA del capacitor —corrección conceptual clave respecto de las versiones tempranas—."
+  },
+  {
+   "type": "paragraph",
+   "text": "Arquitectura: microcontrolador XIAO ESP32-C3, sensor de potencia de precisión INA228 (ADC de 20 bits), aislamiento galvánico entre la etapa de control (3,3 V) y la etapa de potencia (hasta 800 W de panel), almacenamiento en MicroSD (CSV), pantalla OLED, actualización de firmware por aire (OTA) y comunicación UART/JSON con la aplicación de escritorio “TrazadorIV Analyzer”, que filtra datos anómalos, suaviza la curva y genera reportes automáticos."
+  },
+  {
+   "type": "heading",
+   "text": "4.2 Parámetros que obtiene de cada curva",
+   "level": 3
+  },
+  {
+   "type": "table",
+   "header": [
+    "Parámetro",
+    "Significado",
+    "Por qué importa"
+   ],
+   "rows": [
+    [
+     "Voc",
+     "Voltaje de circuito abierto",
+     "Voltaje máximo del panel sin carga"
+    ],
+    [
+     "Isc",
+     "Corriente de cortocircuito",
+     "Corriente máxima disponible"
+    ],
+    [
+     "Vmpp / Impp",
+     "Voltaje y corriente en el punto de máxima potencia (MPP)",
+     "Punto de trabajo óptimo"
+    ],
+    [
+     "Pmax",
+     "Potencia máxima real",
+     "La energía realmente disponible en el momento del ensayo"
+    ],
+    [
+     "FF (fill factor)",
+     "Factor de llenado",
+     "Calidad y forma de la curva; degradación del panel"
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "4.3 Estado actual de desarrollo",
+   "level": 3
+  },
+  {
+   "type": "table",
+   "header": [
+    "Versión",
+    "Alcance"
+   ],
+   "rows": [
+    [
+     "v1–v2",
+     "Prototipos sobre STM32 (equipo anterior), concepto de carga capacitiva básico"
+    ],
+    [
+     "v3–v4",
+     "Migración a ESP32-C3, driver del INA228, pantalla OLED"
+    ],
+    [
+     "v5–v6",
+     "Aislamiento galvánico, PCB diseñada en KiCad, máquina de estados con diagnóstico y trazado"
+    ],
+    [
+     "Actual",
+     "Versión física (hardware) 6; versión de software (Analyzer) 3.2"
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "4.4 Validación experimental",
+   "level": 3
+  },
+  {
+   "type": "paragraph",
+   "text": "El sistema se validó con un panel de 150 W del laboratorio de energías renovables (RESUN PF150P; valores de referencia del fabricante: Voc 22,68 V · Isc 8,82 A · Vmpp 18,54 V · Impp 8,09 A). Los reportes generados por el software CurveTracer Analyzer muestran resultados altamente coherentes con las formas teóricas esperadas; los objetivos de exactitud del diseño son error < 3 % y precisión en el MPP de ± 0,3 %. El proyecto fue presentado en el XVIII Encuentro Regional de Semilleros (RREDSI — Nodo Caldas)."
+  },
+  {
+   "type": "heading",
+   "text": "4.5 Equipo y respaldo institucional",
+   "level": 3
+  },
+  {
+   "type": "paragraph",
+   "text": "Autores: Juan Esteban Cañas Gómez, Iván Alberto Arias Galvis y Juan Camilo Velásquez Micolta, integrantes del Semillero de Energías Renovables de la Universidad Autónoma de Manizales (UAM). Este origen es doblemente valioso para la convocatoria: (i) cumple el requisito de liderazgo juvenil (proyecto propuesto, diseñado y construido por jóvenes), y (ii) conecta con una organización patrocinadora elegible —la UAM, institución educativa— que puede firmar aval y compromiso y administrar los fondos."
+  },
+  {
+   "type": "heading",
+   "text": "4.6 Impactos documentados del proyecto",
+   "level": 3
+  },
+  {
+   "type": "bullet_list",
+   "items": [
+    "Tecnológico: instrumento abierto, portátil y aislado, replicable con componentes comerciales; método de carga capacitiva que captura la curva completa en milisegundos.",
+    "Económico: reduce el costo de caracterización fotovoltaica de USD 1.000–12.000 a <USD 50 por placa; habilita el mantenimiento predictivo de instalaciones solares a bajo costo.",
+    "Académico: herramienta didáctica para enseñanza de energía solar, electrónica de potencia e instrumentación; base para semilleros, trabajos de grado y artículos.",
+    "Social/ambiental: facilita el diagnóstico de paneles en comunidades y zonas rurales, apoyando la adopción de energías renovables y el uso eficiente de las instalaciones existentes."
+   ]
+  },
+  {
+   "type": "page_break"
+  },
+  {
+   "type": "heading",
+   "text": "5. Justificación detallada de la estrategia de postulación",
+   "level": 2
+  },
+  {
+   "type": "heading",
+   "text": "5.1 Categoría: “Crece” (USD 2.000)",
+   "level": 3
+  },
+  {
+   "type": "paragraph",
+   "text": "La categoría debe reflejar el estado real y verificable del proyecto, porque el jurado externo evalúa coherencia y el perfil de cada categoría exige evidencia distinta:"
+  },
+  {
+   "type": "table",
+   "header": [
+    "Categoría",
+    "Qué exige",
+    "Situación real del trazador",
+    "Veredicto"
+   ],
+   "rows": [
+    [
+     "Germina (USD 1.000)",
+     "Sin implementación previa; idea en formulación",
+     "El prototipo v6 ya existe, fue validado en campo y cuenta con software propio — presentarlo como idea sería incoherente y desperdiciaría el mayor activo",
+     "Descartada"
+    ],
+    [
+     "Crece (USD 2.000)",
+     "Avances previos, experiencia de ejecución, resultados iniciales; busca fortalecer, ampliar cobertura e impacto",
+     "Coincide literalmente: hay prototipo funcional, validación con panel de 150 W, presentación en RREDSI y software de análisis; la convocatoria financiaría la fabricación de nuevas unidades, la caracterización de instalaciones del municipio y la formación juvenil",
+     "RECOMENDADA"
+    ],
+    [
+     "Transforma (USD 5.000)",
+     "Trayectoria comprobada de MÁS de 2 años, resultados demostrables, referente para la ciudad",
+     "El desarrollo activo documentado (v1→v6) es reciente; demostrar formalmente más de 2 años de implementación con resultados consolidados es difícil de evidenciar ante un jurado externo",
+     "Arriesgada"
+    ]
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "Argumento decisivo: la rúbrica premia el impacto medible y la viabilidad. Con USD 2.000, un instrumento cuyo costo unitario objetivo es <USD 50 permite fabricar varias unidades Y financiar la operación de campo y la formación —exactamente la combinación “producto + resultado medible” que exige el criterio de impacto—. Con USD 5.000 (Transforma) la expectativa de escala sería proporcionalmente mayor y el cronograma de 5 meses se volvería riesgoso; con USD 1.000 (Germina) el monto limitaría la fase comunitaria, que es la que genera impacto social visible."
+  },
+  {
+   "type": "heading",
+   "text": "5.2 Componente del PIGCC: N.º 12 Eficiencia Energética y Fuentes No Convencionales (principal) y N.º 18 Cultura Ambiental Territorial (complementario)",
+   "level": 3
+  },
+  {
+   "type": "paragraph",
+   "text": "Los términos de referencia obligan a enmarcar el proyecto en uno o varios de los diez componentes estratégicos del PIGCC listados en la convocatoria. El trazador encaja de manera directa y demostrable en el componente de MITIGACIÓN “Eficiencia Energética y Fuentes No Convencionales”, cuya descripción en el PIGCC (medida 12, eje de Diversificación Energética) es:"
+  },
+  {
+   "type": "paragraph",
+   "runs": [
+    {
+     "text": "“Incrementar la eficiencia energética y las fuentes no convencionales de abastecimiento en los subsectores residencial, comercial e institucional a través de la implementación de estrategias de construcción sostenible y de nuevas tecnologías con el fin de disminuir las emisiones asociadas al sector energía estacionaria.”",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "Tres hechos del propio PIGCC hacen del trazador un instrumento al servicio de esa medida:"
+  },
+  {
+   "type": "bullet_list",
+   "items": [
+    "El sector Energía Estacionaria aporta el 24 % de las emisiones actuales de GEI de Manizales y, en el escenario tendencial (BAU), crecería 68 % hacia 2050: la medida exige nuevas tecnologías y mejor gestión de la energía, y el trazador es una tecnología local de bajo costo para diagnosticar generación solar.",
+    "Entre las METAS de la medida está “determinar la línea base de pequeños generadores conectados a la red interconectada y el potencial de conexión” y, en el largo plazo, “43 pequeños auto-generadores conectados a la red” y “una granja solar implementada”: verificar el desempeño real de esas instalaciones requiere exactamente el ensayo de curva I-V que automatiza el trazador (Pmax real vs. nominal, degradación, salud del sistema).",
+    "El indicador oficial de la medida incluye “capacidad instalada con fuentes no convencionales de energía” y “reducción de emisiones de CO2eq”: el instrumento provee la evidencia técnica de que esas instalaciones funcionan como se declaró."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "El componente complementario “Cultura Ambiental Territorial en Cambio Climático” (medida 18, PIGCC: “diseñar e implementar una estrategia de educación, información y comunicación…”, alineada con el ODS 12.8) cubre la dimensión formativa del proyecto: talleres para jóvenes, kit didáctico abierto y transferencia del instrumento a semilleros e instituciones educativas. En los términos de referencia este componente aparece bajo el bloque de ADAPTACIÓN como “Cultura Ambiental Territorial en Cambio Climático”, y declararlo como secundario refuerza los criterios de relevancia y de rol juvenil sin dispersar el foco de mitigación."
+  },
+  {
+   "type": "heading",
+   "text": "5.3 Tipología: N.º 3 Investigación e Innovación",
+   "level": 3
+  },
+  {
+   "type": "paragraph",
+   "text": "La convocatoria define seis tipologías de iniciativas ciudadanas. La tipología 3 incluye literalmente “estudios de campo, monitoreo ambiental participativo, evaluación de riesgos locales y desarrollo de prototipos tecnológicos sostenibles”: el trazador es un prototipo tecnológico sostenible consolidado, y su fase propuesta (caracterización de instalaciones reales con participación comunitaria) es monitoreo ambiental participativo. Se declara además un elemento de la tipología 4 (Codesarrollo y Trabajo Colaborativo), pues la ejecución articula jóvenes–universidad–comunidades, formato que la convocatoria ejemplifica como “laboratorios ciudadanos y alianzas entre jóvenes, empresas, academia y comunidades”."
+  },
+  {
+   "type": "heading",
+   "text": "5.4 Enfoque: Mitigación",
+   "level": 3
+  },
+  {
+   "type": "paragraph",
+   "text": "En el PIGCC, la medida 12 (eficiencia energética y FNCER) es una medida de MITIGACIÓN orientada a reducir emisiones del sector energía estacionaria. El trazador no reduce emisiones por sí mismo, pero habilita y verifica la generación solar (fuente no convencional) y el mantenimiento predictivo que evita reemplazos prematuros de paneles: su rol es de soporte directo a mitigación. En la ficha se marcará “Mitigación” (el enfoque formativo queda cobijado por el componente 18 declarado como secundario)."
+  },
+  {
+   "type": "heading",
+   "text": "5.5 Cobertura de la rúbrica de evaluación (100 puntos)",
+   "level": 3
+  },
+  {
+   "type": "table",
+   "header": [
+    "Criterio (puntos)",
+    "Cómo responde el trazador"
+   ],
+   "rows": [
+    [
+     "Relevancia PIGCC (20)",
+     "Componente 12 elegido con la cita textual de la medida y sus metas (línea base de pequeños generadores, auto-generadores, granja solar); componente 18 como refuerzo educativo"
+    ],
+    [
+     "Rol de los y las jóvenes (20)",
+     "El hardware, el firmware y el software fueron diseñados y construidos por los tres jóvenes autores; en la fase propuesta lideran la fabricación, las mediciones de campo, los talleres y la publicación del kit didáctico, con roles nominales por persona"
+    ],
+    [
+     "Innovación (10)",
+     "Carga capacitiva como carga electrónica (barrido completo en milisegundos sin equipos de USD 1.000–12.000), instrumento abierto a <USD 50 con aislamiento galvánico y análisis automático en PC — enfoque nuevo y experimental para el territorio"
+    ],
+    [
+     "Viabilidad (20)",
+     "No se propone I+D nuevo: se replica un prototipo ya validado; alcance acotado (4 unidades, 10+ instalaciones, 60 jóvenes) dentro de nov-2026 → 15-abr-2027, con cronograma semanal"
+    ],
+    [
+     "Presupuesto (10)",
+     "Formato oficial, rubros trazables, equipos = 20 % (≤ 50 % exigido), sin gastos no subvencionables"
+    ],
+    [
+     "Impacto (20)",
+     "Productos medibles declarados: unidades fabricadas, instalaciones caracterizadas (con reporte I-V por instalación), jóvenes capacitados, kit publicado; resultado medible: costo de diagnóstico reducido ~20–240 veces frente al comercial y evidencia técnica para la meta de auto-generadores del PIGCC"
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "5.6 Organización de respaldo y flujo de los recursos",
+   "level": 3
+  },
+  {
+   "type": "paragraph",
+   "text": "La microsubvención no puede pagarse a personas naturales: se requiere una organización legalmente constituida (≥ 1 año, domicilio en Manizales, cuenta bancaria propia). La vía natural es la Universidad Autónoma de Manizales, como organización patrocinadora (institución educativa, explícitamente elegible), a través del Semillero de Energías Renovables. La UAM firmaría el Anexo C (carta de aval institucional, incluyendo la constancia de originalidad y propiedad de la idea) y el Anexo E (carta de compromiso de ejecución, informes y comunicación), y administraría el desembolso; los tres jóvenes figuran como equipo proponente y líder técnico del proyecto. Si algún integrante es menor de 18 años, se diligencia además el Anexo D y la UAM designa el adulto responsable técnico."
+  },
+  {
+   "type": "heading",
+   "text": "5.7 Alcance ejecutable propuesto (base para la ficha del Anexo F)",
+   "level": 3
+  },
+  {
+   "type": "paragraph",
+   "text": "Diseñado para ser realista dentro de la ventana de ejecución nov-2026 → 15-abr-2027 (informe de avance el 15-feb-2027):"
+  },
+  {
+   "type": "table",
+   "header": [
+    "Producto",
+    "Indicador",
+    "Meta"
+   ],
+   "rows": [
+    [
+     "Unidades del trazador I-V fabricadas, ensambladas y verificadas",
+     "Número de placas operativas",
+     "4"
+    ],
+    [
+     "Instalaciones fotovoltaicas de Manizales caracterizadas (comunas/veredas)",
+     "Número de curvas I-V medidas y reportadas",
+     "15 (≥ 10 en campo + 3 en laboratorio + 2 de contrastación)"
+    ],
+    [
+     "Jóvenes y comunidad capacitados en diagnóstico solar",
+     "Número de asistentes registrados en talleres",
+     "60"
+    ],
+    [
+     "Kit didáctico abierto (manual técnico + guía de aula + datos anonimizados)",
+     "Publicación en repositorio abierto",
+     "1"
+    ],
+    [
+     "Informe de avance y informe final con indicadores de impacto",
+     "Entregas en fecha (15-feb y 15-abr-2027)",
+     "2"
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "5.8 Presupuesto orientativo (base para el Anexo A — categoría Crece, USD 2.000)",
+   "level": 3
+  },
+  {
+   "type": "table",
+   "header": [
+    "N.º",
+    "Rubro",
+    "Detalle",
+    "USD"
+   ],
+   "rows": [
+    [
+     "1",
+     "Fabricación y ensamble de 4 unidades del trazador",
+     "PCB, componentes (ESP32-C3, INA228, capacitores, aislamiento), caja y conectores — bien de capital",
+     "200"
+    ],
+    [
+     "2",
+     "Equipo de referencia para calibración",
+     "Multímetro de referencia calibrado para contrastación de mediciones — bien de capital",
+     "200"
+    ],
+    [
+     "3",
+     "Insumos de laboratorio y validación",
+     "Cargas, fusibles, cableado, terminales, material de montaje",
+     "250"
+    ],
+    [
+     "4",
+     "Material pedagógico del kit didáctico",
+     "Diseño e impresión de manuales, guías de aula y afiches",
+     "300"
+    ],
+    [
+     "5",
+     "Logística de salidas de campo",
+     "Transporte y materiales para las jornadas de caracterización en comunas/veredas",
+     "500"
+    ],
+    [
+     "6",
+     "Talleres de formación juvenil (2)",
+     "Materiales y costos directos de los eventos de capacitación",
+     "350"
+    ],
+    [
+     "7",
+     "Producción de contenidos de divulgación",
+     "Video y piezas gráficas de resultados con logos institucionales",
+     "200"
+    ],
+    [
+     "",
+     "TOTAL",
+     "Bienes de capital: USD 400 = 20 % (cumple el límite del 50 %)",
+     "2000"
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "6. Riesgos identificados y mitigación",
+   "level": 2
+  },
+  {
+   "type": "table",
+   "header": [
+    "Riesgo",
+    "Severidad",
+    "Mitigación"
+   ],
+   "rows": [
+    [
+     "No asegurar la organización de respaldo antes del cierre (11-sep)",
+     "Crítica",
+     "Gestionar la carta de aval de la UAM de inmediato; alternativamente otra institución educativa u organización patrocinadora elegible"
+    ],
+    [
+     "Formulario incompleto (es invalidante)",
+     "Alta",
+     "Preparar todos los campos antes de abrir el formulario: textos, recibos de servicios, documentos de identidad y fechas de nacimiento de los tres integrantes"
+    ],
+    [
+     "Requisito de residencia de los participantes en Manizales",
+     "Media",
+     "Verificar que los tres integrantes cuenten con recibo de servicio público a su nombre o expedir la certificación correspondiente"
+    ],
+    [
+     "Sobre-alcance en 5 meses (riesgo de incumplir el 15-abr-2027)",
+     "Alta",
+     "Alcance de replicación/validación, no de I+D nuevo; metas conservadoras; cronograma semanal con hitos intermedios"
+    ],
+    [
+     "Límite del 50 % en equipos",
+     "Baja",
+     "Presupuesto ya diseñado con 20 % en bienes de capital"
+    ],
+    [
+     "Propiedad de la idea ante terceros",
+     "Media",
+     "Incluir en el aval la constancia de originalidad y propiedad; autores nominales en la ficha"
+    ],
+    [
+     "Participantes menores de edad",
+     "Baja",
+     "Diligenciar Anexo D y designar adulto responsable técnico si aplica"
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "7. Próximos pasos inmediatos",
+   "level": 2
+  },
+  {
+   "type": "numbered_list",
+   "items": [
+    "Solicitar formalmente a la UAM (Semillero de Energías Renovables / dirección correspondiente) la carta de aval (Anexo C) y la carta de compromiso (Anexo E), confirmando cuenta bancaria institucional — URGENTE, antes del 11-sep.",
+    "Redactar los textos del formulario con los borradores del Anexo A de este documento y diligenciar el Google Forms oficial antes del 11 de septiembre.",
+    "Reunir documentos de los tres integrantes: cédulas, fechas de nacimiento, contactos con dirección en Manizales y certificación de residencia (recibo de servicio público).",
+    "Preparar la ficha del proyecto (Anexo F) y el cronograma semanal (Anexo B) para la entrega del 9 de octubre, usando las tablas de alcance de este documento.",
+    "Diligenciar el presupuesto definitivo (Anexo A) con cotizaciones reales de PCB y componentes.",
+    "Asistir a las mentorías (3 en septiembre, 1 en octubre) y preparar la presentación para el evento del 16 de octubre."
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "8. Referencias",
+   "level": 2
+  },
+  {
+   "type": "bullet_list",
+   "items": [
+    "Alcaldía de Manizales (2026). Términos de referencia — Concurso de Juventud y Acción Climática “Jóvenes por el Cambio Climático”, Fondo Youth Climate Action Fund (YCAF), Bloomberg Philanthropies y CGLU. Documento de 16 páginas (arch.: DOCUMENTO_.pdf).",
+    "Alcaldía de Manizales e ICLEI — Gobiernos Locales por la Sustentabilidad. Plan Integral de Gestión del Cambio Climático Territorial (PIGCC) “Manizales por la Acción Climática 2050”. 101 páginas; medidas 12 y 18 citadas (arch.: Doc PIGCCT Mzles Acción Climática.pdf).",
+    "Anexos oficiales A–F de la convocatoria (formatos DOCX de la Alcaldía de Manizales): presupuesto, cronograma, carta de aval, autorización de menores, carta de compromiso y ficha de proyecto.",
+    "Cañas Gómez, J. E.; Arias Galvis, I. A.; Velásquez Micolta, J. C. (2026). Trazador de Curvas I-V Capacitivo — documentación integral del proyecto, v4. Vault Obsidian del Semillero de Energías Renovables, UAM (arch.: C:\\Users\\JC\\Documents\\Trazador\\00-PROYECTO-PRINCIPAL.md).",
+    "RESUN (s. f.). Datasheet panel fotovoltaico PF150P (150 W) — valores de referencia usados en la validación.",
+    "XVIII Encuentro Regional de Semilleros de Investigación (RREDSI) — Nodo Caldas: escenario de presentación del proyecto."
+   ]
+  },
+  {
+   "type": "page_break"
+  },
+  {
+   "type": "heading",
+   "text": "Anexo A. Borradores listos para copiar en el formulario y la ficha",
+   "level": 2
+  },
+  {
+   "type": "heading",
+   "text": "A.1 Justificación de la problemática ambiental (límite: 300 caracteres)",
+   "level": 3
+  },
+  {
+   "type": "paragraph",
+   "text": "Las instalaciones solares de Manizales crecen, pero verificar su desempeño real exige equipos de USD 1.000–12.000, inaccesibles para comunidades y colegios. Ponemos el diagnóstico de energía solar al alcance de los jóvenes con un instrumento abierto de bajo costo."
+  },
+  {
+   "type": "heading",
+   "text": "A.2 Resumen del proyecto (límite: 300 palabras)",
+   "level": 3
+  },
+  {
+   "type": "paragraph",
+   "text": "El proyecto consolida y escala el Trazador de Curvas I-V Capacitivo: un instrumento abierto, portátil y de bajo costo (menos de USD 50 por placa, frente a los USD 1.000–12.000 de los equipos comerciales) que mide automáticamente la curva corriente–voltaje de un panel solar fotovoltaico y extrae sus parámetros de salud: Voc, Isc, Vmpp, Impp, Pmax y factor de llenado. El problema es doble: en Manizales, verificar el desempeño real de las instalaciones solares —que el PIGCC 2050 impulsa como fuente no convencional de energía— exige equipos de diagnóstico costosos e inaccesibles para comunidades, colegios y pequeños auto-generadores; y no existe una herramienta didáctica local que forme jóvenes en diagnóstico de energía renovable. La solución, desarrollada por tres jóvenes del Semillero de Energías Renovables de la UAM y ya validada en campo con un panel de 150 W, usa un capacitor como carga electrónica: al cargarse recorre naturalmente todos los puntos de la curva I-V en milisegundos, que un sensor INA228 y un ESP32-C3 muestrean y procesan, con aislamiento galvánico, almacenamiento MicroSD y reportes automáticos desde el software TrazadorIV Analyzer. Con la subvención (categoría Crece), el equipo fabricará cuatro unidades nuevas, caracterizará en campo al menos quince instalaciones fotovoltaicas del municipio entregando un reporte I-V por instalación, capacitará a sesenta jóvenes mediante dos talleres y publicará un kit didáctico abierto (manual, guía de aula y datos anonimizados). El impacto es medible: costo de diagnóstico reducido entre 20 y 240 veces, instalaciones verificadas que apoyan la medida 12 del PIGCC (eficiencia energética y fuentes no convencionales) y una generación joven formada en acción climática (medida 18). Beneficiarios directos: los tres jóvenes líderes, los sesenta capacitados y los propietarios de las instalaciones diagnosticadas; indirectos: la comunidad manizaleña que adopta energía solar con herramientas locales de verificación."
+  },
+  {
+   "type": "heading",
+   "text": "A.3 Objetivo general",
+   "level": 3
+  },
+  {
+   "type": "paragraph",
+   "text": "Consolidar y escalar el trazador de curvas I-V capacitivo —instrumento abierto de bajo costo (<USD 50 por placa) desarrollado por jóvenes del Semillero de Energías Renovables de la UAM— mediante la fabricación y verificación de nuevas unidades, la caracterización en campo de instalaciones fotovoltaicas del municipio y la formación de jóvenes en diagnóstico solar, para aportar a la meta de eficiencia energética y fuentes no convencionales (medida 12) y a la cultura ambiental territorial en cambio climático (medida 18) del PIGCC “Manizales por la Acción Climática 2050”."
+  },
+  {
+   "type": "heading",
+   "text": "A.4 Objetivos específicos",
+   "level": 3
+  },
+  {
+   "type": "numbered_list",
+   "items": [
+    "Fabricar y verificar cuatro unidades del trazador I-V (versión de hardware 6, con aislamiento galvánico), documentando un costo unitario inferior a USD 50.",
+    "Caracterizar en campo al menos diez instalaciones fotovoltaicas de Manizales (más tres ensayos de laboratorio y dos de contrastación), generando un reporte de curva I-V por instalación con Voc, Isc, Vmpp, Impp, Pmax y factor de llenado.",
+    "Capacitar al menos sesenta jóvenes en el uso del instrumento y la interpretación de curvas I-V mediante dos talleres y la entrega del kit didáctico.",
+    "Publicar el manual técnico, la guía de aula y los datos anonimizados de las caracterizaciones en un repositorio abierto para su replicabilidad por otros semilleros y comunidades."
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "A.5 Beneficiarios (formato de la ficha)",
+   "level": 3
+  },
+  {
+   "type": "bullet_list",
+   "items": [
+    "Beneficiarios directos: 3 jóvenes líderes del proyecto + 60 jóvenes capacitados en los talleres + propietarios/administradores de las 10+ instalaciones fotovoltaicas diagnosticadas.",
+    "Beneficiarios indirectos: comunidad de las comunas/corregimientos donde se ejecuten las mediciones; Semillero de Energías Renovables de la UAM; comunidad interesada en energía solar de Manizales, que dispondrá del kit didáctico abierto y de la evidencia de desempeño de instalaciones FV."
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "A.6 Nota de uso",
+   "level": 3
+  },
+  {
+   "type": "paragraph",
+   "text": "Los borradores de este anexo respetan los límites del formulario (justificación ≤ 300 caracteres; resumen ≤ 300 palabras; 1 objetivo general; 3–5 objetivos específicos). Antes de copiarlos, ajustar: la selección de comunas/corregimientos de ejecución, los nombres exactos del equipo y la confirmación de que ningún integrante es menor de 18 años (si lo hay, diligenciar el Anexo D). El resumen quedó en ~285 palabras: cualquier adición debe compensarse con recortes equivalentes."
+  }
+ ]
+}

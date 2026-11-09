@@ -1,0 +1,91 @@
+% Diagrama de bloques de la versión 6 — mismo lenguaje gráfico que el diagrama de la V5
+\documentclass[border=3pt,10pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage[helvet]{sfmath}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+\renewcommand{\familydefault}{\sfdefault}
+
+% paleta tomada del diagrama de bloques de la V5
+\definecolor{Ablue}{RGB}{74,155,203}
+\definecolor{Bgreen}{RGB}{26,179,18}
+\definecolor{Crose}{RGB}{175,67,103}
+\definecolor{Gpio}{RGB}{193,167,243}
+\definecolor{BusI2C}{RGB}{243,240,160}
+\definecolor{Carga}{RGB}{255,160,172}
+\definecolor{Descarga}{RGB}{255,163,255}
+\definecolor{Pwr}{RGB}{169,0,255}
+\definecolor{NotaR}{RGB}{255,0,0}
+\definecolor{NotaG}{RGB}{224,224,224}
+\definecolor{NotaY}{RGB}{250,236,0}
+\definecolor{grayx}{RGB}{89,89,89}
+
+\tikzset{
+  head/.style={draw=black!55, line width=0.5pt, minimum height=7.5mm, align=center,
+    font=\fontsize{7.6}{8.6}\selectfont\bfseries, text=black, inner sep=1pt},
+  iface/.style={draw=black!45, line width=0.45pt, minimum height=6.2mm, align=center,
+    font=\fontsize{6.4}{7.4}\selectfont, text=black!92, inner sep=1.2pt},
+  nota/.style={draw=black!55, line width=0.45pt, align=left, font=\fontsize{6.0}{7.0}\selectfont,
+    inner sep=1.8pt, text=black!92},
+  flecha/.style={-{Stealth[length=3.8pt,width=2.8pt]}, line width=0.5pt, draw=black!65},
+  pag/.style={font=\fontsize{5.8}{6.6}\selectfont, text=black!70, inner sep=0.5pt},
+}
+
+\begin{document}
+\begin{tikzpicture}
+
+%==================== COLUMNA A: sensórica
+\node[head, fill=Ablue, text width=4.4cm] (hA) at (2.3,10) {SENSÓRICA};
+\node[iface, fill=Ablue!22, text width=4.4cm] (a1) at (2.3,8.75) {INA228\_DATA\\[1pt]{\fontsize{6.0}{7.0}\selectfont Curva IV \textperiodcentered\ temperatura \textperiodcentered\ tensión de bus}};
+\node[iface, fill=Ablue!22, text width=4.4cm] (a2) at (2.3,7.55) {Data\_Bat\\[1pt]{\fontsize{6.0}{7.0}\selectfont BQ27421}};
+
+%==================== COLUMNA B: microcontrolador
+\node[head, fill=Bgreen!85, text width=5.2cm] (hB) at (7.8,10) {XIAO ESP32-C3};
+\node[iface, fill=BusI2C, text width=5.2cm] (b1) at (7.8,8.75) {I2C\_IVCurve\\[1pt]{\fontsize{6.0}{7.0}\selectfont GPIO6 / GPIO7}};
+\node[iface, fill=Gpio, text width=5.2cm] (b2) at (7.8,7.80) {SPI\_SD\\[1pt]{\fontsize{6.0}{7.0}\selectfont GPIO8 / GPIO9 / GPIO10 / CS GPIO4}};
+\node[iface, fill=Carga, text width=5.2cm] (b3) at (7.8,6.85) {PIN\_CARGA\\[1pt]{\fontsize{6.0}{7.0}\selectfont GPIO3}};
+\node[iface, fill=Descarga, text width=5.2cm] (b4) at (7.8,5.90) {PIN\_DESCARGA\\[1pt]{\fontsize{6.0}{7.0}\selectfont GPIO5}};
+\node[iface, fill=Gpio, text width=5.2cm] (b5) at (7.8,4.95) {INA\_INT\\[1pt]{\fontsize{6.0}{7.0}\selectfont GPIO20}};
+
+%==================== COLUMNA C: periféricos
+\node[head, fill=Crose, text width=4.6cm] (hC) at (13.4,10) {PERIFÉRICOS};
+\node[iface, fill=Crose!22, text width=4.6cm] (c1) at (13.4,8.75) {OLED 128\(\times\)64\\[1pt]{\fontsize{6.0}{7.0}\selectfont SSD1306, 0x3C}};
+\node[iface, fill=Crose!22, text width=4.6cm] (c2) at (13.4,7.55) {SD\_Módulo\\[1pt]{\fontsize{6.0}{7.0}\selectfont registro CSV}};
+\node[iface, fill=Crose!22, text width=4.6cm] (c3) at (13.4,6.35) {Batería Li-Po\\[1pt]{\fontsize{6.0}{7.0}\selectfont XB5353A \textperiodcentered\ BQ27421}};
+
+%==================== conexiones entre columnas
+\draw[flecha] (a1.east) -- (b1.west);
+\draw[flecha] (b1.east) -- (c1.west);
+\draw[flecha] (b2.east) -- (c2.west);
+\draw[flecha] (b5.west) -- (a1.south east);
+
+%==================== circuito de potencia
+\node[head, fill=Pwr, text width=10.4cm, text=white] (hP) at (5.2,3.55) {CIRCUITO DE POTENCIA \textperiodcentered\ DOMINIO AISLADO};
+\node[iface, fill=Pwr!18, text width=2.35cm] (p1) at (1.25,2.40) {Relé de carga\\[1pt]{\fontsize{6.0}{7.0}\selectfont G3F-12MV3}};
+\node[iface, fill=Pwr!18, text width=2.35cm] (p2) at (3.95,2.40) {Banco\\[1pt]{\fontsize{6.0}{7.0}\selectfont 6800~\(\mu\)F}};
+\node[iface, fill=Pwr!18, text width=2.35cm] (p3) at (6.65,2.40) {Descarga\\[1pt]{\fontsize{6.0}{7.0}\selectfont 10~\(\Omega\) / 100~W}};
+\node[iface, fill=Pwr!18, text width=2.35cm] (p4) at (9.35,2.40) {Shunt\\[1pt]{\fontsize{6.0}{7.0}\selectfont 10~m\(\Omega\)}};
+\node[iface, fill=Pwr!18, text width=2.35cm] (p5) at (1.25,1.35) {PC817 \(\times\)2\\[1pt]{\fontsize{6.0}{7.0}\selectfont disparo}};
+\node[iface, fill=Pwr!18, text width=2.35cm] (p6) at (3.95,1.35) {ISO1540\\[1pt]{\fontsize{6.0}{7.0}\selectfont I\textsuperscript{2}C}};
+\node[iface, fill=Pwr!18, text width=2.35cm] (p7) at (6.65,1.35) {B0303S\\[1pt]{\fontsize{6.0}{7.0}\selectfont 3,3~V / 1~W}};
+\node[iface, fill=Pwr!18, text width=2.35cm] (p8) at (9.35,1.35) {IRF630N \(\times\)2\\[1pt]{\fontsize{6.0}{7.0}\selectfont conmutación}};
+\foreach \a/\b in {p1/p2,p2/p3,p3/p4} {\draw[flecha] (\a.east) -- (\b.west);}
+\draw[flecha] (b5.south) -- (hP.north);
+\node[font=\fontsize{5.9}{6.8}\selectfont, text=black!65, anchor=west] at ($(b5.south)+(0.10,-0.35)$) {señales de control};
+
+%==================== notas
+\node[nota, fill=NotaG, text width=4.6cm, anchor=north west] (n1) at (11.3,5.55)
+  {\textbf{NOTA DE DISEÑO:} el muestreo se hace durante la carga del banco, de 0~V a \(V_{oc}\), con el convertidor en su modo de mayor resolución.};
+\node[nota, fill=NotaR!12, draw=NotaR, text width=4.6cm, anchor=north west] (n2) at (11.3,3.75)
+  {\textbf{NOTA CRÍTICA:} verificar la descarga completa del banco antes de cada barrido y mantener el sangrado permanente conectado.};
+
+%==================== referencias de página
+\node[pag] at (4.6,10.55) {Hoja 2};
+\node[pag] at (10.4,10.55) {Hoja 3};
+\node[pag] at (15.9,10.55) {Hoja 4};
+
+\end{tikzpicture}
+\end{document}
