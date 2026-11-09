@@ -74,6 +74,24 @@ afirmaciones que se usan en la ficha YCAF y en el paper.
 Las correcciones se hacen sobre los documentos vivos; los informes de septiembre se dejan como
 están y se anotan aquí para que la errata sea trazable.
 
+## Hallazgos de la investigación paralela (integrados)
+
+El eje `normativa/` verificó contra las normas y encontró tres errores adicionales, ya corregidos
+en los documentos vivos:
+
+| # | Hallazgo | Corrección aplicada |
+|---|---|---|
+| N1 | El Proc. 1 de IEC 60891:2021 es válido dentro de **±40 %** de irradiancia, no ±30 % | Corregido en `METODOS_MEDICION_IV.md` §4.2 |
+| N2 | La edición 2021 tiene **cuatro** procedimientos (1 algebraico, 2 con B1/B2, 3 interpolación, 4 modelo de un diodo); el documento describía mal el 2 y el 3 y omitía el 4 | Corregido en `METODOS_MEDICION_IV.md` y `PARAMETROS_PV_PT.md` §3.5 |
+| N3 | `t ≈ C·Voc/Isc` **subestima** el barrido: supone corriente constante en Isc. Con la regla conservadora `C ≈ 0,55·t·Isc/Voc`, 6900 µF a 100 V/30 A dan **42 ms**, no 23 ms. La simulación propia con un panel realista da 25 ms (Rs=0,5 Ω); el valor real depende de la curva del módulo | Añadido a la skill `spice/references/pv-capacitive-sweep.md` y a este informe |
+| N4 | `Rs ≈ −dV/dI` en Voc está **sesgada**: hay que restar `Ns·n·Vt/Isc` (≈210 mΩ en un módulo de 60 células a 8,82 A) | Anotado; usar el Anexo A de IEC 60891 para Rs |
+| N5 | El presupuesto GUM completo da **U(k=2) = 3,88 %**, no 2,22 %: dominan el traslado a STC (1,5 %) y la irradiancia (1,155 %), no el shunt | Actualizado en la skill `error-budget`; el `<3 %` exige G ≤1 % y traslado ≤1 % (U=2,44 %) |
+| N6 | IEC 60904-1:2020 exige incertidumbre ≤0,2 % de Voc e Isc en laboratorio; IEC 61829:2015 exige ±1 % en campo con cables independientes | Añadido a los requisitos de validación |
+
+El eje `proyectos/` corrigió tres datos comerciales y añadió un competidor nuevo (PVTrace 2026,
+100 V/20 A, 6,6 mF, ESP32, ~192 USD, TRL 3). Ver el addendum en
+`06_Investigacion/2026-09_EstadoDelArte_V7/proyectos/PROYECTOS_SIMILARES.md`.
+
 ## Pendiente (depende de los ejes de investigación)
 
 - Elegir sensor y MCU con los datos de stock/precio de `sensado/`.

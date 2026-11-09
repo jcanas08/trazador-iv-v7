@@ -90,15 +90,17 @@ Valores típicos c-Si: $\gamma \approx -0.35$ a $-0.45\,\%/\mathrm{°C}$,
 $\beta \approx -0.27$ a $-0.35\,\%/\mathrm{°C}$, $\alpha \approx +0.04$ a $+0.06\,\%/\mathrm{°C}$.
 
 ### 3.5 Corrección a STC (IEC 60891, rev. 2021) [2]
-La comparativa de Piliougine y Sánchez-Friera [2] evalúa los 3 procedimientos de la norma
-frente a alternativas bilineales:
+La comparativa de Piliougine, Sánchez-Friera y Spagnuolo [2] evalúa los procedimientos de la norma
+frente a alternativas bilineales. La edición 2021 define **cuatro**:
 
-- **Proc. 1:** corrección de $I$ y $V$ con $R_s$ interna + coeficientes $\alpha, \beta$.
-- **Proc. 2:** corrección con curva de referencia (requiere curva STC previa del mismo módulo).
-- **Proc. 3 / nuevo:** ajuste con irradiancia efectiva y corrección de no-linealidad a baja $G$.
+- **Proc. 1:** corrección algebraica con $R_s$, $\kappa$, $\alpha$ y $\beta$; válida dentro de
+  **±40 %** de irradiancia.
+- **Proc. 2:** corrección algebraica con los coeficientes $B_1/B_2$ para desviaciones >±40 %.
+- **Proc. 3:** interpolación entre 2–4 curvas medidas a distintas $G$ y $T$.
+- **Proc. 4:** traslado mediante el modelo de un diodo.
 - **Recomendación para el Trazador:** implementar en PC el Proc. 1 (solo necesita el barrido +
-  $T_c$ + $G$ + $\alpha,\beta$ de placa) y documentar incertidumbre; el Proc. 2 solo si hay
-  curva de referencia del módulo bajo prueba.
+  $T_c$ + $G$ + $\alpha,\beta$ de placa) y documentar incertidumbre; los Proc. 2–4 solo si hay
+  curvas de referencia o se necesita corregir fuera de la ventana de ±40 %.
 
 ---
 

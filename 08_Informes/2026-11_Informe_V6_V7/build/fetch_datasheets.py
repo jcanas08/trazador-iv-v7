@@ -16,7 +16,7 @@ import subprocess
 import sys
 import time
 
-BASE = "/home/jc/Projects/Trazador/12_Informe_V6_V7"
+BASE = "/home/jc/Projects/Trazador/08_Informes/2026-11_Informe_V6_V7"
 OUTDIR = os.path.join(BASE, "anexos", "datasheets")
 BUILD = os.path.join(BASE, "build")
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"

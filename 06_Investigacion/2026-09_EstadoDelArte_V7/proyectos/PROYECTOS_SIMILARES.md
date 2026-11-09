@@ -196,4 +196,22 @@ Rango comercial típico: **2 400–24 000 USD**; todos cerrados, certificados y 
 }
 ```
 
-*Nota de trazabilidad: precios comerciales verificados sep-2026 en tiendas (myflukestore, fluke-direct, solarcellzusa, microprecisionstore, testequity, tequipment, mg-solar-shop); pueden variar por región/cotización.*
+## Addendum 2026-11-09 — correcciones verificadas
+
+La actualización del estado del arte (`06_Investigacion/2026-11_Actualizacion_SoA/proyectos/`)
+verificó estos datos contra catálogo y tienda; corrigen la tabla anterior:
+
+1. **IV Swinger 2** es **80 V / 10 A / 450 W**, no 45 V: 45 V es el límite de sus diodos de
+   protección, no el rango del instrumento. Licencia TAPR OHL + GPLv3; última release v2.8.2
+   (commit 2025, 2 issues abiertos). **No existe IV Swinger 3.**
+2. **Fluke PVA-1500HE2**: 18 961 USD (base). Los 24 105 USD corresponden al kit FPC de 3 años.
+   El PVA-1500T2 se verificó en 15 051 USD (13 250 en TestEquity).
+3. **Seaward PV210**: 3 799 USD en EE. UU. (el precio de 3 330 USD era de otra tienda/fecha).
+4. **PVTrace (2026)**: proyecto abierto nuevo, 100 V/20 A, 6,6 mF, ESP32, 2 ADC de 12 bits,
+   ~192 USD, licencia CERN-OHL-S, TRL 3 (sin prototipo). Es el más cercano al V7 y hay que
+   seguirlo: su README admite legibilidad y aislamiento sin verificar.
+5. **Uni-T UT673PV+**: ~47 €, pero es un **medidor de MPPT, no un trazador**: no entrega curva
+   ni FF. No compite en la misma categoría.
+6. El mercado se polarizó: trazadores de string de 1500 V con STC desde ~3 800 USD, y medidores
+   MPPT de 40–60 USD sin curva. Ningún instrumento bajo 1 000 USD publica incertidumbre.
+

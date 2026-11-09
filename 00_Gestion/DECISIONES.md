@@ -22,13 +22,15 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
 
 ## D-003 · Sensor de tensión/corriente
 
-- **Fecha:** abierta desde 2026-09-12 · **Estado:** ABIERTA
-- **Opciones:** (a) INA228 directo con divisor y shunt low-side; (b) AMC3301 + ADS131M04 aislado;
-  (c) INA239 low-side.
-- **Datos que faltan:** stock y precio en LCSC/JLCPCB de cada opción, y el error real de cada
-  cadena. Los produce el eje `06_Investigacion/2026-11_Actualizacion_SoA/sensado/`.
-- **Restricción dura:** a 100 V el bus del INA228 (85 V) no alcanza; con divisor pierde exactitud
-  y aislamiento. Si el alcance baja a 72 V, el INA228 entra directo.
+- **Fecha:** abierta desde 2026-09-12 · **Estado:** RECOMENDADA (2026-11-09), pendiente de confirmar el alcance
+- **Recomendación a 100 V:** 2× AMC3301DWER + ADS131M04IPWR con shunt 2 mΩ (13,22 USD, ≤0,2 % tras
+  calibración, 200 pts en 6,25 ms, aislamiento 4,25 kVrms, muestreo simultáneo).
+- **Recomendación a 72 V:** INA228 directo con shunt 1 mΩ (8,71 USD), sin divisor y con tierra
+  común. Es un cost-down legítimo solo si el operador no toca USB/debug con el panel conectado.
+- **Razón técnica:** el INA228 convierte V e I en secuencia (50 µs); con `dV/dt = I/C` eso
+  sobreestima P en 2,3 % a 30 V, del orden del presupuesto de 3 %. El ADS131M04 muestrea 4 canales
+  a la vez y elimina el desfase. A 100 V el bus de 85 V del INA228 obliga a divisor y no aísla.
+- **Documento:** `07_Diseno_V7/DECISION_SENSOR_2026-11-09.md`.
 
 ## D-004 · MCU: ESP32-C3 o ESP32-S3
 
@@ -63,3 +65,13 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
 - **Fecha:** 2026-11-09 · **Estado:** CERRADA
 - **Decisión:** `05_Biblioteca/` es la única fuente de papers, datasheets y normas. Los informes
   citan desde `BIBLIOGRAFIA.bib`; no se admiten citas sin ficha.
+
+## D-009 · Conmutación del banco: MOSFET, no relé HF105F
+
+- **Fecha:** 2026-11-09 · **Estado:** RECOMENDADA
+- **Decisión:** sustituir el HF105F por IRFP4568PBF (150 V, 171 A, 5,9 mΩ) + TLP5702 +
+  B1212S-1WR3 (4,47 USD).
+- **Razón:** el HF105F declara 28 VDC máximo y 20 A; no conmuta 100 VDC. La variante de LCSC
+  (C2976768) es además de bobina 5 V, no 12 V. El HF49FD a 100 VDC solo corta 0,3 A. El
+  VS-25TTS16 está sin stock en las 6 variantes.
+- **Documento:** `07_Diseno_V7/DECISION_SENSOR_2026-11-09.md` §3.

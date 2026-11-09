@@ -36,6 +36,6 @@ for x, txt in hitos:
                 ha="center", color="#7b241c")
 ax.set_ylim(len(tareas) - 0.4, -1.9)
 plt.tight_layout()
-plt.savefig("/home/jc/Projects/Trazador/12_Informe_V6_V7/figuras/fig_gantt.pdf", bbox_inches="tight")
-plt.savefig("/home/jc/Projects/Trazador/12_Informe_V6_V7/figuras/fig_gantt.png", bbox_inches="tight")
+plt.savefig("/home/jc/Projects/Trazador/08_Informes/2026-11_Informe_V6_V7/figuras/fig_gantt.pdf", bbox_inches="tight")
+plt.savefig("/home/jc/Projects/Trazador/08_Informes/2026-11_Informe_V6_V7/figuras/fig_gantt.png", bbox_inches="tight")
 print("ok")
