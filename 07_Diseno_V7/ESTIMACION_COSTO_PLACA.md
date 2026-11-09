@@ -33,7 +33,7 @@ rango de distribuidor; `—` = falta cotizar. No se suman precios sin marcar su 
 
 Margen de compras (precios qty 1, no qty 100): +15 % → **≈ 70 USD**.
 
-**Cabe en 100 USD con margen** si el banco va a 100 V (C134576) y el ensamble es manual o parcial. No incluye conectores (MC4, borneras,
+**Cabe en 100 USD con margen** con el banco a 100 V (C134576, decisión del solicitante) y ensamble manual o parcial. No incluye conectores (MC4, borneras,
 USB) ni carcaza, por decisión del solicitante.
 
 ## 2. Escenarios de ensamble

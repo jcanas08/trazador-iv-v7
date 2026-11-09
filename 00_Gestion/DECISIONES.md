@@ -89,10 +89,13 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
 - **Consecuencia:** el BOM cambia (3 condensadores de 2200 µF en vez de 2200+4700 y 3 relés). Se
   elimina la conmutación de banco y su lógica.
 - **Restricción verificada (2026-11-09):** **no hay 2200 µF/160 V en LCSC**; el máximo de esa
-  capacidad en el catálogo es 100 V (C134576, 2200 µF/100 V, stock 370, 2,04 USD). Dos opciones:
-  (a) **LCSC:** 3× C134576 a 100 V, derating 1,0×, con TVS a 110 V que fija el techo — mantiene
-  proveedor único y cuesta 6,12 USD; (b) **Mouser/TME:** 2200 µF/160 V, derating 1,6×, rompe el
-  proveedor único y sube el costo. Queda a la espera de la decisión del solicitante.
+  capacidad en el catálogo es 100 V.
+- **DECISIÓN DEL SOLICITANTE (2026-11-09):** **3× C134576 (2200 µF/100 V, stock 370, 2,04 USD)**
+  + TVS a 110 V. Proveedor único LCSC, 6,12 USD, derating 1,0×. Se descarta el 160 V por
+  Mouser/TME (rompe el proveedor único) y los 2×4700 µF (más energía de la necesaria).
+- **Consecuencia eléctrica:** la TVS fija el techo en 110 V y el banco trabaja a 100 V nominales;
+  el diseño debe garantizar que la tensión de entrada no supere 100 V antes de conectar el banco
+  (protección de polaridad y secuencia de conexión).
 
 ## D-011 · Cumplimiento normativo colombiano
 

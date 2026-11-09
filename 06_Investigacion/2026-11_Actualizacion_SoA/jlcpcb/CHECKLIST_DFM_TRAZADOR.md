@@ -37,7 +37,7 @@
 | B15 | Espesor | 0.4–4.5 mm (≥ 2.5 mm sólo 12+ capas) | **1.6 mm** | Opción de pedido |
 | B16 | Tamaño de placa | 3 × 3 mm mín.; 663 × 593 mm máx. (4 capas) | 100 × 150 mm ✔ | — |
 
-## C. Potencia: MOSFET de 30 A, fusible, TVS y banco de 6,6 mF / 160 V
+## C. Potencia: MOSFET de 30 A, fusible, TVS y banco de 6,6 mF / 100 V
 
 - [ ] **Cobre de potencia.** 30 A continuos no se sostienen con 1 oz y 0.5 mm de pista. Decisión de diseño: **2 oz exterior** o varios polos en paralelo entre capas. Costo medido: 2 oz lleva la placa de USD 34.30 → **72.40** a qty 5 (ver §4 de capacidades). Si el presupuesto manda, usar 1 oz con polígonos anchos y vías múltiples, y declarar la caída de tensión esperada.
 - [ ] **Vías de potencia.** Mínimo JLC 0.15/0.25 mm; para corriente usar **0.3 mm de taladro / 0.6 mm de diámetro** y poner 6–10 en paralelo por cruce. Anillo resultante = 0.15 mm, el mínimo absoluto: **subir a 0.7 mm de diámetro** para quedar en 0.20 mm.
@@ -45,7 +45,7 @@
 - [ ] **MOSFET de seguridad (D-009, IRFP4568PBF TO-247).** El encapsulado TO-247 tiene el drenaje en la pestaña metálica: si se atornilla a un disipador conectado a GND, el drenaje queda a GND. Aislar con mica/sil-pad y separar los pads de gate (0.6 mm de pista, sin cruzar la zona de potencia). El gate driver TLP5702 va **al otro lado de la barrera**.
 - [ ] **Fusible.** Pads con anillo ≥ 0.25 mm, sin máscara encima del elemento. Si el fusible es de cartucho con clips THT, taladro ≥ 0.5 mm (recomendación JLC para que no entre estaño/máscara) y anillo ≥ 0.20 mm.
 - [ ] **TVS.** Paquete SMD grande (SMC/SMB): verificar que la separación pad-pad ≥ 0.15 mm (JLC) y que el puente de máscara ≥ 0.10 mm. No violar el `pad-to-track ≥ 0.1 mm`.
-- [ ] **Banco 3 × 2200 µF / 160 V (D-010, 6,6 mF).** Electrolíticos THT: taladros ≥ 1.0 mm, anillo ≥ 0.25 mm, paso según el componente (típ. 10 mm para snap-in). **Punto crítico 1:** la serigrafía de polaridad debe quedar a ≥ 0.15 mm del pad y no sobre la apertura, o JLCPCB la recorta y se pierde la marca. **Punto crítico 2:** separar los 3 capacitores ≥ 3 mm entre cuerpos para que el calor de soldadura no los estratifique y para que la selección de los 3 mejores del lote sea posible.
+- [ ] **Banco 3 × 2200 µF / 100 V (C134576, D-010, 6,6 mF).** TVS a 110 V obligatoria: el banco no tiene margen de sobretensión. Electrolíticos THT: taladros ≥ 1.0 mm, anillo ≥ 0.25 mm, paso según el componente (típ. 10 mm para snap-in). **Punto crítico 1:** la serigrafía de polaridad debe quedar a ≥ 0.15 mm del pad y no sobre la apertura, o JLCPCB la recorta y se pierde la marca. **Punto crítico 2:** separar los 3 capacitores ≥ 3 mm entre cuerpos para que el calor de soldadura no los estratifique y para que la selección de los 3 mejores del lote sea posible.
 - [ ] **Descarga automática.** La resistencia de sangrado disipa; si es SMD de 2512, dejar cobre de disipación en ambas caras y **no** tapar con máscara las áreas térmicas sin necesidad.
 - [ ] **Pistas sin máscara.** Si se deja cobre descubierto para disipación o para un shunt, la regla cambia: sin máscara el mínimo es **0.25/0.25 mm y sólo ENIG** (con HASL hay riesgo de corto). Aplicar ENIG si se usa esta técnica.
 - [ ] **Shunt 2 mΩ + AMC3301 (D-003).** Pistas kelvin: 2 pistas separadas hasta el pad del shunt, sin cruzar la zona de corriente. Ancho mínimo 0.3 mm; no comparten cobre con la pista de 30 A. Los dos AMC3301 van uno por extremo del shunt y su lado de salida cruza la barrera por el ISO7741/ADS131M04.
