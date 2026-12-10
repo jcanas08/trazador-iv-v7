@@ -56,6 +56,14 @@ env -u WAYLAND_DISPLAY WINEDEBUG=-all ltspice -b rc_ac.cir      # → rc_ac.raw 
 env -u WAYLAND_DISPLAY WINEDEBUG=-all ltspice -b rc_tran2.cir   # → rc_tran2.raw
 ```
 
+## Esquemáticos `.asc`: convención y QA (2026-12-10)
+
+Los siete esquemáticos del repositorio se redibujaron sobre rejilla de 16 mil y
+se verificaron contra su netlist original y su simulación. Antes de crear o
+editar un `.asc`, seguir `ltspice/tools/README.md`: exportar el netlist de
+referencia, comparar con `compare_net.py`, simular y renderizar. La skill de
+Atenea `ltspice-schematic-layout` contiene el mismo procedimiento y los scripts.
+
 ## Evidencia
 
 - `evidencia_gui.png` — GUI renderizada en Hyprland (workspace 2, ventana 621×670).
