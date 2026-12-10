@@ -590,7 +590,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 1.0,
+        "clearance": 0.2,
         "diff_pair_gap": 0.3,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.3,
@@ -609,7 +609,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.8,
+        "clearance": 0.2,
         "diff_pair_gap": 0.3,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.3,
@@ -628,7 +628,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.3,
+        "clearance": 0.2,
         "diff_pair_gap": 0.3,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.3,
@@ -647,7 +647,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.25,
+        "clearance": 0.2,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.35,
@@ -669,8 +669,141 @@
       "version": 5
     },
     "net_colors": {},
-    "netclass_assignments": {},
-    "netclass_patterns": []
+    "netclass_assignments": {
+      "PANEL_IN+": "HV",
+      "PANEL+": "HV",
+      "SHUNT_PWR_N": "HV",
+      "SHUNT_HI": "HV",
+      "SHUNT_LO_S": "HV",
+      "SRC_COM": "HV",
+      "BANCO+": "HV",
+      "SNUB_A": "HV",
+      "RD_Q2": "HV",
+      "VDIV_MID": "HV",
+      "VDIV3_MID": "HV",
+      "VDIV_BCO": "HV",
+      "U19_VIN": "HV",
+      "AMC_VIN": "HV",
+      "AMC_INP": "HV",
+      "AMC_INN": "HV",
+      "UVLO_DIV": "HV",
+      "RON_NET": "HV",
+      "SW_3V3": "HV",
+      "BST_3V3": "HV",
+      "SW_12V": "HV",
+      "BST_12V": "HV",
+      "EN_3V3": "HV",
+      "EN_12V": "HV",
+      "RON_12V": "HV",
+      "GND1_HV": "ISO",
+      "HGND_I": "ISO",
+      "+3V3_ISO_V": "ISO",
+      "+3V3_ISO_B": "ISO",
+      "DCDC_OUT": "ISO",
+      "LDO_OUT": "ISO",
+      "HLDO_OUT": "ISO",
+      "V_OUTP": "ISO",
+      "V_OUTN": "ISO",
+      "V2_OUTP": "ISO",
+      "V2_OUTN": "ISO",
+      "V2_ATTP": "ISO",
+      "V2_ATTN": "ISO",
+      "I_OUTP": "ISO",
+      "I_OUTN": "ISO",
+      "SHTDN_1311": "ISO",
+      "+3V3": "PWR",
+      "+12V_SYS": "PWR",
+      "+12V_Q1": "PWR",
+      "+12V_Q2": "PWR",
+      "+3V3_OR": "PWR",
+      "VBUS": "PWR",
+      "PGND": "PWR",
+      "GND": "PWR",
+      "3V3_VDDA": "PWR",
+      "PGOOD_3V3": "PWR",
+      "PGOOD_12V": "PWR",
+      "EN_Q1": "PWR",
+      "CMD_Q1": "PWR",
+      "CMD_Q2": "PWR",
+      "SAFE5": "PWR",
+      "OV_OK": "PWR",
+      "OCP_OK": "PWR",
+      "REF_1242": "PWR",
+      "VOUT_I": "PWR",
+      "VOUT_VDIV": "PWR",
+      "RF_ANT": "RF",
+      "RF_IO": "RF"
+    },
+    "netclass_patterns": [
+      {
+        "netclass": "CLK",
+        "pattern": "ADC_SCLK*"
+      },
+      {
+        "netclass": "CLK",
+        "pattern": "ADC_CS*"
+      },
+      {
+        "netclass": "CLK",
+        "pattern": "ADC_DIN*"
+      },
+      {
+        "netclass": "CLK",
+        "pattern": "ADC_DOUT*"
+      },
+      {
+        "netclass": "CLK",
+        "pattern": "ADC_DRDY*"
+      },
+      {
+        "netclass": "CLK",
+        "pattern": "ADC_SYNC"
+      },
+      {
+        "netclass": "CLK",
+        "pattern": "CLK_*"
+      },
+      {
+        "netclass": "CLK",
+        "pattern": "XTAL_*"
+      },
+      {
+        "netclass": "CLK",
+        "pattern": "OSC_OE"
+      },
+      {
+        "netclass": "CLK",
+        "pattern": "TFT_SCK"
+      },
+      {
+        "netclass": "CLK",
+        "pattern": "SD_SCK"
+      },
+      {
+        "netclass": "CLK",
+        "pattern": "JTAG_TCK"
+      },
+      {
+        "netclass": "DIFF",
+        "pattern": "AIN[0-3][PN]"
+      },
+      {
+        "netclass": "DIFF",
+        "pattern": "V_OUT[PN]"
+      },
+      {
+        "netclass": "DIFF",
+        "pattern": "I_OUT[PN]"
+      },
+      {
+        "netclass": "DIFF",
+        "pattern": "V2_OUT[PN]"
+      },
+      {
+        "netclass": "DIFF",
+        "pattern": "USB_D[PM]"
+      }
+    ]
   },
   "pcbnew": {
     "last_paths": {

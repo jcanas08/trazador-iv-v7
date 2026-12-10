@@ -1,0 +1,108 @@
+# Clases de red para la placa única V7-A (Trazador I-V V7).
+# Clearance de clase = fabricable (0.2 mm); las distancias de aislamiento
+# (HV 1.0 mm, ISO 0.8 mm, creepage 2.0 mm) van en .kicad_dru, porque allí se
+# puede excluir pad-contra-pad de la MISMA huella (AMC3301/AMC1311, LM5169).
+classes:
+  HV:
+    clearance: 0.2
+    nets:
+      - PANEL_IN+
+      - PANEL+
+      - SHUNT_PWR_N
+      - SHUNT_HI
+      - SHUNT_LO_S
+      - SRC_COM
+      - BANCO+
+      - SNUB_A
+      - RD_Q2
+      - VDIV_MID
+      - VDIV3_MID
+      - VDIV_BCO
+      - U19_VIN
+      - AMC_VIN
+      - AMC_INP
+      - AMC_INN
+      - UVLO_DIV
+      - RON_NET
+      - SW_3V3
+      - BST_3V3
+      - SW_12V
+      - BST_12V
+      - EN_3V3
+      - EN_12V
+      - RON_12V
+
+  ISO:
+    clearance: 0.2
+    nets:
+      - GND1_HV
+      - HGND_I
+      - +3V3_ISO_V
+      - +3V3_ISO_B
+      - DCDC_OUT
+      - LDO_OUT
+      - HLDO_OUT
+      - V_OUTP
+      - V_OUTN
+      - V2_OUTP
+      - V2_OUTN
+      - V2_ATTP
+      - V2_ATTN
+      - I_OUTP
+      - I_OUTN
+      - SHTDN_1311
+
+  PWR:
+    clearance: 0.2
+    nets:
+      - +3V3
+      - +12V_SYS
+      - +12V_Q1
+      - +12V_Q2
+      - +3V3_OR
+      - VBUS
+      - PGND
+      - GND
+      - 3V3_VDDA
+      - PGOOD_3V3
+      - PGOOD_12V
+      - EN_Q1
+      - CMD_Q1
+      - CMD_Q2
+      - SAFE5
+      - OV_OK
+      - OCP_OK
+      - REF_1242
+      - VOUT_I
+      - VOUT_VDIV
+
+  CLK:
+    clearance: 0.2
+    patterns:
+      - "ADC_SCLK*"
+      - "ADC_CS*"
+      - "ADC_DIN*"
+      - "ADC_DOUT*"
+      - "ADC_DRDY*"
+      - "ADC_SYNC"
+      - "CLK_*"
+      - "XTAL_*"
+      - "OSC_OE"
+      - "TFT_SCK"
+      - "SD_SCK"
+      - "JTAG_TCK"
+
+  DIFF:
+    clearance: 0.2
+    patterns:
+      - "AIN[0-3][PN]"
+      - "V_OUT[PN]"
+      - "I_OUT[PN]"
+      - "V2_OUT[PN]"
+      - "USB_D[PM]"
+
+  RF:
+    clearance: 0.2
+    nets:
+      - RF_ANT
+      - RF_IO

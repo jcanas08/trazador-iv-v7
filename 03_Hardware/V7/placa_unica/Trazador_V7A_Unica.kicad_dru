@@ -7,22 +7,15 @@
 
 (rule "HV clearance 1.0 mm"
 	(constraint clearance (min 1.0mm))
-	(condition "A.Type != 'Text' && B.Type != 'Text' &&
-	           !(A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent) &&
-	           (A.NetClass == 'HV' || B.NetClass == 'HV')"))
+	(condition "A.Type != 'Text' && B.Type != 'Text' && !(A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent) && (A.NetClass == 'HV' || B.NetClass == 'HV')"))
 
 (rule "Isolated domain 0.8 mm"
 	(constraint clearance (min 0.8mm))
-	(condition "A.Type != 'Text' && B.Type != 'Text' &&
-	           !(A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent) &&
-	           (A.NetClass == 'ISO' || B.NetClass == 'ISO')"))
+	(condition "A.Type != 'Text' && B.Type != 'Text' && !(A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent) && (A.NetClass == 'ISO' || B.NetClass == 'ISO')"))
 
 (rule "HV vs SELV 1.0 mm"
 	(constraint clearance (min 1.0mm))
-	(condition "A.Type != 'Text' && B.Type != 'Text' &&
-	           !(A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent) &&
-	           ((A.NetClass == 'HV' && B.NetClass == 'PWR') ||
-	            (B.NetClass == 'HV' && A.NetClass == 'PWR'))"))
+	(condition "A.Type != 'Text' && B.Type != 'Text' && !(A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent) && ((A.NetClass == 'HV' && B.NetClass == 'PWR') || (B.NetClass == 'HV' && A.NetClass == 'PWR'))"))
 
 (rule "Ancho minimo senal"
 	(constraint track_width (min 0.15mm))

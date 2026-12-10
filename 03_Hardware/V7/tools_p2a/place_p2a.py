@@ -18,7 +18,7 @@ OUT = PROJ / "Trazador_V7A_Unica.kicad_pcb"
 CUSTOM = PROJ / "lib/Mod_MED_V7.pretty"
 
 MM = pcbnew.FromMM
-GAP = 1.0
+GAP = 2.0
 W, H = 150.0, 230.0
 RES = 0.5
 
@@ -38,6 +38,12 @@ REGIONS = {
 MANUAL = {
     "J10": (8, 88, 0), "J11": (8, 100, 0), "F1": (8, 112, 0),
     "J4": (102, 6, 0), "J5": (142, 10, 0),
+    "D23": (78, 58, 0), "D24": (78, 68, 0),
+    "Q2": (80, 45, 0), "U16": (45, 80, 0),
+    "Q5": (25, 12, 0), "PS4": (25, 45, 0),
+    "C64": (125, 155, 0), "R51": (30, 105, 0), "C40": (116, 56, 0),
+    "R52": (30, 115, 0), "R31": (100, 55, 0), "R86": (45, 120, 0),
+    "R87": (45, 125, 0), "C86": (60, 110, 0), "C87": (60, 120, 0),
 }
 
 
@@ -202,6 +208,8 @@ def main():
     for sheet, items in by_sheet.items():
         x0, y0, x1, y1 = REGIONS.get(sheet, (5, 5, 95, 125))
         g = Grid(x0, y0, x1, y1)
+        for hx, hy in [(5, 5), (145, 5), (5, 225), (145, 225)]:
+            g.mark((hx - 5, hy - 5, hx + 5, hy + 5), pad=1.0)
         rest = []
         for ref, fp in items:
             if ref in MANUAL:
