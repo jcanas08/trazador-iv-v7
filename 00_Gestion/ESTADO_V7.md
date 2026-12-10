@@ -69,41 +69,41 @@ pendiente con dueño y fecha.
   `00_Gestion/qa_visual/p1d/`.
 - Pendiente P1e: plan de ensayo de 22 puntos, calibración de dos puntos, IEC 60904-1 y handoff P2.
 
-## 0c. Estado P1e (2026-12-10) — cierre P1 acotado a insumos
+## 0c. Estado P1e (2026-12-10) — cierre P1
 
-- P1b/P1c/P1d **no se ejecutaron**: no existe esquemático único, ni BOM P+S+C+X, ni DFMEA.
-  Este cierre no inventa esa evidencia; P1e entrega lo verificable sobre los insumos
-  congelados y deja el resto como pendiente explícito en `HANDOFF_P2.md`.
-- ERC final de insumos: potencia 0 errores / 8 advertencias triadas
-  (`00_Gestion/qa_visual/p1e/ERC_P1E.rpt`, `REVISION_P1E.md`); Mod_MED 0/0
-  (`ERC_MED_P1E.rpt`). Analizador: 103 componentes, 60 redes, 0 errores.
-- Plan de ensayo de 22 puntos: `07_Diseno_V7/PLAN_ENSAYO_V7.md` (equipo, seguridad,
-  pasa/falla, GUM, calibración de dos puntos, IEC 60904-1 al doble de velocidad).
-- GUM recalculado con la cadena V7 real: caracterización con UT381PV U(k=2) = 6,02 %;
-  exactitud con celda calibrada ±1 % U(k=2) = 1,72 % (cumple REQ-MET-04).
-- BOM de potencia re-sumado del CSV: 49 líneas, 47,08 USD/placa q1 (235,39 USD/5);
-  D-029 declara 47,07/235,36 (diferencia 0,01 por redondeo). Verificador en vivo no
-  re-ejecutado (timeout de red); último verificado 0 problemas 2026-12-09.
+- P1b/P1c/P1d cerrados con evidencia: tags `v7-p1b`, `v7-p1c`, `v7-p1d`. El esquemático único
+  tiene 275 componentes, 163 redes y **ERC 0 errores / 0 warnings**; el netlist no tiene avisos
+  de anotación; el PDF de 10 páginas fue revisado con visión.
+- BOM unificado de 136 líneas: 88 OK, 30 cobre, 15 excepciones heredadas/mecánicas y 3 con
+  stock 0 y alternativa. Costo manual **96,18 USD/placa**; PCBA parcial 122,38 (no cabe en 100).
+- Simulaciones y DFMEA: errata 3 (150,3 V a 5 µH), reversa (199 V), surge (33 J), térmica Q1
+  (88,7/104,5/106,8 °C), OCP 33,8 A, 8,04 µs; 14 modos de fallo. Banderas rojas explicadas.
+- GUM final: **U(k=2) = 6,62 %** con UT381PV (caracterización); con celda calibrada U_G≤1 % y
+  traslado 1,0 % da **2,97 %**, en el límite de REQ-MET-04. La cadena sola da 0,94 %.
+- Plan de ensayo de 22 puntos en `07_Diseno_V7/PLAN_ENSAYO_V7.md`; handoff en
+  `00_Gestion/HANDOFF_P2.md`; ERC/PDF/tabla en `00_Gestion/qa_visual/p1e/`.
+- Pendiente: aprobación de la lista de excepciones del BOM; P2a (colocación), P2b (ruteo),
+  P2c (paquete). No se ordenó, no se pagó, no se fabricó.
 
 ## 1. Matriz de evidencia P1
 
 | Requisito | Evidencia disponible | Estado | Qué falta / dueño / fecha |
 |---|---|---|---|
-| REQ-EL-01 | Diseño 0–100 V/30 A; atenuador 0,5 en BOM; ERC 0 errores; simulación de conmutación | Parcial | Ensayo a 85 V y 30 A, layout; ensayo/P2; 2027-01-31 |
+| REQ-EL-01 | Diseño 0–100 V/30 A; esquemático único 275 comps/163 nets, ERC 0/0; simulación de conmutación y PDF de 10 páginas | Diseño verificado en ERC | Ensayo a 85 V/30 A y layout; P2; 2027-01-31 |
 | REQ-EL-02 | Simulación de 8 casos; 428–8030 puntos a 64 kSPS | Simulación | Panel real y IEC 60904-1 al doble de velocidad; P2; 2027-02-28 |
 | REQ-EL-05 | D-015: 5–200 ms, ≥200 puntos, 64 kSPS, timeout 200 ms | Simulación | Verificación en prototipo; P2; 2027-02-28 |
 | REQ-MET-01 | DS18B20 C9753 (±0,5 °C); G pendiente de celda UAM (D-026) | Parcial | Certificado y dos puntos de G; solicitante; 2027-01-15 |
 | REQ-MET-03 | Descarga simulada 330–654 ms; RD 33 Ω/200 W; SAFE5 | Simulación | Ensayo de descarga y banco <5 V; P2; 2027-01-31 |
-| REQ-MET-04 | GUM cadena V7: caracterización con UT381PV U(k=2) = 6,02 %; exactitud con celda ±1 % U(k=2) = 1,72 % (PLAN_ENSAYO_V7.md) | Parcial | Confirmar patrón calibrado o declarar caracterización; solicitante; 2027-01-15 |
-| REQ-SEG-01 | AMC3301/AMC1311 + CA-IS3211; GND1 del AMC1311B al 0 V aislado (D-033, pendiente P1b); ERC potencia 0 errores, 8 warnings triados (REVISION_P1E.md) | Diseño | Layout, creepage y ensayo de aislamiento; P2; 2027-01-31 |
+| REQ-MET-04 | GUM: caracterización con UT381PV U(k=2) = 6,62 %; con celda U_G≤1 % y traslado 1,0 % da 2,97 % (PLAN_ENSAYO_V7.md, gum_resultado.json) | Parcial (caracterización) | Confirmar patrón calibrado o declarar caracterización; solicitante; 2027-01-15 |
+| REQ-SEG-01 | AMC3301/AMC1311 + CA-IS3211; GND1_HV implementado (D-033); NT1 única unión a PGND; ERC 0/0 | Diseño verificado en ERC | Layout, creepage y hipot; P2; 2027-01-31 |
 | REQ-SEG-02 | RD, Q2 IRFP250N, bleed 4×100 kΩ, testigo; simulación | Simulación | Ensayo de descarga y testigo; P2; 2027-01-31 |
 | REQ-SEG-03 | KLKD030 30 A/600 VDC; OV 100,0 V; TVS SMCJ110A | Diseño/BOM | Ensayo de surge a 85 V y 100 V; P2; 2027-01-31 |
 | REQ-SEG-08 | V7-B: IRFP4668 200 V con enclavamiento Vbanco<5 V (D-009/D-025); prototipo 150 V | Datasheet + simulación | Ensayo de apertura y polaridad inversa; P2; 2027-01-31 |
 | REQ-HW-01 | D-010: 3× C134576 2200 µF/100 V; 33 J a 100 V | Diseño/BOM | Surge del banco; P2; 2027-01-31 |
-| REQ-HW-02 | AMC3301, AMC1311B, ADS131M04, B0303S; BOM 49/49 | Diseño/BOM | Layout y EMC; P2; 2027-02-28 |
+| REQ-HW-02 | AMC3301, AMC1311B, ADS131M04, LM5169, B0303S; BOM 136 líneas (88 OK); netlist 275/163 | Diseño/BOM verificado | Layout y EMC; P2; 2027-02-28 |
 | REQ-HW-03 | ESP32-S3FH4R2 C3013940 | Diseño | Bring-up; P2; 2027-02-28 |
 | REQ-HW-04 | Firmware mínimo de bring-up (D-019) | Pendiente | CSV crudo y metadatos; P2; 2027-02-28 |
-| REQ-COST-01 | BOM 49 líneas, 47,07 USD/placa q1, 0 problemas (D-029) | Verificado | PCB, esténcil y envío por cotizar; P2; 2027-01-31 |
+| REQ-COST-01 | BOM 136 líneas, componentes 80,09 USD/placa; manual 96,18 con PCB 150×230 estimado (D-041) | Verificado (manual) | Cotización real de PCB/ensamble y envío; P2c; 2027-01-31 |
 | REQ-EMC-01 | D-027: pre-compliance, no certificación | Pendiente | Plan conducido/radiado y ensayo; P2; 2027-02-28 |
 | REQ-SEG-04 | D-020: IP67 solo en V7-B; prototipo sin sellado | Diferido | V7-B; P3; 2027-06-30 |
 | REQ-SEG-06 | Calibración trazable solo si hay dictamen RETIE | Diferido | Laboratorio ONAC; P3; según dictamen |
