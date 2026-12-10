@@ -1,0 +1,23 @@
+bloque,zona,ancho_mm,alto_mm,area_mm2,nota
+"Entrada, fusible y TVS",HV,34,30,1020,"J_PANEL 7,62 mm; D1; opto de inversa; D_REV"
+Shunt + AMC3301 (isla HGND_I),HV/ISO,26,22,572,Shunt 2512 Kelvin; AMC3301 SOIC-16; ranura local
+Q1A/Q1B + disipador 2 K/W,HV,58,40,2320,2x TO-247; snubber; R_G; kelvin de compuerta
+Banco 3x2200 uF/100 V,HV,80,38,3040,Snap-in Ø22; TVS D2; bleed 4x100k
+Q2 + disipador,HV,40,32,1280,TO-247; R_G; clamp
+RD externa (header),HV,16,22,352,RXLG 200 W fuera de placa; J_RD
+Drivers CA-IS3211 + 2x B1212S,HV/ISO,48,34,1632,Isla SRC_COM para Q1; UVLO; desacople
+Vbanco: divisor + AMC1311B,ISO,34,28,952,499k+499k+18k2; +3V3_ISO; filtro
+Vpanel: divisor + AMC1311B + B0303S,ISO,36,30,1080,"1M/18k2; atenuador 0,5; isla GND1_HV"
+ADS131M04 + filtros + reloj,CTRL,40,32,1280,"TQFN; 8,192 MHz; 1k/10n; CAP 220n"
+ESP32-S3 + cristal + RF + antena,CTRL,46,44,2024,QFN-56; pi; SMA; keep-out 14x30
+USB-C + ESD + CC,CTRL,22,18,396,16 pines; USBLC6; 5V1
+"Buck 3,3 V (LM5164)",CTRL/HV,28,24,672,100 V; 1 A; L 150 uH
+Buck 12 V (LM5164),CTRL/HV,28,24,672,"100 V; 0,3 A; L 100 uH"
+"LDO USB 5 V -> 3,3 V + OR",CTRL,16,12,192,Bring-up sin panel
+Headers TFT/microSD/RTC,CTRL,44,24,1056,Módulos fuera de placa (D-021)
+Test points (22),TODO,22,16,352,"Distribuidos; 1,5 mm"
+OVERHEAD 35%,,,,6612.0,"ruteo, creepage, desacople"
+Ranura isla HGND_I,ISO,8,30,240,área restada
+Ranura isla SRC_COM,ISO,8,40,320,área restada
+Banda HV/CTRL,ISO,6,220,1320,área restada
+TOTAL NECESARIO,,,,27384.0,sin borde

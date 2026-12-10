@@ -1,0 +1,78 @@
+\documentclass[tikz,border=4mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\begin{document}
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw, rounded corners=1pt, align=center, minimum height=8mm,
+              text width=2.45cm, inner sep=1.5pt, line width=0.5pt},
+  hv/.style={box, fill=red!8, draw=red!55},
+  iso/.style={box, fill=yellow!18, draw=orange!70},
+  ctrl/.style={box, fill=blue!6, draw=blue!55},
+  pwr/.style={box, fill=gray!10, draw=gray!60},
+  arr/.style={-{Stealth[length=1.6mm]}, line width=0.55pt},
+  dasharr/.style={-{Stealth[length=1.6mm]}, line width=0.55pt, dashed},
+  lab/.style={font=\tiny, inner sep=1pt, fill=white},
+]
+% Columnas: C0=0, C1=4.2, C2=8.4, C3=12.6 ; Filas: 0,-2.2,-4.4,-6.6,-8.8,-11.0
+% ---------- Fila 0: cadena de potencia
+\node[hv] (panel) at (0,0)      {PANEL\\0--100 V};
+\node[hv] (prot)  at (4.2,0)    {F1 + D1\\D\_REV + opto};
+\node[hv] (shunt) at (8.4,0)    {RS 2 m$\Omega$\\Kelvin};
+\node[hv] (q1)    at (12.6,0)   {Q1A/Q1B\\back-to-back};
+\draw[arr] (panel) -- (prot);
+\draw[arr] (prot) -- node[lab,above]{PANEL+} (shunt);
+\draw[arr] (shunt) -- (q1);
+
+% ---------- Fila 1: derivaciones y banco
+\node[iso] (divv) at (0,-2.2)   {Divisor 55:1\\1 M/18,2 k};
+\node[iso] (amci) at (4.2,-2.2) {AMC3301\\isla HGND\_I};
+\node[hv]  (bank) at (12.6,-2.2){BANCO\\3$\times$2200 $\mu$F};
+\draw[arr] (prot.south) -- ++(0,-0.45) -| node[lab,above,pos=0.75]{Vpanel} (divv.north);
+\draw[arr] (shunt.south) -- ++(0,-0.45) -| node[lab,right,pos=0.75]{60 mV} (amci.north);
+\draw[arr] (q1.south) -- node[lab,right]{BANCO+} (bank.north);
+
+% ---------- Fila 2: acondicionamiento y descarga
+\node[iso] (amcv) at (0,-4.4)   {AMC1311B\\Vpanel};
+\node[hv]  (dis)  at (12.6,-4.4){RD 33 $\Omega$ + Q2\\descarga};
+\node[iso] (divb) at (8.4,-4.4) {Divisor Vbanco\\499k/499k/18k2};
+\draw[arr] (divv) -- (amcv);
+\draw[arr] (bank) -- (dis);
+\draw[arr] (bank.west) -- ++(-0.4,0) |- node[lab,above,pos=0.25]{Vbanco} (divb.east);
+
+% ---------- Fila 3: ADC y segundo AMC
+\node[iso] (amcv2) at (8.4,-6.6){AMC1311B\\Vbanco};
+\node[ctrl] (adc)  at (4.2,-6.6){ADS131M04\\64 kSPS, 4 canales};
+\node[hv]  (pgnd)  at (12.6,-6.6){PGND\\= PANEL$-$ = BANCO$-$};
+\draw[arr] (divb) -- (amcv2);
+\draw[arr] (amci.south) -- node[lab,right]{I} (adc.north);
+\draw[arr] (amcv.east) -- ++(0.5,0) |- node[lab,right,pos=0.25]{Vpanel} (adc.west);
+\draw[arr] (amcv2) -- node[lab,above]{Vbanco} (adc.east);
+\draw[arr] (dis) -- (pgnd);
+
+% ---------- Fila 4: control y periféricos
+\node[ctrl] (mcu) at (4.2,-8.8) {ESP32-S3\\FSM + cálculo};
+\node[ctrl] (per) at (8.4,-8.8) {microSD / TFT\\RTC / DS18B20};
+\node[ctrl] (usb) at (12.6,-8.8){USB-C\\SMA 2,4 GHz};
+\draw[arr] (adc) -- node[lab,right]{SPI} (mcu);
+\draw[arr] (mcu) -- (per);
+\draw[arr] (per) -- (usb);
+
+% ---------- Fila 5: alimentaciones
+\node[pwr] (b3)  at (0,-11.0)  {Buck 3,3 V\\LM5164};
+\node[pwr] (b12) at (4.2,-11.0){Buck 12 V\\LM5164};
+\node[pwr] (b303) at (8.4,-11.0){B0303S\\+3V3\_ISO};
+\node[pwr] (drv) at (12.6,-11.0){2$\times$ CA-IS3211\\2$\times$ B1212S};
+\draw[arr] (b3.north) -- ++(0,0.45) -| node[lab,above]{+3V3} (mcu.south);
+\draw[arr] (b12) -- node[lab,above]{+12V\_SYS} (b303);
+\draw[arr] (b303) -- (drv);
+\draw[dasharr] (drv.east) -- ++(0.9,0) |- node[lab,right,rotate=90,pos=0.25]{GATE\_Q1/Q2} (q1.east);
+
+% ---------- Leyenda
+\node[font=\tiny, align=left, anchor=north west] at (0,-12.8) {Amarillo: dominio aislado (HGND\_I / GND1\_HV). Gris: alimentación. Trazo discontinuo: mando de compuerta.};
+
+\end{tikzpicture}
+\end{document}

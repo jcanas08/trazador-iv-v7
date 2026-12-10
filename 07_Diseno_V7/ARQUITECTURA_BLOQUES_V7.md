@@ -107,15 +107,15 @@ se añade el canal de Vbanco con un segundo AMC1311B.
 sincronismo y la trazabilidad que exige el dictamen, y entregar esos datos al control.
 
 **Contiene (funcionalmente):** sensado de tensión en bornes del panel, sensado de corriente en
-el retorno, sensado de irradiancia y temperatura, acondicionamiento y filtrado, aislamiento de
-señal, adquisición multicanal simultánea, reloj de conversión y referencias.
+**PANEL+ (lado alto, D-036)**, sensado de irradiancia y temperatura, acondicionamiento y filtrado,
+aislamiento de señal, adquisición multicanal simultánea, reloj de conversión y referencias.
 
 **Comportamiento esperado:**
 
 - Tensión: se mide en los **bornes del panel**, a cuatro hilos; la caída en interruptor, shunt
   y cable no entra en la curva.
-- Corriente: derivación Kelvin en el retorno, con potencia y coeficiente térmico dimensionados
-  para Isc sostenida.
+- Corriente: derivación Kelvin en **PANEL+ (lado alto, D-036)**, con potencia y coeficiente
+  térmico dimensionados para Isc sostenida; la descarga del banco no pasa por el shunt.
 - Las cuatro señales se muestrean **en el mismo instante**. Un desfase entre V e I sobreestima
   P: en V6 el muestreo secuencial introducía ~2,3 % a 30 V, del orden del presupuesto de 3 %.
 - Resolución y tasa suficientes para ≥200 puntos útiles por barrido a la tasa de trabajo de
@@ -203,7 +203,7 @@ Requisitos: REQ-SEG-04, REQ-SEG-06, REQ-SEG-07, REQ-COST-01.
 
 | Frontera | Qué cruza | Requisito de la interfaz |
 |---|---|---|
-| P → S | Tensión en bornes del panel; corriente en el retorno; referencia de alta | Cuatro hilos, sin caída de potencia en la medida, referencia correcta |
+| P → S | Tensión en bornes del panel; corriente en **PANEL+ (lado alto, D-036)**; referencia de alta | Cuatro hilos, sin caída de potencia en la medida, referencia correcta |
 | C → P | Comandos de corte y de descarga, aislados | Sin comando = abierto; UVLO y pull-down; estado seguro por hardware |
 | P → C | Testigo de banco cargado; estado de la rama de descarga | Legible sin ambigüedad y verificable por el firmware |
 | S → C | Datos de adquisición, reloj, señal de dato listo | Simultaneidad V/I, sin pérdida de muestras, flags por canal |

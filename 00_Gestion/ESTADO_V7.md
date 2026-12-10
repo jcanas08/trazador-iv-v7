@@ -4,6 +4,20 @@
 “100 % garantizado” ni “funcionalidad garantizada”. Cada requisito P1 tiene evidencia o una tarea
 pendiente con dueño y fecha.
 
+## 0. Estado P1a (2026-12-10)
+
+- Arquitectura de la placa única P+S+C+X cerrada para captura: `ARQUITECTURA_P1.md`,
+  `MAPA_NETS_P1.md`, `MECANICA_PROVISIONAL.md`.
+- D-036 (shunt en PANEL+, un AMC3301, OCP sobre su salida), D-037 (contorno provisional 150×230 mm),
+  D-038 (PCBA parcial) y D-039 (autonomía/visión) registradas; D-003 y D-017 enmendadas.
+- B11 verificado contra datasheet: común operativo del AMC3301 −0,16…+1 V respecto a HGND; los
+  100 V quedan sobre la barrera de 5 kVrms; la descarga del banco no pasa por el shunt.
+- Área: 27.384 mm² necesarios; 100×150 no cabe (−50,6 %), 150×230 deja +17,8 %.
+- QA visual: diagrama de bloques y plano de planta revisados en dos pasadas; sin defectos
+  bloqueantes. Evidencia en `00_Gestion/qa_visual/p1a/`.
+- Pendiente: P1b (esquemático único), P1c (BOM unificado), P1d (simulaciones/DFMEA/error budget),
+  P1e (ERC final, plan de ensayo, handoff P2).
+
 ## 1. Matriz de evidencia P1
 
 | Requisito | Evidencia disponible | Estado | Qué falta / dueño / fecha |

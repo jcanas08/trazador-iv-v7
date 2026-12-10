@@ -1,5 +1,9 @@
 # NOTA SENSOR — Corriente/tensión 100 V / 30 A, exactitud <0.5 %
 
+> **Nota 2026-12-10:** D-036 mueve el shunt de 2 mΩ a **PANEL+ (lado alto)** con `HGND_I` en el
+> terminal del lado Q1A; la ubicación en el retorno que describe esta nota es histórica y quedó
+> corregida en `DECISIONES.md` (D-003/D-036) y `POTENCIA_V7.md` §3.
+
 Fecha: 2026-09-12. Trazador I-V V7-A (panel individual, máx 100 V / 30 A).
 Objetivo: elegir el canal de medida I+V con exactitud de laboratorio (<0.5 % por canal
 después de calibración de 1 punto) capaz de resolver un barrido de **≥200 puntos en 6–28 ms**

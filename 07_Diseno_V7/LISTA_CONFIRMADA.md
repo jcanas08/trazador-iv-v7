@@ -39,9 +39,9 @@ impuestos ni envío. `JLC` = precio de ensamble JLCPCB; `LCSC` = precio de compr
   32,768 kHz** (±20 ppm, 12,5 pF) y los dos condensadores de carga.
 - **Condensadores:** 3 en paralelo = 6,6 mF a 100 V. La decisión D-010 fija 100 V con TVS a 110 V
   porque **no existe 2200 µF/160 V en LCSC**. La energía a 100 V es **½CV² = 33 J**, no 26 J.
-- **AMC3301 (corriente):** va con el shunt de 2 mΩ en el retorno; su entrada es ±250 mV y su salida
-  diferencial llega a 0,492 V a 30 A. Alimentación 3,3 V en el lado de control; el lado alto lo
-  genera su DC/DC interno. **No sirve para el divisor de tensión** (30 µA de `IIB`, 22 kΩ).
+- **AMC3301 (corriente):** va con el shunt de 2 mΩ en **PANEL+ (lado alto, D-036)**; su entrada es
+  ±250 mV y su salida diferencial llega a 0,492 V a 30 A. Alimentación 3,3 V en el lado de control;
+  el lado alto lo genera su DC/DC interno. **No sirve para el divisor de tensión** (30 µA de `IIB`, 22 kΩ).
 - **AMC1311B (tensión):** entrada de 1 GΩ, 0–2 V, ganancia 1; grado B (±0,2 % de ganancia,
   ±2,5 mV de offset a 3,3 V). Va con el divisor **55:1** (1 MΩ/18,2 kΩ, 0,1 %) y el **B0303S** de
   3,3 V aislados. Su salida a 100 V es +0,79 V, dentro de ±1,2 V del ADC.
