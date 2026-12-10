@@ -21,11 +21,14 @@ definitiva hasta cerrar arquitectura, BOM completo y simulaciones (D-034).**
 
 **Avance 2026-12-10:** **P1 cerrado** (esquemático único de 275 componentes y 163 redes, ERC 0/0;
 BOM de 136 líneas, 96,18 USD/placa en ensamble manual) y **P2a cerrado** (PCB de 150×230 mm
-colocado, tag `v7-p2a`). **P2b en curso**: netclasses, `.kicad_dru`, `pinpad`/`netdiff` y DRC de
-colocación cerrados; el ruteo asistido con Freerouting dejó **3763 pistas, 508 vías, 20 objetos
-no conectados (10 nets) y 14 violaciones DRC** (8 errores). No se creó `v7-p2b`; faltan 10 nets
-para una sesión manual. Mod_MED_V7 se cerró como insumo de nivel 3 (ERC 0, DRC 0, BOM 110/133
-con LCSC y 9 gaps). No se ordenó, no se pagó, no se fabricó.
+colocado, tag `v7-p2a`). **P2b bloqueado por rediseño**: netclasses, `.kicad_dru`, `pinpad`/
+`netdiff` y ruteo parcial de **3763 pistas, 508 vías, 20 objetos no conectados (10 nets) y 14
+violaciones DRC**. La auditoría integral detectó que **la potencia está subdimensionada** (3,0
+mm/1 oz ≈5,3 A; PGND 1,0 mm ≈2,4 A para 30 A) y que el fanout de U7 (QFN-56 P0,4) y J4 (USB-C
+P0,5) no cierra con 4 capas/1 oz; requiere pours de 2 oz y via-in-pad 0,45/0,2 (HDI) o revisar
+la colocación. Esquemático: textos encimados en hojas 2–4. 3D: 39 huellas sin modelo. Ver
+`00_Gestion/AUDITORIA_INTEGRAL_V7A_2026-12-10.md`. No se creó `v7-p2b`, no se generaron Gerbers,
+no se ordenó, no se pagó, no se fabricó.
 
 ## Mapa
 

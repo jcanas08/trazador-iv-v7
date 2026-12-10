@@ -114,9 +114,15 @@ pendiente con dueño y fecha.
   (306 unconnected), lint 0 crítico / 0 error, BOM 110/133 con LCSC verificado + 9 gaps,
   H1-H4/FID1-3 `board_only`, `pinpad` PASS. Evidencia en `Mod_MED_V7/05_Evidencia/` y
   `Mod_MED_V7/HANDOFF_RUTEO.md`; no se rutea como placa definitiva.
-- **Pendiente:** rutear a mano las 10 nets restantes (brechas de 6–170 mm: USB, ADC, SD, I2C,
-  PGOOD, etc.), corregir los 3 cruces con NT2 y las 3 vías junto a NT4/NT5, DRC/DFM final y P2c
-  (Gerbers/CPL/STEP/PEDIDO_LISTO). No se ordenó, no se pagó, no se fabricó.
+- **Auditoría integral 2026-12-10 (tarde):** **no lista para fabricar**. Potencia: 3,0 mm/1 oz
+  ≈5,3 A y PGND 1,0 mm ≈2,4 A para 30 A; sin planos (capas internas con 755/659 pistas y 0
+  zonas). Fanout: U7 QFN-56 P0,4 y J4 P0,5; 20 no conectados; via-in-pad 0,4/0,2 probado en J4
+  da 27 violaciones; requiere 2 oz + pours de 10,7–16,4 mm y via-in-pad 0,45/0,2 (HDI) o revisar
+  colocación. Esquemático: textos encimados en hojas 2–4. 3D: 39 huellas sin modelo. Detalle en
+  `AUDITORIA_INTEGRAL_V7A_2026-12-10.md`.
+- **Pendiente:** rediseñar potencia y fanout, corregir textos del esquemático, rutear las 10
+  nets restantes y DRC 0/0; luego P2c (Gerbers/CPL/STEP/PEDIDO_LISTO). No se ordenó, no se pagó,
+  no se fabricó.
 - **Evidencia:** `00_Gestion/REPORTE_PINPAD_2026-12-10.md`, `REPORTE_P2B_REGLAS.md`,
   `AUDITORIA_INTEGRAL_P2B.md`, `00_Gestion/qa_visual/p2b/`, `00_Gestion/DECISIONES.md` D-042.
 

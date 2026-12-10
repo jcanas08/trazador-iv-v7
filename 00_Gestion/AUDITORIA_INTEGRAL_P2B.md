@@ -89,3 +89,7 @@ Si se migra a PCBA, hay que poblar los campos MPN/LCSC en las hojas 02–06 (154
 **No listo para ordenar.** Las verificaciones eléctricas de esquemático, pin/pad, netlist y BOM
 están cerradas; el ruteo está al 93 % de los pines y faltan 10 nets que requieren una sesión
 manual (o via-in-pad para los 46 pines finos sin fanout). El gate P2b no se declara.
+
+**Actualización 2026-12-10 (auditoría integral):** además del ruteo, la potencia está
+subdimensionada (3,0 mm/1 oz ≈5,3 A; PGND 1,0 mm ≈2,4 A para 30 A) y no hay planos; el fanout
+de U7 (P0,4) y J4 (P0,5) no cierra con 4 capas/1 oz. Ver `AUDITORIA_INTEGRAL_V7A_2026-12-10.md`.

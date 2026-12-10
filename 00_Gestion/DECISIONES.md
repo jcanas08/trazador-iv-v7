@@ -610,3 +610,18 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
 - **Verificación:** `kicad-ops dru` carga 7 reglas; el DRC del tablero parcial elimina los 35
   `track_width` y los 5 `copper_edge_clearance`.
 - **Archivos:** `03_Hardware/V7/placa_unica/Trazador_V7A_Unica.kicad_dru`.
+
+## D-045 · No se fabrica la V7-A: potencia y fanout requieren rediseño
+
+- **Fecha:** 2026-12-10 · **Estado:** **CERRADA** (bloqueo de fabricación)
+- **Contexto:** la auditoría integral midió 3,0 mm/1 oz ≈5,3 A en PANEL+/BANCO+ y 1,0 mm ≈2,4 A
+  en PGND para 30 A; no hay zonas/planos (capas internas con 755/659 pistas). U7 es QFN-56 P0,4
+  y J4 USB-C P0,5; 46 pines sin fanout y 20 no conectados. El ensayo A* con via-in-pad 0,4/0,2
+  en J4 A7/B7 devolvió 27 violaciones (diámetro mínimo 0,45, anular, clearance y hole).
+- **Decisión:** no se crea `v7-p2b`, no se generan Gerbers, no se ordena ni se paga. La V7-A
+  requiere: (1) potencia en 2 oz con pours/planos de 10,7–16,4 mm efectivos; (2) via-in-pad
+  0,45/0,2 con relleno (HDI) o revisión de colocación/pinout de U7/J4; (3) corregir textos del
+  esquemático; (4) volver a rutear y DRC 0/0.
+- **Evidencia:** `AUDITORIA_INTEGRAL_V7A_2026-12-10.md`, `qa_visual/p2b/3d/`,
+  `qa_visual/p2b/DRC_P2B_WIP.json`; los tableros de prueba A*/via-in-pad quedan en `/tmp` y no se
+  integran.

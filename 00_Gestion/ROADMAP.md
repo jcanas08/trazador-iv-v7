@@ -3,8 +3,9 @@
 **Horizonte:** V7-A (panel individual) → validación publicable → V8 (string 1500 V).
 
 **Actualización 2026-12-10:** P0 y P1 cerrados (tags `v7-p1b`…`v7-p1-cerrado-final`); P2a cerrado
-(`v7-p2a`); P2b en curso (netclasses, `.kicad_dru`, pinpad/netdiff y DRC de colocación; ruteo
-pendiente); P2c preparado (`tools_p2c/gen_fab.py`), no ejecutado. No se ordenó, no se pagó, no se
+(`v7-p2a`); P2b **bloqueado por rediseño** (netclasses, `.kicad_dru`, pinpad/netdiff y ruteo
+parcial; la auditoría integral detectó potencia y fanout fuera de la clase de fabricación).
+P2c preparado (`tools_p2c/gen_fab.py`), no ejecutado. No se ordenó, no se pagó, no se
 fabricó.
 
 ## Fase 0 · Cierre de decisiones y consistencia (2026-12-09) — CERRADO (P0)
@@ -41,7 +42,7 @@ fabricó.
 - [x] GUM: U(k=2) = 6,62 % con UT381PV (caracterización); 2,97 % con celda calibrada (P1d/P1e).
 - **Salida:** esquemático congelado + BOM con LCSC + informe de revisión. Tags `v7-p1b`…`v7-p1e`.
 
-## Fase 2 · PCB y DFM (ene 2027) — EN CURSO (P2a cerrado; P2b en curso)
+## Fase 2 · PCB y DFM (ene 2027) — P2b BLOQUEADO POR REDISEÑO
 
 - [x] Layout 4 capas de la placa única P+S+C+X, 150×230 mm, 275 componentes y 4 agujeros M3; colocación con 0 solapes de courtyard y 0 clearance HV/ISO tras las correcciones (P2a, tag `v7-p2a`).
 - [x] Errata 3 de D-009 implementada en el esquemático y el layout (P1b/P2a).

@@ -94,3 +94,6 @@ definitivos, no se ordenó, no se pagó y no se subió nada a JLCPCB (D-039).
 **No listo para Gerber ni para fabricar.** El diseño eléctrico y el BOM están verificados; el
 ruteo está al 93 % de pines y necesita una sesión manual para las 10 nets restantes. No se
 declara el gate P2b.
+
+**Auditoría integral 2026-12-10:** además del ruteo, la potencia y el fanout están fuera de la
+clase de fabricación; ver `AUDITORIA_INTEGRAL_V7A_2026-12-10.md`.
