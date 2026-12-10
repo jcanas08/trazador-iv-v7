@@ -1,7 +1,10 @@
 # Handoff P2 — del cierre P1 al layout de la placa única V7-A
 
 **Fecha:** 2026-12-10 · **Rama:** `p1e-cierre` (desde `v7-p1d`) · **Tag:** `v7-p1-cerrado-final`
-**Estado:** P1 cerrado con evidencia; P2 no iniciado. **No se ordenó, no se pagó, no se fabricó.**
+**Estado (2026-12-10):** P1 cerrado; P2a cerrado (`v7-p2a`); P2b en curso (netclasses, `.kicad_dru`,
+`pinpad`/`netdiff` y DRC de colocación cerrados; ruteo pendiente). Este documento conserva el punto
+de partida de P2; el estado vigente está en `00_Gestion/ESTADO_V7.md` y
+`00_Gestion/AUDITORIA_INTEGRAL_P2B.md`. **No se ordenó, no se pagó, no se fabricó.**
 
 ## 1. Qué entrega P1
 

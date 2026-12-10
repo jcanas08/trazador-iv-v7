@@ -6,7 +6,7 @@ a la vez. Si el experimento no mejora el criterio, se descarta y se archiva con 
 
 | Fecha | Tema | Rama | Hipótesis | Criterio de éxito | Resultado | Decisión | Evidencia |
 |---|---|---|---|---|---|---|---|
-| — | — | — | Sin experimentos abiertos al cierre de P1a | — | — | — | — |
+| 2026-12-10 | Ruteo P2b | `p2b-ruteo` | Ruteo asistido con Freerouting 2.6 sobre DSN, frente al ruteo manual bloqueado por falta de GUI | DRC 0/0 y revisión de potencia/sensado/Kelvin/RF | En curso: 0 pistas guardadas, 499 `unconnected_items` de DRC | Desviación documentada; no se congela ni se fabrica hasta el gate | `00_Gestion/AUDITORIA_INTEGRAL_P2B.md` |
 
 ## Notas
 

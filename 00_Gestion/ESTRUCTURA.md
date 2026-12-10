@@ -1,13 +1,13 @@
 # Estructura del proyecto Trazador I-V
 
-**Última actualización:** 2026-12-09 (cierre P0: decisiones, estado, D-009 y organización del árbol).
+**Última actualización:** 2026-12-10 (cierre P1 y P2a; P2b en curso con el ruteo como bloqueo).
 
 ## Mapa
 
 ```
 ~/Projects/Trazador/
 ├── README.md                  Índice maestro y regla de trabajo
-├── 00_Gestion/                Decisiones, roadmap, estructura, estado, sesión, handoff e investigación D-009
+├── 00_Gestion/                Decisiones, roadmap, estructura, estado, reportes P1/P2, QA visual y handoffs
 ├── 01_Documentacion/          Teoría y documentación técnica (vault Obsidian)
 ├── 02_Firmware/               Código embebido (v6 histórico + v7 en desarrollo)
 ├── 03_Hardware/
@@ -17,6 +17,9 @@
 │   │   ├── fabricacion/       Layout, gerbers, CPL
 │   │   └── kicad_link ->      Proyecto KiCad vivo (no duplicar)
 │   ├── V7/                    Diseño V7: KiCad, ERC, BOM, layout de trabajo (sin PCB definitiva)
+│   │   ├── placa_unica/       PCB único P+S+C+X (P1/P2): esquemático, PCB, ERC/DRC y PDF
+│   │   ├── tools_p2a|p2b|p2c/ Colocación, correcciones de ruteo y generador de fabricación
+│   │   └── kicad/             Hoja de potencia histórica (P0)
 │   └── librerias/             Símbolos y footprints (easyeda2kicad)
 ├── 04_Simulacion/
 │   ├── ltspice/               Fuentes .asc/.lib/.net (V5, V6 y conmutación V7)
@@ -28,7 +31,7 @@
 ├── 06_Investigacion/
 │   ├── 2026-09_EstadoDelArte_V7/   Investigación de septiembre (histórica)
 │   └── 2026-11_Actualizacion_SoA/  Actualización de noviembre
-├── 07_Diseno_V7/              Requisitos v1.18, factibilidad, notas, BOM canónico, lista confirmada
+├── 07_Diseno_V7/              Requisitos v1.18, factibilidad, notas, BOM canónico, netclasses y lista confirmada
 ├── 08_Informes/
 │   ├── 2026-07_Ensayo_150W/        Reporte y datasheet del panel
 │   └── 2026-11_Informe_V6_V7/      Informe LaTeX y recuento de hardware
@@ -37,7 +40,7 @@
 │   └── YCAF_2026/                  Anexos A–F (espejo; canónico en ~/Documents/Trabajo/JPCC)
 ├── 10_Medios/                 Fotos de campo, renders, canvas
 ├── 11_Archivo/                Respaldo original y Mod_P archivado
-├── Mod_MED_V7/                Repo local independiente (insumo D-018, sin remoto); no versionado aquí
+├── Mod_MED_V7/                Repo local independiente (insumo D-018, sin remoto); cerrado nivel 3 el 2026-12-10
 └── tools/                     Herramientas propias (ivx, scripts); ivx es repo independiente
 ```
 

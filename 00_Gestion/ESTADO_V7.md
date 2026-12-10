@@ -94,15 +94,30 @@ pendiente con dueño y fecha.
 - **P2b en curso (gate no pasado):** netclasses HV 25 / ISO 16 / PWR 20 / CLK 18 / DIFF 10 /
   RF 2 / Default 51; `.kicad_dru` reparado (7 reglas activas). `kicad-ops board` detectó 3
   solapes que `kicad-cli` no veía (D23/D24, Q2/U16, C58/H1) y se corrigieron. Ruteo **no
-  ejecutado**: 0 pistas, 499 objetos no conectados. Sin tag `v7-p2b`.
+  ejecutado**: 0 pistas y 499 `unconnected_items` de DRC (el ratsnest de pcbnew da 599
+  aristas; son metricas distintas). Sin tag `v7-p2b`.
 - **D-042 (pin/pad):** `kicad-ops pinpad` 0.2.0 encontró el shield J4 (`S1` vs pads `SH`) y el
   pinout invertido de D23/D24 (MBR30200CT: 1=A1, 2=K, 3=A2). Se creó `Trazador_D_DualCC`,
   A1/A2→PGND y K→BANCO+, y se renumeraron los pads de J4 a `S1`. Verificación: ERC 0/0,
   `pinpad` PASS, `netdiff` 100 % (163/163 nets, 756/756 conexiones).
-- **Pendiente:** ruteo manual de 163 nets, triaje de 199 warnings `silk_over_copper`, DRC/DFM
-  final y P2c (Gerbers/CPL/STEP/PEDIDO_LISTO). No se ordenó, no se pagó, no se fabricó.
+- **Auditoría integral P2b/P2c (2026-12-10):** `AUDITORIA_INTEGRAL_P2B.md` cierra `pinpad`,
+  `netdiff`, lint (0 crítico / 0 error; 2 warnings por 154 componentes sin campo MPN/LCSC) y
+  el DRC de colocación: 199 `silk_over_copper`, 0 clearance/cortos/courtyards. Del analizador
+  de esquemático, 132 hallazgos: PP-001, RS-001 y VM-001 son falsos positivos demostrados;
+  PU-001 (pull-up externo de `ADC_DRDY_F` en GPIO37) se verifica en bring-up. Suministro:
+  U5/U22 LM5169FNGUR sin stock LCSC; DigiKey 296-LM5169FNGURCT-ND tiene 128 a 2,85 USD
+  (costo manual ≈91,82 USD/placa con DigiKey). Ruteo asistido con Freerouting 2.6 sobre DSN
+  documentado como desviación de la regla manual (no hay GUI en la sesión); el PCB sigue con
+  0 pistas al 2026-12-10 y el gate no se declara.
+- **Mod_MED_V7 (insumo D-018):** cerrado como caso de nivel 3 el 2026-12-10: ERC 0, DRC 0
+  (306 unconnected), lint 0 crítico / 0 error, BOM 110/133 con LCSC verificado + 9 gaps,
+  H1-H4/FID1-3 `board_only`, `pinpad` PASS. Evidencia en `Mod_MED_V7/05_Evidencia/` y
+  `Mod_MED_V7/HANDOFF_RUTEO.md`; no se rutea como placa definitiva.
+- **Pendiente:** ruteo de 163 nets (asistido, con revisión de potencia/sensado/Kelvin/RF),
+  triaje de 199 warnings `silk_over_copper`, DRC/DFM final y P2c (Gerbers/CPL/STEP/
+  PEDIDO_LISTO). No se ordenó, no se pagó, no se fabricó.
 - **Evidencia:** `00_Gestion/REPORTE_PINPAD_2026-12-10.md`, `REPORTE_P2B_REGLAS.md`,
-  `00_Gestion/qa_visual/p2b/`, `00_Gestion/DECISIONES.md` D-042.
+  `AUDITORIA_INTEGRAL_P2B.md`, `00_Gestion/qa_visual/p2b/`, `00_Gestion/DECISIONES.md` D-042.
 
 ## 1. Matriz de evidencia P1
 

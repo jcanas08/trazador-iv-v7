@@ -2,6 +2,11 @@
 
 **Horizonte:** V7-A (panel individual) → validación publicable → V8 (string 1500 V).
 
+**Actualización 2026-12-10:** P0 y P1 cerrados (tags `v7-p1b`…`v7-p1-cerrado-final`); P2a cerrado
+(`v7-p2a`); P2b en curso (netclasses, `.kicad_dru`, pinpad/netdiff y DRC de colocación; ruteo
+pendiente); P2c preparado (`tools_p2c/gen_fab.py`), no ejecutado. No se ordenó, no se pagó, no se
+fabricó.
+
 ## Fase 0 · Cierre de decisiones y consistencia (2026-12-09) — CERRADO (P0)
 
 **P0 cerrado 2026-12-09:** D-001…D-035 documentadas; BOM canónico del bloque de potencia de **49 líneas (47,07 USD/placa q1, 0 problemas)**; D-009 aprobada con errata 3; D-034 (compuerta de fabricación) cerrada. **Siguiente paso P1:** errata 3 D-009, BOM completo P+S+C+X, D-026 G UAM, D-032 plan de ensayo, D-033 ERC/GND1. **No hay PCB definitiva hasta abrir D-034.**
@@ -25,23 +30,23 @@
 - [x] D-013 cerrada parcialmente: protección, descarga y fusible; segundas fuentes (D-028) y ensayos de surge/apertura pendientes.
 - **Salida (P0):** `DECISIONES.md` con D-001…D-035, BOM canónico verificado, `ESTADO_V7.md`, `SESION_DECISIONES` y `HANDOFF_P1`; **sin PCB definitiva (D-034)**. **Siguiente paso P1:** errata 3 D-009, BOM completo P+S+C+X, D-026 G UAM, D-032 plan de ensayo, D-033 ERC/GND1.
 
-## Fase 1 · Esquemático V7-A (dic 2026)
+## Fase 1 · Esquemático V7-A (dic 2026) — CERRADA (P1, tag `v7-p1-cerrado-final`)
 
 - [x] **Hoja de potencia creada y auditada (2026-12-07):** `03_Hardware/V7/kicad/`, ERC 0 errores, BOM de potencia de 49 líneas (47,07 USD/placa q1) verificado (0 problemas); layout manual pendiente.
-- [ ] Rehacer el esquemático como una sola placa P+S+C+X (D-018), usando Mod_MED_V7 y la hoja de potencia como insumos; no son baseline.
-- [ ] Esquemático: banco fijo 6,6 mF, cadena de medida aislada, interruptor MOSFET, alimentación, MCU, TFT/RTC.
-- [ ] Firmware mínimo de bring-up (FSM, SPI del ADS131M04, `safetyStop()`) y plan de ensayo de 22 puntos (D-032).
-- [ ] ERC 0 errores y revisión con las skills `kicad` + `emc`; triaje D-033 de huellas y GND1.
-- [ ] Simulación: barrido capacitivo (`spice/pv_sweep.py`), snubber, inrush, divisores.
-- [ ] Presupuesto de incertidumbre con `error-budget` (objetivo U ≤ 3 % k=2).
-- **Salida:** esquemático congelado + BOM con LCSC + informe de revisión.
+- [x] Esquemático único P+S+C+X (D-018): `03_Hardware/V7/placa_unica/Trazador_V7A_Unica.kicad_pro`, 9 hojas, 275 componentes, 163 redes; ERC 0/0 (P1b).
+- [x] Banco 6,6 mF, cadena aislada AMC3301 + 2× AMC1311B, interruptor MOSFET con errata 3, buck LM5169, MCU y TFT/RTC (P1b; BOM 136 líneas, 96,18 USD/placa manual, P1c).
+- [x] Plan de ensayo de 22 puntos (D-032) en `07_Diseno_V7/PLAN_ENSAYO_V7.md` (P1e). El firmware mínimo de bring-up sigue pendiente (REQ-HW-04).
+- [x] ERC 0 errores y revisión con `kicad` + `emc`; D-033 implementada (GND1_HV) (P1b).
+- [x] Simulación: errata 3, reversa, surge, térmica y cadena (P1d; `04_Simulacion/potencia_v7/`).
+- [x] GUM: U(k=2) = 6,62 % con UT381PV (caracterización); 2,97 % con celda calibrada (P1d/P1e).
+- **Salida:** esquemático congelado + BOM con LCSC + informe de revisión. Tags `v7-p1b`…`v7-p1e`.
 
-## Fase 2 · PCB y DFM (ene 2027)
+## Fase 2 · PCB y DFM (ene 2027) — EN CURSO (P2a cerrado; P2b en curso)
 
-- [ ] Layout 4 capas de la placa única P+S+C+X, separación HV/control y ranuras de aislamiento.
-- [ ] Implementar la errata 3 de D-009 (snubber en Q1A, D_G1 en serie, enclavamiento Vbanco<5 V) antes del layout.
-- [ ] DRC 0 errores y checklist DFM de JLCPCB (`jlcpcb/references/`).
-- [ ] Gerbers, CPL y BOM en formato JLCPCB; verificación con `verificar_bom_jlc.py`.
+- [x] Layout 4 capas de la placa única P+S+C+X, 150×230 mm, 275 componentes y 4 agujeros M3; colocación con 0 solapes de courtyard y 0 clearance HV/ISO tras las correcciones (P2a, tag `v7-p2a`).
+- [x] Errata 3 de D-009 implementada en el esquemático y el layout (P1b/P2a).
+- [ ] DRC 0 errores y checklist DFM de JLCPCB (`jlcpcb/references/`): hay 0 clearance/cortos/courtyards; quedan 199 warnings `silk_over_copper` y 499 unconnected mientras se rutea (P2b).
+- [ ] Gerbers, CPL y BOM en formato JLCPCB: `tools_p2c/gen_fab.py` preparado, sin ejecutar; verificación con `verificar_bom_jlc.py` al cerrar P2c.
 - [ ] **Solo si D-034 está abierta:** pedido de 5 placas + esténcil para ensamble manual del prototipo (D-021).
 - **Salida:** placa fabricada y ensamblada.
 

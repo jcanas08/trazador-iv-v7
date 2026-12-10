@@ -19,6 +19,13 @@ Objetivo <3 % en Pmax corregido a STC. El prototipo V7-A mantiene el techo de **
 ensamble manual; la V7-B de campo va a PCBA con techo de **140–160 USD** (D-021). **No hay PCB
 definitiva hasta cerrar arquitectura, BOM completo y simulaciones (D-034).**
 
+**Avance 2026-12-10:** **P1 cerrado** (esquemático único de 275 componentes y 163 redes, ERC 0/0;
+BOM de 136 líneas, 96,18 USD/placa en ensamble manual) y **P2a cerrado** (PCB de 150×230 mm
+colocado, tag `v7-p2a`). **P2b en curso**: netclasses, `.kicad_dru`, `pinpad`/`netdiff` y DRC de
+colocación cerrados; el ruteo de 163 redes sigue pendiente (0 pistas, 499 unconnected de DRC).
+Mod_MED_V7 se cerró como insumo de nivel 3 (ERC 0, DRC 0, BOM 110/133 con LCSC y 9 gaps). No se
+ordenó, no se pagó, no se fabricó.
+
 ## Mapa
 
 | Carpeta | Qué hay |
@@ -35,7 +42,7 @@ definitiva hasta cerrar arquitectura, BOM completo y simulaciones (D-034).**
 | `09_Convocatorias/` | RREDSI 2026 y YCAF 2026 |
 | `10_Medios/` | Fotos de campo, renders, canvas |
 | `11_Archivo/` | Respaldo original y mod_p archivado |
-| `Mod_MED_V7/` | Repo local independiente (insumo D-018, sin remoto); no versionado en este árbol |
+| `Mod_MED_V7/` | Repo local independiente (insumo D-018, sin remoto); cerrado nivel 3 el 2026-12-10 (ERC 0, DRC 0, BOM 110/133 con LCSC + 9 gaps); no versionado en este árbol |
 | `tools/` | Utilidades propias (`ivx`, scripts); `ivx` es repo independiente |
 
 ## Documentos para empezar
@@ -52,6 +59,10 @@ definitiva hasta cerrar arquitectura, BOM completo y simulaciones (D-034).**
 8. `00_Gestion/INVESTIGACION_D009_2026-12-10.md` — veredicto de la topología de corte y descarga.
 9. `00_Gestion/SESION_DECISIONES_2026-12-09.md` y `00_Gestion/HANDOFF_P1.md` — cierre P0 y
    entradas para la siguiente fase.
+10. `00_Gestion/REPORTE_P2A.md`, `00_Gestion/REPORTE_P2B_REGLAS.md` y
+    `00_Gestion/AUDITORIA_INTEGRAL_P2B.md` — estado de P2: colocación, reglas y auditoría
+    integral; el ruteo sigue siendo el bloqueo. `00_Gestion/ESTADO_V7.md` es la matriz de
+    evidencia vigente.
 
 ## Hardware vivo (no duplicado, 2,2 GB)
 

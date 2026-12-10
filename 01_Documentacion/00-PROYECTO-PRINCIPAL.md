@@ -17,6 +17,11 @@ aliases:
 
 # Trazador de Curvas I-V Capacitivo
 
+> **Nota de vigencia (2026-12-10).** Este documento describe el concepto V6 (XIAO ESP32-C3 +
+> INA228, objetivo <50 USD). La arquitectura vigente es V7-A: ESP32-S3 + AMC3301/AMC1311B +
+> ADS131M04, placa única P+S+C+X de 150×230 mm. Ver `README.md`, `00_Gestion/ESTADO_V7.md` y
+> `07_Diseno_V7/REQUISITOS_V7.md`. El texto se conserva como teoría y contexto histórico.
+
 > [!abstract] Resumen en una frase
 > Un instrumento de bajo costo (objetivo < 50 USD por placa) que mide automáticamente la **curva de corriente contra voltaje (curva I-V)** de un panel solar fotovoltaico usando un **capacitor como carga electrónica**, un microcontrolador **XIAO ESP32-C3** y un sensor de potencia de precisión **INA228**.
 
