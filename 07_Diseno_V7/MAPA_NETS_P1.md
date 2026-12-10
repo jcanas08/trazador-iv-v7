@@ -215,3 +215,20 @@ alias en el texto. `SHUNT_SNS_N` es `HGND_I`; se usa `HGND_I`.
 - [ ] `PGND` y `GND` se unen solo en `NT_PGND`.
 - [ ] Los 22 test points existen y son accesibles en el layout.
 - [ ] El netlist de P1b se compara contra este mapa: toda diferencia se justifica y se registra.
+
+## 15. Erratas P1b (2026-12-10)
+
+La captura del esquemático único ajustó estos puntos; el mapa sigue siendo la autoridad de
+nombres salvo donde se indica.
+
+| Tema | Mapa P1a | Implementado P1b | Motivo |
+|---|---|---|---|
+| Nodo del shunt | `PANEL+` → RS P1; `SHUNT_PWR_N` → Q1A | Igual, pero el shunt es `RS1` en `02_Sense_I` y `Q5` drena `SHUNT_PWR_N` | D-036 |
+| Común del AMC3301 | `HGND_I` flota | `NT5` une `HGND_I` a `SHUNT_PWR_N` | El AMC3301 necesita común en el terminal del shunt |
+| Riel aislado | `+3V3_ISO` único | `+3V3_ISO_V` (PS2/U3) y `+3V3_ISO_B` (U16/U19) | Hay dos B0303S, uno por AMC1311B; no se paralelan |
+| AIN2 | Diagnóstico VDD/2 | G (celda de referencia) | D-016 manda; no hay canal libre para el diagnóstico |
+| AIN3 | Vbanco | Vbanco (`V2_ATTP`/`V2_ATTN`) | D-016; se rewireó el filtro de 04_ADC |
+| Test points | TP1-TP22 con numeración fija | TP1-TP3 y TP7-TP11 existentes; TP4-TP6 y TP12-TP25 nuevos | Los números de TP1/2/3/7-11 ya estaban en 05/06; se documenta la tabla real en `REVISION_ESQUEMATICO.md` §8 |
+| CMD/REV/RTC | Desde el MCU sin pin asignado | CMD_Q1=GPIO38, CMD_Q2=GPIO46, REV_FLAG=MTDI, RTC_INT=MTCK, RTC_SQW=MTDO | Pines libres reales; el header JTAG queda en TMS y se usa USB-JTAG |
+| TFT_BL | GPIO | +3V3 (header J7.7) | Módulo TFT externo/DNP; sin GPIO dedicado |
+| Designadores | `Q1A/Q1B`, `R_*`, `C_*` | `Q5/Q6`, `R47-R89`, `C73-C98`, `PS3/PS4`, `J10-J12`, `NT5` | KiCad exige prefijo+numero para anotar y rutear |

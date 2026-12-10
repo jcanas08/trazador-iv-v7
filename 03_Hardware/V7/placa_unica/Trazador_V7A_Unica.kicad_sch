@@ -1,0 +1,284 @@
+(kicad_sch
+	(version 20231120)
+	(generator "eeschema")
+	(generator_version "8.0")
+	(uuid "04eb1d27-83a4-40c1-9f67-ccd4402f2b27")
+	(paper "A1")
+	(title_block
+		(title "Trazador_V7A_Unica - placa unica P+S+C+X Trazador I-V V7")
+		(date "")
+		(rev "A")
+		(company "Universidad Autonoma de Manizales")
+		(comment 1 "JPCC campo - medicion 0-100 V / 0-30 A, testeable en banco")
+		(comment 2 "Universidad Autonoma de Manizales - semillero Investigacion de Energias Renovables")
+		(comment 3 "Disenador: Juan E Canas")
+	)
+	(lib_symbols
+	)
+	(text "DIAGRAMA DE BLOQUES"
+		(at 30 35 0)
+		(effects (font (size 3 3) bold) (justify left bottom))
+		(uuid "099a0603-1f04-41fd-942e-196f675d1c15")
+	)
+	(text "Mod_MED_V7 mide tension y corriente del panel con cadena aislada y las digitaliza con el ADS131M04."
+		(at 30 42 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "7f405ae0-a033-4e88-9b85-2be545928e5f")
+	)
+	(text "La placa entrega el panel al banco externo por J2. No incluye conmutacion, disipador ni ventilador."
+		(at 30 47 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "b900be30-40c2-47e4-bce8-3799bef41ce0")
+	)
+	(text "TABLA DE CONTENIDO"
+		(at 30 380 0)
+		(effects (font (size 2.2 2.2) bold) (justify left bottom))
+		(uuid "bd0a1d59-53b6-41c4-8d9f-fdb1b3d3dbc3")
+	)
+	(text " 2   01 Entrada, proteccion y divisor   [01_Input.kicad_sch]"
+		(at 30 388 0)
+		(effects (font (size 1.6 1.6)) (justify left bottom))
+		(uuid "84685d14-18d6-4ae1-9c7b-9c99a7f1b467")
+	)
+	(text " 3   02 Canal de corriente (AMC3301)   [02_Sense_I.kicad_sch]"
+		(at 30 393 0)
+		(effects (font (size 1.6 1.6)) (justify left bottom))
+		(uuid "7d251a49-8026-4bb8-b688-e50fe2cd3722")
+	)
+	(text " 4   03 Canal de tension (AMC1311B)   [03_Sense_V.kicad_sch]"
+		(at 30 398 0)
+		(effects (font (size 1.6 1.6)) (justify left bottom))
+		(uuid "93e3e311-39eb-495d-874b-296784ab9549")
+	)
+	(text " 5   04 ADC ADS131M04   [04_ADC.kicad_sch]"
+		(at 30 403 0)
+		(effects (font (size 1.6 1.6)) (justify left bottom))
+		(uuid "36074af0-ad74-46ee-b0b4-373b4506a0ef")
+	)
+	(text " 6   05 Reloj y alimentacion   [05_Clock_Power.kicad_sch]"
+		(at 30 408 0)
+		(effects (font (size 1.6 1.6)) (justify left bottom))
+		(uuid "ae40c3f3-0f5b-4001-af0e-16e5c627a20c")
+	)
+	(text " 7   06 MCU ESP32-S3   [06_MCU.kicad_sch]"
+		(at 30 413 0)
+		(effects (font (size 1.6 1.6)) (justify left bottom))
+		(uuid "1b20b0e3-1aaa-472e-9a49-93777bfde1c3")
+	)
+	(text "REVISIONES"
+		(at 330 380 0)
+		(effects (font (size 2.2 2.2) bold) (justify left bottom))
+		(uuid "42dfc929-a961-428d-bdf1-7b66a9479461")
+	)
+	(text "Rev A  2026-11-18  Emision inicial DRAFT (esquematico)."
+		(at 330 388 0)
+		(effects (font (size 1.6 1.6)) (justify left bottom))
+		(uuid "03a4eb97-ea5c-4feb-b7eb-296b19cb60c1")
+	)
+	(text "Rev A  2026-11-18  PCB 4 capas, stackup JLCPCB 1 oz / 1,6 mm."
+		(at 330 393 0)
+		(effects (font (size 1.6 1.6)) (justify left bottom))
+		(uuid "ca760c80-5068-44ad-8ce4-699eb0b7b2f2")
+	)
+	(sheet
+		(at 30 60)
+		(size 170 120)
+		(stroke (width 0) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "c4c689ce-d4a2-49cb-a460-10b3802f82f3")
+		(property "Sheetname" "01 Entrada, proteccion y divisor"
+			(at 30 58.73 0)
+			(effects (font (size 1.905 1.905) bold) (justify left bottom))
+		)
+		(property "Sheetfile" "01_Input.kicad_sch"
+			(at 30.5 61.27 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(instances
+			(project "Trazador_V7A_Unica"
+				(path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 240 60)
+		(size 170 120)
+		(stroke (width 0) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "ad653291-d7da-47b0-9f38-73b426efa067")
+		(property "Sheetname" "02 Canal de corriente (AMC3301)"
+			(at 240 58.73 0)
+			(effects (font (size 1.905 1.905) bold) (justify left bottom))
+		)
+		(property "Sheetfile" "02_Sense_I.kicad_sch"
+			(at 240.5 61.27 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(instances
+			(project "Trazador_V7A_Unica"
+				(path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30 240)
+		(size 170 120)
+		(stroke (width 0) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "c1b77846-fc14-433c-9ffa-f5021f7fae86")
+		(property "Sheetname" "03 Canal de tension (AMC1311B)"
+			(at 30 238.73 0)
+			(effects (font (size 1.905 1.905) bold) (justify left bottom))
+		)
+		(property "Sheetfile" "03_Sense_V.kicad_sch"
+			(at 30.5 241.27 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(instances
+			(project "Trazador_V7A_Unica"
+				(path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 240 240)
+		(size 170 120)
+		(stroke (width 0) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "5a6002a2-9009-4ab2-adf5-84f73ae345d2")
+		(property "Sheetname" "04 ADC ADS131M04"
+			(at 240 238.73 0)
+			(effects (font (size 1.905 1.905) bold) (justify left bottom))
+		)
+		(property "Sheetfile" "04_ADC.kicad_sch"
+			(at 240.5 241.27 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(instances
+			(project "Trazador_V7A_Unica"
+				(path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 450 60)
+		(size 170 120)
+		(stroke (width 0) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "e3ffb0bc-20c3-4318-a30a-5c8aebb0cf02")
+		(property "Sheetname" "05 Reloj y alimentacion"
+			(at 450 58.73 0)
+			(effects (font (size 1.905 1.905) bold) (justify left bottom))
+		)
+		(property "Sheetfile" "05_Clock_Power.kicad_sch"
+			(at 450.5 61.27 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(instances
+			(project "Trazador_V7A_Unica"
+				(path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 450 240)
+		(size 170 120)
+		(stroke (width 0) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "944e73ed-73da-4f98-85b6-deee8964a941")
+		(property "Sheetname" "06 MCU ESP32-S3"
+			(at 450 238.73 0)
+			(effects (font (size 1.905 1.905) bold) (justify left bottom))
+		)
+		(property "Sheetfile" "06_MCU.kicad_sch"
+			(at 450.5 241.27 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(instances
+			(project "Trazador_V7A_Unica"
+				(path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30 420)
+		(size 170 120)
+		(stroke (width 0) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "a07c0a07-0000-4000-8000-000000000007")
+		(property "Sheetname" "07 Potencia y conmutacion"
+			(at 30 418.73 0)
+			(effects (font (size 1.905 1.905) bold) (justify left bottom))
+		)
+		(property "Sheetfile" "07_Power.kicad_sch"
+			(at 30.5 421.27 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(instances
+			(project "Trazador_V7A_Unica"
+				(path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 240 420)
+		(size 170 120)
+		(stroke (width 0) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "a08c0a08-0000-4000-8000-000000000008")
+		(property "Sheetname" "08 Alimentacion 12 V y USB"
+			(at 240 418.73 0)
+			(effects (font (size 1.905 1.905) bold) (justify left bottom))
+		)
+		(property "Sheetfile" "08_Supplies.kicad_sch"
+			(at 240.5 421.27 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(instances
+			(project "Trazador_V7A_Unica"
+				(path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 450 420)
+		(size 170 120)
+		(stroke (width 0) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "a09c0a09-0000-4000-8000-000000000009")
+		(property "Sheetname" "09 Test points y DS18B20"
+			(at 450 418.73 0)
+			(effects (font (size 1.905 1.905) bold) (justify left bottom))
+		)
+		(property "Sheetfile" "09_TestPoints.kicad_sch"
+			(at 450.5 421.27 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(instances
+			(project "Trazador_V7A_Unica"
+				(path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27"
+					(page "10")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/" (page "1"))
+	)
+)

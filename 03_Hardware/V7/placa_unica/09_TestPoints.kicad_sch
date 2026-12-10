@@ -1,0 +1,1642 @@
+(kicad_sch (version 20250114) (generator "eeschema") (generator_version "10.0")
+  (uuid "a09c0a09-0000-4000-8000-000000000009") (paper "A4")
+  (title_block (title "Trazador V7-A - 09 Test points y DS18B20") (company "Trazador IV / UAM") (rev "P1B") (date "2026-12-10"))
+  (lib_symbols
+  (symbol "V7A:Trazador_C" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "C" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_C" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_C_0_1"
+      (rectangle (start -10.16 -5.08) (end 10.16 5.08) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_C_1_1"
+    (pin passive line (at -5.08 0.00 180) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 5.08 0.00 0) (length 2.54) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "V7A:Trazador_CONN3" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "J" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_CONN3" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_CONN3_0_1"
+      (rectangle (start -10.16 -10.16) (end 0.00 10.16) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_CONN3_1_1"
+    (pin passive line (at -5.08 5.08 180) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at -5.08 0.00 180) (length 2.54) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at -5.08 -5.08 180) (length 2.54) (name "3" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "V7A:Trazador_R" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "R" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_R" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_R_0_1"
+      (rectangle (start -10.16 -5.08) (end 10.16 5.08) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_R_1_1"
+    (pin passive line (at -5.08 0.00 180) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 5.08 0.00 0) (length 2.54) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "V7A:Trazador_TP" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "TP" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_TP" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_TP_0_1"
+      (rectangle (start -5.08 -5.08) (end 5.08 5.08) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_TP_1_1"
+    (pin passive line (at 0.00 0.00 270) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  )
+  (symbol (lib_id "V7A:Trazador_TP")
+    (at 25.4 25.4 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "5509ac06-c474-4aac-ab91-1b1892dee48a")
+    (property "Reference" "TP4"
+      (at 25.4 15.399999999999999 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "BANCO+"
+      (at 25.4 35.4 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 25.4 25.4 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 25.4 25.4 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 25.4 25.4 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 25.4 25.4 0)
+      (hide yes)
+    )
+    (property "Description" "Test point BANCO+"
+      (at 25.4 25.4 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "10ca8d88-477f-4232-b7c7-01e73aabb00c")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a09c0a09-0000-4000-8000-000000000009"
+          (reference "TP4")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_TP")
+    (at 69.85 25.4 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "23bf1107-3835-4008-a164-1a522c0c3c18")
+    (property "Reference" "TP5"
+      (at 69.85 15.399999999999999 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "SRC_COM"
+      (at 69.85 35.4 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 69.85 25.4 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 69.85 25.4 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 69.85 25.4 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 69.85 25.4 0)
+      (hide yes)
+    )
+    (property "Description" "Test point SRC_COM"
+      (at 69.85 25.4 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "502c3aa7-bb00-48fd-b115-956acf7d9600")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a09c0a09-0000-4000-8000-000000000009"
+          (reference "TP5")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_TP")
+    (at 114.30000000000001 25.4 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "3588396d-414e-4395-a45d-54151922efe0")
+    (property "Reference" "TP6"
+      (at 114.30000000000001 15.399999999999999 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "GATE_Q1"
+      (at 114.30000000000001 35.4 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 114.30000000000001 25.4 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 114.30000000000001 25.4 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 114.30000000000001 25.4 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 114.30000000000001 25.4 0)
+      (hide yes)
+    )
+    (property "Description" "Test point GATE_Q1"
+      (at 114.30000000000001 25.4 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "69c07baf-88b3-4829-930b-6b09e29b68e6")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a09c0a09-0000-4000-8000-000000000009"
+          (reference "TP6")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_TP")
+    (at 158.75000000000003 25.4 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "2ca925a7-cf63-4057-a40d-f4c26f965e13")
+    (property "Reference" "TP12"
+      (at 158.75000000000003 15.399999999999999 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "GATE_Q2"
+      (at 158.75000000000003 35.4 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 158.75000000000003 25.4 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 158.75000000000003 25.4 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 158.75000000000003 25.4 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 158.75000000000003 25.4 0)
+      (hide yes)
+    )
+    (property "Description" "Test point GATE_Q2"
+      (at 158.75000000000003 25.4 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "9326a5cf-e3b2-43fa-8b37-9bbc1f3a6217")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a09c0a09-0000-4000-8000-000000000009"
+          (reference "TP12")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_TP")
+    (at 25.4 58.42 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f6ac94fd-9033-44dc-b487-2659391c5d3c")
+    (property "Reference" "TP13"
+      (at 25.4 48.42 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "HGND_I"
+      (at 25.4 68.42 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 25.4 58.42 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 25.4 58.42 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 25.4 58.42 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 25.4 58.42 0)
+      (hide yes)
+    )
+    (property "Description" "Test point HGND_I"
+      (at 25.4 58.42 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "34a956b4-4603-42e8-adb8-17495bf5fd9f")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a09c0a09-0000-4000-8000-000000000009"
+          (reference "TP13")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_TP")
+    (at 69.85 58.42 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "6f8fe803-9077-45b8-a637-4719b629d153")
+    (property "Reference" "TP14"
+      (at 69.85 48.42 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "GND1_HV"
+      (at 69.85 68.42 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 69.85 58.42 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 69.85 58.42 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 69.85 58.42 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 69.85 58.42 0)
+      (hide yes)
+    )
+    (property "Description" "Test point GND1_HV"
+      (at 69.85 58.42 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "b3a8cd43-4f75-4f68-a4ea-c2308e6fd6de")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a09c0a09-0000-4000-8000-000000000009"
+          (reference "TP14")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_TP")
+    (at 114.30000000000001 58.42 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "9816c3ac-d225-4f33-91f5-4f060008b0e4")
+    (property "Reference" "TP15"
+      (at 114.30000000000001 48.42 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "I_OUTN"
+      (at 114.30000000000001 68.42 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 114.30000000000001 58.42 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 114.30000000000001 58.42 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 114.30000000000001 58.42 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 114.30000000000001 58.42 0)
+      (hide yes)
+    )
+    (property "Description" "Test point I_OUTN"
+      (at 114.30000000000001 58.42 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "e721a0d4-c1fb-47ef-a0ec-fb15b4fb47ac")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a09c0a09-0000-4000-8000-000000000009"
+          (reference "TP15")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_TP")
+    (at 158.75000000000003 58.42 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "dd31ebb1-c3ba-4b31-be12-9dae2c84200a")
+    (property "Reference" "TP16"
+      (at 158.75000000000003 48.42 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "V_OUTN"
+      (at 158.75000000000003 68.42 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 158.75000000000003 58.42 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 158.75000000000003 58.42 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 158.75000000000003 58.42 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 158.75000000000003 58.42 0)
+      (hide yes)
+    )
+    (property "Description" "Test point V_OUTN"
+      (at 158.75000000000003 58.42 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "9cccc241-e06f-441f-bada-a5723d011616")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a09c0a09-0000-4000-8000-000000000009"
+          (reference "TP16")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_TP")
+    (at 25.4 91.44 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "2c89a029-d668-4f2e-a7ed-c067f3b607dd")
+    (property "Reference" "TP17"
+      (at 25.4 81.44 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "V2_OUTP"
+      (at 25.4 101.44 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 25.4 91.44 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 25.4 91.44 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 25.4 91.44 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 25.4 91.44 0)
+      (hide yes)
+    )
+    (property "Description" "Test point V2_OUTP"
+      (at 25.4 91.44 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "a542905d-daa7-4691-9058-2dc50631c119")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a09c0a09-0000-4000-8000-000000000009"
+          (reference "TP17")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_TP")
+    (at 69.85 91.44 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "4267ac1b-dd75-41c2-846d-c532020db736")
+    (property "Reference" "TP18"
+      (at 69.85 81.44 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "V2_OUTN"
+      (at 69.85 101.44 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 69.85 91.44 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 69.85 91.44 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 69.85 91.44 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 69.85 91.44 0)
+      (hide yes)
+    )
+    (property "Description" "Test point V2_OUTN"
+      (at 69.85 91.44 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "939831b1-a02b-4f36-9734-8c7f228ed8fd")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a09c0a09-0000-4000-8000-000000000009"
+          (reference "TP18")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_TP")
+    (at 114.30000000000001 91.44 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "5c8cc684-ed78-4ae8-a32d-a9ba7c21da11")
+    (property "Reference" "TP19"
+      (at 114.30000000000001 81.44 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "AIN0P"
+      (at 114.30000000000001 101.44 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 114.30000000000001 91.44 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 114.30000000000001 91.44 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 114.30000000000001 91.44 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 114.30000000000001 91.44 0)
+      (hide yes)
+    )
+    (property "Description" "Test point AIN0P"
+      (at 114.30000000000001 91.44 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "5b3362bf-8d29-4a2c-9859-357a3e961823")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a09c0a09-0000-4000-8000-000000000009"
+          (reference "TP19")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_TP")
+    (at 158.75000000000003 91.44 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "e956bee4-89a6-45b1-a1a3-ff5a7dad6922")
+    (property "Reference" "TP20"
+      (at 158.75000000000003 81.44 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "AIN1P"
+      (at 158.75000000000003 101.44 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 158.75000000000003 91.44 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 158.75000000000003 91.44 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 158.75000000000003 91.44 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 158.75000000000003 91.44 0)
+      (hide yes)
+    )
+    (property "Description" "Test point AIN1P"
+      (at 158.75000000000003 91.44 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "dd900a18-b65b-47b7-805d-d38d78b973c8")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a09c0a09-0000-4000-8000-000000000009"
+          (reference "TP20")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_TP")
+    (at 25.4 124.46000000000001 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "5ad2e682-5dad-45cf-9bd1-496a1e4b8326")
+    (property "Reference" "TP21"
+      (at 25.4 114.46000000000001 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "AIN3P"
+      (at 25.4 134.46 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 25.4 124.46000000000001 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 25.4 124.46000000000001 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 25.4 124.46000000000001 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 25.4 124.46000000000001 0)
+      (hide yes)
+    )
+    (property "Description" "Test point AIN3P"
+      (at 25.4 124.46000000000001 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "50f06ab9-6432-455f-b8d3-87170df2472b")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a09c0a09-0000-4000-8000-000000000009"
+          (reference "TP21")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_TP")
+    (at 69.85 124.46000000000001 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "bfdd2f98-617e-4465-8a20-db449cc60cf9")
+    (property "Reference" "TP22"
+      (at 69.85 114.46000000000001 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "+12V_SYS"
+      (at 69.85 134.46 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 69.85 124.46000000000001 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 69.85 124.46000000000001 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 69.85 124.46000000000001 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 69.85 124.46000000000001 0)
+      (hide yes)
+    )
+    (property "Description" "Test point +12V_SYS"
+      (at 69.85 124.46000000000001 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "4be502ff-21bf-4337-920a-4b112be3ebe5")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a09c0a09-0000-4000-8000-000000000009"
+          (reference "TP22")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_TP")
+    (at 114.30000000000001 124.46000000000001 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "9c6d89ec-ff0b-41d6-bbbf-57bcda055af7")
+    (property "Reference" "TP23"
+      (at 114.30000000000001 114.46000000000001 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "+3V3_ISO_V"
+      (at 114.30000000000001 134.46 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 114.30000000000001 124.46000000000001 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 114.30000000000001 124.46000000000001 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 114.30000000000001 124.46000000000001 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 114.30000000000001 124.46000000000001 0)
+      (hide yes)
+    )
+    (property "Description" "Test point +3V3_ISO_V"
+      (at 114.30000000000001 124.46000000000001 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "846aefc8-cda2-4bcf-883f-d6655c7678da")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a09c0a09-0000-4000-8000-000000000009"
+          (reference "TP23")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_TP")
+    (at 158.75000000000003 124.46000000000001 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "adb2eef4-f1ca-4e03-be1f-e71679e22f07")
+    (property "Reference" "TP24"
+      (at 158.75000000000003 114.46000000000001 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "DS18B20"
+      (at 158.75000000000003 134.46 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 158.75000000000003 124.46000000000001 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 158.75000000000003 124.46000000000001 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 158.75000000000003 124.46000000000001 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 158.75000000000003 124.46000000000001 0)
+      (hide yes)
+    )
+    (property "Description" "Test point DS18B20"
+      (at 158.75000000000003 124.46000000000001 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "64f79871-4a5d-4bca-9775-438059438e1c")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a09c0a09-0000-4000-8000-000000000009"
+          (reference "TP24")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_TP")
+    (at 25.4 157.48000000000002 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "d499f7ea-ff6d-42ff-8e2e-8197f3aed467")
+    (property "Reference" "TP25"
+      (at 25.4 147.48000000000002 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "+3V3_ISO_B"
+      (at 25.4 167.48000000000002 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 25.4 157.48000000000002 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 25.4 157.48000000000002 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 25.4 157.48000000000002 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 25.4 157.48000000000002 0)
+      (hide yes)
+    )
+    (property "Description" "Test point +3V3_ISO_B"
+      (at 25.4 157.48000000000002 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "6bfa550c-1780-4bcc-b7f1-835317d54a9f")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a09c0a09-0000-4000-8000-000000000009"
+          (reference "TP25")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_CONN3")
+    (at 203.2 30.48 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "94d2b607-df24-4cbb-920b-c14fccd84ef3")
+    (property "Reference" "J12"
+      (at 203.2 20.48 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "DS18B20"
+      (at 203.2 40.480000000000004 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+      (at 203.2 30.48 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 203.2 30.48 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 203.2 30.48 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 203.2 30.48 0)
+      (hide yes)
+    )
+    (property "Description" "Conector DS18B20 (1-Wire)"
+      (at 203.2 30.48 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "b3ddd1b9-b120-4914-bd1d-4252526d2b13")
+      )
+      (pin "2"
+        (uuid "22ee27c4-155c-4904-8314-360c9b4feabd")
+      )
+      (pin "3"
+        (uuid "a38008de-924c-4c10-a5d9-57f7a5cc9820")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a09c0a09-0000-4000-8000-000000000009"
+          (reference "J12")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_R")
+    (at 203.2 50.8 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "c357204e-c357-4345-8c9d-ce5236e69b9e")
+    (property "Reference" "R89"
+      (at 203.2 40.8 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "4.7k"
+      (at 203.2 60.8 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+      (at 203.2 50.8 0)
+      (hide yes)
+    )
+    (property "LCSC" "C25900"
+      (at 203.2 50.8 0)
+      (hide yes)
+    )
+    (property "MPN" "0402WGF4701TCE"
+      (at 203.2 50.8 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 203.2 50.8 0)
+      (hide yes)
+    )
+    (property "Description" "Pull-up 1-Wire del DS18B20"
+      (at 203.2 50.8 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "fde1b357-2270-409f-9fc8-caa2f5ab5615")
+      )
+      (pin "2"
+        (uuid "5508e9f7-4a44-4934-abf2-32ea7a7ae366")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a09c0a09-0000-4000-8000-000000000009"
+          (reference "R89")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_C")
+    (at 203.2 71.12 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "030fc520-0af1-4029-a886-47aaef8b8248")
+    (property "Reference" "C72"
+      (at 203.2 61.120000000000005 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "100n"
+      (at 203.2 81.12 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+      (at 203.2 71.12 0)
+      (hide yes)
+    )
+    (property "LCSC" "C1525"
+      (at 203.2 71.12 0)
+      (hide yes)
+    )
+    (property "MPN" "CL05B104KO5NNNC"
+      (at 203.2 71.12 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 203.2 71.12 0)
+      (hide yes)
+    )
+    (property "Description" "Desacople DCDC_IN del AMC3301; colocar junto a U2 en P2a"
+      (at 203.2 71.12 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "49f36d51-018a-4092-aebe-0de1743f2e5f")
+      )
+      (pin "2"
+        (uuid "26358f03-8765-443d-81c5-4a8ad0fd2f27")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a09c0a09-0000-4000-8000-000000000009"
+          (reference "C72")
+          (unit 1)
+        )
+      )
+    )
+  )
+
+  (wire
+    (pts
+      (xy 25.40 25.40) (xy 20.32 25.40)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "b62f04cb-5b03-49c2-be98-8e5ee2fb7478")
+  )
+  (wire
+    (pts
+      (xy 69.85 25.40) (xy 64.77 25.40)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "95e71733-a5a6-4434-899b-7fae1385923a")
+  )
+  (wire
+    (pts
+      (xy 114.30 25.40) (xy 109.22 25.40)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "ae3823f4-d31f-48cf-b9fd-4fdf84956fb9")
+  )
+  (wire
+    (pts
+      (xy 158.75 25.40) (xy 153.67 25.40)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "3322d92b-36ae-4b24-9ac2-cae940d57ce4")
+  )
+  (wire
+    (pts
+      (xy 25.40 58.42) (xy 20.32 58.42)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "e4ad29d7-e5a9-493a-90cd-d861075e43ce")
+  )
+  (wire
+    (pts
+      (xy 69.85 58.42) (xy 64.77 58.42)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "f2c7aa15-b4f1-4c81-99f4-c4a6c25255f6")
+  )
+  (wire
+    (pts
+      (xy 114.30 58.42) (xy 109.22 58.42)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "8cfec39f-48e3-4264-b0aa-6814dd5c3727")
+  )
+  (wire
+    (pts
+      (xy 158.75 58.42) (xy 153.67 58.42)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "4b3311c9-ade7-40dd-8119-d9fcbb391a70")
+  )
+  (wire
+    (pts
+      (xy 25.40 91.44) (xy 20.32 91.44)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "29a2c91c-0103-4a2a-bc0e-edaebe436150")
+  )
+  (wire
+    (pts
+      (xy 69.85 91.44) (xy 64.77 91.44)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "903334da-aeaa-476d-a516-efe0862533d1")
+  )
+  (wire
+    (pts
+      (xy 114.30 91.44) (xy 109.22 91.44)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "bbc0e960-5699-4279-bc75-98a30259691d")
+  )
+  (wire
+    (pts
+      (xy 158.75 91.44) (xy 153.67 91.44)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "8206287c-c2cb-4fe7-b376-366a24e6c774")
+  )
+  (wire
+    (pts
+      (xy 25.40 124.46) (xy 20.32 124.46)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "08ea4077-c90d-473d-a94d-252d8d8fcbc7")
+  )
+  (wire
+    (pts
+      (xy 69.85 124.46) (xy 64.77 124.46)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "b1eb6643-5760-4bf4-aa02-2ea3ffa35bba")
+  )
+  (wire
+    (pts
+      (xy 114.30 124.46) (xy 109.22 124.46)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "4069aacd-fda6-4336-b3a2-0c87f88430c3")
+  )
+  (wire
+    (pts
+      (xy 158.75 124.46) (xy 153.67 124.46)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "2a08c18e-857b-49a8-aaa1-4b0f5ae4c579")
+  )
+  (wire
+    (pts
+      (xy 25.40 157.48) (xy 20.32 157.48)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "ccf2750a-9571-4da6-85c7-707d7243027c")
+  )
+  (wire
+    (pts
+      (xy 198.12 25.40) (xy 193.04 25.40)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "974f8d23-f93f-4373-a2a3-51f3b213f7a8")
+  )
+  (wire
+    (pts
+      (xy 198.12 30.48) (xy 193.04 30.48)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "7f4f727b-7da3-4ac2-ace7-d0d98ded5078")
+  )
+  (wire
+    (pts
+      (xy 198.12 35.56) (xy 193.04 35.56)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "03a4c5dc-eb48-46f6-a2b1-659cf1811e57")
+  )
+  (wire
+    (pts
+      (xy 198.12 50.80) (xy 193.04 50.80)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "bf899866-0720-483b-b0bf-5b1e3b129e23")
+  )
+  (wire
+    (pts
+      (xy 208.28 50.80) (xy 213.36 50.80)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "f09c003f-a8c5-40ff-957b-6c26454879d7")
+  )
+  (wire
+    (pts
+      (xy 198.12 71.12) (xy 193.04 71.12)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "0f58bacd-2634-4dcf-993b-7fe267131f8e")
+  )
+  (wire
+    (pts
+      (xy 208.28 71.12) (xy 213.36 71.12)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "9315c769-7cdc-449a-aa78-46afe77b0081")
+  )
+  (global_label "BANCO+"
+    (shape bidirectional)
+    (at 20.32 25.40 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "1def2e22-d14a-4ef6-ae79-6549de9edffe")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 20.32 25.40 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "SRC_COM"
+    (shape bidirectional)
+    (at 64.77 25.40 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "a046f14f-6e0f-4fe8-b363-00ee184e29e3")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 64.77 25.40 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "GATE_Q1"
+    (shape bidirectional)
+    (at 109.22 25.40 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "d2d28c9c-9b01-4876-a422-bc3f5ec2237e")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 109.22 25.40 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "GATE_Q2"
+    (shape bidirectional)
+    (at 153.67 25.40 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "e78f2419-108e-497c-853f-c02e7c890069")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 153.67 25.40 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "HGND_I"
+    (shape bidirectional)
+    (at 20.32 58.42 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "2498e398-d2de-4de5-9c7b-d058eb1d20ca")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 20.32 58.42 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "GND1_HV"
+    (shape bidirectional)
+    (at 64.77 58.42 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "ee5d6a02-667f-4b39-8853-d92e0f760631")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 64.77 58.42 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "I_OUTN"
+    (shape bidirectional)
+    (at 109.22 58.42 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "78e7e475-b2d1-44b3-b7d0-394c10b41555")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 109.22 58.42 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "V_OUTN"
+    (shape bidirectional)
+    (at 153.67 58.42 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "61cf32d3-9ab7-4212-8cb4-973289c43054")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 153.67 58.42 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "V2_OUTP"
+    (shape bidirectional)
+    (at 20.32 91.44 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "7ba8949c-dd57-45dd-8f81-4c7841a2dbbe")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 20.32 91.44 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "V2_OUTN"
+    (shape bidirectional)
+    (at 64.77 91.44 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "b98fee1f-a2bb-4894-80ef-5e2d30a47a0d")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 64.77 91.44 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "AIN0P"
+    (shape bidirectional)
+    (at 109.22 91.44 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "5c44ab56-d4f6-4fb1-b4a6-e985f0833330")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 109.22 91.44 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "AIN1P"
+    (shape bidirectional)
+    (at 153.67 91.44 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "a951eb8f-33f3-4a76-9360-f2c8a4d22ae3")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 153.67 91.44 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "AIN3P"
+    (shape bidirectional)
+    (at 20.32 124.46 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "6b51d3a9-8dfe-4198-ac23-783189e11bd4")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 20.32 124.46 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "+12V_SYS"
+    (shape bidirectional)
+    (at 64.77 124.46 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "53245c63-2815-41a2-acc1-8a37ffd132c3")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 64.77 124.46 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "+3V3_ISO_V"
+    (shape bidirectional)
+    (at 109.22 124.46 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "86ea9902-636d-44e7-a16c-5b9fae391864")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 109.22 124.46 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "DS18B20"
+    (shape bidirectional)
+    (at 153.67 124.46 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "ea519389-1de1-4d5e-8dbc-f8fbb19218bb")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 153.67 124.46 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "+3V3_ISO_B"
+    (shape bidirectional)
+    (at 20.32 157.48 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "536a59e4-85f6-4c0c-88e7-15c1aedff603")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 20.32 157.48 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "+3V3"
+    (shape bidirectional)
+    (at 193.04 25.40 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "9f6a17bd-71ee-46d7-95bd-967aff911027")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 193.04 25.40 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "DS18B20"
+    (shape bidirectional)
+    (at 193.04 30.48 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "bbaaeb93-d556-4358-af90-b0d5652e8f99")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 193.04 30.48 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "GND"
+    (shape bidirectional)
+    (at 193.04 35.56 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "41524d03-6e1f-4f30-89d3-0daad9e69c01")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 193.04 35.56 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "+3V3"
+    (shape bidirectional)
+    (at 193.04 50.80 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "aeefad19-0475-4859-a1d7-478af7ce5983")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 193.04 50.80 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "DS18B20"
+    (shape bidirectional)
+    (at 213.36 50.80 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "049fd193-3495-44c3-962c-63a096ac99a3")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 213.36 50.80 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "LDO_OUT"
+    (shape bidirectional)
+    (at 193.04 71.12 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "b6fbd455-69e2-4c1b-b471-763b8de8840f")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 193.04 71.12 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "GND"
+    (shape bidirectional)
+    (at 213.36 71.12 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "4a9b1ec7-28f0-4234-b083-5af01615f9e7")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 213.36 71.12 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (text "TP1-TP3 y TP7-TP11 ya existen en 05/06. Esta hoja agrega los 16 restantes y el DS18B20."
+    (at 30 190 0)
+    (effects (font (size 1.6 1.6)) (justify left bottom))
+    (uuid "3364cdba-54c9-42af-8d72-9255baed313e")
+  )
+  (sheet_instances (path "/" (page "1")))
+  (embedded_fonts no)
+)

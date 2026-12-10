@@ -18,6 +18,41 @@ pendiente con dueño y fecha.
 - Pendiente: P1b (esquemático único), P1c (BOM unificado), P1d (simulaciones/DFMEA/error budget),
   P1e (ERC final, plan de ensayo, handoff P2).
 
+## 0b. Estado P1b (2026-12-10)
+
+- Esquemático único `03_Hardware/V7/placa_unica/Trazador_V7A_Unica.kicad_pro` con 9 hojas,
+  275 componentes y 163 redes. ERC **0 errores / 0 warnings**; netlist exportado sin aviso de
+  anotación; PDF de 10 páginas revisado con visión.
+- B11 implementado y verificado en netlist: shunt 2 mΩ en PANEL+, Q5 drena SHUNT_PWR_N, NT5 une
+  HGND_I al terminal del shunt, la descarga BANCO+→RD1→Q2→PGND no pasa por el shunt.
+- Errata 3 de D-009 implementada: D22 en serie, snubber R53/C73 en SHUNT_PWR_N↔SRC_COM,
+  R51/R52 110 Ω de apagado, R49 10 kΩ de pull-down y SAFE5 en el AND.
+- D-033 implementada: GND1_HV para U19.3/4 y el divisor de Vbanco; atenuador de salida a GND.
+- Correcciones de integración en D-040: entrada única, dos rieles aislados con nombre propio,
+  LDO_OUT→DCDC_IN del AMC3301, AIN3=Vbanco, GPIO5 para DS18B20 (ADC_DRDY a GPIO37) y
+  CMD_Q1/CMD_Q2/REV_FLAG/RTC en GPIOs reales.
+- Evidencia: `ERC_P1B.rpt`, `netlist_p1b.net`, `PDF/Trazador_V7A_Unica.pdf`,
+  `00_Gestion/qa_visual/p1b/`, `REVISION_ESQUEMATICO.md`, `00_Gestion/REPORTE_P1B.md`.
+- Pendiente para P1c: LCSC/stock/precio de las partes nuevas y CPL; huella real de la bornera
+  7,62 mm (placeholder Wuerth). Para P1d: térmica del shunt, DFMEA y GUM. Para P2a: creepage de
+  HGND_I/SRC_COM/GND1_HV y colocación de C72 junto a U2.
+
+## 0c. Estado P1e (2026-12-10) — cierre P1 acotado a insumos
+
+- P1b/P1c/P1d **no se ejecutaron**: no existe esquemático único, ni BOM P+S+C+X, ni DFMEA.
+  Este cierre no inventa esa evidencia; P1e entrega lo verificable sobre los insumos
+  congelados y deja el resto como pendiente explícito en `HANDOFF_P2.md`.
+- ERC final de insumos: potencia 0 errores / 8 advertencias triadas
+  (`00_Gestion/qa_visual/p1e/ERC_P1E.rpt`, `REVISION_P1E.md`); Mod_MED 0/0
+  (`ERC_MED_P1E.rpt`). Analizador: 103 componentes, 60 redes, 0 errores.
+- Plan de ensayo de 22 puntos: `07_Diseno_V7/PLAN_ENSAYO_V7.md` (equipo, seguridad,
+  pasa/falla, GUM, calibración de dos puntos, IEC 60904-1 al doble de velocidad).
+- GUM recalculado con la cadena V7 real: caracterización con UT381PV U(k=2) = 6,02 %;
+  exactitud con celda calibrada ±1 % U(k=2) = 1,72 % (cumple REQ-MET-04).
+- BOM de potencia re-sumado del CSV: 49 líneas, 47,08 USD/placa q1 (235,39 USD/5);
+  D-029 declara 47,07/235,36 (diferencia 0,01 por redondeo). Verificador en vivo no
+  re-ejecutado (timeout de red); último verificado 0 problemas 2026-12-09.
+
 ## 1. Matriz de evidencia P1
 
 | Requisito | Evidencia disponible | Estado | Qué falta / dueño / fecha |
@@ -25,10 +60,10 @@ pendiente con dueño y fecha.
 | REQ-EL-01 | Diseño 0–100 V/30 A; atenuador 0,5 en BOM; ERC 0 errores; simulación de conmutación | Parcial | Ensayo a 85 V y 30 A, layout; ensayo/P2; 2027-01-31 |
 | REQ-EL-02 | Simulación de 8 casos; 428–8030 puntos a 64 kSPS | Simulación | Panel real y IEC 60904-1 al doble de velocidad; P2; 2027-02-28 |
 | REQ-EL-05 | D-015: 5–200 ms, ≥200 puntos, 64 kSPS, timeout 200 ms | Simulación | Verificación en prototipo; P2; 2027-02-28 |
-| REQ-MET-01 | DS18B20 C9753 (±0,5 °C); el equipo comprado hallado es UNI-T UT381PV (±5 % rdg), no un patrón calibrado | Parcial | Confirmar patrón calibrado o declarar caracterización; solicitante; 2027-01-15 |
+| REQ-MET-01 | DS18B20 C9753 (±0,5 °C); G pendiente de celda UAM (D-026) | Parcial | Certificado y dos puntos de G; solicitante; 2027-01-15 |
 | REQ-MET-03 | Descarga simulada 330–654 ms; RD 33 Ω/200 W; SAFE5 | Simulación | Ensayo de descarga y banco <5 V; P2; 2027-01-31 |
-| REQ-MET-04 | Presupuesto GUM: con G ±2 % da 3,88 %; el UT381PV ±5 % no permite U(k=2) ≤3 % | Abierto | Fallback: caracterización, no exactitud (D-026); solicitante; 2027-01-15 |
-| REQ-SEG-01 | AMC3301/AMC1311 + CA-IS3211; GND1 al 0 V aislado (D-033); ERC 0 errores, 8 warnings por triar | Diseño | Layout, creepage y ensayo de aislamiento; P2; 2027-01-31 |
+| REQ-MET-04 | GUM cadena V7: caracterización con UT381PV U(k=2) = 6,02 %; exactitud con celda ±1 % U(k=2) = 1,72 % (PLAN_ENSAYO_V7.md) | Parcial | Confirmar patrón calibrado o declarar caracterización; solicitante; 2027-01-15 |
+| REQ-SEG-01 | AMC3301/AMC1311 + CA-IS3211; GND1 del AMC1311B al 0 V aislado (D-033, pendiente P1b); ERC potencia 0 errores, 8 warnings triados (REVISION_P1E.md) | Diseño | Layout, creepage y ensayo de aislamiento; P2; 2027-01-31 |
 | REQ-SEG-02 | RD, Q2 IRFP250N, bleed 4×100 kΩ, testigo; simulación | Simulación | Ensayo de descarga y testigo; P2; 2027-01-31 |
 | REQ-SEG-03 | KLKD030 30 A/600 VDC; OV 100,0 V; TVS SMCJ110A | Diseño/BOM | Ensayo de surge a 85 V y 100 V; P2; 2027-01-31 |
 | REQ-SEG-08 | V7-B: IRFP4668 200 V con enclavamiento Vbanco<5 V (D-009/D-025); prototipo 150 V | Datasheet + simulación | Ensayo de apertura y polaridad inversa; P2; 2027-01-31 |
@@ -48,9 +83,9 @@ pendiente con dueño y fecha.
 |---|---|---|---|---|
 | D-009: errata 3 e interlock pendientes | El BOM no se congela; el FET de V7-B queda a 0 % de margen si el interlock falla | Implementar snubber en Q1A, D_G1 en serie, enclavamiento Vbanco<5 V y ensayo de polaridad inversa | Diseño/ensayo | 2027-01-31 |
 | Polaridad inversa + banco cargado: 199,4 V en un FET | IRFP4668 200 V a 0 % de margen; IRFP4568 150 V en avalancha | Enclavamiento duro Vbanco<5 V + ensayo; riesgo aceptado y documentado (D-009) | Diseño/ensayo | 2027-01-31 |
-| Plan de ensayo de 22 puntos sin escribir | No hay criterio operativo para el prototipo | Criterios en POTENCIA_VERIFICACION; plan en P1/P2 (D-032) | Atenea/solicitante | 2027-01-15 |
-| D-026: referencia de G sin confirmar | El UT381PV hallado es ±5 %, no un patrón calibrado; sin G ≤1 % no se declara exactitud | Confirmar celda/piranómetro con certificado o declarar caracterización | Solicitante | 2027-01-15 |
-| ERC: 8 advertencias (huellas y GND1) | No se congela el esquemático | Corregir bibliotecas y GND1 al 0 V aislado (D-033); re-correr ERC | Layout/P2 | 2026-12-31 |
+| Plan de ensayo de 22 puntos escrito (P1e) | Criterio operativo en PLAN_ENSAYO_V7.md; ejecución en prototipo | Plan listo, ensayo pendiente | Ensayo/P2; dueño Atenea/solicitante; 2027-01-15 |
+| D-026: celda de referencia UAM sin confirmar | Sin G ≤1 % no se verifica U(k=2) ≤3 % | Confirmar celda, certificado y dos puntos; si no, caracterización | Solicitante | 2027-01-15 |
+| ERC: 8 advertencias triadas (P1e) | No se congela el esquemático único (no existe; P1b pendiente) | D-033 a P1b (GND1 + huellas); insumos congelados en REVISION_P1E.md | Layout/P2 | 2026-12-31 |
 | PCB definitiva antes de cerrar arquitectura/precios/simulaciones | Repetir el ciclo de placas “intento” | D-034: no fabricar hasta cerrar D-009/errata 3, BOM P+S+C+X verificado, simulaciones y ERC/DRC | Solicitante | 2027-01-31 |
 | Surge del banco C134576 a 85/100 V | La TVS no es dump; riesgo de sobretensión | Ensayo de surge y secuencia estricta | Ensayo/P2 | 2027-01-31 |
 | Apertura de Q1 a 30 A con 5 µH | Avalancha/SOA en V7-B | Ensayo de apertura y cable ≤2 m/1 µH en prototipo | Ensayo/P2 | 2027-01-31 |

@@ -1,0 +1,803 @@
+(kicad_symbol_lib (version 20231120) (generator "V7A_gen")
+(symbol "AP2112K-3.3"
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at -5.08 5.715 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "AP2112K-3.3"
+			(at 0 5.715 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(at 0 8.255 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP2112.pdf"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "150mA low dropout linear regulator, wide input voltage range, 1.5V fixed positive output, SOT-23-5"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "linear regulator ldo fixed positive"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "SOT?23?5*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "AP2112K-3.3_0_1"
+			(rectangle
+				(start -5.08 4.445)
+				(end 5.08 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "AP2112K-3.3_1_1"
+			(pin power_in line
+				(at -7.62 2.54 0)
+				(length 2.54)
+				(name "VIN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -7.62 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -7.62 0 0)
+				(length 2.54)
+				(name "EN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 5.08 0 180)
+				(length 2.54)
+				(hide yes)
+				(name "NC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_out line
+				(at 7.62 2.54 180)
+				(length 2.54)
+				(name "VOUT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+(symbol "LM5164"
+	  (pin_names (offset 0.508))
+	  (exclude_from_sim no)
+	  (in_bom yes)
+	  (on_board yes)
+	  (property "Reference" "U" (at 0 10.16 0)
+	    (effects (font (size 1.27 1.27)))
+	  )
+	  (property "Value" "LM5164" (at 0 -10.16 0)
+	    (effects (font (size 1.27 1.27)))
+	  )
+	  (property "Footprint" "" (at 0 0 0)
+	    (effects (font (size 1.27 1.27)) hide)
+	  )
+	  (property "Datasheet" "" (at 0 0 0)
+	    (effects (font (size 1.27 1.27)) hide)
+	  )
+	  (property "Description" "LM5164 buck sincrono 100 V" (at 0 0 0)
+	    (effects (font (size 1.27 1.27)) hide)
+	  )
+	  (symbol "LM5164_0_1"
+	    (rectangle (start -11.43 7.62) (end 11.43 -7.62)
+	      (stroke (width 0.254) (type default))
+	      (fill (type background))
+	    )
+	  )
+	  (symbol "LM5164_1_1"
+	    (pin power_in line (at -15.24 5.08 0) (length 3.81)
+	      (name "VIN" (effects (font (size 1.27 1.27))))
+	      (number "2" (effects (font (size 1.27 1.27))))
+	    )
+	    (pin input line (at -15.24 2.54 0) (length 3.81)
+	      (name "EN/UVLO" (effects (font (size 1.27 1.27))))
+	      (number "3" (effects (font (size 1.27 1.27))))
+	    )
+	    (pin passive line (at -15.24 0 0) (length 3.81)
+	      (name "RON" (effects (font (size 1.27 1.27))))
+	      (number "4" (effects (font (size 1.27 1.27))))
+	    )
+	    (pin input line (at -15.24 -2.54 0) (length 3.81)
+	      (name "FB" (effects (font (size 1.27 1.27))))
+	      (number "5" (effects (font (size 1.27 1.27))))
+	    )
+	    (pin power_out line (at 15.24 5.08 180) (length 3.81)
+	      (name "SW" (effects (font (size 1.27 1.27))))
+	      (number "8" (effects (font (size 1.27 1.27))))
+	    )
+	    (pin passive line (at 15.24 2.54 180) (length 3.81)
+	      (name "BST" (effects (font (size 1.27 1.27))))
+	      (number "7" (effects (font (size 1.27 1.27))))
+	    )
+	    (pin open_collector line (at 15.24 0 180) (length 3.81)
+	      (name "PGOOD" (effects (font (size 1.27 1.27))))
+	      (number "6" (effects (font (size 1.27 1.27))))
+	    )
+	    (pin power_in line (at 15.24 -2.54 180) (length 3.81)
+	      (name "GND" (effects (font (size 1.27 1.27))))
+	      (number "1" (effects (font (size 1.27 1.27))))
+	    )
+	    (pin power_in line (at 15.24 -5.08 180) (length 3.81)
+	      (name "EP" (effects (font (size 1.27 1.27))))
+	      (number "9" (effects (font (size 1.27 1.27))))
+	    )
+	  )
+	)
+(symbol "LM66100DCK"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at -5.08 6.096 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "LM66100DCK"
+			(at 0.254 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6"
+			(at 0 1.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm66100.pdf"
+			(at 0 -1.016 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Ideal Diode With Input Polarity Protection 1.5 - 5.5V  Input Voltage, 1.5A Output Current, Ron 141 mOhm, SC-70-6"
+			(at 0 -18.034 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "Texas Instruments"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "*SC?70*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "LM66100DCK_0_1"
+			(rectangle
+				(start -5.08 5.08)
+				(end 5.08 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "LM66100DCK_1_1"
+			(pin power_in line
+				(at -7.62 2.54 0)
+				(length 2.54)
+				(name "VIN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -7.62 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -7.62 -2.54 0)
+				(length 2.54)
+				(name "~{CE}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 0 5.08 270)
+				(length 2.54)
+				(hide yes)
+				(name "NC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin open_collector line
+				(at 7.62 -2.54 180)
+				(length 2.54)
+				(name "ST"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_out line
+				(at 7.62 2.54 180)
+				(length 2.54)
+				(name "VOUT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+  (symbol "Trazador_74LVC1G08" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_74LVC1G08" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_74LVC1G08_0_1"
+      (rectangle (start -12.70 -12.70) (end 12.70 12.70) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_74LVC1G08_1_1"
+    (pin input line (at -7.62 2.54 180) (length 2.54) (name "A" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin input line (at -7.62 -2.54 180) (length 2.54) (name "B" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    (pin power_in line (at 0.00 -7.62 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+    (pin output line (at 7.62 0.00 0) (length 2.54) (name "Y" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+    (pin power_in line (at 0.00 7.62 270) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Trazador_AMC1311B" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_AMC1311B" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_AMC1311B_0_1"
+      (rectangle (start -15.24 -12.70) (end 15.24 10.16) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_AMC1311B_1_1"
+    (pin power_in line (at -10.16 5.08 180) (length 2.54) (name "VDD1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin input line (at -10.16 0.00 180) (length 2.54) (name "VIN" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    (pin input line (at -10.16 -5.08 180) (length 2.54) (name "SHTDN" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+    (pin power_in line (at -10.16 -7.62 180) (length 2.54) (name "GND1" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+    (pin power_in line (at 10.16 -5.08 0) (length 2.54) (name "GND2" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+    (pin output line (at 10.16 0.00 0) (length 2.54) (name "VOUTN" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+    (pin output line (at 10.16 2.54 0) (length 2.54) (name "VOUTP" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))
+    (pin power_in line (at 10.16 5.08 0) (length 2.54) (name "VDD2" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Trazador_B0303S" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "PS" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_B0303S" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_B0303S_0_1"
+      (rectangle (start -12.70 -7.62) (end 12.70 7.62) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_B0303S_1_1"
+    (pin power_in line (at -7.62 2.54 180) (length 2.54) (name "VIN" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin power_in line (at -7.62 -2.54 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    (pin power_out line (at 7.62 -2.54 0) (length 2.54) (name "0V" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+    (pin power_out line (at 7.62 2.54 0) (length 2.54) (name "+VO" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Trazador_B1212S" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "PS" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_B1212S" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_B1212S_0_1"
+      (rectangle (start -12.70 -7.62) (end 12.70 7.62) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_B1212S_1_1"
+    (pin power_in line (at -7.62 2.54 180) (length 2.54) (name "VIN" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin power_in line (at -7.62 -2.54 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    (pin power_out line (at 7.62 -2.54 0) (length 2.54) (name "0V" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+    (pin power_out line (at 7.62 2.54 0) (length 2.54) (name "+VO" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Trazador_C" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "C" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_C" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_C_0_1"
+      (rectangle (start -10.16 -5.08) (end 10.16 5.08) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_C_1_1"
+    (pin passive line (at -5.08 0.00 180) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 5.08 0.00 0) (length 2.54) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Trazador_CA_IS3211" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_CA_IS3211" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_CA_IS3211_0_1"
+      (rectangle (start -12.70 -7.62) (end 12.70 10.16) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_CA_IS3211_1_1"
+    (pin input line (at -7.62 2.54 180) (length 2.54) (name "ANODE" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin no_connect line (at -7.62 0.00 180) (length 2.54) (name "NC1" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    (pin input line (at -7.62 -2.54 180) (length 2.54) (name "CATHODE" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+    (pin power_in line (at 7.62 -2.54 0) (length 2.54) (name "VEE" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+    (pin output line (at 7.62 0.00 0) (length 2.54) (name "VOUT" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+    (pin power_in line (at 7.62 2.54 0) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+    (pin no_connect line (at 7.62 5.08 0) (length 2.54) (name "NC2" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))
+    (pin no_connect line (at -7.62 5.08 180) (length 2.54) (name "NC3" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Trazador_CONN2" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "J" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_CONN2" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_CONN2_0_1"
+      (rectangle (start -10.16 -7.62) (end 0.00 7.62) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_CONN2_1_1"
+    (pin passive line (at -5.08 2.54 180) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at -5.08 -2.54 180) (length 2.54) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Trazador_CONN3" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "J" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_CONN3" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_CONN3_0_1"
+      (rectangle (start -10.16 -10.16) (end 0.00 10.16) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_CONN3_1_1"
+    (pin passive line (at -5.08 5.08 180) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at -5.08 0.00 180) (length 2.54) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at -5.08 -5.08 180) (length 2.54) (name "3" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Trazador_D" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "D" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_D" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_D_0_1"
+      (rectangle (start -10.16 -5.08) (end 10.16 5.08) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_D_1_1"
+    (pin passive line (at 5.08 0.00 0) (length 2.54) (name "K" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at -5.08 0.00 180) (length 2.54) (name "A" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Trazador_FUSE" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "F" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_FUSE" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_FUSE_0_1"
+      (rectangle (start -10.16 -5.08) (end 10.16 5.08) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_FUSE_1_1"
+    (pin passive line (at -5.08 0.00 180) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 5.08 0.00 0) (length 2.54) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Trazador_INA132" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_INA132" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_INA132_0_1"
+      (rectangle (start -17.78 -12.70) (end 17.78 12.70) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_INA132_1_1"
+    (pin input line (at -12.70 7.62 180) (length 2.54) (name "REF" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin input line (at -12.70 2.54 180) (length 2.54) (name "-IN" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    (pin input line (at -12.70 -2.54 180) (length 2.54) (name "+IN" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+    (pin power_in line (at -12.70 -7.62 180) (length 2.54) (name "V-" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+    (pin input line (at 12.70 -7.62 0) (length 2.54) (name "SENSE" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+    (pin output line (at 12.70 -2.54 0) (length 2.54) (name "OUT" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+    (pin power_in line (at 12.70 2.54 0) (length 2.54) (name "V+" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))
+    (pin no_connect line (at 12.70 7.62 0) (length 2.54) (name "NC" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Trazador_IRFP250N" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "Q" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_IRFP250N" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_IRFP250N_0_1"
+      (rectangle (start -12.70 -12.70) (end 5.08 12.70) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_IRFP250N_1_1"
+    (pin input line (at -7.62 0.00 180) (length 2.54) (name "G" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 0.00 7.62 270) (length 2.54) (name "D" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 0.00 -7.62 90) (length 2.54) (name "S" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Trazador_IRFP4568" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "Q" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_IRFP4568" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_IRFP4568_0_1"
+      (rectangle (start -12.70 -12.70) (end 5.08 12.70) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_IRFP4568_1_1"
+    (pin input line (at -7.62 0.00 180) (length 2.54) (name "G" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 0.00 7.62 270) (length 2.54) (name "D" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 0.00 -7.62 90) (length 2.54) (name "S" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Trazador_L" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "L" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_L" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_L_0_1"
+      (rectangle (start -10.16 -5.08) (end 10.16 5.08) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_L_1_1"
+    (pin passive line (at -5.08 0.00 180) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 5.08 0.00 0) (length 2.54) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Trazador_LED" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "D" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_LED" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_LED_0_1"
+      (rectangle (start -10.16 -5.08) (end 10.16 5.08) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_LED_1_1"
+    (pin passive line (at 5.08 0.00 0) (length 2.54) (name "K" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at -5.08 0.00 180) (length 2.54) (name "A" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Trazador_NETTIE" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "NT" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_NETTIE" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_NETTIE_0_1"
+      (rectangle (start -7.62 -5.08) (end 7.62 5.08) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_NETTIE_1_1"
+    (pin passive line (at -2.54 0.00 180) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 2.54 0.00 0) (length 2.54) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Trazador_OPTO" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_OPTO" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_OPTO_0_1"
+      (rectangle (start -12.70 -7.62) (end 12.70 7.62) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_OPTO_1_1"
+    (pin input line (at -7.62 2.54 180) (length 2.54) (name "A" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin input line (at -7.62 -2.54 180) (length 2.54) (name "K" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 7.62 -2.54 0) (length 2.54) (name "E" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 7.62 2.54 0) (length 2.54) (name "C" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Trazador_PNP" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "Q" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_PNP" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_PNP_0_1"
+      (rectangle (start -12.70 -12.70) (end 5.08 12.70) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_PNP_1_1"
+    (pin input line (at -7.62 0.00 180) (length 2.54) (name "B" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 0.00 7.62 270) (length 2.54) (name "E" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 0.00 -7.62 90) (length 2.54) (name "C" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Trazador_PWR" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "#PWR" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_PWR" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_PWR_0_1"
+      (rectangle (start -5.08 -5.08) (end 5.08 5.08) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_PWR_1_1"
+    (pin power_out line (at 0.00 0.00 270) (length 2.54) (name "PWR" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Trazador_R" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "R" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_R" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_R_0_1"
+      (rectangle (start -10.16 -5.08) (end 10.16 5.08) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_R_1_1"
+    (pin passive line (at -5.08 0.00 180) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 5.08 0.00 0) (length 2.54) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Trazador_TLV3012" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_TLV3012" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_TLV3012_0_1"
+      (rectangle (start -15.24 -10.16) (end 15.24 10.16) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_TLV3012_1_1"
+    (pin output line (at 10.16 5.08 0) (length 2.54) (name "OUT" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin power_in line (at 10.16 0.00 0) (length 2.54) (name "V-" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    (pin input line (at -10.16 -5.08 180) (length 2.54) (name "IN+" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+    (pin input line (at -10.16 0.00 180) (length 2.54) (name "IN-" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+    (pin output line (at 10.16 -5.08 0) (length 2.54) (name "REF" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+    (pin power_in line (at -10.16 5.08 180) (length 2.54) (name "V+" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Trazador_TLV3201" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_TLV3201" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_TLV3201_0_1"
+      (rectangle (start -15.24 -12.70) (end 15.24 12.70) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_TLV3201_1_1"
+    (pin output line (at 10.16 2.54 0) (length 2.54) (name "OUT" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin power_in line (at 0.00 -7.62 90) (length 2.54) (name "V-" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    (pin input line (at -10.16 -2.54 180) (length 2.54) (name "IN+" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+    (pin input line (at -10.16 2.54 180) (length 2.54) (name "IN-" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+    (pin power_in line (at 0.00 7.62 270) (length 2.54) (name "V+" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Trazador_TP" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "TP" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_TP" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_TP_0_1"
+      (rectangle (start -5.08 -5.08) (end 5.08 5.08) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_TP_1_1"
+    (pin passive line (at 0.00 0.00 270) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    )
+  )
+)

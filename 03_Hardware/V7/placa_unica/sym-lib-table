@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "MED")(type "KiCad")(uri "${KIPRJMOD}/lib/Mod_MED_V7.kicad_sym")(options "")(descr "Simbolos Mod_MED_V7"))
+  (lib (name "V7A")(type "KiCad")(uri "${KIPRJMOD}/lib/V7A.kicad_sym")(options "")(descr "Simbolos generados P1b"))
+)

@@ -1,0 +1,3415 @@
+(kicad_sch (version 20250114) (generator "eeschema") (generator_version "10.0")
+  (uuid "a08c0a08-0000-4000-8000-000000000008") (paper "A3")
+  (title_block (title "Trazador V7-A - 08 Alimentacion 12 V y USB") (company "Trazador IV / UAM") (rev "P1B") (date "2026-12-10"))
+  (lib_symbols
+(symbol "V7A:AP2112K-3.3"
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at -5.08 5.715 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "AP2112K-3.3"
+			(at 0 5.715 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(at 0 8.255 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP2112.pdf"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "150mA low dropout linear regulator, wide input voltage range, 1.5V fixed positive output, SOT-23-5"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "linear regulator ldo fixed positive"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "SOT?23?5*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "AP2112K-3.3_0_1"
+			(rectangle
+				(start -5.08 4.445)
+				(end 5.08 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "AP2112K-3.3_1_1"
+			(pin power_in line
+				(at -7.62 2.54 0)
+				(length 2.54)
+				(name "VIN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -7.62 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -7.62 0 0)
+				(length 2.54)
+				(name "EN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 5.08 0 180)
+				(length 2.54)
+				(hide yes)
+				(name "NC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_out line
+				(at 7.62 2.54 180)
+				(length 2.54)
+				(name "VOUT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+(symbol "V7A:LM5164"
+	  (pin_names (offset 0.508))
+	  (exclude_from_sim no)
+	  (in_bom yes)
+	  (on_board yes)
+	  (property "Reference" "U" (at 0 10.16 0)
+	    (effects (font (size 1.27 1.27)))
+	  )
+	  (property "Value" "LM5164" (at 0 -10.16 0)
+	    (effects (font (size 1.27 1.27)))
+	  )
+	  (property "Footprint" "" (at 0 0 0)
+	    (effects (font (size 1.27 1.27)) hide)
+	  )
+	  (property "Datasheet" "" (at 0 0 0)
+	    (effects (font (size 1.27 1.27)) hide)
+	  )
+	  (property "Description" "LM5164 buck sincrono 100 V" (at 0 0 0)
+	    (effects (font (size 1.27 1.27)) hide)
+	  )
+	  (symbol "LM5164_0_1"
+	    (rectangle (start -11.43 7.62) (end 11.43 -7.62)
+	      (stroke (width 0.254) (type default))
+	      (fill (type background))
+	    )
+	  )
+	  (symbol "LM5164_1_1"
+	    (pin power_in line (at -15.24 5.08 0) (length 3.81)
+	      (name "VIN" (effects (font (size 1.27 1.27))))
+	      (number "2" (effects (font (size 1.27 1.27))))
+	    )
+	    (pin input line (at -15.24 2.54 0) (length 3.81)
+	      (name "EN/UVLO" (effects (font (size 1.27 1.27))))
+	      (number "3" (effects (font (size 1.27 1.27))))
+	    )
+	    (pin passive line (at -15.24 0 0) (length 3.81)
+	      (name "RON" (effects (font (size 1.27 1.27))))
+	      (number "4" (effects (font (size 1.27 1.27))))
+	    )
+	    (pin input line (at -15.24 -2.54 0) (length 3.81)
+	      (name "FB" (effects (font (size 1.27 1.27))))
+	      (number "5" (effects (font (size 1.27 1.27))))
+	    )
+	    (pin power_out line (at 15.24 5.08 180) (length 3.81)
+	      (name "SW" (effects (font (size 1.27 1.27))))
+	      (number "8" (effects (font (size 1.27 1.27))))
+	    )
+	    (pin passive line (at 15.24 2.54 180) (length 3.81)
+	      (name "BST" (effects (font (size 1.27 1.27))))
+	      (number "7" (effects (font (size 1.27 1.27))))
+	    )
+	    (pin open_collector line (at 15.24 0 180) (length 3.81)
+	      (name "PGOOD" (effects (font (size 1.27 1.27))))
+	      (number "6" (effects (font (size 1.27 1.27))))
+	    )
+	    (pin power_in line (at 15.24 -2.54 180) (length 3.81)
+	      (name "GND" (effects (font (size 1.27 1.27))))
+	      (number "1" (effects (font (size 1.27 1.27))))
+	    )
+	    (pin power_in line (at 15.24 -5.08 180) (length 3.81)
+	      (name "EP" (effects (font (size 1.27 1.27))))
+	      (number "9" (effects (font (size 1.27 1.27))))
+	    )
+	  )
+	)
+(symbol "V7A:LM66100DCK"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at -5.08 6.096 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "LM66100DCK"
+			(at 0.254 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6"
+			(at 0 1.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm66100.pdf"
+			(at 0 -1.016 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Ideal Diode With Input Polarity Protection 1.5 - 5.5V  Input Voltage, 1.5A Output Current, Ron 141 mOhm, SC-70-6"
+			(at 0 -18.034 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "Texas Instruments"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "*SC?70*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "LM66100DCK_0_1"
+			(rectangle
+				(start -5.08 5.08)
+				(end 5.08 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "LM66100DCK_1_1"
+			(pin power_in line
+				(at -7.62 2.54 0)
+				(length 2.54)
+				(name "VIN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -7.62 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -7.62 -2.54 0)
+				(length 2.54)
+				(name "~{CE}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 0 5.08 270)
+				(length 2.54)
+				(hide yes)
+				(name "NC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin open_collector line
+				(at 7.62 -2.54 180)
+				(length 2.54)
+				(name "ST"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_out line
+				(at 7.62 2.54 180)
+				(length 2.54)
+				(name "VOUT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+  (symbol "V7A:Trazador_C" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "C" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_C" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_C_0_1"
+      (rectangle (start -10.16 -5.08) (end 10.16 5.08) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_C_1_1"
+    (pin passive line (at -5.08 0.00 180) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 5.08 0.00 0) (length 2.54) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "V7A:Trazador_L" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "L" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_L" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_L_0_1"
+      (rectangle (start -10.16 -5.08) (end 10.16 5.08) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_L_1_1"
+    (pin passive line (at -5.08 0.00 180) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 5.08 0.00 0) (length 2.54) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "V7A:Trazador_PWR" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "#PWR" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_PWR" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_PWR_0_1"
+      (rectangle (start -5.08 -5.08) (end 5.08 5.08) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_PWR_1_1"
+    (pin power_out line (at 0.00 0.00 270) (length 2.54) (name "PWR" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "V7A:Trazador_R" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+    (property "Reference" "R" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Trazador_R" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "Trazador_R_0_1"
+      (rectangle (start -10.16 -5.08) (end 10.16 5.08) (stroke (width 0.254)) (fill (type background)))
+    )
+    (symbol "Trazador_R_1_1"
+    (pin passive line (at -5.08 0.00 180) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 5.08 0.00 0) (length 2.54) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  )
+  (symbol (lib_id "V7A:LM5164")
+    (at 60.96 30.48 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "020e9178-4894-43e0-a9c2-22cc47bd1485")
+    (property "Reference" "U22"
+      (at 60.96 20.48 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "LM5164"
+      (at 60.96 40.480000000000004 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm"
+      (at 60.96 30.48 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 60.96 30.48 0)
+      (hide yes)
+    )
+    (property "MPN" "LM5164"
+      (at 60.96 30.48 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 60.96 30.48 0)
+      (hide yes)
+    )
+    (property "Description" "Buck 100 V -> 12 V/0,2 A"
+      (at 60.96 30.48 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "956b9c66-bf53-4633-86fb-bd490686a3b7")
+      )
+      (pin "2"
+        (uuid "a90c4dec-d729-4c42-9e4a-8db132d33bd2")
+      )
+      (pin "3"
+        (uuid "a8272d76-de82-4a35-b26d-b76d1606d7ac")
+      )
+      (pin "4"
+        (uuid "9319e71b-863c-48bd-bf7d-e7ed61e58db6")
+      )
+      (pin "5"
+        (uuid "73083efa-5b62-41a4-bf02-79ca77126151")
+      )
+      (pin "6"
+        (uuid "1d751ec1-e545-4d73-a0a0-afb6e1ed80fb")
+      )
+      (pin "7"
+        (uuid "5b39f15e-95eb-45c6-a7f6-2b01be4bf331")
+      )
+      (pin "8"
+        (uuid "e41fc6de-ceeb-4a0a-bdcb-a8c47b4762a2")
+      )
+      (pin "9"
+        (uuid "0d6f105c-6a41-4fc6-bad8-94aafc7198b1")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "U22")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_R")
+    (at 30.48 60.96 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "a66373cf-450c-4399-a757-ec680052965f")
+    (property "Reference" "R39"
+      (at 30.48 50.96 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "100k"
+      (at 30.48 70.96000000000001 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+      (at 30.48 60.96 0)
+      (hide yes)
+    )
+    (property "LCSC" "C25744"
+      (at 30.48 60.96 0)
+      (hide yes)
+    )
+    (property "MPN" "0402WGF1002TCE"
+      (at 30.48 60.96 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 30.48 60.96 0)
+      (hide yes)
+    )
+    (property "Description" "RON del buck de 12 V (~294 kHz)"
+      (at 30.48 60.96 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "23e2706f-f0ea-4b5c-aa9b-8d0d1b16f72b")
+      )
+      (pin "2"
+        (uuid "064e3ec0-8e7f-4699-9493-0538358ed89b")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "R39")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_R")
+    (at 30.48 76.2 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "880d2e63-7e73-4cbc-ab6d-791efb667c25")
+    (property "Reference" "R40"
+      (at 30.48 66.2 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "100k 1%"
+      (at 30.48 86.2 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+      (at 30.48 76.2 0)
+      (hide yes)
+    )
+    (property "LCSC" "C25744"
+      (at 30.48 76.2 0)
+      (hide yes)
+    )
+    (property "MPN" "0402WGF1002TCE"
+      (at 30.48 76.2 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 30.48 76.2 0)
+      (hide yes)
+    )
+    (property "Description" "Divisor FB 12 V (alto)"
+      (at 30.48 76.2 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "fb035e7c-16b9-4107-95f0-4c563d38aae1")
+      )
+      (pin "2"
+        (uuid "71915b30-896b-4350-bd75-6b237793e6bd")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "R40")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_R")
+    (at 30.48 91.44 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "64da215f-44ca-49fe-b88a-3e7b3d09dd9e")
+    (property "Reference" "R41"
+      (at 30.48 81.44 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "11k 1%"
+      (at 30.48 101.44 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+      (at 30.48 91.44 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 30.48 91.44 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 30.48 91.44 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 30.48 91.44 0)
+      (hide yes)
+    )
+    (property "Description" "Divisor FB 12 V (bajo)"
+      (at 30.48 91.44 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "80cc87b9-4c71-40a7-8b83-1afa059143f3")
+      )
+      (pin "2"
+        (uuid "b6d9ede2-44e2-455c-8bab-6c9cd453d18e")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "R41")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_R")
+    (at 30.48 106.68 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "a28053e2-d29f-4dcb-be58-66064a3a17de")
+    (property "Reference" "R42"
+      (at 30.48 96.68 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "100k 1%"
+      (at 30.48 116.68 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+      (at 30.48 106.68 0)
+      (hide yes)
+    )
+    (property "LCSC" "C25744"
+      (at 30.48 106.68 0)
+      (hide yes)
+    )
+    (property "MPN" "0402WGF1002TCE"
+      (at 30.48 106.68 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 30.48 106.68 0)
+      (hide yes)
+    )
+    (property "Description" "Feedforward del buck de 12 V"
+      (at 30.48 106.68 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "febc5633-ab75-42d6-ace1-5c3dd1d5aa5a")
+      )
+      (pin "2"
+        (uuid "f3f00c40-78cf-417a-8e10-948b32516bc6")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "R42")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_C")
+    (at 30.48 121.92 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "740ef22c-a80e-4e84-a372-8b0c4c6b6fc3")
+    (property "Reference" "C68"
+      (at 30.48 111.92 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "1n"
+      (at 30.48 131.92000000000002 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+      (at 30.48 121.92 0)
+      (hide yes)
+    )
+    (property "LCSC" "C1523"
+      (at 30.48 121.92 0)
+      (hide yes)
+    )
+    (property "MPN" "0402B102K500NT"
+      (at 30.48 121.92 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 30.48 121.92 0)
+      (hide yes)
+    )
+    (property "Description" "Capacitor de feedforward"
+      (at 30.48 121.92 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "14d87de4-0940-49d4-9782-1aa975e6b1e7")
+      )
+      (pin "2"
+        (uuid "ba502884-333c-4a63-a3d4-773f8d4ad198")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "C68")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_R")
+    (at 30.48 137.16 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "c7a5b2b5-7cd6-451d-94e8-e754d9e8786a")
+    (property "Reference" "R43"
+      (at 30.48 127.16 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "1M 1%"
+      (at 30.48 147.16 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+      (at 30.48 137.16 0)
+      (hide yes)
+    )
+    (property "LCSC" "C4141712"
+      (at 30.48 137.16 0)
+      (hide yes)
+    )
+    (property "MPN" "CRG1206F1M0"
+      (at 30.48 137.16 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 30.48 137.16 0)
+      (hide yes)
+    )
+    (property "Description" "UVLO del buck de 12 V (alto)"
+      (at 30.48 137.16 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "3d4985e6-9216-4db2-b689-9ad98b5d36c4")
+      )
+      (pin "2"
+        (uuid "f062ab15-5d35-4887-a243-383e5b470af3")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "R43")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_R")
+    (at 30.48 152.4 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "7942636e-7a15-4aa0-a6f2-a6b3af83d4bd")
+    (property "Reference" "R44"
+      (at 30.48 142.4 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "110k 1%"
+      (at 30.48 162.4 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+      (at 30.48 152.4 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 30.48 152.4 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 30.48 152.4 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 30.48 152.4 0)
+      (hide yes)
+    )
+    (property "Description" "UVLO del buck de 12 V (bajo, ~15 V)"
+      (at 30.48 152.4 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "135b4aa5-936a-4f11-ac57-af93e441ca6b")
+      )
+      (pin "2"
+        (uuid "8eb589db-25cb-49d3-80a0-91d6442cfaae")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "R44")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_C")
+    (at 60.96 60.96 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "d18fe48e-b526-419f-bb1e-1c29f7a117af")
+    (property "Reference" "C61"
+      (at 60.96 50.96 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "4.7uF 100V"
+      (at 60.96 70.96000000000001 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+      (at 60.96 60.96 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 60.96 60.96 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 60.96 60.96 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 60.96 60.96 0)
+      (hide yes)
+    )
+    (property "Description" "Capacitor de entrada del buck de 12 V"
+      (at 60.96 60.96 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "cbedd4ef-cbfb-4782-807e-c854b6c1a9bb")
+      )
+      (pin "2"
+        (uuid "df4f0766-cfd2-41cb-b9cb-d443a20c0926")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "C61")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_C")
+    (at 60.96 76.2 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "9826e076-3584-4b50-b664-0248849949e6")
+    (property "Reference" "C62"
+      (at 60.96 66.2 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "4.7uF 100V"
+      (at 60.96 86.2 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+      (at 60.96 76.2 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 60.96 76.2 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 60.96 76.2 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 60.96 76.2 0)
+      (hide yes)
+    )
+    (property "Description" "Capacitor de entrada del buck de 12 V"
+      (at 60.96 76.2 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "5451195c-63bc-4f3b-809e-98a386bf5d89")
+      )
+      (pin "2"
+        (uuid "88626de2-85ab-45cd-8497-448ee370ea0e")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "C62")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_C")
+    (at 60.96 91.44 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "c238a24d-46e3-493c-aad8-908455dd72d0")
+    (property "Reference" "C63"
+      (at 60.96 81.44 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "100nF 100V"
+      (at 60.96 101.44 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+      (at 60.96 91.44 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 60.96 91.44 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 60.96 91.44 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 60.96 91.44 0)
+      (hide yes)
+    )
+    (property "Description" "Capacitor de entrada del buck de 12 V"
+      (at 60.96 91.44 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "66288802-bb66-45a2-8f9d-d000b9f08bae")
+      )
+      (pin "2"
+        (uuid "d32e3f52-92ba-4aff-b917-b1ee2d3d90db")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "C63")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_C")
+    (at 60.96 106.68 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f427b467-33bb-4ccf-80f6-828a42fa8409")
+    (property "Reference" "C64"
+      (at 60.96 96.68 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "2.2nF"
+      (at 60.96 116.68 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+      (at 60.96 106.68 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 60.96 106.68 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 60.96 106.68 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 60.96 106.68 0)
+      (hide yes)
+    )
+    (property "Description" "Capacitor de bootstrap"
+      (at 60.96 106.68 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "a9a4a3c6-87ea-4d65-ab2f-2dc4cb6c407d")
+      )
+      (pin "2"
+        (uuid "5806f39c-9ab0-4f4f-99bf-aefc2564af98")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "C64")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_L")
+    (at 60.96 121.92 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "09401fae-36e7-474a-8e6a-7f02091d4ccc")
+    (property "Reference" "L3"
+      (at 60.96 111.92 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "100uH 1A"
+      (at 60.96 131.92000000000002 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+      (at 60.96 121.92 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 60.96 121.92 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 60.96 121.92 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 60.96 121.92 0)
+      (hide yes)
+    )
+    (property "Description" "Inductor del buck de 12 V"
+      (at 60.96 121.92 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "fc508d3a-f381-468f-b96e-ab599dbd49f4")
+      )
+      (pin "2"
+        (uuid "7eda2f78-1112-419b-b85f-9f11471cff4a")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "L3")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_C")
+    (at 60.96 144.78 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "91a0b5f0-046b-42d0-96ce-4a5f4c442af4")
+    (property "Reference" "C65"
+      (at 60.96 134.78 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "10uF 25V"
+      (at 60.96 154.78 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+      (at 60.96 144.78 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 60.96 144.78 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 60.96 144.78 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 60.96 144.78 0)
+      (hide yes)
+    )
+    (property "Description" "Capacitor de salida del buck de 12 V"
+      (at 60.96 144.78 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "53310a2e-813a-4a96-a542-836531b2c559")
+      )
+      (pin "2"
+        (uuid "941de1c6-9115-4768-96ff-1c9d190377ce")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "C65")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_C")
+    (at 60.96 160.02 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "4fccc622-9390-42b9-bf7a-8976090241f3")
+    (property "Reference" "C66"
+      (at 60.96 150.02 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "10uF 25V"
+      (at 60.96 170.02 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+      (at 60.96 160.02 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 60.96 160.02 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 60.96 160.02 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 60.96 160.02 0)
+      (hide yes)
+    )
+    (property "Description" "Capacitor de salida del buck de 12 V"
+      (at 60.96 160.02 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "459205ce-5eef-4ac7-b5f1-0e45f531bb63")
+      )
+      (pin "2"
+        (uuid "6bbd5649-ee63-436e-a7e8-79f5b56f4a1a")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "C66")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_C")
+    (at 60.96 175.26 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "fee6374a-bb12-4603-b402-f75c3e39529e")
+    (property "Reference" "C67"
+      (at 60.96 165.26 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "100n"
+      (at 60.96 185.26 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+      (at 60.96 175.26 0)
+      (hide yes)
+    )
+    (property "LCSC" "C1525"
+      (at 60.96 175.26 0)
+      (hide yes)
+    )
+    (property "MPN" "CL05B104KO5NNNC"
+      (at 60.96 175.26 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 60.96 175.26 0)
+      (hide yes)
+    )
+    (property "Description" "Capacitor de salida del buck de 12 V"
+      (at 60.96 175.26 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "bbad1ab3-5ea9-4360-b736-00a30f38c4c0")
+      )
+      (pin "2"
+        (uuid "b70f1d09-c8fe-4928-b1d3-a884a4395124")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "C67")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_R")
+    (at 60.96 190.5 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "b2aea948-dea8-434c-8148-9f2faa676ca3")
+    (property "Reference" "R45"
+      (at 60.96 180.5 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "100k"
+      (at 60.96 200.5 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+      (at 60.96 190.5 0)
+      (hide yes)
+    )
+    (property "LCSC" "C25744"
+      (at 60.96 190.5 0)
+      (hide yes)
+    )
+    (property "MPN" "0402WGF1002TCE"
+      (at 60.96 190.5 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 60.96 190.5 0)
+      (hide yes)
+    )
+    (property "Description" "Pull-up/divisor de PGOOD_12V"
+      (at 60.96 190.5 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "ae12c71a-7ff0-45f8-9540-0be8f05e3b64")
+      )
+      (pin "2"
+        (uuid "de38f1b7-a6a7-4066-a394-a433e26e1dba")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "R45")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_R")
+    (at 60.96 205.74 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "0c128f67-28c9-43ad-9e57-7ddcba61eacc")
+    (property "Reference" "R46"
+      (at 60.96 195.74 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "22k"
+      (at 60.96 215.74 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+      (at 60.96 205.74 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 60.96 205.74 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 60.96 205.74 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 60.96 205.74 0)
+      (hide yes)
+    )
+    (property "Description" "Divisor de PGOOD_12V (3,3 V seguro)"
+      (at 60.96 205.74 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "90970159-b8f1-4281-93e6-9466c7b840fd")
+      )
+      (pin "2"
+        (uuid "86f15f3d-9c63-49d6-913f-9f273417a615")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "R46")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_C")
+    (at 88.9 205.74 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "6505db3f-f88d-4640-b0e0-53edf3a0c44a")
+    (property "Reference" "C98"
+      (at 88.9 195.74 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "100n"
+      (at 88.9 215.74 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+      (at 88.9 205.74 0)
+      (hide yes)
+    )
+    (property "LCSC" "C1525"
+      (at 88.9 205.74 0)
+      (hide yes)
+    )
+    (property "MPN" "CL05B104KO5NNNC"
+      (at 88.9 205.74 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 88.9 205.74 0)
+      (hide yes)
+    )
+    (property "Description" "Filtro de PGOOD_12V"
+      (at 88.9 205.74 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "05a3415a-dbe9-43ba-bde0-17e743d685d4")
+      )
+      (pin "2"
+        (uuid "608111d8-83c5-4dda-8a62-435b5ad58197")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "C98")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_PWR")
+    (at 110.49 30.48 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "49d6ed06-e649-42b2-8f2e-2add59cb7a2b")
+    (property "Reference" "#FLG12"
+      (at 110.49 20.48 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "+12V_SYS"
+      (at 110.49 40.480000000000004 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" ""
+      (at 110.49 30.48 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 110.49 30.48 0)
+      (hide yes)
+    )
+    (property "MPN" ""
+      (at 110.49 30.48 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 110.49 30.48 0)
+      (hide yes)
+    )
+    (property "Description" "PWR_FLAG de +12V_SYS"
+      (at 110.49 30.48 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "a1df28ee-b8a9-4bed-b544-8293bfb2c9e6")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "#FLG12")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:AP2112K-3.3")
+    (at 130.81 30.48 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "8a48729f-1f6c-47d1-bdb7-76333aa02f90")
+    (property "Reference" "U23"
+      (at 130.81 20.48 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "AP2112K-3.3"
+      (at 130.81 40.480000000000004 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+      (at 130.81 30.48 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 130.81 30.48 0)
+      (hide yes)
+    )
+    (property "MPN" "AP2112K-3.3"
+      (at 130.81 30.48 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 130.81 30.48 0)
+      (hide yes)
+    )
+    (property "Description" "LDO de 3,3 V desde USB"
+      (at 130.81 30.48 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "9b4b64e2-8090-47e7-9484-a2fe555d9d75")
+      )
+      (pin "2"
+        (uuid "b740ba37-052d-4b34-a3f7-a4e05bea4991")
+      )
+      (pin "3"
+        (uuid "356bc5f9-f9ae-4eb4-882c-929d85d4dc87")
+      )
+      (pin "4"
+        (uuid "1cfd0c04-c7ce-42db-874c-85562366bda0")
+      )
+      (pin "5"
+        (uuid "de591ab3-9b34-4666-b1e7-45655d92f6d2")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "U23")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_C")
+    (at 130.81 53.34 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "927f96f6-1b1c-4afa-bb58-a0ea2fe7e718")
+    (property "Reference" "C69"
+      (at 130.81 43.34 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "1u"
+      (at 130.81 63.34 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 130.81 53.34 0)
+      (hide yes)
+    )
+    (property "LCSC" "C15849"
+      (at 130.81 53.34 0)
+      (hide yes)
+    )
+    (property "MPN" "CL10A105KB8NNNC"
+      (at 130.81 53.34 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 130.81 53.34 0)
+      (hide yes)
+    )
+    (property "Description" "Desacople de entrada del LDO USB"
+      (at 130.81 53.34 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "f123eaaf-557e-4029-b2e5-d1e0a81f94ae")
+      )
+      (pin "2"
+        (uuid "2b13231e-e74d-4ae3-ae71-cd77ed892827")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "C69")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_C")
+    (at 130.81 68.58 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "5893490b-bfb3-4f9f-9183-1db54553459a")
+    (property "Reference" "C70"
+      (at 130.81 58.58 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "1u"
+      (at 130.81 78.58 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 130.81 68.58 0)
+      (hide yes)
+    )
+    (property "LCSC" "C15849"
+      (at 130.81 68.58 0)
+      (hide yes)
+    )
+    (property "MPN" "CL10A105KB8NNNC"
+      (at 130.81 68.58 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 130.81 68.58 0)
+      (hide yes)
+    )
+    (property "Description" "Desacople de salida del LDO USB"
+      (at 130.81 68.58 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "ce7c6472-0aad-4605-8e2c-e8029339d146")
+      )
+      (pin "2"
+        (uuid "ec341541-2305-4684-b8a8-57af7cbc3585")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "C70")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:LM66100DCK")
+    (at 160.02 30.48 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "1bb1b2f1-6f7b-42d0-b53f-a98f429bec84")
+    (property "Reference" "U24"
+      (at 160.02 20.48 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "LM66100DCK"
+      (at 160.02 40.480000000000004 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6"
+      (at 160.02 30.48 0)
+      (hide yes)
+    )
+    (property "LCSC" ""
+      (at 160.02 30.48 0)
+      (hide yes)
+    )
+    (property "MPN" "LM66100DCK"
+      (at 160.02 30.48 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 160.02 30.48 0)
+      (hide yes)
+    )
+    (property "Description" "Diodo ideal USB -> +3V3"
+      (at 160.02 30.48 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "89c9345a-179e-448a-a338-49868a7d68d1")
+      )
+      (pin "2"
+        (uuid "14d725b4-e958-4e13-ab56-f3852641c8f6")
+      )
+      (pin "3"
+        (uuid "a5b42a06-b899-4aba-9562-1021a97d680d")
+      )
+      (pin "5"
+        (uuid "5337e678-b228-409e-a39d-dfe4d35d1c9e")
+      )
+      (pin "6"
+        (uuid "112a6cd9-530c-4c4d-90ec-473fcbdb0ad8")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "U24")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "V7A:Trazador_C")
+    (at 160.02 53.34 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "3921f8d5-f03e-47d4-9ec3-9526ab88a7f6")
+    (property "Reference" "C71"
+      (at 160.02 43.34 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "1u"
+      (at 160.02 63.34 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 160.02 53.34 0)
+      (hide yes)
+    )
+    (property "LCSC" "C15849"
+      (at 160.02 53.34 0)
+      (hide yes)
+    )
+    (property "MPN" "CL10A105KB8NNNC"
+      (at 160.02 53.34 0)
+      (hide yes)
+    )
+    (property "Datasheet" ""
+      (at 160.02 53.34 0)
+      (hide yes)
+    )
+    (property "Description" "Desacople de +3V3 en la salida del OR"
+      (at 160.02 53.34 0)
+      (hide yes)
+    )      (pin "1"
+        (uuid "676b5e9b-e5c4-40db-b574-bea6fc3157ca")
+      )
+      (pin "2"
+        (uuid "998082f0-af68-4ba4-a05f-5e9db0177afc")
+      )
+    (instances
+      (project "Trazador_V7A_Unica"
+        (path "/04eb1d27-83a4-40c1-9f67-ccd4402f2b27/a08c0a08-0000-4000-8000-000000000008"
+          (reference "C71")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (no_connect
+    (at 167.64 33.02)
+    (uuid "728d7bf2-1fa3-4857-b463-a2cd2e014953")
+  )
+  (wire
+    (pts
+      (xy 76.20 33.02) (xy 81.28 33.02)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "4f6a3004-6c9d-40ae-9bbb-0a98ae47e58e")
+  )
+  (wire
+    (pts
+      (xy 45.72 25.40) (xy 40.64 25.40)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "110cc725-e518-47d9-af05-06bf58e47451")
+  )
+  (wire
+    (pts
+      (xy 45.72 27.94) (xy 40.64 27.94)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "cbb26e53-7f97-4315-a560-d387a6a9b131")
+  )
+  (wire
+    (pts
+      (xy 45.72 30.48) (xy 40.64 30.48)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "538368b0-cee4-441f-9e45-ef0ae6d073ba")
+  )
+  (wire
+    (pts
+      (xy 45.72 33.02) (xy 40.64 33.02)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "5b29776b-239b-48f6-829d-3a1df1573830")
+  )
+  (wire
+    (pts
+      (xy 76.20 30.48) (xy 81.28 30.48)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "22613a76-6e70-42b3-b3d9-b7090cfb3739")
+  )
+  (wire
+    (pts
+      (xy 76.20 27.94) (xy 81.28 27.94)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "bd6586ea-d1d0-4aa0-82a0-0411231fadc0")
+  )
+  (wire
+    (pts
+      (xy 76.20 25.40) (xy 81.28 25.40)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "e9a4b576-a160-440d-9f18-a2565b21bb90")
+  )
+  (wire
+    (pts
+      (xy 76.20 35.56) (xy 81.28 35.56)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "c856bebd-e8bd-4f21-be6e-09f08c91c8c6")
+  )
+  (wire
+    (pts
+      (xy 25.40 60.96) (xy 20.32 60.96)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "b96aec88-92c9-41ee-9068-002bcf83327d")
+  )
+  (wire
+    (pts
+      (xy 35.56 60.96) (xy 40.64 60.96)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "014fa744-dc38-4899-8e53-051dc0621479")
+  )
+  (wire
+    (pts
+      (xy 25.40 76.20) (xy 20.32 76.20)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "5c94c5e4-b03f-4158-8749-5591db860099")
+  )
+  (wire
+    (pts
+      (xy 35.56 76.20) (xy 40.64 76.20)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "8a6dcbc2-2c0b-426c-9863-0384ebdb095f")
+  )
+  (wire
+    (pts
+      (xy 25.40 91.44) (xy 20.32 91.44)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "93767c37-495d-4d65-9567-28520149745d")
+  )
+  (wire
+    (pts
+      (xy 35.56 91.44) (xy 40.64 91.44)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "5e544c8c-ee0d-4ad2-a118-2217f6a1c1f7")
+  )
+  (wire
+    (pts
+      (xy 25.40 106.68) (xy 20.32 106.68)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "998454ac-edd6-4239-bddf-d707d5830fed")
+  )
+  (wire
+    (pts
+      (xy 35.56 106.68) (xy 40.64 106.68)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "6a81073f-a013-412b-8cb8-28927e3a369b")
+  )
+  (wire
+    (pts
+      (xy 25.40 121.92) (xy 20.32 121.92)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "981641cc-fb4a-4ce2-ae0a-f14022f93191")
+  )
+  (wire
+    (pts
+      (xy 35.56 121.92) (xy 40.64 121.92)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "4769e432-8ca7-4a47-8d4c-6e0bb9d5cb37")
+  )
+  (wire
+    (pts
+      (xy 25.40 137.16) (xy 20.32 137.16)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "1fd6cc86-576b-46d9-a76e-2c15c1560ea4")
+  )
+  (wire
+    (pts
+      (xy 35.56 137.16) (xy 40.64 137.16)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "326d5128-5b3a-4392-8f5d-bd4c5869977c")
+  )
+  (wire
+    (pts
+      (xy 25.40 152.40) (xy 20.32 152.40)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "284cf7b1-6802-4432-b4de-ff333a0da48e")
+  )
+  (wire
+    (pts
+      (xy 35.56 152.40) (xy 40.64 152.40)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "316476c5-f703-4a8d-b79b-83f1e914c2ae")
+  )
+  (wire
+    (pts
+      (xy 55.88 60.96) (xy 50.80 60.96)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "314b69c4-d6ed-41fa-9751-55dba8f51e91")
+  )
+  (wire
+    (pts
+      (xy 66.04 60.96) (xy 71.12 60.96)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "66aa75b3-30d1-4687-bd9e-ca4633b4b59f")
+  )
+  (wire
+    (pts
+      (xy 55.88 76.20) (xy 50.80 76.20)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "081d9f65-569f-41a8-9310-c254be653eaa")
+  )
+  (wire
+    (pts
+      (xy 66.04 76.20) (xy 71.12 76.20)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "a8fb62f2-9a8c-4ff1-b2ec-13efdc54eecc")
+  )
+  (wire
+    (pts
+      (xy 55.88 91.44) (xy 50.80 91.44)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "89797216-d06f-413e-ac07-e9c41eab75e0")
+  )
+  (wire
+    (pts
+      (xy 66.04 91.44) (xy 71.12 91.44)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "6e3fca31-78b6-49ce-b9a3-43dcc9a6ce33")
+  )
+  (wire
+    (pts
+      (xy 55.88 106.68) (xy 50.80 106.68)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "1a90b763-8183-484c-93e1-5432177b5237")
+  )
+  (wire
+    (pts
+      (xy 66.04 106.68) (xy 71.12 106.68)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "b50906cb-abb0-43b8-adc8-6b0966e815c1")
+  )
+  (wire
+    (pts
+      (xy 55.88 121.92) (xy 50.80 121.92)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "60b8d654-b293-42b8-a4ab-77ddac0f70e0")
+  )
+  (wire
+    (pts
+      (xy 66.04 121.92) (xy 71.12 121.92)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "449873f6-f6eb-4f60-a786-8bf0e1044616")
+  )
+  (wire
+    (pts
+      (xy 55.88 144.78) (xy 50.80 144.78)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "228f4069-ba11-4055-9ec2-c69a6ca21d3a")
+  )
+  (wire
+    (pts
+      (xy 66.04 144.78) (xy 71.12 144.78)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "96e911c3-739e-4e48-b2fa-8d4572d52c06")
+  )
+  (wire
+    (pts
+      (xy 55.88 160.02) (xy 50.80 160.02)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "d9e98941-8662-4765-a6e2-3372d39cdcf3")
+  )
+  (wire
+    (pts
+      (xy 66.04 160.02) (xy 71.12 160.02)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "f17b7cce-628f-4cc9-95dc-329119daf624")
+  )
+  (wire
+    (pts
+      (xy 55.88 175.26) (xy 50.80 175.26)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "99cba4a6-9fd2-4830-bdf9-b1e0da1c3b31")
+  )
+  (wire
+    (pts
+      (xy 66.04 175.26) (xy 71.12 175.26)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "99c7aa34-e1cc-4e9a-912f-9c0b4b9b33d9")
+  )
+  (wire
+    (pts
+      (xy 55.88 190.50) (xy 50.80 190.50)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "e56ed5a9-d14a-4e6f-bf2a-35bb58426d7c")
+  )
+  (wire
+    (pts
+      (xy 66.04 190.50) (xy 71.12 190.50)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "57fc4976-ba64-4aa6-a881-167820a7a0f5")
+  )
+  (wire
+    (pts
+      (xy 55.88 205.74) (xy 50.80 205.74)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "b70aa25a-d00a-467d-883a-39eac7739a66")
+  )
+  (wire
+    (pts
+      (xy 66.04 205.74) (xy 71.12 205.74)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "4d4534fc-72f6-43be-88a5-9175d1d1050d")
+  )
+  (wire
+    (pts
+      (xy 83.82 205.74) (xy 78.74 205.74)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "21ca0f4e-e2d4-41e7-bf5c-917284758d36")
+  )
+  (wire
+    (pts
+      (xy 93.98 205.74) (xy 99.06 205.74)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "605656d1-7fcb-4640-8b41-217919320f0d")
+  )
+  (wire
+    (pts
+      (xy 110.49 30.48) (xy 105.41 30.48)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "1c17b0f1-4bdd-4e05-8fca-5e58f132ec62")
+  )
+  (wire
+    (pts
+      (xy 123.19 27.94) (xy 118.11 27.94)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "286fad65-71f8-41a5-a74d-5e718921f169")
+  )
+  (wire
+    (pts
+      (xy 130.81 38.10) (xy 130.81 43.18)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "fa50b382-e047-439e-9e75-7fced53cdf35")
+  )
+  (wire
+    (pts
+      (xy 130.81 43.18) (xy 123.19 43.18)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "dad90dd9-949e-4dd5-a040-2c1e3a4ebb5f")
+  )
+  (wire
+    (pts
+      (xy 123.19 30.48) (xy 118.11 30.48)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "f3a04c8a-5fc1-41dc-b24b-876d91e5a07e")
+  )
+  (wire
+    (pts
+      (xy 138.43 27.94) (xy 143.51 27.94)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "9d0b1252-4ada-4e79-911b-7de8cd6402e9")
+  )
+  (wire
+    (pts
+      (xy 125.73 53.34) (xy 120.65 53.34)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "eb44fc50-901b-4ff1-8aed-de51989f563a")
+  )
+  (wire
+    (pts
+      (xy 135.89 53.34) (xy 140.97 53.34)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "63c4d670-605b-42e9-bce6-8c4da5582602")
+  )
+  (wire
+    (pts
+      (xy 125.73 68.58) (xy 120.65 68.58)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "8a8c6ee1-6e8e-49f3-962a-78a3c037f09c")
+  )
+  (wire
+    (pts
+      (xy 135.89 68.58) (xy 140.97 68.58)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "7f2d3cc2-0445-4d88-8cfd-ae071f2ad291")
+  )
+  (wire
+    (pts
+      (xy 152.40 27.94) (xy 147.32 27.94)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "d1f29429-35ca-40c3-acd8-45811493cfdc")
+  )
+  (wire
+    (pts
+      (xy 160.02 38.10) (xy 160.02 43.18)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "c4ee311b-0745-473e-9c06-a8e4487c8b57")
+  )
+  (wire
+    (pts
+      (xy 160.02 43.18) (xy 152.40 43.18)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "9d962731-4642-446d-a3b2-14ce8f1bce5e")
+  )
+  (wire
+    (pts
+      (xy 152.40 33.02) (xy 147.32 33.02)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "b604d822-7af9-4707-9d76-331e7d32580d")
+  )
+  (wire
+    (pts
+      (xy 167.64 27.94) (xy 172.72 27.94)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "7b7fb14e-e316-451f-b8f2-db0b5ae9e9d1")
+  )
+  (wire
+    (pts
+      (xy 154.94 53.34) (xy 149.86 53.34)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "c4eaac04-b309-4446-b187-11ba512c0c50")
+  )
+  (wire
+    (pts
+      (xy 165.10 53.34) (xy 170.18 53.34)
+    )
+    (stroke
+      (width 0.15)
+      (type default)
+    )
+    (uuid "9d90873a-f29b-47c5-849d-6365aff7bdfb")
+  )
+  (global_label "PGND"
+    (shape bidirectional)
+    (at 81.28 33.02 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "8fcb4fb9-11d3-43a2-977b-70588669bc18")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 81.28 33.02 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "PANEL+"
+    (shape bidirectional)
+    (at 40.64 25.40 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "e0f42476-646e-481c-8f96-917fee3c92b4")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 40.64 25.40 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "EN_12V"
+    (shape bidirectional)
+    (at 40.64 27.94 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "0f8591e9-c9b5-45e9-bd09-2ad597918143")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 40.64 27.94 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "RON_12V"
+    (shape bidirectional)
+    (at 40.64 30.48 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "8720a059-a2cb-493d-bf0a-17a4a532f7ad")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 40.64 30.48 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "FB_12V"
+    (shape bidirectional)
+    (at 40.64 33.02 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "061ece98-088a-4e21-9fbc-f172361f7efc")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 40.64 33.02 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "PGOOD_12V"
+    (shape bidirectional)
+    (at 81.28 30.48 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "66e7f98b-814f-4d2a-a185-2dd524ca365b")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 81.28 30.48 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "BST_12V"
+    (shape bidirectional)
+    (at 81.28 27.94 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "dda5f07f-e0e7-4b49-a3af-a11316f7e70a")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 81.28 27.94 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "SW_12V"
+    (shape bidirectional)
+    (at 81.28 25.40 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "3beefa97-c5ec-493d-8f68-d7ef35c0f77c")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 81.28 25.40 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "PGND"
+    (shape bidirectional)
+    (at 81.28 35.56 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "87de2690-a511-4f14-94fb-356775db32f5")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 81.28 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "RON_12V"
+    (shape bidirectional)
+    (at 20.32 60.96 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "9132fecf-347d-41c6-b5f2-4f8c2a39e83c")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 20.32 60.96 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "GND"
+    (shape bidirectional)
+    (at 40.64 60.96 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "53a1ff60-d696-450d-89e1-72eed4836337")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 40.64 60.96 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "+12V_SYS"
+    (shape bidirectional)
+    (at 20.32 76.20 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "7a8af0b9-a09c-4937-a349-11f8f375cdf8")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 20.32 76.20 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "FB_12V"
+    (shape bidirectional)
+    (at 40.64 76.20 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "73f1785c-e152-4686-9525-eb8bd9fe792b")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 40.64 76.20 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "FB_12V"
+    (shape bidirectional)
+    (at 20.32 91.44 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "8bcac707-6ed2-4580-8948-cd941dbe1bff")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 20.32 91.44 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "GND"
+    (shape bidirectional)
+    (at 40.64 91.44 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "4399e92c-e293-4c84-a5c9-dd8c164b4835")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 40.64 91.44 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "+12V_SYS"
+    (shape bidirectional)
+    (at 20.32 106.68 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "2ac279a6-5521-4d53-84a0-693c4ed36270")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 20.32 106.68 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "FB_AC12"
+    (shape bidirectional)
+    (at 40.64 106.68 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "9fe6cc85-500c-4240-82dc-0e588d0d8cf0")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 40.64 106.68 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "FB_AC12"
+    (shape bidirectional)
+    (at 20.32 121.92 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "013baa5e-a445-4cb1-b3b2-f83d6ed593b5")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 20.32 121.92 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "FB_12V"
+    (shape bidirectional)
+    (at 40.64 121.92 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "628d0845-2043-4235-9ea4-027ce31fda26")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 40.64 121.92 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "PANEL+"
+    (shape bidirectional)
+    (at 20.32 137.16 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "be9be0c6-f30a-43e6-8a6a-e0b9138b321a")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 20.32 137.16 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "EN_12V"
+    (shape bidirectional)
+    (at 40.64 137.16 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "f633a5a4-d69e-4fc0-935e-27faee874da3")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 40.64 137.16 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "EN_12V"
+    (shape bidirectional)
+    (at 20.32 152.40 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "c99149e8-9eda-4bfc-acd8-5ff9a92e4bf6")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 20.32 152.40 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "PGND"
+    (shape bidirectional)
+    (at 40.64 152.40 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "b9221e38-1a38-4a4c-9637-5242229978de")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 40.64 152.40 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "PANEL+"
+    (shape bidirectional)
+    (at 50.80 60.96 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "7ab04fe3-21e0-46fe-9f77-0a2043e59c67")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 50.80 60.96 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "PGND"
+    (shape bidirectional)
+    (at 71.12 60.96 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "d5dfeffd-d681-4afa-b6b9-e4800cb4c286")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 71.12 60.96 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "PANEL+"
+    (shape bidirectional)
+    (at 50.80 76.20 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "88403e51-7961-4397-a504-27edbe7a272f")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 50.80 76.20 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "PGND"
+    (shape bidirectional)
+    (at 71.12 76.20 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "62bc8e28-74c3-4f4a-98fd-471b3ffabbba")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 71.12 76.20 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "PANEL+"
+    (shape bidirectional)
+    (at 50.80 91.44 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "4c416795-0f07-4794-946c-329962acd5fd")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 50.80 91.44 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "PGND"
+    (shape bidirectional)
+    (at 71.12 91.44 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "d4719302-8160-4690-a706-a78d1edec95e")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 71.12 91.44 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "BST_12V"
+    (shape bidirectional)
+    (at 50.80 106.68 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "28358099-455b-444f-89ac-8c2728d790ab")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 50.80 106.68 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "SW_12V"
+    (shape bidirectional)
+    (at 71.12 106.68 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "01ed7a16-4a59-42b9-9aa5-25ed997f8aaa")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 71.12 106.68 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "SW_12V"
+    (shape bidirectional)
+    (at 50.80 121.92 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "add40e67-b152-4ea7-9d0d-78614c43c763")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 50.80 121.92 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "+12V_SYS"
+    (shape bidirectional)
+    (at 71.12 121.92 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "0c7e3a0b-adbb-423e-8261-8645bb32d69f")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 71.12 121.92 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "+12V_SYS"
+    (shape bidirectional)
+    (at 50.80 144.78 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "a916fab1-530d-46a8-a225-f7bff05e9d5d")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 50.80 144.78 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "GND"
+    (shape bidirectional)
+    (at 71.12 144.78 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "7cf83cd1-337a-4e0e-b273-7ecbdea358de")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 71.12 144.78 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "+12V_SYS"
+    (shape bidirectional)
+    (at 50.80 160.02 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "86c92ee9-67ad-4197-bb2d-8d1128ad298b")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 50.80 160.02 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "GND"
+    (shape bidirectional)
+    (at 71.12 160.02 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "e7c471f8-9f3d-41e6-a29f-3af82e81293f")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 71.12 160.02 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "+12V_SYS"
+    (shape bidirectional)
+    (at 50.80 175.26 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "0b1b08e0-1cfb-4483-8d31-0339d9935ce8")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 50.80 175.26 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "GND"
+    (shape bidirectional)
+    (at 71.12 175.26 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "ca807773-3c9d-4fd3-9410-953dfe2e940d")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 71.12 175.26 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "+12V_SYS"
+    (shape bidirectional)
+    (at 50.80 190.50 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "cf1f5d8e-377c-4994-8bc0-fabe6801b468")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 50.80 190.50 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "PGOOD_12V"
+    (shape bidirectional)
+    (at 71.12 190.50 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "872fde2a-1730-43e2-9451-cf521a9f2c1b")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 71.12 190.50 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "PGOOD_12V"
+    (shape bidirectional)
+    (at 50.80 205.74 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "0c22eb04-2304-4f80-aed1-fb75ad7c2e5d")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 50.80 205.74 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "GND"
+    (shape bidirectional)
+    (at 71.12 205.74 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "d2b3fa36-28a7-472e-a104-c296a4222198")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 71.12 205.74 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "PGOOD_12V"
+    (shape bidirectional)
+    (at 78.74 205.74 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "d0accdd4-d92d-4112-89a0-42c4060a1d74")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 78.74 205.74 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "GND"
+    (shape bidirectional)
+    (at 99.06 205.74 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "8a832988-fdf6-4499-bfb3-5d36c102bf81")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 99.06 205.74 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "+12V_SYS"
+    (shape bidirectional)
+    (at 105.41 30.48 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "1e8f43e9-6774-42ca-89cf-98e9458f707b")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 105.41 30.48 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "VBUS"
+    (shape bidirectional)
+    (at 118.11 27.94 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "5a485429-5112-4dce-9894-2e87b14aba94")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 118.11 27.94 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "GND"
+    (shape bidirectional)
+    (at 123.19 43.18 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "d5067467-c1da-42af-bf59-c131f700f800")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 123.19 43.18 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "VBUS"
+    (shape bidirectional)
+    (at 118.11 30.48 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "e77034f6-0524-4f20-b8ae-b158b668745c")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 118.11 30.48 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "+3V3_OR"
+    (shape bidirectional)
+    (at 143.51 27.94 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "1b76d188-6f1f-4d42-8644-b2db74c66d98")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 143.51 27.94 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "VBUS"
+    (shape bidirectional)
+    (at 120.65 53.34 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "6caf9812-327e-4027-b591-2d0517661337")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 120.65 53.34 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "GND"
+    (shape bidirectional)
+    (at 140.97 53.34 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "90a49d1f-fc42-46b5-9fca-6d6e8388a948")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 140.97 53.34 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "+3V3_OR"
+    (shape bidirectional)
+    (at 120.65 68.58 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "a3425306-5b3f-4e05-97a3-361df2de7842")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 120.65 68.58 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "GND"
+    (shape bidirectional)
+    (at 140.97 68.58 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "7825d608-fef1-46ae-b6b9-a1ca8120c508")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 140.97 68.58 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "+3V3_OR"
+    (shape bidirectional)
+    (at 147.32 27.94 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "4830d459-cd3c-437f-b7b9-ceb90156a4cc")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 147.32 27.94 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "GND"
+    (shape bidirectional)
+    (at 152.40 43.18 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "efa82e4b-9e36-444f-b967-7474a854fec2")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 152.40 43.18 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "GND"
+    (shape bidirectional)
+    (at 147.32 33.02 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "d41b1a46-22de-4bfb-8908-8bf00afc1905")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 147.32 33.02 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "+3V3"
+    (shape bidirectional)
+    (at 172.72 27.94 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "8a821f2b-fb58-454d-808e-6411b386a30f")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 172.72 27.94 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "+3V3"
+    (shape bidirectional)
+    (at 149.86 53.34 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify right bottom)
+    )
+    (uuid "3385cec8-7537-4b6d-b098-17508fa70d78")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 149.86 53.34 180)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (global_label "GND"
+    (shape bidirectional)
+    (at 170.18 53.34 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid "6bd77204-79cd-4bdf-a669-519c6d8c4f02")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 170.18 53.34 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (text "BUCK 12 V: LM5164 desde PANEL+ (UVLO ~15 V, RON 100k, L 100 uH,"
+    (at 30 240 0)
+    (effects (font (size 1.8 1.8)) (justify left bottom))
+    (uuid "dce2f572-8045-46d0-8bec-d1acb20f29e8")
+  )
+  (text "FB 100k/11k = 12,1 V, PGOOD_12V con divisor 100k/22k (3,3 V seguro)."
+    (at 30 246 0)
+    (effects (font (size 1.8 1.8)) (justify left bottom))
+    (uuid "242a93fc-e881-4761-b89f-f8b13533c90d")
+  )
+  (text "USB: VBUS -> LDO AP2112K-3.3 -> +3V3_OR -> LM66100 -> +3V3."
+    (at 30 256 0)
+    (effects (font (size 1.8 1.8)) (justify left bottom))
+    (uuid "bf15487e-13ac-47fc-a74a-76418521b80f")
+  )
+  (text "El OR ideal no realimenta el buck; el 12 V no se genera con USB."
+    (at 30 262 0)
+    (effects (font (size 1.8 1.8)) (justify left bottom))
+    (uuid "536de51d-cee8-463d-b5a3-60860fbbfa07")
+  )
+  (sheet_instances (path "/" (page "1")))
+  (embedded_fonts no)
+)
