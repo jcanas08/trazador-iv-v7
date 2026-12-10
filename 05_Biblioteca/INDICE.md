@@ -1,6 +1,6 @@
 # Biblioteca del Trazador I-V
 
-Documentos catalogados: **60**. Generado el 2026-11-09.
+Documentos catalogados: **69**. Generado el 2026-11-18.
 
 | ID | Año | Tipo | Título | Uso |
 |---|---|---|---|---|
@@ -13,9 +13,18 @@ Documentos catalogados: **60**. Generado el 2026-11-09.
 | D-0005 | 2020 | datasheet | ADS131M04: 4-Channel, Simultaneously-Sampling, 24-Bit, Delta-Sigma ADC | ADC de la cadena aislada; 32 kSPS por canal, 4 canales. |
 | D-0007 | 2020 | datasheet | B0505S-1WR3: 1 W Isolated DC-DC Converter | Alimentación aislada del lado HV (5 V, 1 W). |
 | D-0004 | 2021 | datasheet | AMC3301: Reinforced Isolated Amplifier With Integrated DC/DC Converter | Canal de corriente/tensión aislado del V7-A; exactitud de ganancia ±0,2 %. |
+| D-0016 | 2021 | datasheet | AMC1311B: Isolated Amplifier 0-2V 1GOhm SOIC-8 | PCBA medicion JPCC - canal tension confirmado U3 |
 | D-0002 | 2022 | datasheet | INA228: 85-V, 20-Bit, Ultra-Precise Power/Energy/Charge Monitor With I2C Interface | Sensor del V6 y candidato del V7; fuente de LSB, calibración y límites de bus. |
 | D-0010 | 2023 | datasheet | XIAO ESP32-C3 — ESP32-C3-based microcontroller module | MCU del V6; línea base de comparación con el S3. |
+| D-0015 | 2023 | datasheet | RGA222M2ABK-2245: 2200uF 100V snap-in | PCBA conmutacion JPCC - banco 3x2200uF 100V 33J confirmado C1-C3 |
+| D-0017 | 2023 | datasheet | B0303S-1WR3: DC-DC aislado 3.3V 1W | PCBA medicion JPCC - alimenta lado alto AMC1311B confirmado PS2 |
+| D-0018 | 2023 | datasheet | 3N08192G33YC: oscilador 8.192MHz SMD3225 | PCBA medicion JPCC - reloj ADS131M04 confirmado CLK |
+| D-0019 | 2023 | datasheet | ESP32-S3FH4R2: MCU QFN-56 4MB flash 2MB PSRAM | PCBA control JPCC - MCU confirmado U7 |
 | D-0003 | 2024 | datasheet | XIAO ESP32-S3 — ESP32-S3-based microcontroller module | MCU candidato del V7: doble núcleo, PSRAM, USB-OTG, GDMA. |
+| D-0013 | 2024 | datasheet | HS24S010B: TFT 2.4in 320x240 SPI ST7789 | PCBA HMI JPCC - display confirmado LISTA_CONFIRMADA DISP1 |
+| D-0014 | 2024 | datasheet | FRTC1337S: RTC I2C SOP-8 | PCBA control JPCC - RTC confirmado U-RTC |
+| D-0020 | 2024 | datasheet | HoSRX3920 2mOhm 5W 0.5% 25ppm shunt 3920 | PCBA medicion JPCC - shunt corriente 30A confirmado RS |
+| D-0021 | 2024 | datasheet | B1212S-1WR3: DC-DC aislado 12V 1W DEXU | PCBA conmutacion JPCC - alimenta drivers gate confirmado |
 | N-0009 | 2010 | norma | NTC 5513:2010 | Adopción colombiana de IEC 60904-1. Procedimiento de medida de la curva I-V de m |
 | N-0011 | 2011 | norma | NTC 5679:2011 | Adopción colombiana de IEC 60891. Corrección de curvas I-V medidas a STC. Vigent |
 | N-0004 | 2015 | norma | IEC 61829:2015 | Norma específica de medición en campo: exactitud ±1 % de Voc e Isc, sensado en t |

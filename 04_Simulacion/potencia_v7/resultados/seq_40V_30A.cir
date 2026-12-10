@@ -1,0 +1,38 @@
+* V7 potencia - secuencia completa 40V_30A
+.param Isc=30.0 Voc=40.0 N=1.3 Rs=0.0666667 Rp=1333.33 Cbank=6.6m
+.param Vt=0.02585
+.options gmin=1e-10 reltol=1e-4 abstol=1e-9
+.tran 20u 1.2 0 20u UIC
+.ic V(pv)=0 V(bp)=0 V(pneg)=0 V(src)=0 V(pvin)=0 V(bp2)=0
+
+Bpanel pneg pvin I={Isc-Isc*exp((min(V(pvin,pneg),Voc)-Voc)/(N*Vt))-V(pvin,pneg)/Rp}
+Rspv pvin pv {Rs}
+Cppv pv 0 1u
+Cpneg pneg 0 1u
+Cpvin pvin pneg 10n
+
+* Q1a/Q1b back-to-back: cada FET 5.9 mOhm
+S1a pv src g1 0 SW1
+S1b bp src g1 0 SW1
+.model SW1 SW(Ron=5.9m Roff=1G Vt=4 Vh=1)
+Vg1 g1 0 PULSE(12 0 0.0140912 100n 100n 1 1)
+
+* Banco
+Cbank bp 0 {Cbank} IC=0
+
+* Descarga: RD desde banco+ a bp2, Q2 a PGND
+RD bp bp2 33.0
+S2 bp2 0 g2 0 SW2
+.model SW2 SW(Ron=0.075 Roff=1G Vt=4 Vh=1)
+Vg2 g2 0 PULSE(0 12 0.0160912 1u 1u 800m 1)
+
+* Shunt + cable en el retorno
+Vsh pneg pneg2 0
+Rsh pneg2 pneg3 2m
+Rcab pneg3 0 5m
+
+.control
+run
+wrdata resultados/seq_40V_30A.csv v(bp) i(Vsh) v(pv,pneg)
+.endc
+.end

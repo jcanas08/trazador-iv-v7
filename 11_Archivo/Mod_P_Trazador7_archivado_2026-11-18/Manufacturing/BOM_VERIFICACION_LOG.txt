@@ -1,0 +1,47 @@
+Escrito /tmp/bom_ver_out.csv
+Designador    Consulta        MPN LCSC                   Stock   Precio      Tipo        Estado
+C1,C2,C3      C134576         RGA222M2ABK-2245             336   2.3391  EXTENDED            OK
+C_AIN0,C_AIN1 C327025         CC0402KRX7R8BB103        3121400   0.0024  EXTENDED            OK
+C_PS1A,C_PS1A C19702          CL10A106KP8NNNC          1013420   0.0234  EXTENDED            OK
+C_RTC1,C_RTC2 C1644           CL10C150JB8NNNC           147550   0.0112  EXTENDED            OK
+C_CLK,C_TFT,C C1525           CL05B104KO5NNNC          3013300   0.0032     BASIC            OK
+C_U4CAP       C1530           0402B221K500NT            807500   0.0024     BASIC            OK
+C_U2B,C_U3B,C C15849          CL10A105KB8NNNC           473800   0.0145     BASIC            OK
+C_Y1,C_Y2     C1555           0402CG220J500NT           380400   0.0024     BASIC            OK
+DISP1         C5329587        HS24S010B                      0   6.0334  EXTENDED     SIN_STOCK
+F1            -               FRC0402J102 TS          19878861   0.0021  EXTENDED            OK
+J_PANEL       -               FRC0402J102 TS          19878861   0.0021  EXTENDED            OK
+J_PWR         -               FRC0402J102 TS          19878861   0.0021  EXTENDED            OK
+J_RD          -               FRC0402J102 TS          19878861   0.0021  EXTENDED            OK
+J_SD          -               FRC0402J102 TS          19878861   0.0021  EXTENDED            OK
+PS1A,PS1B     C55111136       B1212S-1WR3                  115   1.5012  EXTENDED            OK
+PS2           C7465185        B0303S-1WR3                10993   1.0826  EXTENDED            OK
+Q1A,Q1B       C2920           IRFP4568PBF                 6966   2.3168  EXTENDED            OK
+Q2            C2566           IRF540NPBF                100000   0.3657  EXTENDED            OK
+RS            C18724174       HoSRX3920-5W-2mR-0.5%      11766   0.6572  EXTENDED            OK
+R_A0N,R_A0P,R C11702          0402WGF1001TCE          21579700   0.0013     BASIC            OK
+R_BLEED1,R_BL C2906872        FRC0402F4702TS           4368700   0.0012  EXTENDED            OK
+R_FI3,R_FI4   C22859          0603WAF100JT5E           1029460   0.0032     BASIC            OK
+R_SCL,R_SDA   C25900          0402WGF4701TCE           7942600    0.002     BASIC            OK
+R_SPI_DIN,R_S C23345          0603WAF220JT5E           2319700   0.0017     BASIC            OK
+U2            C2869778        AMC3301DWER                 2213   3.2099  EXTENDED            OK
+U3            C783598         AMC1311BDWVR                1538   2.5983  EXTENDED            OK
+U4            C2862562        ADS131M04IPWR                736   4.6854  EXTENDED            OK
+U6A,U6B       C7422552        CA-IS3211VBJ                7858   0.4632  EXTENDED            OK
+U7            C3013940        ESP32-S3FH4R2               5042   3.4519  EXTENDED            OK
+U8            C42413383       FRTC1337S                   8767   0.4621  EXTENDED            OK
+Y1            C2842282        XC32M4-40.000-F12NJDT      27470   0.0838  EXTENDED            OK
+Y_CLK         C252332         3N08192G33YC                2275   0.5523  EXTENDED            OK
+Y_RTC         C32346          Q13FC13500004             277995   0.1693     BASIC            OK
+-----------------------------------------------------------------------------------------------
+{
+  "filas": 33,
+  "problemas": 1,
+  "total_componentes_usd": 196.37,
+  "partes_con_fee_unicas": 20,
+  "fee_unitario_usd": 3.07,
+  "setup_extended_usd": 61.4,
+  "ensamble": "economic",
+  "total_con_setup_usd": 257.77,
+  "qty_placas": 5
+}

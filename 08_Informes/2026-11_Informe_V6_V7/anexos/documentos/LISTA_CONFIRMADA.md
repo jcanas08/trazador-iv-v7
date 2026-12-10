@@ -1,5 +1,9 @@
 # Piezas confirmadas V7 (lista del solicitante)
 
+> **Nota (2026-11-09):** esta es la copia histórica del anexo (2026-09-12). La lista canónica
+> actualizada —con TFT a 5,98 USD, RTC FRTC1337S y los 3 condensadores C134576— es
+> `07_Diseno_V7/LISTA_CONFIRMADA.md` v2.
+
 **Regla:** solo entra aquí lo que el solicitante confirme explícito. Precio en USD qty1; estado = confirmado / en-compra / recibido.
 
 | # | Designador | MFR Part # | JLCPCB Part # | Descripción | Precio | Estado |

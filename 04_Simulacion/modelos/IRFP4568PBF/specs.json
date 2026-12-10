@@ -1,0 +1,19 @@
+{
+  "mpn": "IRFP4568PBF",
+  "familia": "mosfet",
+  "fabricante": "Infineon",
+  "lcsc": "C2920",
+  "datasheet": "https://www.infineon.com/dgdl/irfp4568pbf.pdf",
+  "confianza": "B",
+  "specs": {
+    "Vds": 150,
+    "Id": 171,
+    "Rds_on": 0.0059,
+    "Vgs_th": 3.0,
+    "Qg": 1.5e-07,
+    "Ciss": 5.7e-09,
+    "Coss": 9e-10,
+    "Crss": 1e-10
+  },
+  "notas": "Specs del datasheet Infineon (Vds 150 V, Id 171 A, Rds_on max 5.9 mOhm a Vgs 10 V, Ciss/Coss/Crss tipicos, Qg 150 nC). Modelo de conmutacion de primer orden: no modela avalancha ni la curva de salida; el diodo de cuerpo se agrega externo en el netlist."
+}

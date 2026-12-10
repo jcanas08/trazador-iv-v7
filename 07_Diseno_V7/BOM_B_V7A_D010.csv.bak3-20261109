@@ -1,0 +1,37 @@
+bloque,designador,descripcion,mpn,lcsc_pn,cantidad,precio_usd,fuente,rating,notas,en_techo
+Medida,U2,"Amplificador aislado 8.2, 4.25 kVrms, SOIC-16",AMC3301DWER,C2869778,1,3.1955,LCSC stock 2208,4.25kVrms,Lado corriente del shunt,si
+Medida,U3,"Amplificador aislado 8.2, 4.25 kVrms, SOIC-16",AMC3301DWER,C2869778,1,3.1955,LCSC stock 2208,4.25kVrms,Lado tensión (divisor),si
+Medida,U4,"ADC 24 bits 4 canales simultáneos, 32 kSPS",ADS131M04IPWR,C2862562,1,4.6888,LCSC stock 738,3.3V,SPI aislado,si
+Medida,CLK,"Oscilador CMOS 8.192 MHz ±30 ppm, SMD3225-4P",3N08192G33YC,C252332,1,0.5584,LCSC stock 2144,3.3V,CLKIN del ADS131M04; el BOM D-010 no lo tenía,si
+Medida,RS,"Shunt 2 mΩ ±1% 5 W 2512, 50 ppm/°C",CSS2H-2512K-2L00F,C1729157,1,1.48,DigiKey stock 21.565,2mΩ 5W,"LCSC C1729157 stock 3; DigiKey 1,48 USD",si
+Medida,"R1,R2",Divisor 1 MΩ / 39 kΩ 0.1% 25 ppm,,,2,0.3,EST,100V,Ajustar al rango 100 V,si
+Medida,C_ADC,Cerámicos 100 nF / 1 µF X7R 50 V,,,6,0.05,EST,50V,Desacople ADC y AMC,si
+Conmutación,Q1,MOSFET N 150 V 171 A 5.9 mΩ TO-247,IRFP4568PBF,C2920,2,2.3026,LCSC stock 6966,150V,2 en back-to-back (surtidores comunes) para corte bidireccional; D-013,si
+Conmutación,Q2,"MOSFET N 100 V 33 A TO-220, descarga",IRF540NPBF,C2566,1,0.3657,LCSC stock 97340,100V,Solo lleva la corriente de descarga (10 A inicial),si
+Conmutación,U6A,"Driver de compuerta aislado 5.7 kVrms, 5/6 A, UVLO 8 V, SOIC-6",CA-IS3211VBJ,C7422552,1,0.4632,LCSC stock 7858,5.7kVrms,Canal Q1 (referencia flotante),si
+Conmutación,U6B,"Driver de compuerta aislado 5.7 kVrms, 5/6 A, UVLO 8 V, SOIC-6",CA-IS3211VBJ,C7422552,1,0.4632,LCSC stock 7858,5.7kVrms,Canal Q2 (referencia PGND),si
+Aislamiento,PS1A,"DC-DC aislado 12 V/12 V 1 W, 1.5 kV",B1212S-1WR3,C55111136,1,1.5012,LCSC stock 115,1.5kV,Alimenta U6A (referencia flotante de Q1),si
+Aislamiento,PS1B,"DC-DC aislado 12 V/12 V 1 W, 1.5 kV",B1212S-1WR3,C55111136,1,1.5012,LCSC stock 115,1.5kV,Alimenta U6B (referencia PGND de Q2),si
+Conmutación,D2,TVS 110 V SMCJ110A (techo del banco),SMCJ110A,,1,0.8,EST,110V,Obligatoria: el banco es de 100 V,si
+Conmutación,RG,Rgate 10 Ω + diodo de apagado rápido,,,1,0.1,EST,,,si
+Banco,C1,Electrolítico 2200 µF/100 V 105 °C snap-in,RGA222M2ABK-2245G,C134576,1,2.3129,LCSC stock 336,100V,3 en paralelo = 6.6 mF,si
+Banco,C2,Electrolítico 2200 µF/100 V 105 °C snap-in,RGA222M2ABK-2245G,C134576,1,2.3129,LCSC stock 336,100V,,si
+Banco,C3,Electrolítico 2200 µF/100 V 105 °C snap-in,RGA222M2ABK-2245G,C134576,1,2.3129,LCSC stock 336,100V,,si
+Banco,RBLEED,Bleed 2×47 kΩ 1206 100 V,,,2,0.1,EST,100V,Descarga pasiva,si
+Banco,RD,Resistencia de descarga 10 Ω 100 W chasis,,,1,5.5,EST,100W,Descarga activa,si
+Protección,F1,Fusible 30 A 32 VDC + portafusible,,,1,1.5,EST,32V,Verificar rating DC,si
+Control,U7,"ESP32-S3FH4R2, 4 MB flash + 2 MB PSRAM, QFN-56, WiFi/BLE",ESP32-S3FH4R2,C3013940,1,3.4519,LCSC stock 5042,3.3V,"D-004 cerrada; chip pelado, requiere RF y cristal de 40 MHz",si
+Control,XTAL40,Cristal 40 MHz ±10 ppm SMD + 2 cargas,,,1,0.20,EST,3.3V,Requerido por el ESP32-S3FH4R2,si
+Control,RF_MATCH,Red π de adaptación RF (3 pasivos),,,1,0.10,EST,,Traza 50 Ω y keep-out de antena,si
+Control,ANT,Antena IPEX + cable (o PCB impresa),,,1,0.50,EST,,Alternativa PCB = 0 USD,si
+Control,DISP1,"TFT 2.4"" SPI 240×320",HS24S010B,C5329587,1,5.9802,JLCPCB stock 12; LCSC 0,3.3V,Pieza confirmada; precio JLCPCB 2026-11-09,si
+Control,U8,"RTC I2C SOP-8, 2 alarmas + SQW, 1.8-5.5 V",FRTC1337S,C42413383,1,0.3311,LCSC stock 8759,3.3V,Pieza confirmada; cristal 32.768 kHz aparte,si
+Control,XTAL,Cristal 32.768 kHz ±20 ppm 12.5 pF,,,1,0.10,EST,3.3V,Para el FRTC1337S,si
+Control,C_XTAL,2× condensador de carga 12.5 pF,,,2,0.02,EST,,Para el cristal del RTC,si
+Control,J_SD,Zócalo microSD + pasivos,,,1,0.8,EST,3.3V,,si
+Control,PASIVOS,Resistencias y cerámicos de control,,,1,4.0,EST,,,si
+Fabricación,PCB1,"PCB 4 capas 100×150 mm, qty 5, prorrateo",,,1,6.86,JLCPCB,,D-010,si
+Fabricación,ENVIO,"Envío JLCPCB a Colombia, prorrateo qty 5",,,1,3.35,JLCPCB,,,si
+Mecánica,BOX1,Gabinete IP65 150×110×70,,,1,0.0,por cotizar,IP65,FUERA del techo (D-012),no
+Mecánica,J-MC4,Par de conectores MC4,,,1,0.0,por cotizar,,FUERA del techo (D-012),no
+Fabricación,SMT1,Ensamble SMT externo (si se terceriza),,,1,0.0,JLCPCB ~50,,FUERA del techo; encarece a 137-158 USD,no

@@ -1,0 +1,19 @@
+{
+  "mpn": "IRFP250NPBF",
+  "familia": "mosfet",
+  "fabricante": "Infineon",
+  "lcsc": "C2580",
+  "datasheet": "https://www.infineon.com/dgdl/irfp250npbf.pdf",
+  "confianza": "B",
+  "specs": {
+    "Vds": 200,
+    "Id": 30,
+    "Rds_on": 0.075,
+    "Vgs_th": 3.0,
+    "Qg": 1.23e-7,
+    "Ciss": 2.16e-9,
+    "Coss": 3.5e-10,
+    "Crss": 8.3e-11
+  },
+  "notas": "Specs del datasheet Infineon (Vds 200 V, Id 30 A, Rds_on max 75 mOhm a Vgs 10 V, Qg 123 nC, Ciss 2.16 nF, Coss 350 pF, Crss 83 pF). Modelo de conmutacion de primer orden: no modela avalancha ni la curva de salida; el diodo de cuerpo se agrega externo en el netlist."
+}

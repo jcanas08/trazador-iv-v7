@@ -1,5 +1,10 @@
 # Decisión de sensor y conmutación — V7-A
 
+> **Nota (2026-11-09): documento histórico de la primera propuesta.** La decisión vigente es
+> **AMC3301DWER** (corriente) + **AMC1311BDWVR** (tensión) + **B0303S** + **ADS131M04**; el
+> AMC3301 no va en el canal de tensión por su `IIB` de −30 µA y su entrada de 22 kΩ. Ver
+> `NOTA_MEDIDA_AMC3301_ADS131M04.md` y D-003 en `00_Gestion/DECISIONES.md`.
+
 **Fecha:** 2026-11-09 · **Base:** `06_Investigacion/2026-11_Actualizacion_SoA/sensado/INFORME.md`
 (stock y precio consultados el 2026-11-09 en LCSC/JLCPCB y DigiKey).
 **Estado:** recomendación técnica cerrada; falta la confirmación del alcance (72 V vs 100 V).

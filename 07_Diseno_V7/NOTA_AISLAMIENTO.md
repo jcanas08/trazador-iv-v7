@@ -1,5 +1,11 @@
 # NOTA DE ARQUITECTURA DE AISLAMIENTO — Trazador I-V V7-A
 
+> **Nota (2026-11-09): documento histórico de la arquitectura inicial.** La cadena vigente es
+> AMC3301 (corriente) + **AMC1311BDWVR** (tensión) + **B0303S** + ADS131M04, **sin ISO7741 y sin
+> TLP5702**; ver `NOTA_MEDIDA_AMC3301_ADS131M04.md`, `NOTA_CONMUTACION_MOSFET.md` y D-003/D-009 en
+> `00_Gestion/DECISIONES.md`. Las referencias a ISO7741, B0505S y TLP5702 de este documento no
+> aplican al diseño final.
+
 Fecha (UTC): 2026-09-12 · Panel máx 100 V / 30 A · Banco capacitivo conmutado · MCU 3,3 V
 Alcance: dominios potencia vs control, barreras de señal y de alimentación, gate-drives.
 

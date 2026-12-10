@@ -1,0 +1,18 @@
+* IRFP250NPBF — MOSFET N-channel behavioral (modelo generado, nivel B/C)
+* Specs: Vds=200 V, Id=30 A, Rds_on=0.075 Ω, Ciss=2.16e-09 F,
+*        Coss=3.5e-10 F, Crss=8.3e-11 F, Vgs_th=3.0 V, Qg=1.23e-07 C
+* Nodos: D, G, S
+.subckt IRFP250NPBF D G S
+
+* Canal: resistencia controlada por Vgs (transición suave alrededor de Vth)
+Bcanal D S I = { V(D,S) / ( 0.075 + 1 / (1e-6 + 50*max(V(G,S)-3.0,0)) ) }
+
+* Capacidades parásitas
+Cgs G S 2.077e-09
+Cgd G D 8.3e-11
+Cds D S 2.67e-10
+
+* Fuga en apagado
+Roff D S 10Meg
+
+.ends IRFP250NPBF

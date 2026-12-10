@@ -1,0 +1,51 @@
+(version 1)
+# Reglas de diseño Mod_P_Trazador7 — JLCPCB 4 capas, 1 oz, Economic PCBA
+# Capacidades verificadas 2026-11-09: trace/space 0.09 mm; anillo PTH 0.20 rec / 0.15 abs;
+# via 0.15/0.25 mm; cobre a borde 0.2 mm; serigrafía >=1.0 mm y 0.15 mm de línea.
+# Las reglas de alta tensión NO aplican entre pads de una misma huella: la separación
+# interna de un conector o de un módulo SIP la fija el componente, no el layout.
+
+(rule "JLC min clearance"
+  (constraint clearance (min 0.09mm))
+  (condition "A.Type != 'Text'"))
+
+(rule "JLC min track width"
+  (constraint track_width (min 0.09mm)))
+
+(rule "JLC min via"
+  (constraint via_diameter (min 0.25mm))
+  (constraint hole_size (min 0.15mm)))
+
+(rule "JLC annular ring"
+  (constraint annular_width (min 0.15mm)))
+
+(rule "JLC copper to edge"
+  (constraint edge_clearance (min 0.2mm)))
+
+(rule "JLC hole to hole"
+  (constraint hole_to_hole (min 0.2mm)))
+
+(rule "JLC silk text height"
+  (constraint text_height (min 1.0mm))
+  (condition "A.Layer == 'F.Silkscreen' || A.Layer == 'B.Silkscreen'"))
+
+(rule "JLC silk line width"
+  (constraint text_thickness (min 0.15mm))
+  (condition "A.Layer == 'F.Silkscreen' || A.Layer == 'B.Silkscreen'"))
+
+# --- alta tensión: 100 V DC de trabajo, 110 V techo (TVS) ---
+# 1.0 mm entre elementos de distinta huella; se excluyen los pads de un mismo
+# componente (conector, módulo SIP) porque su paso ya está fijado por el encapsulado.
+(rule "HV clearance"
+  (constraint clearance (min 1.0mm))
+  (condition "A.Type != 'Text' && !(A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent) && (A.NetName == 'PANEL+' || B.NetName == 'PANEL+' || A.NetName == 'BANCO+' || B.NetName == 'BANCO+' || A.NetName == 'BANCO-' || B.NetName == 'BANCO-' || A.NetName == 'VDIV_MID' || B.NetName == 'VDIV_MID')"))
+
+# --- dominio aislado (lado alto AMC1311 / B0303S) ---
+(rule "Aislado GND1_HV"
+  (constraint clearance (min 0.8mm))
+  (condition "A.Type != 'Text' && !(A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent) && (A.NetName == 'GND1_HV' || B.NetName == 'GND1_HV' || A.NetName == '+3V3_ISO' || B.NetName == '+3V3_ISO')"))
+
+# --- potencia: el banco y los MOSFET conducen 30 A de pulso ---
+(rule "Banco 30A"
+  (constraint track_width (min 3.0mm))
+  (condition "A.NetName == 'BANCO+' || A.NetName == 'BANCO-' || A.NetName == 'SHUNT_HI' || A.NetName == 'SHUNT_LO' || A.NetName == 'PANEL+'"))

@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "ModP_Local")(type "KiCad")(uri "${KIPRJMOD}/lib/ModP_Local.pretty")(options "")(descr "Footprints locales: shunt 3920 + SIP4 DCDC")))

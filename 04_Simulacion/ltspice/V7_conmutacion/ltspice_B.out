@@ -1,0 +1,7 @@
+012c:fixme:file:NtLockFile I/O completion on lock not implemented yet
+012c:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+012c:fixme:msi:internal_ui_handler internal UI not implemented for message 0x0b000000 (UI level = 1)
+012c:fixme:msi:internal_ui_handler internal UI not implemented for message 0x0b000000 (UI level = 1)
+0168:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+0198:fixme:kernelbase:AppPolicyGetThreadInitializationType FFFFFFFFFFFFFFFA, 000000000180FF50
+0168:fixme:kernelbase:AppPolicyGetProcessTerminationMethod FFFFFFFFFFFFFFFA, 000000000011FEE0

@@ -1,0 +1,9 @@
+Error: incomplete or empty netlist
+       or no ".plot", ".print", or ".fourier" lines in batch mode;
+no simulations run!
+
+Note: No compatibility mode selected!
+
+
+Circuit: * auditoria ocp: falla franca a 100 v, l lazo 1 uh, ocp a 8 us
+

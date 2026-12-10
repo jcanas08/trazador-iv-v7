@@ -1,0 +1,1452 @@
+[
+ {
+  "ref": "U2",
+  "lib": "ModP_Local:ModP_AMC3301",
+  "value": "AMC3301DWER",
+  "fp": "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
+  "lcsc": "C2869778",
+  "mpn": "AMC3301DWER",
+  "x": 50.8,
+  "y": 78.74,
+  "pins": {
+   "1": "DCDC_OUT",
+   "2": "HGND_I",
+   "3": "DCDC_OUT",
+   "4": "NC",
+   "5": "HLDO_OUT",
+   "6": "AMC_INP",
+   "7": "AMC_INN",
+   "8": "HGND_I",
+   "9": "GND",
+   "10": "I_OUTN",
+   "11": "I_OUTP",
+   "12": "+3V3",
+   "13": "LDO_OUT",
+   "14": "DIAG_I",
+   "15": "GND",
+   "16": "+3V3"
+  }
+ },
+ {
+  "ref": "U3",
+  "lib": "ModP_Local:ModP_AMC1311B",
+  "value": "AMC1311BDWVR",
+  "fp": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+  "lcsc": "C783598",
+  "mpn": "AMC1311BDWVR",
+  "x": 50.8,
+  "y": 129.54,
+  "pins": {
+   "1": "+3V3_ISO",
+   "2": "VDIV_MID",
+   "3": "GND1_HV",
+   "4": "GND1_HV",
+   "5": "GND",
+   "6": "V_OUTN",
+   "7": "V_OUTP",
+   "8": "+3V3"
+  }
+ },
+ {
+  "ref": "U4",
+  "lib": "ModP_Local:ModP_ADS131M04",
+  "value": "ADS131M04IPWR",
+  "fp": "Package_SO:Texas_PW0020A_TSSOP-20_4.4x6.5mm_P0.65mm",
+  "lcsc": "C2862562",
+  "mpn": "ADS131M04IPWR",
+  "x": 50.8,
+  "y": 180.34,
+  "pins": {
+   "1": "+3V3",
+   "2": "GND",
+   "3": "AIN0P_F",
+   "4": "AIN0N_F",
+   "5": "AIN1N_F",
+   "6": "AIN1P_F",
+   "7": "G_G",
+   "8": "G_G",
+   "9": "T_G",
+   "10": "T_G",
+   "11": "ADC_SYNC",
+   "12": "ADC_CS",
+   "13": "ADC_DRDY",
+   "14": "ADC_SCLK_F",
+   "15": "ADC_DOUT_F",
+   "16": "ADC_DIN_F",
+   "17": "CLK_8192",
+   "18": "CAP_ADC",
+   "19": "GND",
+   "20": "+3V3"
+  }
+ },
+ {
+  "ref": "Y_CLK",
+  "lib": "ModP_Local:ModP_OSC3225",
+  "value": "3N08192G33YC",
+  "fp": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+  "lcsc": "C252332",
+  "mpn": "3N08192G33YC",
+  "x": 50.8,
+  "y": 231.14,
+  "pins": {
+   "1": "+3V3",
+   "2": "GND",
+   "3": "CLK_8192",
+   "4": "+3V3"
+  }
+ },
+ {
+  "ref": "RS",
+  "lib": "ModP_Local:ModP_SHUNT4",
+  "value": "HoSRX3920-5W-2mR-0.5%",
+  "fp": "ModP_Local:ModP_R_3920_Kelvin",
+  "lcsc": "C18724174",
+  "mpn": "HoSRX3920-5W-2mR-0.5%",
+  "x": 101.6,
+  "y": 78.74,
+  "pins": {
+   "1": "SHUNT_HI",
+   "2": "SHUNT_LO",
+   "3": "SHUNT_HI",
+   "4": "SHUNT_LO"
+  }
+ },
+ {
+  "ref": "R1",
+  "lib": "ModP_Local:ModP_R",
+  "value": "1M 0.1% 25ppm",
+  "fp": "Resistor_SMD:R_2512_6332Metric",
+  "lcsc": "-",
+  "mpn": "1M 0.1% 2512",
+  "x": 101.6,
+  "y": 121.92,
+  "pins": {
+   "1": "PANEL+",
+   "2": "VDIV_MID"
+  }
+ },
+ {
+  "ref": "R2",
+  "lib": "ModP_Local:ModP_R",
+  "value": "18.2k 0.1% 25ppm",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "lcsc": "-",
+  "mpn": "18k2 0.1%",
+  "x": 101.6,
+  "y": 142.24,
+  "pins": {
+   "1": "VDIV_MID",
+   "2": "GND1_HV"
+  }
+ },
+ {
+  "ref": "Q1A",
+  "lib": "ModP_Local:ModP_IRFP4568",
+  "value": "IRFP4568PBF",
+  "fp": "Package_TO_SOT_THT:TO-247-3_Vertical",
+  "lcsc": "C2920",
+  "mpn": "IRFP4568PBF",
+  "x": 170.18,
+  "y": 71.12,
+  "pins": {
+   "1": "GATE_Q1",
+   "2": "BANCO-",
+   "3": "SRC_COM"
+  }
+ },
+ {
+  "ref": "Q1B",
+  "lib": "ModP_Local:ModP_IRFP4568",
+  "value": "IRFP4568PBF",
+  "fp": "Package_TO_SOT_THT:TO-247-3_Vertical",
+  "lcsc": "C2920",
+  "mpn": "IRFP4568PBF",
+  "x": 170.18,
+  "y": 101.6,
+  "pins": {
+   "1": "GATE_Q1",
+   "2": "SRC_COM",
+   "3": "PGND"
+  }
+ },
+ {
+  "ref": "Q2",
+  "lib": "ModP_Local:ModP_IRF540N",
+  "value": "IRF540NPBF",
+  "fp": "Package_TO_SOT_THT:TO-220-3_Vertical",
+  "lcsc": "C2566",
+  "mpn": "IRF540NPBF",
+  "x": 170.18,
+  "y": 142.24,
+  "pins": {
+   "1": "GATE_Q2",
+   "2": "BANCO+",
+   "3": "PGND"
+  }
+ },
+ {
+  "ref": "U6A",
+  "lib": "ModP_Local:ModP_CA_IS3211",
+  "value": "CA-IS3211VBJ",
+  "fp": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+  "lcsc": "C7422552",
+  "mpn": "CA-IS3211VBJ",
+  "x": 170.18,
+  "y": 180.34,
+  "pins": {
+   "1": "MCU_GQ1",
+   "2": "NC",
+   "3": "GND",
+   "4": "SRC_COM",
+   "5": "GATE_Q1",
+   "6": "+12V_Q1",
+   "7": "NC",
+   "8": "NC"
+  }
+ },
+ {
+  "ref": "U6B",
+  "lib": "ModP_Local:ModP_CA_IS3211",
+  "value": "CA-IS3211VBJ",
+  "fp": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+  "lcsc": "C7422552",
+  "mpn": "CA-IS3211VBJ",
+  "x": 170.18,
+  "y": 210.82,
+  "pins": {
+   "1": "MCU_GQ2",
+   "2": "NC",
+   "3": "GND",
+   "4": "PGND",
+   "5": "GATE_Q2",
+   "6": "+12V_Q2",
+   "7": "NC",
+   "8": "NC"
+  }
+ },
+ {
+  "ref": "PS1A",
+  "lib": "ModP_Local:ModP_B1212S",
+  "value": "B1212S-1WR3",
+  "fp": "ModP_Local:ModP_SIP4_2p54",
+  "lcsc": "C55111136",
+  "mpn": "B1212S-1WR3",
+  "x": 210.82,
+  "y": 180.34,
+  "pins": {
+   "1": "+12V_SYS",
+   "2": "GND",
+   "3": "SRC_COM",
+   "4": "+12V_Q1"
+  }
+ },
+ {
+  "ref": "PS1B",
+  "lib": "ModP_Local:ModP_B1212S",
+  "value": "B1212S-1WR3",
+  "fp": "ModP_Local:ModP_SIP4_2p54",
+  "lcsc": "C55111136",
+  "mpn": "B1212S-1WR3",
+  "x": 210.82,
+  "y": 210.82,
+  "pins": {
+   "1": "+12V_SYS",
+   "2": "GND",
+   "3": "PGND",
+   "4": "+12V_Q2"
+  }
+ },
+ {
+  "ref": "PS2",
+  "lib": "ModP_Local:ModP_B0303S",
+  "value": "B0303S-1WR3",
+  "fp": "ModP_Local:ModP_SIP4_2p54",
+  "lcsc": "C7465185",
+  "mpn": "B0303S-1WR3",
+  "x": 101.6,
+  "y": 162.56,
+  "pins": {
+   "1": "+3V3",
+   "2": "GND",
+   "3": "GND1_HV",
+   "4": "+3V3_ISO"
+  }
+ },
+ {
+  "ref": "C1",
+  "lib": "ModP_Local:ModP_C",
+  "value": "2200uF/100V",
+  "fp": "Capacitor_THT:CP_Radial_D22.0mm_P10.00mm_SnapIn",
+  "lcsc": "C134576",
+  "mpn": "RGA222M2ABK-2245",
+  "x": 279.4,
+  "y": 71.12,
+  "pins": {
+   "1": "BANCO+",
+   "2": "BANCO-"
+  }
+ },
+ {
+  "ref": "C2",
+  "lib": "ModP_Local:ModP_C",
+  "value": "2200uF/100V",
+  "fp": "Capacitor_THT:CP_Radial_D22.0mm_P10.00mm_SnapIn",
+  "lcsc": "C134576",
+  "mpn": "RGA222M2ABK-2245",
+  "x": 279.4,
+  "y": 101.6,
+  "pins": {
+   "1": "BANCO+",
+   "2": "BANCO-"
+  }
+ },
+ {
+  "ref": "C3",
+  "lib": "ModP_Local:ModP_C",
+  "value": "2200uF/100V",
+  "fp": "Capacitor_THT:CP_Radial_D22.0mm_P10.00mm_SnapIn",
+  "lcsc": "C134576",
+  "mpn": "RGA222M2ABK-2245",
+  "x": 279.4,
+  "y": 132.08,
+  "pins": {
+   "1": "BANCO+",
+   "2": "BANCO-"
+  }
+ },
+ {
+  "ref": "D2",
+  "lib": "ModP_Local:ModP_D",
+  "value": "SMCJ110A",
+  "fp": "Diode_SMD:D_SMC",
+  "lcsc": "-",
+  "mpn": "SMCJ110A",
+  "x": 279.4,
+  "y": 162.56,
+  "pins": {
+   "1": "BANCO-",
+   "2": "BANCO+"
+  }
+ },
+ {
+  "ref": "F1",
+  "lib": "ModP_Local:ModP_FUSE",
+  "value": "30A 32VDC",
+  "fp": "Connector_Phoenix_MC:PhoenixContact_MCV_1,5_2-G-3.81_1x02_P3.81mm_Vertical",
+  "lcsc": "-",
+  "mpn": "FUSE30A+holder",
+  "x": 279.4,
+  "y": 40.64,
+  "pins": {
+   "1": "PANEL+",
+   "2": "BANCO+"
+  }
+ },
+ {
+  "ref": "J_PANEL",
+  "lib": "ModP_Local:ModP_CONN2",
+  "value": "MC4/Banana 5.08",
+  "fp": "Connector_Phoenix_MC:PhoenixContact_MCV_1,5_2-G-3.81_1x02_P3.81mm_Vertical",
+  "lcsc": "-",
+  "mpn": "TB-5.08-2P",
+  "x": 320.04,
+  "y": 40.64,
+  "pins": {
+   "1": "PANEL+",
+   "2": "PANEL-"
+  }
+ },
+ {
+  "ref": "J_RD",
+  "lib": "ModP_Local:ModP_CONN2",
+  "value": "RD ext 10R/100W",
+  "fp": "Connector_Phoenix_MC:PhoenixContact_MCV_1,5_2-G-3.81_1x02_P3.81mm_Vertical",
+  "lcsc": "-",
+  "mpn": "TB-5.08-2P",
+  "x": 320.04,
+  "y": 162.56,
+  "pins": {
+   "1": "BANCO+",
+   "2": "Q2D"
+  }
+ },
+ {
+  "ref": "U7",
+  "lib": "ModP_Local:ModP_ESP32S3",
+  "value": "ESP32-S3FH4R2",
+  "fp": "Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP4x4mm",
+  "lcsc": "C3013940",
+  "mpn": "ESP32-S3FH4R2",
+  "x": 400.05,
+  "y": 119.38,
+  "pins": {
+   "1": "RF_IO",
+   "2": "+3V3",
+   "3": "+3V3",
+   "4": "EN_3V3",
+   "5": "GPIO0",
+   "6": "MCU_GQ1",
+   "7": "MCU_GQ2",
+   "8": "ADC_SYNC",
+   "9": "G_G",
+   "10": "T_G",
+   "11": "ADC_SCLK_F",
+   "12": "ADC_DIN_F",
+   "13": "ADC_DOUT_F",
+   "14": "ADC_CS",
+   "15": "ADC_DRDY",
+   "16": "TFT_SCK",
+   "17": "TFT_MOSI",
+   "18": "TFT_CS",
+   "19": "TFT_DC",
+   "20": "+3V3",
+   "21": "NC",
+   "22": "NC",
+   "23": "NC",
+   "24": "NC",
+   "25": "NC",
+   "26": "NC",
+   "27": "I2C_SDA",
+   "28": "NC",
+   "29": "+3V3",
+   "30": "NC",
+   "31": "NC",
+   "32": "NC",
+   "33": "NC",
+   "34": "NC",
+   "35": "NC",
+   "36": "NC",
+   "37": "NC",
+   "38": "NC",
+   "39": "NC",
+   "40": "NC",
+   "41": "NC",
+   "42": "NC",
+   "43": "NC",
+   "44": "NC",
+   "45": "NC",
+   "46": "+3V3",
+   "47": "NC",
+   "48": "NC",
+   "49": "DBG_TX",
+   "50": "DBG_RX",
+   "51": "NC",
+   "52": "NC",
+   "53": "XTAL_N",
+   "54": "XTAL_P",
+   "55": "+3V3",
+   "56": "+3V3",
+   "57": "GND"
+  }
+ },
+ {
+  "ref": "U8",
+  "lib": "ModP_Local:ModP_FRTC1337S",
+  "value": "FRTC1337S",
+  "fp": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+  "lcsc": "C42413383",
+  "mpn": "FRTC1337S",
+  "x": 400.05,
+  "y": 200.66,
+  "pins": {
+   "1": "RTC_X1",
+   "2": "RTC_X2",
+   "3": "NC",
+   "4": "GND",
+   "5": "I2C_SDA",
+   "6": "I2C_SCL",
+   "7": "RTC_SQW",
+   "8": "+3V3"
+  }
+ },
+ {
+  "ref": "DISP1",
+  "lib": "ModP_Local:ModP_CONN14",
+  "value": "HS24S010B TFT",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_2x07_P2.54mm_Vertical",
+  "lcsc": "C5329587",
+  "mpn": "HS24S010B",
+  "x": 400.05,
+  "y": 251.46,
+  "pins": {
+   "1": "+3V3",
+   "2": "GND",
+   "3": "TFT_CS",
+   "4": "TFT_MOSI",
+   "5": "TFT_SCK",
+   "6": "TFT_DC",
+   "7": "TFT_RST",
+   "8": "NC",
+   "9": "NC",
+   "10": "NC",
+   "11": "NC",
+   "12": "NC",
+   "13": "NC",
+   "14": "NC"
+  }
+ },
+ {
+  "ref": "J_SD",
+  "lib": "ModP_Local:ModP_SD",
+  "value": "microSD",
+  "fp": "Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5",
+  "lcsc": "C91145",
+  "mpn": "DM3AT",
+  "x": 400.05,
+  "y": 289.56,
+  "pins": {
+   "1": "SD_DAT2",
+   "2": "SD_DAT3",
+   "3": "SD_CMD",
+   "4": "+3V3",
+   "5": "SD_CLK",
+   "6": "GND",
+   "7": "SD_DAT0",
+   "8": "SD_DAT1",
+   "9": "SD_CD",
+   "10": "GND",
+   "SH": "GND"
+  }
+ },
+ {
+  "ref": "J_DBG",
+  "lib": "ModP_Local:ModP_CONN6",
+  "value": "FTDI 1x06",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
+  "lcsc": "C37208",
+  "mpn": "HDR-1x06",
+  "x": 439.42,
+  "y": 119.38,
+  "pins": {
+   "1": "DBG_TX",
+   "2": "DBG_RX",
+   "3": "GND",
+   "4": "+3V3",
+   "5": "NC",
+   "6": "NC"
+  }
+ },
+ {
+  "ref": "C_U2A",
+  "lib": "ModP_Local:ModP_C",
+  "value": "100nF",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "lcsc": "C1525",
+  "mpn": "C100nF",
+  "x": 30.48,
+  "y": 330.2,
+  "pins": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C_U2B",
+  "lib": "ModP_Local:ModP_C",
+  "value": "1uF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "lcsc": "C15849",
+  "mpn": "C1uF",
+  "x": 55.879999999999995,
+  "y": 330.2,
+  "pins": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C_U3A",
+  "lib": "ModP_Local:ModP_C",
+  "value": "100nF",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "lcsc": "C1525",
+  "mpn": "C100nF",
+  "x": 81.28,
+  "y": 330.2,
+  "pins": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C_U3B",
+  "lib": "ModP_Local:ModP_C",
+  "value": "1uF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "lcsc": "C15849",
+  "mpn": "C1uF",
+  "x": 106.67999999999999,
+  "y": 330.2,
+  "pins": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C_U4A",
+  "lib": "ModP_Local:ModP_C",
+  "value": "100nF",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "lcsc": "C1525",
+  "mpn": "C100nF",
+  "x": 132.07999999999998,
+  "y": 330.2,
+  "pins": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C_U4B",
+  "lib": "ModP_Local:ModP_C",
+  "value": "1uF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "lcsc": "C15849",
+  "mpn": "C1uF",
+  "x": 157.48,
+  "y": 330.2,
+  "pins": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C_U4C",
+  "lib": "ModP_Local:ModP_C",
+  "value": "100nF",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "lcsc": "C1525",
+  "mpn": "C100nF",
+  "x": 182.87999999999997,
+  "y": 330.2,
+  "pins": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C_U4CAP",
+  "lib": "ModP_Local:ModP_C",
+  "value": "220nF",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "lcsc": "C1530",
+  "mpn": "C220nF",
+  "x": 208.27999999999997,
+  "y": 330.2,
+  "pins": {
+   "1": "CAP_ADC",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C_U7A",
+  "lib": "ModP_Local:ModP_C",
+  "value": "100nF",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "lcsc": "C1525",
+  "mpn": "C100nF",
+  "x": 30.48,
+  "y": 355.59999999999997,
+  "pins": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C_U7B",
+  "lib": "ModP_Local:ModP_C",
+  "value": "100nF",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "lcsc": "C1525",
+  "mpn": "C100nF",
+  "x": 55.879999999999995,
+  "y": 355.59999999999997,
+  "pins": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C_U7C",
+  "lib": "ModP_Local:ModP_C",
+  "value": "1uF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "lcsc": "C15849",
+  "mpn": "C1uF",
+  "x": 81.28,
+  "y": 355.59999999999997,
+  "pins": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C_U7D",
+  "lib": "ModP_Local:ModP_C",
+  "value": "10uF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "lcsc": "C19702",
+  "mpn": "C10uF",
+  "x": 106.67999999999999,
+  "y": 355.59999999999997,
+  "pins": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C_U8A",
+  "lib": "ModP_Local:ModP_C",
+  "value": "100nF",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "lcsc": "C1525",
+  "mpn": "C100nF",
+  "x": 132.07999999999998,
+  "y": 355.59999999999997,
+  "pins": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C_U8B",
+  "lib": "ModP_Local:ModP_C",
+  "value": "1uF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "lcsc": "C15849",
+  "mpn": "C1uF",
+  "x": 157.48,
+  "y": 355.59999999999997,
+  "pins": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C_CLK",
+  "lib": "ModP_Local:ModP_C",
+  "value": "100nF",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "lcsc": "C1525",
+  "mpn": "C100nF",
+  "x": 182.87999999999997,
+  "y": 355.59999999999997,
+  "pins": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C_U6A",
+  "lib": "ModP_Local:ModP_C",
+  "value": "100nF",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "lcsc": "C1525",
+  "mpn": "C100nF",
+  "x": 208.27999999999997,
+  "y": 355.59999999999997,
+  "pins": {
+   "1": "+12V_Q1",
+   "2": "SRC_COM"
+  }
+ },
+ {
+  "ref": "C_U6B",
+  "lib": "ModP_Local:ModP_C",
+  "value": "100nF",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "lcsc": "C1525",
+  "mpn": "C100nF",
+  "x": 30.48,
+  "y": 381.0,
+  "pins": {
+   "1": "+12V_Q2",
+   "2": "PGND"
+  }
+ },
+ {
+  "ref": "C_PS1A",
+  "lib": "ModP_Local:ModP_C",
+  "value": "10uF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "lcsc": "C19702",
+  "mpn": "C10uF",
+  "x": 55.879999999999995,
+  "y": 381.0,
+  "pins": {
+   "1": "+12V_SYS",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C_PS1A2",
+  "lib": "ModP_Local:ModP_C",
+  "value": "10uF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "lcsc": "C19702",
+  "mpn": "C10uF",
+  "x": 81.28,
+  "y": 381.0,
+  "pins": {
+   "1": "+12V_Q1",
+   "2": "SRC_COM"
+  }
+ },
+ {
+  "ref": "C_PS1B",
+  "lib": "ModP_Local:ModP_C",
+  "value": "10uF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "lcsc": "C19702",
+  "mpn": "C10uF",
+  "x": 106.67999999999999,
+  "y": 381.0,
+  "pins": {
+   "1": "+12V_SYS",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C_PS1B2",
+  "lib": "ModP_Local:ModP_C",
+  "value": "10uF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "lcsc": "C19702",
+  "mpn": "C10uF",
+  "x": 132.07999999999998,
+  "y": 381.0,
+  "pins": {
+   "1": "+12V_Q2",
+   "2": "PGND"
+  }
+ },
+ {
+  "ref": "C_PS2A",
+  "lib": "ModP_Local:ModP_C",
+  "value": "10uF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "lcsc": "C19702",
+  "mpn": "C10uF",
+  "x": 157.48,
+  "y": 381.0,
+  "pins": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C_PS2B",
+  "lib": "ModP_Local:ModP_C",
+  "value": "10uF",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "lcsc": "C19702",
+  "mpn": "C10uF",
+  "x": 182.87999999999997,
+  "y": 381.0,
+  "pins": {
+   "1": "+3V3_ISO",
+   "2": "GND1_HV"
+  }
+ },
+ {
+  "ref": "C_TFT",
+  "lib": "ModP_Local:ModP_C",
+  "value": "100nF",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "lcsc": "C1525",
+  "mpn": "C100nF",
+  "x": 208.27999999999997,
+  "y": 381.0,
+  "pins": {
+   "1": "+3V3",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "R_FI3",
+  "lib": "ModP_Local:ModP_R",
+  "value": "10R",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "lcsc": "C22859",
+  "mpn": "10R",
+  "x": 30.48,
+  "y": 406.4,
+  "pins": {
+   "1": "AMC_INP",
+   "2": "SHUNT_HI"
+  }
+ },
+ {
+  "ref": "R_FI4",
+  "lib": "ModP_Local:ModP_R",
+  "value": "10R",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "lcsc": "C22859",
+  "mpn": "10R",
+  "x": 55.879999999999995,
+  "y": 406.4,
+  "pins": {
+   "1": "AMC_INN",
+   "2": "SHUNT_LO"
+  }
+ },
+ {
+  "ref": "C_FI",
+  "lib": "ModP_Local:ModP_C",
+  "value": "10nF",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "lcsc": "C327025",
+  "mpn": "C10nF",
+  "x": 81.28,
+  "y": 406.4,
+  "pins": {
+   "1": "AMC_INP",
+   "2": "AMC_INN"
+  }
+ },
+ {
+  "ref": "R_A0P",
+  "lib": "ModP_Local:ModP_R",
+  "value": "1k",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "lcsc": "C11702",
+  "mpn": "1k",
+  "x": 106.67999999999999,
+  "y": 406.4,
+  "pins": {
+   "1": "V_OUTP",
+   "2": "AIN0P_F"
+  }
+ },
+ {
+  "ref": "R_A0N",
+  "lib": "ModP_Local:ModP_R",
+  "value": "1k",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "lcsc": "C11702",
+  "mpn": "1k",
+  "x": 132.07999999999998,
+  "y": 406.4,
+  "pins": {
+   "1": "V_OUTN",
+   "2": "AIN0N_F"
+  }
+ },
+ {
+  "ref": "R_A1P",
+  "lib": "ModP_Local:ModP_R",
+  "value": "1k",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "lcsc": "C11702",
+  "mpn": "1k",
+  "x": 157.48,
+  "y": 406.4,
+  "pins": {
+   "1": "I_OUTP",
+   "2": "AIN1P_F"
+  }
+ },
+ {
+  "ref": "R_A1N",
+  "lib": "ModP_Local:ModP_R",
+  "value": "1k",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "lcsc": "C11702",
+  "mpn": "1k",
+  "x": 182.87999999999997,
+  "y": 406.4,
+  "pins": {
+   "1": "I_OUTN",
+   "2": "AIN1N_F"
+  }
+ },
+ {
+  "ref": "C_AIN0",
+  "lib": "ModP_Local:ModP_C",
+  "value": "10nF",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "lcsc": "C327025",
+  "mpn": "C10nF",
+  "x": 208.27999999999997,
+  "y": 406.4,
+  "pins": {
+   "1": "AIN0P_F",
+   "2": "AIN0N_F"
+  }
+ },
+ {
+  "ref": "C_AIN1",
+  "lib": "ModP_Local:ModP_C",
+  "value": "10nF",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "lcsc": "C327025",
+  "mpn": "C10nF",
+  "x": 30.48,
+  "y": 431.79999999999995,
+  "pins": {
+   "1": "AIN1P_F",
+   "2": "AIN1N_F"
+  }
+ },
+ {
+  "ref": "R_SPI_SCLK",
+  "lib": "ModP_Local:ModP_R",
+  "value": "22R",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "lcsc": "C23345",
+  "mpn": "22R",
+  "x": 55.879999999999995,
+  "y": 431.79999999999995,
+  "pins": {
+   "1": "ADC_SCLK",
+   "2": "ADC_SCLK_F"
+  }
+ },
+ {
+  "ref": "R_SPI_DIN",
+  "lib": "ModP_Local:ModP_R",
+  "value": "22R",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "lcsc": "C23345",
+  "mpn": "22R",
+  "x": 81.28,
+  "y": 431.79999999999995,
+  "pins": {
+   "1": "ADC_DIN",
+   "2": "ADC_DIN_F"
+  }
+ },
+ {
+  "ref": "R_SPI_DOUT",
+  "lib": "ModP_Local:ModP_R",
+  "value": "22R",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "lcsc": "C23345",
+  "mpn": "22R",
+  "x": 106.67999999999999,
+  "y": 431.79999999999995,
+  "pins": {
+   "1": "ADC_DOUT",
+   "2": "ADC_DOUT_F"
+  }
+ },
+ {
+  "ref": "Y1",
+  "lib": "ModP_Local:ModP_XTAL4",
+  "value": "40MHz",
+  "fp": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+  "lcsc": "C2842282",
+  "mpn": "40MHz",
+  "x": 132.07999999999998,
+  "y": 431.79999999999995,
+  "pins": {
+   "1": "XTAL_P",
+   "2": "GND",
+   "3": "XTAL_N",
+   "4": "GND"
+  }
+ },
+ {
+  "ref": "C_Y1",
+  "lib": "ModP_Local:ModP_C",
+  "value": "22pF",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "lcsc": "C1555",
+  "mpn": "C22pF",
+  "x": 157.48,
+  "y": 431.79999999999995,
+  "pins": {
+   "1": "XTAL_P",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C_Y2",
+  "lib": "ModP_Local:ModP_C",
+  "value": "22pF",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "lcsc": "C1555",
+  "mpn": "C22pF",
+  "x": 182.87999999999997,
+  "y": 431.79999999999995,
+  "pins": {
+   "1": "XTAL_N",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "Y_RTC",
+  "lib": "ModP_Local:ModP_XTAL4",
+  "value": "32.768kHz",
+  "fp": "Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm",
+  "lcsc": "C32346",
+  "mpn": "32.768kHz",
+  "x": 208.27999999999997,
+  "y": 431.79999999999995,
+  "pins": {
+   "1": "RTC_X1",
+   "2": "GND",
+   "3": "RTC_X2",
+   "4": "GND"
+  }
+ },
+ {
+  "ref": "C_RTC1",
+  "lib": "ModP_Local:ModP_C",
+  "value": "15pF",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "lcsc": "C1644",
+  "mpn": "C15pF",
+  "x": 30.48,
+  "y": 457.2,
+  "pins": {
+   "1": "RTC_X1",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "C_RTC2",
+  "lib": "ModP_Local:ModP_C",
+  "value": "15pF",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "lcsc": "C1644",
+  "mpn": "C15pF",
+  "x": 55.879999999999995,
+  "y": 457.2,
+  "pins": {
+   "1": "RTC_X2",
+   "2": "GND"
+  }
+ },
+ {
+  "ref": "R_SDA",
+  "lib": "ModP_Local:ModP_R",
+  "value": "4k7",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "lcsc": "C25900",
+  "mpn": "4k7",
+  "x": 81.28,
+  "y": 457.2,
+  "pins": {
+   "1": "I2C_SDA",
+   "2": "+3V3"
+  }
+ },
+ {
+  "ref": "R_SCL",
+  "lib": "ModP_Local:ModP_R",
+  "value": "4k7",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "lcsc": "C25900",
+  "mpn": "4k7",
+  "x": 106.67999999999999,
+  "y": 457.2,
+  "pins": {
+   "1": "I2C_SCL",
+   "2": "+3V3"
+  }
+ },
+ {
+  "ref": "R_BLEED1",
+  "lib": "ModP_Local:ModP_R",
+  "value": "47k",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "lcsc": "C2906872",
+  "mpn": "47k",
+  "x": 132.07999999999998,
+  "y": 457.2,
+  "pins": {
+   "1": "BANCO+",
+   "2": "BANCO-"
+  }
+ },
+ {
+  "ref": "R_BLEED2",
+  "lib": "ModP_Local:ModP_R",
+  "value": "47k",
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "lcsc": "C2906872",
+  "mpn": "47k",
+  "x": 157.48,
+  "y": 457.2,
+  "pins": {
+   "1": "BANCO+",
+   "2": "BANCO-"
+  }
+ },
+ {
+  "ref": "J_PWR",
+  "lib": "ModP_Local:ModP_CONN3",
+  "value": "PWR lab 3V3/GND/12V",
+  "fp": "Connector_Phoenix_MC:PhoenixContact_MCV_1,5_3-G-3.81_1x03_P3.81mm_Vertical",
+  "lcsc": "-",
+  "mpn": "TB-3.81-3P",
+  "x": 360.68,
+  "y": 40.64,
+  "pins": {
+   "1": "+12V_SYS",
+   "2": "GND",
+   "3": "+3V3"
+  }
+ },
+ {
+  "ref": "TP01",
+  "lib": "ModP_Local:ModP_TP",
+  "value": "ADC_DIN",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "lcsc": "-",
+  "mpn": "TP",
+  "x": 546.1,
+  "y": 20.32,
+  "pins": {
+   "1": "ADC_DIN"
+  }
+ },
+ {
+  "ref": "TP02",
+  "lib": "ModP_Local:ModP_TP",
+  "value": "ADC_DOUT",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "lcsc": "-",
+  "mpn": "TP",
+  "x": 546.1,
+  "y": 40.64,
+  "pins": {
+   "1": "ADC_DOUT"
+  }
+ },
+ {
+  "ref": "TP03",
+  "lib": "ModP_Local:ModP_TP",
+  "value": "ADC_SCLK",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "lcsc": "-",
+  "mpn": "TP",
+  "x": 546.1,
+  "y": 60.96,
+  "pins": {
+   "1": "ADC_SCLK"
+  }
+ },
+ {
+  "ref": "TP04",
+  "lib": "ModP_Local:ModP_TP",
+  "value": "DIAG_I",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "lcsc": "-",
+  "mpn": "TP",
+  "x": 546.1,
+  "y": 81.28,
+  "pins": {
+   "1": "DIAG_I"
+  }
+ },
+ {
+  "ref": "TP05",
+  "lib": "ModP_Local:ModP_TP",
+  "value": "EN_3V3",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "lcsc": "-",
+  "mpn": "TP",
+  "x": 546.1,
+  "y": 101.6,
+  "pins": {
+   "1": "EN_3V3"
+  }
+ },
+ {
+  "ref": "TP06",
+  "lib": "ModP_Local:ModP_TP",
+  "value": "GPIO0",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "lcsc": "-",
+  "mpn": "TP",
+  "x": 546.1,
+  "y": 121.91999999999999,
+  "pins": {
+   "1": "GPIO0"
+  }
+ },
+ {
+  "ref": "TP07",
+  "lib": "ModP_Local:ModP_TP",
+  "value": "HLDO_OUT",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "lcsc": "-",
+  "mpn": "TP",
+  "x": 546.1,
+  "y": 142.24,
+  "pins": {
+   "1": "HLDO_OUT"
+  }
+ },
+ {
+  "ref": "TP08",
+  "lib": "ModP_Local:ModP_TP",
+  "value": "LDO_OUT",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "lcsc": "-",
+  "mpn": "TP",
+  "x": 546.1,
+  "y": 162.56,
+  "pins": {
+   "1": "LDO_OUT"
+  }
+ },
+ {
+  "ref": "TP09",
+  "lib": "ModP_Local:ModP_TP",
+  "value": "PANEL-",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "lcsc": "-",
+  "mpn": "TP",
+  "x": 546.1,
+  "y": 182.88,
+  "pins": {
+   "1": "PANEL-"
+  }
+ },
+ {
+  "ref": "TP10",
+  "lib": "ModP_Local:ModP_TP",
+  "value": "Q2D",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "lcsc": "-",
+  "mpn": "TP",
+  "x": 546.1,
+  "y": 203.2,
+  "pins": {
+   "1": "Q2D"
+  }
+ },
+ {
+  "ref": "TP11",
+  "lib": "ModP_Local:ModP_TP",
+  "value": "RF_IO",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "lcsc": "-",
+  "mpn": "TP",
+  "x": 546.1,
+  "y": 223.51999999999998,
+  "pins": {
+   "1": "RF_IO"
+  }
+ },
+ {
+  "ref": "TP12",
+  "lib": "ModP_Local:ModP_TP",
+  "value": "RTC_SQW",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "lcsc": "-",
+  "mpn": "TP",
+  "x": 546.1,
+  "y": 243.84,
+  "pins": {
+   "1": "RTC_SQW"
+  }
+ },
+ {
+  "ref": "TP13",
+  "lib": "ModP_Local:ModP_TP",
+  "value": "SD_CD",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "lcsc": "-",
+  "mpn": "TP",
+  "x": 546.1,
+  "y": 264.16,
+  "pins": {
+   "1": "SD_CD"
+  }
+ },
+ {
+  "ref": "TP14",
+  "lib": "ModP_Local:ModP_TP",
+  "value": "SD_CLK",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "lcsc": "-",
+  "mpn": "TP",
+  "x": 546.1,
+  "y": 284.48,
+  "pins": {
+   "1": "SD_CLK"
+  }
+ },
+ {
+  "ref": "TP15",
+  "lib": "ModP_Local:ModP_TP",
+  "value": "SD_CMD",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "lcsc": "-",
+  "mpn": "TP",
+  "x": 546.1,
+  "y": 304.8,
+  "pins": {
+   "1": "SD_CMD"
+  }
+ },
+ {
+  "ref": "TP16",
+  "lib": "ModP_Local:ModP_TP",
+  "value": "SD_DAT0",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "lcsc": "-",
+  "mpn": "TP",
+  "x": 546.1,
+  "y": 325.12,
+  "pins": {
+   "1": "SD_DAT0"
+  }
+ },
+ {
+  "ref": "TP17",
+  "lib": "ModP_Local:ModP_TP",
+  "value": "SD_DAT1",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "lcsc": "-",
+  "mpn": "TP",
+  "x": 546.1,
+  "y": 345.44,
+  "pins": {
+   "1": "SD_DAT1"
+  }
+ },
+ {
+  "ref": "TP18",
+  "lib": "ModP_Local:ModP_TP",
+  "value": "SD_DAT2",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "lcsc": "-",
+  "mpn": "TP",
+  "x": 546.1,
+  "y": 365.76,
+  "pins": {
+   "1": "SD_DAT2"
+  }
+ },
+ {
+  "ref": "TP19",
+  "lib": "ModP_Local:ModP_TP",
+  "value": "SD_DAT3",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "lcsc": "-",
+  "mpn": "TP",
+  "x": 546.1,
+  "y": 386.08,
+  "pins": {
+   "1": "SD_DAT3"
+  }
+ },
+ {
+  "ref": "TP20",
+  "lib": "ModP_Local:ModP_TP",
+  "value": "TFT_RST",
+  "fp": "TestPoint:TestPoint_Pad_D1.5mm",
+  "lcsc": "-",
+  "mpn": "TP",
+  "x": 546.1,
+  "y": 406.4,
+  "pins": {
+   "1": "TFT_RST"
+  }
+ }
+]

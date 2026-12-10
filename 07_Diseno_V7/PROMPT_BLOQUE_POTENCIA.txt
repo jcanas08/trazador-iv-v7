@@ -1,0 +1,95 @@
+Atenea, en esta sesión vamos a desarrollar el bloque de POTENCIA del Trazador I-V V7, de principio a fin. Trabaja en /home/jc/Projects/Trazador. No vienes de la conversación anterior: todo el contexto necesario está aquí y en los archivos que se listan.
+
+ROL Y MISIÓN
+Actúa como ingeniero de hardware responsable del bloque de potencia de un trazador de curvas I-V capacitivo para paneles fotovoltaicos. Misión: dejar el bloque de potencia diseñado, calculado, simulado, documentado y esquematizado, con decisiones cerradas o explícitamente abiertas, BOM verificado y criterios de aceptación cumplidos. No es un informe de ideas: es el diseño del bloque.
+
+CONTEXTO VERIFICADO
+- Instrumento: Trazador I-V V7, panel individual, 0–100 V / 0–30 A, barrido capacitivo puro con banco fijo de 6,6 mF, objetivo de error en Pmax < 3 % corregido a STC.
+- El banco almacena 33 J a 100 V y el barrido debe durar 20–45 ms según el panel (31 ms para 22,7 V/8,8 A; 40 ms para 100 V/30 A).
+- Fuera de alcance: string de 1500 V (es V8), medida en línea sin desconexión, monitoreo continuo, certificación formal de laboratorio.
+- La topología vigente es la variante B de la nota de conmutación: corte bidireccional en el panel+ (entre panel+ y banco+) y rama de descarga en el banco (banco+ → RD → interruptor → PGND). La variante A (corte en el retorno) está descartada porque no descarga el banco: en simulación se queda en 64,2 V a 500 ms. La variante B baja a 0,21 V en 690 ms. La variante B es hipótesis de trabajo; no la declares aprobada por el solicitante sin evidencia y confirmación.
+- El bloque se divide en siete sub-bloques: P1 entrada/protección/detección; P2 corte bidireccional; P3 banco y techo de tensión; P4 descarga segura y bleed; P5 accionamiento y alimentación aislada; P6 camino de corriente, disipación y térmica; P7 estado, enclavamientos y secuencia.
+
+ESTADO DE PARTIDA (verificado en los documentos, no supongas más)
+- P1: abierto. D-013 (protección y alimentación) sigue abierta: fusible, protección de polaridad, TVS de entrada y detección no están cerrados.
+- P2: decidido en D-009 (2 MOSFET back-to-back + 2 drivers + 2 módulos de 12 V), pero con errata de topología pendiente de aprobación formal.
+- P3: cerrado en D-010: 3×2200 µF/100 V (LCSC C134576) + TVS a 110 V. No existe 2200 µF/160 V en LCSC; el README que dice 160 V está desactualizado.
+- P4: funcionalmente definido (RD 10 Ω, interruptor propio, bleed 2×47 kΩ), pero la térmica está abierta: 33 J hacen marginal una RD de 100 W.
+- P5: cerrado en D-009 (2 drivers aislados con UVLO 8 V y 2 módulos de 12 V, uno por referencia flotante).
+- P6: parcial. Hay análisis preliminar de caída (≈0,56 V a 30 A en el lazo) y del shunt (1,8 W a Isc), pero falta térmica formal y reglas de layout.
+- P7: abierto y crítico. El divisor de tensión actual mide el panel, no el banco; sin un canal propio de Vbanco no se puede verificar "banco < 5 V" ni enclavar la secuencia. El fin de carga debe detectarse por I≈0, no por tiempo fijo.
+- La simulación existente solo validó la descarga. La curva de carga no está validada contra la integral del diodo porque el modelo del panel subestima los paneles de baja corriente y alta tensión (underflow de Is/exp y timestep). No uses la tabla de carga como verdad hasta corregir el modelo.
+
+FUENTES CANÓNICAS Y REGLA DE VERDAD
+Lee primero, en este orden:
+1. /home/jc/Projects/Trazador/07_Diseno_V7/ARQUITECTURA_BLOQUES_V7.md
+2. /home/jc/Projects/Trazador/07_Diseno_V7/REQUISITOS_V7.md
+3. /home/jc/Projects/Trazador/00_Gestion/DECISIONES.md (D-002, D-009, D-010, D-013)
+4. /home/jc/Projects/Trazador/07_Diseno_V7/NOTA_CONMUTACION_MOSFET.md
+5. /home/jc/Projects/Trazador/04_Simulacion/ltspice/V7_conmutacion/README.md y sus .cir
+6. /home/jc/Projects/Trazador/07_Diseno_V7/PASIVOS_V7.md
+7. /home/jc/Projects/Trazador/07_Diseno_V7/ESTIMACION_COSTO_PLACA.md
+8. /home/jc/Projects/Trazador/11_Archivo/Mod_P_Trazador7_archivado_2026-11-18/docs/MAPA_NETS.md (referencia de nets y secuencia; el proyecto archivado no es la fuente de verdad)
+9. /home/jc/Projects/Trazador/00_Gestion/ROADMAP.md (fase 1: esquemático V7-A)
+Regla de verdad: el artefacto medido y la simulación reproducible ganan sobre el README y sobre este prompt. Si un documento contradice un cálculo o una simulación, para y reporta la contradicción; no la resuelvas por conveniencia. La NOTA_AISLAMIENTO.md es histórica y no aplica al diseño final: la cadena de medida vigente no lleva ISO7741.
+
+HERRAMIENTAS Y SKILLS
+Carga las skills trazador-iv-playbook, pv-iv-curve-tracer, kicad-pcb, spice, error-budget, lcsc, jlcpcb y bom antes de empezar. Usa ngspice en batch para las simulaciones reproducibles; LTspice solo para inspección gráfica. KiCad está instalado. Verifica stock y precio en LCSC/JLCPCB el día del trabajo; los precios de las notas son de 2026-11-09 y envejecen.
+
+TAREA POR FASES
+Fase 0 — Lectura y verificación. Lee las fuentes, corre la simulación existente y confirma el estado de partida. No escribas diseño todavía. Entrega: tabla de hallazgos con archivo y línea de cada discrepancia.
+
+Fase 1 — P2 corte bidireccional. Adopta la variante B como hipótesis. Simula la secuencia completa (reposo, cierre, barrido, apertura, descarga) con modelos reales de los MOSFET si están disponibles; si no, declara la limitación. Verifica que apagados no conducen en ningún sentido, que la caída en conducción es la calculada y que la apertura con corriente no genera sobretensión fuera de la TVS. Actualiza D-009 con la variante B y deja la aprobación del solicitante como pendiente explícito. Entrega: netlist reproducible, CSV, figura y sección de resultados.
+
+Fase 2 — P3 banco y P4 descarga. Verifica la energía (33 J), el tiempo de barrido para todo el envelope (22–100 V, 5–30 A), la tensión de la TVS y el derating. Redimensiona RD y su interruptor para 33 J con margen térmico: calcula energía, τ, tiempo a 5 V, potencia instantánea y potencia media, y elige el valor con al menos 40 % de margen sobre la potencia nominal. Incluye el bleed permanente y su efecto sobre el panel durante el barrido. Entrega: cálculo térmico con números y decisión de RD/Q2/bleed.
+
+Fase 3 — P1 entrada y protección. Define fusible, protección de polaridad, TVS de entrada y detección de panel. Verifica el fusible contra Isc sostenida y contra la energía del banco; verifica la TVS contra la energía de descarga y la corriente de pico. Define cómo se detecta panel presente, polaridad y rango antes de cerrar el corte. Entrega: esquema funcional de protección y tabla de coordinación.
+
+Fase 4 — P5 accionamiento y P6 camino de corriente/térmica. Verifica UVLO, pull-down, tiempo de apagado y comportamiento si falta alimentación o si el control se resetea: el corte debe quedar abierto por hardware. Calcula la caída total del lazo a 30 A, la disipación de cada interruptor y del shunt, y la temperatura de unión con la Rth del encapsulado y el disipador previsto. Define reglas de layout: separación potencia/medida, Kelvin del shunt, punto único de unión de tierras, ranuras de aislamiento y retorno de compuerta. Entrega: tabla térmica y reglas de layout numeradas.
+
+Fase 5 — P7 estado y enclavamientos. Define el canal de Vbanco (divisor o canal propio), su precisión para el umbral de 5 V y su aislamiento. Define el testigo de banco cargado, el estado de la rama de descarga y la lógica de bloqueo: nunca cerrar el corte con Vbanco > 5 V; nunca cerrar la descarga durante el barrido; nunca declarar fin sin Vbanco < 5 V. Define el fin de carga por I≈0 con criterio numérico y timeout. Entrega: tabla de estados permitidos/prohibidos y condiciones de transición.
+
+Fase 6 — BOM de potencia. Genera el BOM del bloque con referencia, función, cantidad, LCSC, precio q1 y q100, stock y alternativa. Verifica con /home/jc/.hermes/skills/jlcpcb/scripts/verificar_bom_jlc.py y deja el resultado en el documento. Ninguna línea sin LCSC o sin stock entra como definitiva. Entrega: BOM_POTENCIA_V7.csv y salida del verificador.
+
+Fase 7 — Esquemático KiCad. Crea o actualiza el proyecto en /home/jc/Projects/Trazador/03_Hardware/V7/ con una hoja de potencia que incluya entrada, protección, corte, banco, descarga, drivers, alimentaciones aisladas y los conectores de interconexión con los bloques S y C. ERC 0 errores. No rutees la PCB: el layout es manual y posterior; solo deja las reglas documentadas. Entrega: proyecto KiCad y captura del ERC.
+
+Fase 8 — Cierre documental. Actualiza ARQUITECTURA_BLOQUES_V7.md con el estado final de P1–P7 y DECISIONES.md con lo que se cierre. Lo que quede abierto debe llevar dueño, bloqueo y condición para cerrarlo. Entrega: documentos actualizados y tabla de trazabilidad requisito → cálculo/simulación/ensayo.
+
+ENTREGABLES (rutas exactas)
+- /home/jc/Projects/Trazador/07_Diseno_V7/POTENCIA_V7.md — diseño, cálculos, decisiones y trazabilidad.
+- /home/jc/Projects/Trazador/07_Diseno_V7/POTENCIA_VERIFICACION.md — simulación, resultados, figuras y límites del modelo.
+- /home/jc/Projects/Trazador/07_Diseno_V7/BOM_POTENCIA_V7.csv — BOM verificado.
+- /home/jc/Projects/Trazador/04_Simulacion/ltspice/V7_conmutacion/ — netlists, CSV, figura y README actualizado.
+- /home/jc/Projects/Trazador/03_Hardware/V7/ — proyecto KiCad con hoja de potencia y ERC.
+- /home/jc/Projects/Trazador/00_Gestion/DECISIONES.md — D-009 y D-013 actualizadas.
+- /home/jc/Projects/Trazador/07_Diseno_V7/ARQUITECTURA_BLOQUES_V7.md — estado final por sub-bloque.
+
+CRITERIOS DE ACEPTACIÓN (contables)
+1. La secuencia simulada deja Vbanco < 5 V en menos de 1 s para los 8 casos del envelope: (5, 10, 15 A) × (60, 100 V) más 22,7 V/8,8 A y 40 V/30 A.
+2. La descarga simulada coincide con V(t) = V0·exp(−t/τ) con error < 1 % y el tiempo a 5 V dentro de 1 ms.
+3. La carga simulada coincide con la integral exacta del diodo con error < 2 % en los 8 casos. Si el modelo sigue fallando, se corrige el modelo; no se reporta como validado.
+4. El barrido dura 20–45 ms en todo el envelope y deja ≥ 200 puntos a la tasa de adquisición definida.
+5. La temperatura de unión de cada semiconductor queda por debajo del 80 % de su Tj máxima en el peor caso, y RD trabaja por debajo del 60 % de su potencia nominal.
+6. La caída total del lazo a 30 A es ≤ 0,6 V.
+7. Existe un canal de Vbanco con error ≤ ±0,5 V en el umbral de 5 V y aislamiento declarado.
+8. La secuencia prohibida no es alcanzable por firmware ni por fallo: corte cerrado con Vbanco > 5 V, descarga cerrada durante el barrido, o fin de ciclo sin Vbanco < 5 V.
+9. Sin comando, sin alimentación o con reset del control, el corte queda abierto por hardware.
+10. BOM: 100 % de líneas con LCSC y stock, verificador sin errores, y segunda fuente para toda pieza crítica.
+11. ERC 0 en la hoja de potencia.
+12. Cada P1–P7 tiene estado final: cerrado, cerrado con pendiente, o abierto con dueño y bloqueo.
+
+REGLAS INVIOLABLES
+- No inventes datos, valores de stock ni resultados de simulación. Si falta un dato, mide, simula o declara el vacío.
+- No congeles el BOM ni inicies fabricación mientras D-013 siga abierta.
+- No toques los bloques S, C o X salvo sus interfaces; este encargo es potencia.
+- No rutees la PCB ni uses autorouter. El layout de potencia y sensado es manual y auditable.
+- No declares aprobada la variante B en nombre del solicitante: presenta la evidencia y deja la confirmación como pendiente.
+- No uses la tabla de carga de la simulación vieja como validada.
+- No entregues un documento sin la tabla de trazabilidad requisito → evidencia.
+- Citas IEEE para toda afirmación técnica externa; los documentos del proyecto se citan por ruta.
+
+CONDICIÓN DE PARADA
+Detente y pregunta si: (a) un cálculo contradice la baseline (por ejemplo, el banco no llega a 200 puntos o el barrido no cabe en 20–45 ms), (b) una pieza crítica no tiene stock ni segunda fuente, (c) la variante B no cierra térmicamente, (d) aparece una contradicción entre documentos que cambie el alcance. No rellenes el hueco con una suposición.
+
+CIERRE
+Devuelve un informe con: qué se hizo, qué se verificó y con qué evidencia (comando, archivo, hash), qué quedó pendiente con dueño y bloqueo, y la próxima acción concreta. Incluye la tabla de P1–P7 con su estado final y los números principales: energía, tiempo de barrido, caída de lazo, térmica, precisión de Vbanco y costo del bloque.

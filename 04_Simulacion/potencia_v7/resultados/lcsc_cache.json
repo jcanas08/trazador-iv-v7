@@ -1,0 +1,1938 @@
+{
+ "C142957": {
+  "mpn": "KLKD030.T",
+  "manufacturer": "Littelfuse",
+  "package": "D10.3xL38mm",
+  "stock": 5,
+  "price_usd": 6.2087,
+  "prices": [
+   {
+    "min_qty": 1,
+    "price": 6.2733
+   },
+   {
+    "min_qty": 10,
+    "price": 5.3944
+   },
+   {
+    "min_qty": 30,
+    "price": 4.8597
+   },
+   {
+    "min_qty": 100,
+    "price": 4.4112
+   }
+  ],
+  "description": "1409 30A 38.86mm 50kA@600V\u3001100kA@600V 600V D10.3xL38mm Disposable fuses ROHS"
+ },
+ "C315888": {
+  "mpn": "0SPF030.HXR",
+  "manufacturer": "Littelfuse",
+  "package": "-",
+  "stock": 0,
+  "price_usd": 35.7562,
+  "prices": [
+   {
+    "min_qty": 1,
+    "price": 33.55
+   },
+   {
+    "min_qty": 30,
+    "price": 32.0022
+   }
+  ],
+  "description": "- Disposable fuses ROHS"
+ },
+ "C395876": {
+  "mpn": "DB910-7.62-2P-GN-S",
+  "manufacturer": "DORABO",
+  "package": "Plugin,P=7.62mm",
+  "stock": 4295,
+  "price_usd": 0.349,
+  "prices": [
+   {
+    "min_qty": 5,
+    "price": 0.3513
+   },
+   {
+    "min_qty": 50,
+    "price": 0.2798
+   },
+   {
+    "min_qty": 150,
+    "price": 0.2491
+   },
+   {
+    "min_qty": 500,
+    "price": 0.1951
+   },
+   {
+    "min_qty": 2500,
+    "price": 0.1781
+   },
+   {
+    "min_qty": 5000,
+    "price": 0.1679
+   }
+  ],
+  "description": "-40\u2103~+105\u2103 0.5~4 1 10~26 1x2P 2 21.8mm 2P 300V 30A 7.62mm Green M3 Through Hole Plugin,P=7.62mm Screw Terminal Blocks ROHS"
+ },
+ "C557969": {
+  "mpn": "XY636-7.62-2P",
+  "manufacturer": "XINLAIYA",
+  "package": "Plugin,P=7.62mm",
+  "stock": 2665,
+  "price_usd": 0.3084,
+  "prices": [
+   {
+    "min_qty": 5,
+    "price": 0.3168
+   },
+   {
+    "min_qty": 50,
+    "price": 0.2468
+   },
+   {
+    "min_qty": 200,
+    "price": 0.2168
+   },
+   {
+    "min_qty": 500,
+    "price": 0.1794
+   },
+   {
+    "min_qty": 2400,
+    "price": 0.1627
+   },
+   {
+    "min_qty": 4800,
+    "price": 0.1527
+   }
+  ],
+  "description": "1 10~26 1x2P 2 2P 300V 30A 4 7.62mm Green M3 Through Hole \u63d2\u4ef6,P=7.62mm Screw Terminal Blocks ROHS"
+ },
+ "C395877": {
+  "mpn": "DB910-7.62-3P-GN-S",
+  "manufacturer": "DORABO",
+  "package": "Plugin,P=7.62mm",
+  "stock": 1972,
+  "price_usd": 0.5253,
+  "prices": [
+   {
+    "min_qty": 1,
+    "price": 0.5291
+   },
+   {
+    "min_qty": 10,
+    "price": 0.422
+   },
+   {
+    "min_qty": 30,
+    "price": 0.3758
+   },
+   {
+    "min_qty": 100,
+    "price": 0.2967
+   },
+   {
+    "min_qty": 500,
+    "price": 0.2703
+   },
+   {
+    "min_qty": 1000,
+    "price": 0.2555
+   }
+  ],
+  "description": "-40\u2103~+105\u2103 0.5~4 1 10~26 1x3P 21.8mm 3 300V 30A 3P 7.62mm Green M3 Through Hole Plugin,P=7.62mm Screw Terminal Blocks ROHS"
+ },
+ "C2990111": {
+  "mpn": "SMCJ110A",
+  "manufacturer": "Liown",
+  "package": "SMC(DO-214AB)",
+  "stock": 2855,
+  "price_usd": 0.108,
+  "prices": [
+   {
+    "min_qty": 5,
+    "price": 0.1057
+   },
+   {
+    "min_qty": 50,
+    "price": 0.0933
+   },
+   {
+    "min_qty": 150,
+    "price": 0.0871
+   },
+   {
+    "min_qty": 500,
+    "price": 0.0825
+   },
+   {
+    "min_qty": 3000,
+    "price": 0.0788
+   },
+   {
+    "min_qty": 6000,
+    "price": 0.0769
+   }
+  ],
+  "description": "-55\u2103~+150\u2103 1.5kW 110V 122V 177V 1uA 8.5A IEC 61000-4-2 TVS Unidirectional SMC(DO-214AB) ESD and Surge Protection (TVS/ESD) ROHS"
+ },
+ "C4154636": {
+  "mpn": "SMCJ110A",
+  "manufacturer": "TWGMC",
+  "package": "SMC",
+  "stock": 375,
+  "price_usd": 0.0916,
+  "prices": [
+   {
+    "min_qty": 5,
+    "price": 0.0843
+   },
+   {
+    "min_qty": 50,
+    "price": 0.0669
+   },
+   {
+    "min_qty": 150,
+    "price": 0.0583
+   },
+   {
+    "min_qty": 500,
+    "price": 0.0517
+   },
+   {
+    "min_qty": 3000,
+    "price": 0.0443
+   },
+   {
+    "min_qty": 6000,
+    "price": 0.0417
+   }
+  ],
+  "description": "-55\u2103~+150\u2103 1.5kW@10/1000us 110V 135V 177V 1uA 8.5A@10/1000us Single-channel TVS Unidirectional SMC ESD and Surge Protection (TVS/ESD) ROHS"
+ },
+ "C7502759": {
+  "mpn": "MBR30200CT",
+  "manufacturer": "R+O",
+  "package": "TO-220CB",
+  "stock": 9141,
+  "price_usd": 0.3817,
+  "prices": [
+   {
+    "min_qty": 1,
+    "price": 0.3855
+   },
+   {
+    "min_qty": 10,
+    "price": 0.3392
+   },
+   {
+    "min_qty": 50,
+    "price": 0.3194
+   },
+   {
+    "min_qty": 100,
+    "price": 0.2945
+   },
+   {
+    "min_qty": 500,
+    "price": 0.283
+   },
+   {
+    "min_qty": 1000,
+    "price": 0.2763
+   }
+  ],
+  "description": "TO-220CB Schottky Diodes ROHS"
+ },
+ "C53238111": {
+  "mpn": "MBR30200FCT",
+  "manufacturer": "R+O",
+  "package": "ITO-220AB",
+  "stock": 2641,
+  "price_usd": 0.3383,
+  "prices": [
+   {
+    "min_qty": 1,
+    "price": 0.4072
+   },
+   {
+    "min_qty": 10,
+    "price": 0.3218
+   },
+   {
+    "min_qty": 50,
+    "price": 0.2857
+   },
+   {
+    "min_qty": 100,
+    "price": 0.2414
+   },
+   {
+    "min_qty": 500,
+    "price": 0.2217
+   },
+   {
+    "min_qty": 1000,
+    "price": 0.2085
+   }
+  ],
+  "description": "-55\u2103~+175\u2103 1 Pair Common Cathode 200A 200V 30A 50uA@200V 950mV@15A ITO-220AB Schottky Diodes ROHS"
+ },
+ "C109227": {
+  "mpn": "LTV-817S-TA1-C",
+  "manufacturer": "LITEON",
+  "package": "SMD-4P",
+  "stock": 134090,
+  "price_usd": 0.0813,
+  "prices": [
+   {
+    "min_qty": 10,
+    "price": 0.0755
+   },
+   {
+    "min_qty": 100,
+    "price": 0.0604
+   },
+   {
+    "min_qty": 300,
+    "price": 0.0526
+   },
+   {
+    "min_qty": 1000,
+    "price": 0.0398
+   },
+   {
+    "min_qty": 5000,
+    "price": 0.0375
+   },
+   {
+    "min_qty": 10000,
+    "price": 0.036
+   }
+  ],
+  "description": "-30\u2103~+110\u2103 1 1.2V 100mV@1mA,20mA 35V 3us 4us@2mA,100\u03a9 50% 50mA 50mA 5kV 600% 6V DC Phototransistor SMD-4P Transistor, Photovoltaic Output Optoisolators ROHS"
+ },
+ "C109226": {
+  "mpn": "LTV-817S-TA1-B",
+  "manufacturer": "LITEON",
+  "package": "SMD-4P",
+  "stock": 101795,
+  "price_usd": 0.0864,
+  "prices": [
+   {
+    "min_qty": 5,
+    "price": 0.0879
+   },
+   {
+    "min_qty": 50,
+    "price": 0.0702
+   },
+   {
+    "min_qty": 150,
+    "price": 0.0614
+   },
+   {
+    "min_qty": 1000,
+    "price": 0.0545
+   },
+   {
+    "min_qty": 2000,
+    "price": 0.0493
+   },
+   {
+    "min_qty": 5000,
+    "price": 0.0466
+   }
+  ],
+  "description": "-30\u2103~+110\u2103 1 1.2V 100mV@1mA,20mA 35V 3us 4us@2mA,100\u03a9 50% 50mA 50mA 5kV 600% 6V DC Phototransistor SMD-4P Transistor, Photovoltaic Output Optoisolators ROHS"
+ },
+ "C175352": {
+  "mpn": "CRH2512F22K0E04Z",
+  "manufacturer": "EVER OHMS",
+  "package": "2512",
+  "stock": 1300,
+  "price_usd": 0.0598,
+  "prices": [
+   {
+    "min_qty": 10,
+    "price": 0.0598
+   },
+   {
+    "min_qty": 100,
+    "price": 0.0475
+   },
+   {
+    "min_qty": 300,
+    "price": 0.0413
+   },
+   {
+    "min_qty": 1000,
+    "price": 0.0367
+   },
+   {
+    "min_qty": 4000,
+    "price": 0.033
+   },
+   {
+    "min_qty": 8000,
+    "price": 0.0312
+   }
+  ],
+  "description": "-55\u2103~+155\u2103 200V 22k\u03a9 2W Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 2512 Chip Resistor - Surface Mount ROHS"
+ },
+ "C81598": {
+  "mpn": "1N4148W",
+  "manufacturer": "ST(Semtech)",
+  "package": "SOD-123",
+  "stock": 2152850,
+  "price_usd": 0.0124,
+  "prices": [
+   {
+    "min_qty": 50,
+    "price": 0.0125
+   },
+   {
+    "min_qty": 500,
+    "price": 0.0098
+   },
+   {
+    "min_qty": 3000,
+    "price": 0.0075
+   },
+   {
+    "min_qty": 6000,
+    "price": 0.0067
+   },
+   {
+    "min_qty": 24000,
+    "price": 0.0063
+   },
+   {
+    "min_qty": 51000,
+    "price": 0.0061
+   }
+  ],
+  "description": "150mA 1A 1V@50mA 1uA@75V 400mW 4ns 75V Independent SOD-123 Switching Diodes ROHS"
+ },
+ "C2128": {
+  "mpn": "1N4148WS",
+  "manufacturer": "JSCJ",
+  "package": "SOD-323",
+  "stock": 2574750,
+  "price_usd": 0.0116,
+  "prices": [
+   {
+    "min_qty": 50,
+    "price": 0.0098
+   },
+   {
+    "min_qty": 500,
+    "price": 0.0073
+   },
+   {
+    "min_qty": 3000,
+    "price": 0.0064
+   },
+   {
+    "min_qty": 6000,
+    "price": 0.0056
+   },
+   {
+    "min_qty": 24000,
+    "price": 0.0053
+   },
+   {
+    "min_qty": 51000,
+    "price": 0.005
+   }
+  ],
+  "description": "1.25V@150mA 100V 150mA 1uA@75V 200mW 2A 4ns Independent SOD-323 Switching Diodes ROHS"
+ },
+ "C2920": {
+  "mpn": "IRFP4568PBF",
+  "manufacturer": "Infineon",
+  "package": "TO-247AC-3",
+  "stock": 12583,
+  "price_usd": 2.3026,
+  "prices": [
+   {
+    "min_qty": 1,
+    "price": 2.3223
+   },
+   {
+    "min_qty": 10,
+    "price": 1.9837
+   },
+   {
+    "min_qty": 25,
+    "price": 1.589
+   },
+   {
+    "min_qty": 100,
+    "price": 1.3709
+   },
+   {
+    "min_qty": 500,
+    "price": 1.2735
+   },
+   {
+    "min_qty": 1000,
+    "price": 1.2305
+   }
+  ],
+  "description": "-55\u2103~+175\u2103 1 N-channel 10.47nF 150V 171A 203pF 227nC@10V 5.9m\u03a9@10V 517W 5V 977pF N-Channel TO-247AC-3 MOSFETs ROHS"
+ },
+ "C7422552": {
+  "mpn": "CA-IS3211VBJ",
+  "manufacturer": "Chipanalog",
+  "package": "SOIC-6-300mil",
+  "stock": 15039,
+  "price_usd": 0.4646,
+  "prices": [
+   {
+    "min_qty": 1,
+    "price": 0.4632
+   },
+   {
+    "min_qty": 10,
+    "price": 0.3672
+   },
+   {
+    "min_qty": 30,
+    "price": 0.3192
+   },
+   {
+    "min_qty": 100,
+    "price": 0.2832
+   },
+   {
+    "min_qty": 500,
+    "price": 0.2544
+   },
+   {
+    "min_qty": 1000,
+    "price": 0.24
+   }
+  ],
+  "description": "-40\u2103~+150\u2103 0 1 10V~30V 150kV/us 5700 70ns Bidirectional signal isolation\u3001Multi-voltage domain interface Low Level SOIC-6-300mil Digital Isolators ROHS"
+ },
+ "C55111136": {
+  "mpn": "B1212S-1WR3",
+  "manufacturer": "ReSine PS",
+  "package": "SIP,11.6x6mm",
+  "stock": 112,
+  "price_usd": 1.5003,
+  "prices": [
+   {
+    "min_qty": 1,
+    "price": 1.5012
+   },
+   {
+    "min_qty": 10,
+    "price": 1.2472
+   },
+   {
+    "min_qty": 42,
+    "price": 1.1079
+   },
+   {
+    "min_qty": 84,
+    "price": 0.9522
+   },
+   {
+    "min_qty": 336,
+    "price": 0.8817
+   },
+   {
+    "min_qty": 1008,
+    "price": 0.8506
+   }
+  ],
+  "description": "SIP,11.6x6mm Isolated Power Modules ROHS"
+ },
+ "C474031": {
+  "mpn": "B1212S-1WR3",
+  "manufacturer": "HI-LINK",
+  "package": "SIP,11.5x6mm",
+  "stock": 1311,
+  "price_usd": 1.0931,
+  "prices": [
+   {
+    "min_qty": 1,
+    "price": 1.1032
+   },
+   {
+    "min_qty": 10,
+    "price": 0.8915
+   },
+   {
+    "min_qty": 43,
+    "price": 0.7427
+   },
+   {
+    "min_qty": 86,
+    "price": 0.6385
+   },
+   {
+    "min_qty": 516,
+    "price": 0.5756
+   },
+   {
+    "min_qty": 989,
+    "price": 0.5426
+   }
+  ],
+  "description": "-40\u2103~+85\u2103 1 1.5kV 10.8V~13.2V 100kHz 10mm 11.5mm 12V 1W 30mVp-p 560uF 6mm 80% 84mA Short Circuit Protection SIP,11.5x6mm Isolated Power Modules ROHS"
+ },
+ "C134576": {
+  "mpn": "RGA222M2ABK-2245",
+  "manufacturer": "Lelon",
+  "package": "Plugin,D22xL45mm",
+  "stock": 1383,
+  "price_usd": 2.3129,
+  "prices": [
+   {
+    "min_qty": 1,
+    "price": 2.4652
+   },
+   {
+    "min_qty": 10,
+    "price": 2.126
+   },
+   {
+    "min_qty": 30,
+    "price": 1.9142
+   },
+   {
+    "min_qty": 80,
+    "price": 1.6958
+   },
+   {
+    "min_qty": 480,
+    "price": 1.5982
+   },
+   {
+    "min_qty": 960,
+    "price": 1.5569
+   }
+  ],
+  "description": "100V 10mm 2000hrs@105\u2103 2200uF 22mm 45mm Polarized \u00b120% Plugin,D22xL45mm Aluminum Electrolytic Capacitors - Leaded ROHS"
+ },
+ "C17900": {
+  "mpn": "1206W4F1003T5E",
+  "manufacturer": "UNI-ROYAL",
+  "package": "1206",
+  "stock": 237600,
+  "price_usd": 0.0096,
+  "prices": [
+   {
+    "min_qty": 100,
+    "price": 0.0047
+   },
+   {
+    "min_qty": 1000,
+    "price": 0.0036
+   },
+   {
+    "min_qty": 5000,
+    "price": 0.0031
+   },
+   {
+    "min_qty": 10000,
+    "price": 0.0027
+   },
+   {
+    "min_qty": 50000,
+    "price": 0.0025
+   },
+   {
+    "min_qty": 100000,
+    "price": 0.0024
+   }
+  ],
+  "description": "-55\u2103~+155\u2103 100k\u03a9 200V 250mW Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 1206 Chip Resistor - Surface Mount ROHS"
+ },
+ "C47278851": {
+  "mpn": "RXLG-200W-33R-J",
+  "manufacturer": "Hongda",
+  "package": "-",
+  "stock": 37,
+  "price_usd": 6.402,
+  "prices": [
+   {
+    "min_qty": 1,
+    "price": 6.3392
+   },
+   {
+    "min_qty": 10,
+    "price": 5.4032
+   },
+   {
+    "min_qty": 30,
+    "price": 4.8322
+   },
+   {
+    "min_qty": 100,
+    "price": 4.3553
+   }
+  ],
+  "description": "200W 33\u03a9 Aluminum Housed Resistor \u00b15% - Aluminum Case/Porcelain Tube Resistance ROHS"
+ },
+ "C2580": {
+  "mpn": "IRFP250NPBF",
+  "manufacturer": "Infineon",
+  "package": "TO-247AC",
+  "stock": 20877,
+  "price_usd": 0.9908,
+  "prices": [
+   {
+    "min_qty": 1,
+    "price": 1.0026
+   },
+   {
+    "min_qty": 10,
+    "price": 0.8589
+   },
+   {
+    "min_qty": 25,
+    "price": 0.593
+   },
+   {
+    "min_qty": 100,
+    "price": 0.5088
+   },
+   {
+    "min_qty": 400,
+    "price": 0.4823
+   },
+   {
+    "min_qty": 800,
+    "price": 0.4675
+   }
+  ],
+  "description": "-55\u2103~+175\u2103 1 N-channel 123nC 2.159nF 200V 214W 30A 4V 75m\u03a9@10V 83pF N-Channel TO-247AC MOSFETs ROHS"
+ },
+ "C22859": {
+  "mpn": "0603WAF100JT5E",
+  "manufacturer": "UNI-ROYAL",
+  "package": "0603",
+  "stock": 539380,
+  "price_usd": 0.0021,
+  "prices": [
+   {
+    "min_qty": 20,
+    "price": 0.0014
+   },
+   {
+    "min_qty": 200,
+    "price": 0.0011
+   },
+   {
+    "min_qty": 600,
+    "price": 0.0009
+   },
+   {
+    "min_qty": 5000,
+    "price": 0.0008
+   },
+   {
+    "min_qty": 10000,
+    "price": 0.0007
+   }
+  ],
+  "description": "-55\u2103~+155\u2103 100mW 10\u03a9 75V Thick Film Resistor \u00b11% \u00b1400ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C25091": {
+  "mpn": "0402WGF2200TCE",
+  "manufacturer": "UNI-ROYAL",
+  "package": "0402",
+  "stock": 226000,
+  "price_usd": 0.0018,
+  "prices": [
+   {
+    "min_qty": 100,
+    "price": 0.002
+   },
+   {
+    "min_qty": 1000,
+    "price": 0.0015
+   },
+   {
+    "min_qty": 3000,
+    "price": 0.0013
+   },
+   {
+    "min_qty": 10000,
+    "price": 0.0011
+   },
+   {
+    "min_qty": 50000,
+    "price": 0.001
+   }
+  ],
+  "description": "-55\u2103~+155\u2103 220\u03a9 50V 62.5mW Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0402 Chip Resistor - Surface Mount ROHS"
+ },
+ "C25744": {
+  "mpn": "0402WGF1002TCE",
+  "manufacturer": "UNI-ROYAL",
+  "package": "0402",
+  "stock": 3384700,
+  "price_usd": 0.0028,
+  "prices": [
+   {
+    "min_qty": 100,
+    "price": 0.001
+   },
+   {
+    "min_qty": 1000,
+    "price": 0.0007
+   },
+   {
+    "min_qty": 3000,
+    "price": 0.0006
+   },
+   {
+    "min_qty": 10000,
+    "price": 0.0005
+   }
+  ],
+  "description": "-55\u2103~+155\u2103 10k\u03a9 50V 62.5mW Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0402 Chip Resistor - Surface Mount ROHS"
+ },
+ "C124205": {
+  "mpn": "BAT54WS-7-F",
+  "manufacturer": "DIODES",
+  "package": "SOD-323",
+  "stock": 54325,
+  "price_usd": 0.1114,
+  "prices": [
+   {
+    "min_qty": 5,
+    "price": 0.1233
+   },
+   {
+    "min_qty": 50,
+    "price": 0.1018
+   },
+   {
+    "min_qty": 150,
+    "price": 0.0908
+   },
+   {
+    "min_qty": 500,
+    "price": 0.0817
+   },
+   {
+    "min_qty": 3000,
+    "price": 0.07
+   },
+   {
+    "min_qty": 6000,
+    "price": 0.0679
+   }
+  ],
+  "description": "1 Independent 100mA 1V@100mA 2uA@25V 30V 600mA SOD-323 Schottky Diodes ROHS"
+ },
+ "C1525": {
+  "mpn": "CL05B104KO5NNNC",
+  "manufacturer": "Samsung Electro-Mechanics",
+  "package": "0402",
+  "stock": 12137600,
+  "price_usd": 0.0031,
+  "prices": [
+   {
+    "min_qty": 100,
+    "price": 0.0021
+   },
+   {
+    "min_qty": 1000,
+    "price": 0.0016
+   },
+   {
+    "min_qty": 3000,
+    "price": 0.0014
+   },
+   {
+    "min_qty": 10000,
+    "price": 0.0012
+   },
+   {
+    "min_qty": 50000,
+    "price": 0.0011
+   }
+  ],
+  "description": "100nF 16V X7R \u00b110% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+ },
+ "C15850": {
+  "mpn": "CL21A106KAYNNNE",
+  "manufacturer": "Samsung Electro-Mechanics",
+  "package": "0805",
+  "stock": 1756860,
+  "price_usd": 0.0422,
+  "prices": [
+   {
+    "min_qty": 20,
+    "price": 0.0224
+   },
+   {
+    "min_qty": 200,
+    "price": 0.0168
+   },
+   {
+    "min_qty": 600,
+    "price": 0.0144
+   },
+   {
+    "min_qty": 2000,
+    "price": 0.0125
+   },
+   {
+    "min_qty": 10000,
+    "price": 0.0118
+   },
+   {
+    "min_qty": 20000,
+    "price": 0.0113
+   }
+  ],
+  "description": "10uF 25V X5R \u00b110% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+ },
+ "C3152424": {
+  "mpn": "SC2512F10R0G1WNKH",
+  "manufacturer": "",
+  "package": "2512",
+  "stock": 0,
+  "price_usd": 0.033,
+  "prices": [],
+  "description": "-55\u2103~+155\u2103 10\u03a9 1W 200V Thick Film Resistor \u00b11% \u00b1200ppm/\u2103 2512 Chip Resistor - Surface Mount ROHS"
+ },
+ "C506848": {
+  "mpn": "MPE103J2J07AJ22600",
+  "manufacturer": "KNSCHA",
+  "package": "Plugin,P=7.5mm",
+  "stock": 1832,
+  "price_usd": 0.0415,
+  "prices": [
+   {
+    "min_qty": 20,
+    "price": 0.042
+   },
+   {
+    "min_qty": 200,
+    "price": 0.0341
+   },
+   {
+    "min_qty": 1000,
+    "price": 0.0272
+   },
+   {
+    "min_qty": 2000,
+    "price": 0.0242
+   },
+   {
+    "min_qty": 10000,
+    "price": 0.0218
+   },
+   {
+    "min_qty": 20000,
+    "price": 0.0206
+   }
+  ],
+  "description": "-55\u2103~+105\u2103 10nF 630V Metallized Polyester \u00b15% Plugin,P=7.5mm Film Capacitors ROHS"
+ },
+ "C783598": {
+  "mpn": "AMC1311BDWVR",
+  "manufacturer": "TI",
+  "package": "SOIC-8-300mil",
+  "stock": 11347,
+  "price_usd": 2.597,
+  "prices": [
+   {
+    "min_qty": 1,
+    "price": 2.7341
+   },
+   {
+    "min_qty": 10,
+    "price": 2.3851
+   },
+   {
+    "min_qty": 30,
+    "price": 2.1387
+   },
+   {
+    "min_qty": 100,
+    "price": 1.7764
+   },
+   {
+    "min_qty": 500,
+    "price": 1.6722
+   },
+   {
+    "min_qty": 1000,
+    "price": 1.6309
+   }
+  ],
+  "description": "-55\u2103~+125\u2103 1.5mV 3.5nA 3uV/\u2103 Transimpedance Amplifier SOIC-8-300mil Special Purpose Amplifiers ROHS"
+ },
+ "C7465185": {
+  "mpn": "B0303S-1WR3",
+  "manufacturer": "EVISUN",
+  "package": "SIP,11.7x6mm",
+  "stock": 7623,
+  "price_usd": 1.0707,
+  "prices": [
+   {
+    "min_qty": 1,
+    "price": 1.0631
+   },
+   {
+    "min_qty": 10,
+    "price": 0.9276
+   },
+   {
+    "min_qty": 34,
+    "price": 0.6184
+   },
+   {
+    "min_qty": 102,
+    "price": 0.539
+   },
+   {
+    "min_qty": 493,
+    "price": 0.5142
+   },
+   {
+    "min_qty": 1003,
+    "price": 0.4994
+   }
+  ],
+  "description": "-40\u2103~+105\u2103 1 1.5kV 10.2mm 11.68mm 1W 2.97V~3.63V 200kHz~340kHz 2400uF 3.3V 303mA 30mVp-p 6mm 72% Short Circuit Protection \u5851\u5c01\u578b \u975e\u7a33\u538b\u578b SIP,11.7x6mm Isolated Power Modules ROHS"
+ },
+ "C53109418": {
+  "mpn": "TC0325B499KT5F",
+  "manufacturer": "UNI-ROYAL",
+  "package": "0603",
+  "stock": 650,
+  "price_usd": 0.0204,
+  "prices": [
+   {
+    "min_qty": 50,
+    "price": 0.0206
+   },
+   {
+    "min_qty": 500,
+    "price": 0.0163
+   },
+   {
+    "min_qty": 1500,
+    "price": 0.0139
+   },
+   {
+    "min_qty": 5000,
+    "price": 0.0125
+   },
+   {
+    "min_qty": 25000,
+    "price": 0.0112
+   },
+   {
+    "min_qty": 50000,
+    "price": 0.0106
+   }
+  ],
+  "description": "-55\u2103~+155\u2103 100mW 4.99\u03a9 75V Thin Film Resistor \u00b10.1% \u00b125ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C861175": {
+  "mpn": "RT0603BRD0718K2L",
+  "manufacturer": "YAGEO",
+  "package": "0603",
+  "stock": 5520,
+  "price_usd": 0.0562,
+  "prices": [
+   {
+    "min_qty": 20,
+    "price": 0.0563
+   },
+   {
+    "min_qty": 200,
+    "price": 0.0481
+   },
+   {
+    "min_qty": 600,
+    "price": 0.0435
+   },
+   {
+    "min_qty": 5000,
+    "price": 0.0408
+   },
+   {
+    "min_qty": 10000,
+    "price": 0.0384
+   },
+   {
+    "min_qty": 20000,
+    "price": 0.0371
+   }
+  ],
+  "description": "-55\u2103~+155\u2103 100mW 18.2k\u03a9 75V Thin Film Resistor \u00b10.1% \u00b125ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C1523": {
+  "mpn": "0402B102K500NT",
+  "manufacturer": "FH",
+  "package": "0402",
+  "stock": 1404200,
+  "price_usd": 0.0038,
+  "prices": [
+   {
+    "min_qty": 100,
+    "price": 0.0017
+   },
+   {
+    "min_qty": 1000,
+    "price": 0.0013
+   },
+   {
+    "min_qty": 3000,
+    "price": 0.0011
+   },
+   {
+    "min_qty": 10000,
+    "price": 0.001
+   },
+   {
+    "min_qty": 50000,
+    "price": 0.0009
+   }
+  ],
+  "description": "1nF 50V X7R \u00b110% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+ },
+ "C1546": {
+  "mpn": "0402CG101J500NT",
+  "manufacturer": "FH",
+  "package": "0402",
+  "stock": 1700700,
+  "price_usd": 0.003,
+  "prices": [
+   {
+    "min_qty": 100,
+    "price": 0.0016
+   },
+   {
+    "min_qty": 1000,
+    "price": 0.0012
+   },
+   {
+    "min_qty": 3000,
+    "price": 0.001
+   },
+   {
+    "min_qty": 10000,
+    "price": 0.0009
+   },
+   {
+    "min_qty": 50000,
+    "price": 0.0007
+   }
+  ],
+  "description": "100pF 50V C0G \u00b15% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+ },
+ "C38199": {
+  "mpn": "INA132UA/2K5",
+  "manufacturer": "TI",
+  "package": "SOIC-8",
+  "stock": 6526,
+  "price_usd": 1.7562,
+  "prices": [
+   {
+    "min_qty": 1,
+    "price": 1.7736
+   },
+   {
+    "min_qty": 10,
+    "price": 1.4841
+   },
+   {
+    "min_qty": 30,
+    "price": 1.3037
+   },
+   {
+    "min_qty": 100,
+    "price": 1.1184
+   },
+   {
+    "min_qty": 500,
+    "price": 1.0341
+   },
+   {
+    "min_qty": 1000,
+    "price": 0.9977
+   }
+  ],
+  "description": "-18V~-1.35V\u30011.35V~18V -40\u2103~+85\u2103 0.1V/us 1 12mA 160uA 1uV/\u2103 2.7V~36V 36V 65nV/\u221aHz@1kHz 75uV 85us 90dB Capacitive load driving\u3001Integrated precision resistor network Differential SOIC-8 Differential Amplifiers ROHS"
+ },
+ "C2057349": {
+  "mpn": "INA132U/2K5",
+  "manufacturer": "TI",
+  "package": "SOIC-8",
+  "stock": 1222,
+  "price_usd": 2.7576,
+  "prices": [
+   {
+    "min_qty": 1,
+    "price": 2.7313
+   },
+   {
+    "min_qty": 10,
+    "price": 2.2998
+   },
+   {
+    "min_qty": 30,
+    "price": 2.0303
+   },
+   {
+    "min_qty": 100,
+    "price": 1.7542
+   },
+   {
+    "min_qty": 500,
+    "price": 1.6285
+   },
+   {
+    "min_qty": 1000,
+    "price": 1.5756
+   }
+  ],
+  "description": "-40\u2103~+85\u2103 0.1V/us 1 2uV/\u2103 75uV 90dB SOIC-8 Differential Amplifiers ROHS"
+ },
+ "C20345924": {
+  "mpn": "TLV3012BIDBVR",
+  "manufacturer": "TI",
+  "package": "SOT-23-6",
+  "stock": 837,
+  "price_usd": 2.8411,
+  "prices": [
+   {
+    "min_qty": 1,
+    "price": 2.0443
+   },
+   {
+    "min_qty": 10,
+    "price": 1.8012
+   },
+   {
+    "min_qty": 30,
+    "price": 1.6292
+   },
+   {
+    "min_qty": 100,
+    "price": 1.4721
+   },
+   {
+    "min_qty": 500,
+    "price": 1.3993
+   },
+   {
+    "min_qty": 1000,
+    "price": 1.3695
+   }
+  ],
+  "description": "-40\u2103~+125\u2103 1 1.65V~5.5V 10ns 12uV/\u2103 1pA 2.4uA 300uV 4.5pA 4us 74dB 8mV CMOS Push-pull Rail-to-rail input SOT-23-6 Comparators ROHS"
+ },
+ "C62505": {
+  "mpn": "TLV3012AIDBVR",
+  "manufacturer": "TI",
+  "package": "SOT-23-6",
+  "stock": 2,
+  "price_usd": 3.448,
+  "prices": [
+   {
+    "min_qty": 1,
+    "price": 2.8958
+   },
+   {
+    "min_qty": 10,
+    "price": 2.4541
+   },
+   {
+    "min_qty": 30,
+    "price": 2.1904
+   },
+   {
+    "min_qty": 100,
+    "price": 1.925
+   },
+   {
+    "min_qty": 500,
+    "price": 1.8031
+   },
+   {
+    "min_qty": 1000,
+    "price": 1.7471
+   }
+  ],
+  "description": "-40\u2103~+125\u2103 1 1.8V~5.5V 100pA 10pA 12uV/\u2103 12us 2.8uA 500uV 60dB CMOS Push-pull Rail-to-rail input SOT-23-6 Comparators ROHS"
+ },
+ "C52140431": {
+  "mpn": "74LVC1G08GW",
+  "manufacturer": "MDD(Microdiode Semiconductor)",
+  "package": "SOT-353",
+  "stock": 6748,
+  "price_usd": 0.0575,
+  "prices": [
+   {
+    "min_qty": 1,
+    "price": 0.0582
+   },
+   {
+    "min_qty": 10,
+    "price": 0.0459
+   },
+   {
+    "min_qty": 30,
+    "price": 0.0397
+   },
+   {
+    "min_qty": 100,
+    "price": 0.0351
+   },
+   {
+    "min_qty": 500,
+    "price": 0.0314
+   },
+   {
+    "min_qty": 1000,
+    "price": 0.0295
+   }
+  ],
+  "description": "-40\u2103~+125\u2103 1 1.65V~5.5V 2 3.4V~3.8V 3.8ns@4.5V,50pF 32mA 32mA 4uA 550mV~800mV 74LVC AND Gate Overvoltage-tolerant input\u3001Local shutdown mode Schmitt trigger SOT-353 Logic Gates ROHS"
+ },
+ "C150443": {
+  "mpn": "74LVC1G08FW5-7",
+  "manufacturer": "DIODES",
+  "package": "X1-DFN1010-6",
+  "stock": 4325,
+  "price_usd": 0.0939,
+  "prices": [
+   {
+    "min_qty": 5,
+    "price": 0.0949
+   },
+   {
+    "min_qty": 50,
+    "price": 0.0759
+   },
+   {
+    "min_qty": 150,
+    "price": 0.0664
+   },
+   {
+    "min_qty": 500,
+    "price": 0.0593
+   },
+   {
+    "min_qty": 2500,
+    "price": 0.0536
+   },
+   {
+    "min_qty": 5000,
+    "price": 0.0507
+   }
+  ],
+  "description": "-40\u2103~+125\u2103 1 1.65V~5.5V 1.7V~2V 200uA 32mA 32mA 5.5ns@5V,50pF 700mV~800mV 74LVC Series AND Gate X1-DFN1010-6 Logic Gates ROHS"
+ },
+ "C7420354": {
+  "mpn": "MMBT3906",
+  "manufacturer": "R+O",
+  "package": "SOT-23",
+  "stock": 440800,
+  "price_usd": 0.0118,
+  "prices": [
+   {
+    "min_qty": 50,
+    "price": 0.0119
+   },
+   {
+    "min_qty": 500,
+    "price": 0.01
+   },
+   {
+    "min_qty": 3000,
+    "price": 0.0072
+   },
+   {
+    "min_qty": 6000,
+    "price": 0.0066
+   },
+   {
+    "min_qty": 24000,
+    "price": 0.006
+   },
+   {
+    "min_qty": 51000,
+    "price": 0.0057
+   }
+  ],
+  "description": "-55\u2103~+150\u2103 1 PNP 100 100nA 200mA 200mW 300MHz 300mV 40V 5V PNP SOT-23 Bipolar (BJT) ROHS"
+ },
+ "C53444": {
+  "mpn": "MMBT3906LT1G",
+  "manufacturer": "onsemi",
+  "package": "SOT-23",
+  "stock": 450950,
+  "price_usd": 0.0186,
+  "prices": [
+   {
+    "min_qty": 50,
+    "price": 0.0178
+   },
+   {
+    "min_qty": 500,
+    "price": 0.0137
+   },
+   {
+    "min_qty": 3000,
+    "price": 0.01
+   },
+   {
+    "min_qty": 6000,
+    "price": 0.0086
+   },
+   {
+    "min_qty": 24000,
+    "price": 0.0081
+   },
+   {
+    "min_qty": 51000,
+    "price": 0.0077
+   }
+  ],
+  "description": "-55\u2103~+150\u2103 1 PNP 200mA 225mW 250MHz 250mV 40V 50nA 5V 60 PNP SOT-23 Bipolar (BJT) ROHS"
+ },
+ "C2286": {
+  "mpn": "KT-0603R",
+  "manufacturer": "Hubei KENTO Elec",
+  "package": "0603",
+  "stock": 7701200,
+  "price_usd": 0.0077,
+  "prices": [
+   {
+    "min_qty": 100,
+    "price": 0.0078
+   },
+   {
+    "min_qty": 1000,
+    "price": 0.0059
+   },
+   {
+    "min_qty": 4000,
+    "price": 0.0046
+   },
+   {
+    "min_qty": 8000,
+    "price": 0.004
+   },
+   {
+    "min_qty": 48000,
+    "price": 0.0038
+   },
+   {
+    "min_qty": 100000,
+    "price": 0.0036
+   }
+  ],
+  "description": "-40\u2103~+85\u2103 1.6mm x 0.8mm square LED 1.8V~2.4V 120\u00b0 20mA 300mcd 40mW 615nm~630nm 645nm Discrete Diode Red Water Clear 0603 LED Indication - Discrete ROHS"
+ },
+ "C855341": {
+  "mpn": "AR0603FR-0712K4L",
+  "manufacturer": "YAGEO",
+  "package": "-",
+  "stock": 0,
+  "price_usd": 0.0661,
+  "prices": [
+   {
+    "min_qty": 1,
+    "price": 0.0661
+   },
+   {
+    "min_qty": 200,
+    "price": 0.0256
+   },
+   {
+    "min_qty": 500,
+    "price": 0.0247
+   },
+   {
+    "min_qty": 1000,
+    "price": 0.0243
+   }
+  ],
+  "description": ""
+ },
+ "C861562": {
+  "mpn": "RT0603BRD077K15L",
+  "manufacturer": "YAGEO",
+  "package": "0603",
+  "stock": 1380,
+  "price_usd": 0.0359,
+  "prices": [
+   {
+    "min_qty": 20,
+    "price": 0.036
+   },
+   {
+    "min_qty": 200,
+    "price": 0.0308
+   },
+   {
+    "min_qty": 600,
+    "price": 0.0279
+   },
+   {
+    "min_qty": 5000,
+    "price": 0.0257
+   },
+   {
+    "min_qty": 10000,
+    "price": 0.0241
+   },
+   {
+    "min_qty": 20000,
+    "price": 0.0233
+   }
+  ],
+  "description": "-55\u2103~+155\u2103 100mW 7.15k\u03a9 75V Thin Film Resistor \u00b10.1% \u00b125ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C95204": {
+  "mpn": "RT0603BRD0710KL",
+  "manufacturer": "YAGEO",
+  "package": "0603",
+  "stock": 469460,
+  "price_usd": 0.0302,
+  "prices": [
+   {
+    "min_qty": 20,
+    "price": 0.0238
+   },
+   {
+    "min_qty": 200,
+    "price": 0.0189
+   },
+   {
+    "min_qty": 600,
+    "price": 0.0167
+   },
+   {
+    "min_qty": 5000,
+    "price": 0.0146
+   },
+   {
+    "min_qty": 10000,
+    "price": 0.014
+   },
+   {
+    "min_qty": 20000,
+    "price": 0.0135
+   }
+  ],
+  "description": "-55\u2103~+155\u2103 100mW 10k\u03a9 75V Thin Film Resistor \u00b10.1% \u00b125ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C110776": {
+  "mpn": "RT0603BRD071KL",
+  "manufacturer": "YAGEO",
+  "package": "0603",
+  "stock": 309620,
+  "price_usd": 0.028,
+  "prices": [
+   {
+    "min_qty": 20,
+    "price": 0.0278
+   },
+   {
+    "min_qty": 200,
+    "price": 0.0229
+   },
+   {
+    "min_qty": 600,
+    "price": 0.0202
+   },
+   {
+    "min_qty": 5000,
+    "price": 0.0185
+   },
+   {
+    "min_qty": 10000,
+    "price": 0.0171
+   },
+   {
+    "min_qty": 20000,
+    "price": 0.0163
+   }
+  ],
+  "description": "-55\u2103~+155\u2103 100mW 1k\u03a9 75V Thin Film Resistor \u00b10.1% \u00b125ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C122538": {
+  "mpn": "RT0603BRD07100KL",
+  "manufacturer": "YAGEO",
+  "package": "0603",
+  "stock": 827620,
+  "price_usd": 0.0274,
+  "prices": [
+   {
+    "min_qty": 20,
+    "price": 0.0202
+   },
+   {
+    "min_qty": 200,
+    "price": 0.0152
+   },
+   {
+    "min_qty": 600,
+    "price": 0.0131
+   },
+   {
+    "min_qty": 5000,
+    "price": 0.0105
+   },
+   {
+    "min_qty": 10000,
+    "price": 0.0098
+   },
+   {
+    "min_qty": 20000,
+    "price": 0.0094
+   }
+  ],
+  "description": "-55\u2103~+155\u2103 100k\u03a9 100mW 75V Thin Film Resistor \u00b10.1% \u00b125ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C22356470": {
+  "mpn": "RCA031MFLF",
+  "manufacturer": "",
+  "package": "0603",
+  "stock": 0,
+  "price_usd": 0.0013,
+  "prices": [],
+  "description": "-55\u2103~+155\u2103 100mW 1M\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C25803": {
+  "mpn": "0603WAF1003T5E",
+  "manufacturer": "UNI-ROYAL",
+  "package": "0603",
+  "stock": 6430000,
+  "price_usd": 0.0029,
+  "prices": [
+   {
+    "min_qty": 100,
+    "price": 0.002
+   },
+   {
+    "min_qty": 1000,
+    "price": 0.0016
+   },
+   {
+    "min_qty": 5000,
+    "price": 0.0014
+   },
+   {
+    "min_qty": 10000,
+    "price": 0.0012
+   },
+   {
+    "min_qty": 50000,
+    "price": 0.0011
+   }
+  ],
+  "description": "-55\u2103~+155\u2103 100k\u03a9 100mW 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C25900": {
+  "mpn": "0402WGF4701TCE",
+  "manufacturer": "UNI-ROYAL",
+  "package": "0402",
+  "stock": 5504300,
+  "price_usd": 0.002,
+  "prices": [
+   {
+    "min_qty": 100,
+    "price": 0.0012
+   },
+   {
+    "min_qty": 1000,
+    "price": 0.0009
+   },
+   {
+    "min_qty": 3000,
+    "price": 0.0008
+   },
+   {
+    "min_qty": 10000,
+    "price": 0.0007
+   },
+   {
+    "min_qty": 50000,
+    "price": 0.0006
+   }
+  ],
+  "description": "-55\u2103~+155\u2103 4.7k\u03a9 50V 62.5mW Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0402 Chip Resistor - Surface Mount ROHS"
+ },
+ "C11702": {
+  "mpn": "0402WGF1001TCE",
+  "manufacturer": "UNI-ROYAL",
+  "package": "0402",
+  "stock": 12321400,
+  "price_usd": 0.0013,
+  "prices": [
+   {
+    "min_qty": 100,
+    "price": 0.001
+   },
+   {
+    "min_qty": 1000,
+    "price": 0.0008
+   },
+   {
+    "min_qty": 3000,
+    "price": 0.0007
+   },
+   {
+    "min_qty": 10000,
+    "price": 0.0006
+   },
+   {
+    "min_qty": 50000,
+    "price": 0.0005
+   }
+  ],
+  "description": "-55\u2103~+155\u2103 1k\u03a9 50V 62.5mW Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0402 Chip Resistor - Surface Mount ROHS"
+ },
+ "C5665": {
+  "mpn": "2.54-2*5P2.54 mm pitch 2\u00d75 pin IDC box header",
+  "manufacturer": "BOOMELE(Boom Precision Elec)",
+  "package": "Plugin,P=2.54mm",
+  "stock": 145760,
+  "price_usd": 0.1041,
+  "prices": [
+   {
+    "min_qty": 5,
+    "price": 0.1051
+   },
+   {
+    "min_qty": 50,
+    "price": 0.0871
+   },
+   {
+    "min_qty": 280,
+    "price": 0.0707
+   },
+   {
+    "min_qty": 560,
+    "price": 0.0647
+   },
+   {
+    "min_qty": 2520,
+    "price": 0.0595
+   },
+   {
+    "min_qty": 5040,
+    "price": 0.0567
+   }
+  ],
+  "description": "-55\u2103~+105\u2103 1A 2 2.54mm 2.54mm 2x5P 5 Black Brass Gold IDC Header Through Hole \u63d2\u4ef6,P=2.54mm IDC Connectors ROHS"
+ },
+ "C492442": {
+  "mpn": "BH254V-10P",
+  "manufacturer": "XFCN",
+  "package": "Plugin,P=2.54mm",
+  "stock": 25790,
+  "price_usd": 0.1185,
+  "prices": [
+   {
+    "min_qty": 5,
+    "price": 0.1181
+   },
+   {
+    "min_qty": 50,
+    "price": 0.0941
+   },
+   {
+    "min_qty": 260,
+    "price": 0.0814
+   },
+   {
+    "min_qty": 520,
+    "price": 0.0724
+   },
+   {
+    "min_qty": 2600,
+    "price": 0.0652
+   },
+   {
+    "min_qty": 4940,
+    "price": 0.0616
+   }
+  ],
+  "description": "-40\u2103~+105\u2103 2 2.54mm 2.54mm 250V 2x5P 3A 5 9.05mm Black Brass Gold IDC Header Through Hole Plugin,P=2.54mm IDC Connectors ROHS"
+ },
+ "C15849": {
+  "mpn": "CL10A105KB8NNNC",
+  "manufacturer": "Samsung Electro-Mechanics",
+  "package": "0603",
+  "stock": 1687400,
+  "price_usd": 0.0145,
+  "prices": [
+   {
+    "min_qty": 50,
+    "price": 0.0088
+   },
+   {
+    "min_qty": 500,
+    "price": 0.0068
+   },
+   {
+    "min_qty": 1500,
+    "price": 0.0058
+   },
+   {
+    "min_qty": 4000,
+    "price": 0.0052
+   },
+   {
+    "min_qty": 24000,
+    "price": 0.0049
+   },
+   {
+    "min_qty": 48000,
+    "price": 0.0047
+   }
+  ],
+  "description": "1uF 50V X5R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+ },
+ "C5123625": {
+  "mpn": "HoCR2512-2W-10R-5%",
+  "manufacturer": "Milliohm",
+  "package": "2512",
+  "stock": 47135,
+  "price_usd": 0.1108,
+  "prices": [
+   {
+    "min_qty": 5,
+    "price": 0.1114
+   },
+   {
+    "min_qty": 50,
+    "price": 0.0948
+   },
+   {
+    "min_qty": 150,
+    "price": 0.0865
+   },
+   {
+    "min_qty": 500,
+    "price": 0.0803
+   },
+   {
+    "min_qty": 2500,
+    "price": 0.0468
+   },
+   {
+    "min_qty": 4000,
+    "price": 0.0443
+   }
+  ],
+  "description": "-55\u2103~+155\u2103 10\u03a9 250V 2W Ceramic Resistor \u00b1100ppm/\u2103 \u00b15% 2512 Chip Resistor - Surface Mount ROHS"
+ },
+ "C4264927": {
+  "mpn": "TNPW060312K4BEEA",
+  "manufacturer": "VISHAY",
+  "package": "0603",
+  "stock": 266,
+  "price_usd": 0.5438,
+  "prices": [
+   {
+    "min_qty": 1,
+    "price": 0.5475
+   },
+   {
+    "min_qty": 10,
+    "price": 0.4387
+   },
+   {
+    "min_qty": 30,
+    "price": 0.3843
+   },
+   {
+    "min_qty": 100,
+    "price": 0.3299
+   },
+   {
+    "min_qty": 500,
+    "price": 0.2985
+   },
+   {
+    "min_qty": 1000,
+    "price": 0.282
+   }
+  ],
+  "description": "-55\u2103~+155\u2103 100mW 12.4k\u03a9 Thin Film Resistor \u00b10.1% \u00b125ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C4141712": {
+  "mpn": "CRG1206F1M0",
+  "manufacturer": "TE Connectivity",
+  "package": "1206",
+  "stock": 300,
+  "price_usd": 0.028,
+  "prices": [
+   {
+    "min_qty": 20,
+    "price": 0.0284
+   },
+   {
+    "min_qty": 200,
+    "price": 0.0218
+   },
+   {
+    "min_qty": 600,
+    "price": 0.0181
+   },
+   {
+    "min_qty": 5000,
+    "price": 0.0159
+   }
+  ],
+  "description": "-55\u2103~+155\u2103 1M\u03a9 250mW Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 1206 Chip Resistor - Surface Mount ROHS"
+ },
+ "C2934052": {
+  "mpn": "FRC2512F18R0TS",
+  "manufacturer": "FOJAN",
+  "package": "2512",
+  "stock": 19840,
+  "price_usd": 0.0204,
+  "prices": [
+   {
+    "min_qty": 20,
+    "price": 0.0206
+   },
+   {
+    "min_qty": 200,
+    "price": 0.0184
+   },
+   {
+    "min_qty": 600,
+    "price": 0.0171
+   },
+   {
+    "min_qty": 4000,
+    "price": 0.0144
+   },
+   {
+    "min_qty": 8000,
+    "price": 0.0138
+   },
+   {
+    "min_qty": 20000,
+    "price": 0.0134
+   }
+  ],
+  "description": "-55\u2103~+155\u2103 18\u03a9 1W 200V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 2512 Chip Resistor - Surface Mount ROHS"
+ }
+}

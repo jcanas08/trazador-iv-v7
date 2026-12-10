@@ -9,9 +9,10 @@ Instrumento portátil de bajo costo para medir la curva I-V de paneles fotovolta
 ## Estado en una línea
 
 V6 construido y ensayado con un panel de 150 W (evidencia débil: sin CSV crudo). **V7-A en
-diseño**: 0–100 V / 0–30 A, banco **fijo de 6,6 mF/160 V** (D-010), sensor **2× AMC3301 +
-ADS131M04** (D-003), MCU **XIAO ESP32-S3** (D-004). Objetivo <3 % en Pmax corregido a STC. El techo
-de <100 USD/placa está **en conflicto documentado** con 100 V/30 A e IP65 (ver REQ-COST-01).
+rediseño**: 0–100 V / 0–30 A, banco **fijo de 6,6 mF/100 V** (D-010), cadena **AMC3301 (I) +
+AMC1311B (V) + ADS131M04** (D-003), MCU **ESP32-S3FH4R2** (D-004). **Arquitectura física decidida
+(D-018): una sola PCB P+S+C+X**; Mod_MED_V7 y la hoja de potencia son intentos/insumos, no
+baseline. La primera fabricación es un prototipo híbrido de banco (D-020); la unidad de campo V7-B se deriva tras las verificaciones. Objetivo <3 % en Pmax corregido a STC. El prototipo V7-A mantiene el techo de **100 USD** con ensamble manual; la V7-B de campo va a PCBA con techo de **140–160 USD** (D-021).
 
 ## Mapa
 

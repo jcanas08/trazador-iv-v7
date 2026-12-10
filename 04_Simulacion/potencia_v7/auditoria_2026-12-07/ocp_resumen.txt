@@ -1,0 +1,12 @@
+
+OCP 8 us (TLV3201)
+  imax = 846 A a t = 8.1 us
+  energia acumulada = 0.384 J
+  vds max = 5607.5 V
+  SOA a 100 V y 10 us (~1000 A): PASS
+
+OCP 15 us (TLV3012)
+  imax = 1490 A a t = 15.1 us
+  energia acumulada = 1.214 J
+  vds max = 9781.6 V
+  SOA a 100 V y 10 us (~1000 A): FAIL

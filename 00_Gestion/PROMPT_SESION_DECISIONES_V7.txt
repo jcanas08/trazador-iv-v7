@@ -1,0 +1,304 @@
+Atenea, esta sesión es de DECISIONES Y CONSISTENCIA del Trazador I-V V7, no de diseño, ruteo ni fabricación.
+
+Trabaja en ~/Projects/Trazador. El objetivo es que, al terminar, el proyecto tenga una sola verdad documental: cada decisión abierta cerrada o diferida con dueño y fecha, cada contradicción resuelta, y un registro verificable. No se ordena nada, no se rutea nada, no se genera un Gerber nuevo.
+
+Los datos de este prompt son un mapa del estado al 2026-12-09, no la verdad absoluta. Si al leer los archivos encuentras un estado distinto, prevalece el archivo: actualiza el mapa, elimina las preguntas ya resueltas y dime qué cambió.
+
+=====================================================================
+0. ANTES DE HABLAR
+=====================================================================
+
+Lee, en este orden, y no resumas de memoria:
+
+1. README.md
+2. 00_Gestion/DECISIONES.md
+3. 00_Gestion/ROADMAP.md
+4. 07_Diseno_V7/REQUISITOS_V7.md
+5. 07_Diseno_V7/POTENCIA_V7.md (como mínimo §1, §2, §10 y los hallazgos H-01 a H-17)
+6. 07_Diseno_V7/POTENCIA_VERIFICACION.md
+7. 07_Diseno_V7/ARQUITECTURA_BLOQUES_V7.md
+8. 07_Diseno_V7/ESTIMACION_COSTO_PLACA.md
+9. 07_Diseno_V7/BOM_POTENCIA_V7_verificado.csv y 07_Diseno_V7/BOM_B_V7A_D010.csv
+10. Mod_MED_V7/README.md, Mod_MED_V7/docs/PENDIENTES.md y Mod_MED_V7/Manufacturing/Assembly/BOM_VERIFICACION.md
+11. 03_Hardware/V7/kicad/ERC_POTENCIA.rpt
+12. 04_Simulacion/potencia_v7/resultados/envelope.csv y 04_Simulacion/potencia_v7/auditoria_2026-12-07/auditoria_numerica.out
+
+Después, sin preguntar todavía, verifica el estado real:
+
+- git status y git log -5 en ~/Projects/Trazador y en Mod_MED_V7.
+- Que el PCB de Mod_MED_V7 sigue sin ruteo (cuenta de segment en el .kicad_pcb).
+- Que no existe .kicad_pcb del bloque de potencia.
+- Que los totales de BOM cuadran o no con la estimación de costo.
+- Que el ERC de potencia sigue con 0 errores y 8 warnings, o lo que haya cambiado.
+
+=====================================================================
+1. REGLAS DE LA SESIÓN (OBLIGATORIAS)
+=====================================================================
+
+1. Una sola pregunta por mensaje. No agrupes preguntas. No avances hasta que el usuario responda. Si el usuario pide responder varias en bloque, acepta, pero registra y confirma cada decisión por separado; no des por respondida una que no lo esté.
+
+2. Antes de cada pregunta, da contexto en 2 a 4 líneas: qué se decide, por qué importa, qué archivo cambia y qué consecuencia tiene cada opción. Indica el progreso: "Pregunta 3 de N".
+
+3. Ofrece 2 a 4 opciones concretas, con consecuencia técnica y económica, y una recomendación explícita con su motivo. Si la respuesta del usuario contradice un datasheet, una norma, la física o el baseline congelado, no la registres: señala el conflicto con evidencia y propone alternativas. Si aun así el usuario decide, registra la decisión como "aceptada por el solicitante con riesgo documentado".
+
+4. Registra cada respuesta inmediatamente, antes de la siguiente pregunta: agrega o enmienda la entrada en 00_Gestion/DECISIONES.md. Si la decisión cambia un requisito P1, actualiza también 07_Diseno_V7/REQUISITOS_V7.md en el mismo turno. No dejes la actualización "para el final".
+
+5. No inventes valores, PNs, stock, precios ni páginas de datasheet. Si un dato no está verificado, escribe "no verificado" y pregunta. Para stock y precio usa las skills lcsc y jlcpcb, o la web; si falla la consulta, dilo y no decidas por precio.
+
+6. No cambies el alcance ni cierres una decisión que el usuario no haya aprobado. La palabra "aprobado" o una elección explícita vale; "entiendo" o "me parece" no.
+
+7. Una sola verdad por tema. Si una decisión nueva contradice una anterior, no crees una segunda entrada contradictoria: añade una ENMIENDA a la entrada original con fecha, motivo y archivos afectados. Los IDs nuevos empiezan en D-018; verifica el último ID antes de asignar.
+
+8. No toques el .kicad_pcb, no rutees, no generes Gerbers, no compres, no publiques. Esta sesión solo decide y documenta. Los cambios de esquemático que implique una decisión se registran como "pendiente de implementar en P2/P3", no se ejecutan aquí.
+
+9. No uses emojis en los documentos. Español técnico, citas a datasheet con sección o página cuando aplique.
+
+10. Si el usuario dice "no sé", no dejes la decisión abierta sin más: explica el trade-off, recomienda una opción y pregunta si la acepta o si prefiere dejarla DIFERIDA con dueño y fecha de revisión. Una decisión diferida sin dueño no cuenta como cerrada.
+
+11. Si una respuesta invalida una respuesta anterior (por ejemplo, cambiar de una placa a dos cambia el BOM y los conectores), marca las preguntas dependientes como "reabrir" y resuélvelas antes de seguir.
+
+12. Antes de registrar una decisión, pásala por estas cinco pruebas. Si alguna falla, no la cierres:
+   a. ¿Cumple el requisito P1 correspondiente?
+   b. ¿Es físicamente posible con las piezas, el presupuesto y el volumen elegidos?
+   c. ¿Se puede fabricar y ensayar con los medios disponibles?
+   d. ¿Contradice una decisión anterior o un documento del proyecto?
+   e. ¿Qué evidencia la respalda: datasheet, cálculo, norma, precio verificado o ensayo?
+
+=====================================================================
+2. FASE 0 - MAPA DE INCONSISTENCIAS (SIN PREGUNTAS)
+=====================================================================
+
+Antes de la primera pregunta, presenta una tabla con las inconsistencias que ya existen en los archivos. Como mínimo, verifica y documenta estas:
+
+| # | Inconsistencia | Dónde está | Qué hay que decidir |
+|---|---|---|---|
+| 1 | REQ-EL-05: 5-130 ms y 25 kSPS frente a 5-200 ms y 64 kSPS | REQUISITOS_V7.md v1.4 y D-015 frente a POTENCIA_V7.md H-01 y H-12 | Valor canónico y tasa de ADC |
+| 2 | 25 kSPS no existe en el ADS131M04 (solo 64, 32 y 16 kSPS) | POTENCIA_V7.md H-12 | Confirmar 64 kSPS y timeout |
+| 3 | D-017 dice TLV3012B (15 us); H-14 dice TLV3201 (40 ns) | DECISIONES.md D-017 frente a POTENCIA_V7.md H-14 | Comparador de OCP definitivo |
+| 4 | Dos costos del bloque de potencia: 41,21 y 42,96 USD por placa | POTENCIA_V7.md §1 frente a ESTIMACION_COSTO_PLACA.md | BOM canónico y costo único |
+| 5 | Arquitectura: Mod_MED_V7 incluye entrada, sensado, ADC y MCU; la hoja de potencia incluye protección, conmutación y OCP; no está escrito cuál es "la placa" | Mod_MED_V7/README.md frente a 03_Hardware/V7/kicad/Trazador_V7.kicad_sch | Una placa o dos; mapa de bloques |
+| 6 | D-009 variante B y errata 2 siguen pendientes de aprobación y bloquean el BOM | DECISIONES.md D-009 | Aprobar o rechazar |
+| 7 | Fusible de producción sin cerrar: 30 A/600 V frente a 35 A/300 V | D-013 y POTENCIA_V7.md P1 | PN y estrategia |
+| 8 | Caída en caliente de 0,741 V fuera del criterio de 0,6 V | D-013 y POTENCIA_V7.md P6 | Aceptar o cambiar Q1 |
+| 9 | AMC1311B con stock 0 en LCSC; R1/R2 sin LCSC; 2200 uF/160 V no existe en LCSC | Mod_MED_V7/docs/PENDIENTES.md | Segunda fuente o cambio |
+| 10 | ERC de potencia con 8 warnings, incluido GND1; faltan librerías de huellas | 03_Hardware/V7/kicad/ERC_POTENCIA.rpt | Triage antes de congelar |
+| 11 | Ubicación del shunt: D-003 dice retorno (lado bajo); Mod_MED_V7 lo pone en la línea PANEL+ (lado alto) | DECISIONES.md D-003 frente a Mod_MED_V7/02_Sense_I.kicad_sch | Confirmar ubicación, referencia HGND_I y consecuencias de aislamiento |
+| 12 | Frente de OCP: la hoja de potencia tiene SHUNT4 e INA132 pero no AMC3301; D-017 dice que el OCP va sobre la salida del AMC3301 | 03_Hardware/V7/kicad/Trazador_V7.kicad_sch frente a DECISIONES.md D-017 | Definir si el OCP usa el canal de Mod_MED o un shunt propio |
+
+Si el usuario conoce otra inconsistencia, este es el momento de añadirla. No empieces la entrevista hasta que el mapa esté completo y el usuario diga "adelante".
+
+=====================================================================
+3. FASE 1 - ENTREVISTA SECUENCIAL
+=====================================================================
+
+Ordena las decisiones en cinco bloques. Pregunta solo las que sigan abiertas o contradictorias. Las que ya estén cerradas y coherentes se confirman en una sola pregunta al final del bloque ("¿confirmas D-010, D-016 y D-017 tal como están?"), no se reabren una por una.
+
+Para cada decisión usa este formato:
+
+  Decisión [A1] - [título]
+  Contexto: ...
+  Opción A: ... -> consecuencia ...
+  Opción B: ... -> consecuencia ...
+  Opción C: ... -> consecuencia ...
+  Recomendación: [A/B/C], porque ...
+  ¿Cuál eliges?
+
+Después de la respuesta:
+
+  Registrado: D-0xx - [estado] - [decisión en una línea]. Actualicé: DECISIONES.md, REQUISITOS_V7.md §..., BOM... Siguiente pregunta.
+
+BLOQUE A - ALCANCE, ARQUITECTURA Y COSTO
+
+A1. Arquitectura física: ¿una placa única o dos placas (medición y potencia)?
+Recomendación: dos placas, porque Mod_MED_V7 ya está colocada y la potencia tiene requisitos térmicos y de aislamiento distintos; "placa completa" = conjunto de dos PCB más interconexión. Toca: ARQUITECTURA_BLOQUES_V7.md, README.md, REQUISITOS_V7.md, DECISIONES.md.
+
+A2. Alcance de la fase: ¿solo hardware, hardware más firmware de bring-up, o sistema completo con carcasa e IP67?
+Recomendación: hardware más firmware mínimo de bring-up más plan de ensayo; carcasa, MC4 e IP67 como integración de sistema, no como requisito de la PCB. Toca: REQUISITOS_V7.md, ROADMAP.md.
+
+A3. Prototipo o unidad de campo: ¿la primera fabricación es prototipo de laboratorio o unidad de campo?
+Recomendación: prototipo de laboratorio; la unidad de campo va en una segunda iteración con IP65/67 y conectores. Toca: REQUISITOS_V7.md SEG-04, DECISIONES.md.
+
+A4. Techo de costo y ensamble: ¿100 USD con ensamble manual, o PCBA con techo de 140 a 160 USD?
+Recomendación: decidir el escenario ahora; si se mantiene 100 USD, ensamble manual y sin partes Extended; si PCBA, subir el techo o recortar alcance. Toca: ESTIMACION_COSTO_PLACA.md, REQ-COST-01, D-012.
+
+A5. Cantidad y fecha: ¿cuántas unidades y para cuándo?
+Recomendación: 5 unidades para prototipo; la fecha la fija el usuario. Toca: BOM, compras, ROADMAP.
+
+BLOQUE B - REQUISITOS Y SEGURIDAD
+
+B1. REQ-EL-05 canónico: 5-130 ms y 25 kSPS frente a 5-200 ms y 64 kSPS.
+Recomendación: 5-200 ms, al menos 200 puntos a 64 kSPS, ventana 0-95 % de Voc, timeout 200 ms; actualizar REQUISITOS_V7.md con bump de versión, D-015, POTENCIA_V7.md H-01 y ARQUITECTURA_BLOQUES_V7.md. Motivo: 25 kSPS no existe en el ADS131M04 y 130 ms no cubre C +20 % (150,6 ms). Toca: los cuatro documentos.
+
+B2. Banco: mantener 6,6 mF fijo (D-010) o volver al banco conmutado.
+Recomendación: mantener fijo; a 64 kSPS el peor caso (40 V/30 A) da 535 puntos, por encima de 200. Toca: D-010, D-015, REQ-HW-01.
+
+B3. Tensión de tapas y TVS: 100 V más TVS de 110 V frente a 160 V (no hay en LCSC) frente a compra externa.
+Recomendación: prototipo con 100 V, OV a 100,0 V y secuencia estricta; producción con 160 V si se consigue; ensayo de surge obligatorio. Toca: D-010, D-013, POTENCIA_V7.md P3, BOM.
+
+B4. Fusible: 30 A/600 VDC (stock 5) frente a 35 A/300 VDC (39 a 62 USD) frente a clase J externo.
+Recomendación: 35 A/300 VDC para producción; 30 A para prototipo con Isc limitada; registrar el costo. Toca: D-013, POTENCIA_V7.md P1, BOM.
+
+B5. Caída en caliente: aceptar 0,741 V o cambiar Q1 a un FET de menor Rds (IPP200N15N3, 19 a 24 USD) o poner dos en paralelo.
+Recomendación: aceptar en prototipo; evaluar el FET de 3,8 mOhm para producción; si se cambia, re-correr térmica y costo. Toca: D-009, POTENCIA_V7.md P6, BOM.
+
+B6. Comparador de OCP: D-017 dice TLV3012B (15 us); H-14 dice TLV3201 (40 ns, aproximadamente 8 us).
+Recomendación: TLV3201 para prototipo y producción; actualizar D-017 y verificar SOA a 800 A y 8 us. Toca: D-017, POTENCIA_V7.md H-14 y P7, BOM, esquemático (pendiente en P3).
+
+B7. Canales del ADS y temperatura: mantener D-016 (Vbanco en AIN3 con segundo AMC1311B y temperatura al ADC interno del ESP32-S3) o ajustar la temperatura a un sensor digital externo.
+Recomendación: mantener el segundo AMC1311B para Vbanco; cambiar la temperatura a un sensor digital externo (DS18B20 o MAX31865 según el tipo de sensor) porque el ADC interno no garantiza el más menos 1 °C de REQ-MET-01; si se mantiene el interno, bajar la exigencia y documentarlo. Toca: D-016, REQ-MET-01, BOM.
+
+B8. Clase de aislamiento: funcional para V7 o reforzado desde V7.
+Recomendación: funcional para V7, reforzado para V8; actualizar NOTA_AISLAMIENTO.md y REQ-SEG-01. Toca: REQ-SEG-01, nota.
+
+B9. Referencia G y calibración: ¿qué celda de referencia o piranómetro y qué laboratorio?
+Sin referencia calibrada, REQ-EL-03 y MET-04 no se pueden verificar. Recomendación: conseguir una celda calibrada prestada o rentada y definir calibración de dos puntos; si no, declarar "caracterización" y no "exactitud". Toca: REQ-MET-01 y MET-04, plan de ensayo.
+
+B10. EMC y pre-compliance: ¿se exige o basta pre-compliance?
+Recomendación: pre-compliance, no certificación, con plan de conducido y radiado; si JPCC lo exige, añadirlo como requisito y presupuesto. Toca: REQ, plan de ensayo.
+
+B11. Frente de corriente y OCP: la hoja de potencia tiene SHUNT4 e INA132 pero no AMC3301; D-003 dice shunt en el retorno y Mod_MED lo pone en PANEL+; D-017 dice que el OCP va sobre la salida del AMC3301.
+Recomendación: definir un solo frente de corriente y una sola ubicación del shunt; si el OCP es hardware independiente, que tenga su propio shunt y su referencia, y documentar la duplicación; si usa el canal de Mod_MED, cambian el arnés, la secuencia de encendido y el ruteo. Toca: D-003, D-017, POTENCIA_V7.md P7, ARQUITECTURA_BLOQUES_V7.md, BOM.
+
+Cada bloque cierra con una confirmación rápida de las decisiones que ya estaban cerradas y siguen coherentes.
+
+BLOQUE C - SUMINISTRO, BOM Y FABRICACIÓN
+
+C1. Autorización de fuentes externas para partes críticas: AMC1311B sin stock en LCSC, R1/R2 de 0,1 % y 25 ppm sin LCSC, y tapas de 160 V inexistentes en LCSC.
+Recomendación: autorizar Mouser o DigiKey para esas partes y mantener LCSC para el resto; registrar sobrecosto y excepción de proveedor. Toca: D-005, BOM, costo.
+
+C2. Segundas fuentes: B1212S, RD, Q1 y fusible.
+Recomendación: sí para producción; prototipo con stock LCSC. Toca: BOM, D-013.
+
+C3. BOM canónico y costo único: 41,21 frente a 42,96 USD por placa.
+Recomendación: BOM_POTENCIA_V7_verificado.csv como canónico; regenerar ESTIMACION_COSTO_PLACA.md y dejar una sola cifra vigente. Toca: BOM, costo.
+
+C4. Partes sin LCSC (test points, headers, net ties): ¿excepción de ensamble manual o PN nuevo?
+Recomendación: test points, headers y net ties de ensamble manual, documentados como excepción; no inventar PN. Toca: BOM, CPL.
+
+C5. Pedido: ¿PCB desnuda más ensamble manual, o PCBA?
+Recomendación: PCB desnuda más ensamble manual para el prototipo; PCBA solo si se sube el techo. Toca: Manufacturing, BOM y CPL, D-012.
+
+BLOQUE D - VERIFICACIÓN Y CIERRE
+
+D1. Criterio de "seguridad": reemplazar "100 % garantizado" por "matriz de evidencia P1 más registro de riesgos residuales".
+Recomendación: aceptar; sin esto no hay forma honesta de cerrar. Toca: REQ, ESTADO_V7.md.
+
+D2. Plan de ensayo: 22 puntos de prueba, error budget, calibración de dos puntos, IEC 60904-1 al doble de velocidad; ¿quién y cuándo?
+Recomendación: definirlo en P1 y P2, no en esta sesión; aquí solo se registran los criterios. Toca: POTENCIA_VERIFICACION.md, plan de ensayo.
+
+D3. Triage de ERC: GND1 y librerías de huellas.
+Recomendación: corregir librerías y confirmar si GND1 es tierra aislada intencional o falta de unión; no congelar con warnings sin explicar. Toca: ERC_POTENCIA.rpt, esquemático.
+
+D4. Baseline: commit y tag antes de editar.
+Recomendación: commit local del estado actual y tag v7-pre-decisiones; no push. Si el repo está sucio con trabajo ajeno, respaldar los archivos afectados en 00_Gestion/backup_decisiones_AAAA-MM-DD/. Toca: git.
+
+BLOQUE E - GOBERNANZA (CONFIRMACIÓN EN BLOQUE)
+
+E1. Confirmar: solo el usuario aprueba cambios P1; IDs nuevos desde D-018; enmiendas a entradas existentes y no duplicados; crear SESION_DECISIONES y HANDOFF_P1; español, sin emojis, datasheet citado por página o sección.
+
+Recomendación: sí a todo. Si el usuario quiere cambiar algo, que lo diga y se registra.
+
+=====================================================================
+4. FASE 2 - REGISTRO Y ACTUALIZACIÓN DOCUMENTAL
+=====================================================================
+
+Para cada decisión, antes de pasar a la siguiente:
+
+1. Añade la entrada en DECISIONES.md con este formato exacto:
+
+   ## D-0xx - Título
+   - Fecha: AAAA-MM-DD
+   - Estado: CERRADA | CERRADA CON PENDIENTE | DIFERIDA
+   - Decisión: ...
+   - Razón: ... (datasheet, cálculo, norma o costo; si no hay evidencia, no es CERRADA)
+   - Consecuencia: ...
+   - Evidencia: ... (archivo, tabla, página)
+   - Archivos afectados: ...
+
+2. Si la decisión enmienda una anterior, escribe "- Enmienda AAAA-MM-DD:" dentro de la entrada original y actualiza su estado; no crees una segunda decisión con el mismo tema.
+
+3. Actualiza los documentos dependientes en el mismo turno: REQUISITOS_V7.md con bump de versión y changelog, POTENCIA_V7.md, POTENCIA_VERIFICACION.md, ARQUITECTURA_BLOQUES_V7.md, ESTIMACION_COSTO_PLACA.md, BOM correspondiente, Mod_MED_V7/docs/PENDIENTES.md y README.md.
+
+4. Muestra un resumen compacto del cambio (archivo y qué cambió) después de cada bloque, no después de cada línea.
+
+5. Si un documento tiene dos cifras o dos valores para el mismo parámetro, deja una sola y anota la otra como histórica en una nota de enmienda.
+
+=====================================================================
+5. FASE 3 - AUDITORÍA DE CONSISTENCIA (OBLIGATORIA)
+=====================================================================
+
+Al terminar la entrevista, ejecuta una auditoría y muestra el resultado en tabla PASS/FAIL. Como mínimo:
+
+1. REQ-EL-05 único: busca 25 kSPS, 130 ms, 200 ms y 64 kSPS en REQUISITOS_V7.md, DECISIONES.md, POTENCIA_V7.md, ARQUITECTURA_BLOQUES_V7.md y README.md. Debe quedar un solo valor canónico.
+
+2. D-009 coherente: estado en DECISIONES.md igual a estado en POTENCIA_V7.md §1.1 y en BOM_POTENCIA_V7_verificado.csv (Q2, red de compuerta y snubber).
+
+3. OCP coherente: comparador en D-017 igual a comparador en POTENCIA_V7.md H-14 y P7, e igual al BOM.
+
+4. BOM y costo: suma de líneas igual al total del BOM canónico e igual a la cifra de ESTIMACION_COSTO_PLACA.md. Una sola cifra vigente.
+
+5. Cadena de suministro: cada línea del BOM tiene LCSC o una excepción escrita con dueño; ninguna línea crítica con stock 0 sin alternativa.
+
+6. Arquitectura: ARQUITECTURA_BLOQUES_V7.md describe una sola arquitectura física; Mod_MED_V7 y la hoja de potencia no se contradicen; "placa completa" está definida.
+
+7. ERC: 0 errores y warnings triados (GND1, librerías); ningún warning sin explicación.
+
+8. Decisiones: ninguna ABIERTA sin dueño y fecha; ninguna decisión P1 sin aprobación explícita.
+
+9. Costo: escenario de ensamble elegido y coherente con REQ-COST-01.
+
+10. Promesas: ninguna frase "100 % garantizado" o "funcionalidad garantizada" sin matriz de evidencia; si existe, corregirla.
+
+Si algún check falla, no cierres la sesión: pregunta lo que falte y repite el check. El cierre es solo con todos los checks en PASS o con una excepción explícita aprobada por el usuario.
+
+=====================================================================
+6. FASE 4 - CIERRE
+=====================================================================
+
+Si todos los checks están en PASS:
+
+1. Escribe 00_Gestion/SESION_DECISIONES_AAAA-MM-DD.md con fecha, participantes, decisiones tomadas (IDs), archivos modificados, checks PASS, riesgos residuales y decisiones diferidas con dueño y fecha.
+
+2. Actualiza 00_Gestion/ROADMAP.md con el estado "P0 cerrado" y el siguiente paso.
+
+3. Crea 00_Gestion/HANDOFF_P1.md con: qué se decidió, qué falta, entradas para P1 (BOM comprable, matriz de verificación, DFMEA), puertas de aceptación y archivos que debe leer la próxima sesión. Ese handoff debe poder ejecutarse sin esta conversación.
+
+4. Haz un commit local con mensaje "P0: decisiones y consistencia V7 cerradas" y un tag v7-p0-decisiones. No hagas push sin autorización.
+
+5. Entrega un mensaje final con: decisiones cerradas, archivos cambiados, checks PASS/FAIL, riesgos residuales y la primera tarea de P1.
+
+=====================================================================
+7. CRITERIO DE TERMINADO
+=====================================================================
+
+La sesión termina solo cuando se cumple todo esto:
+
+- Todas las decisiones del banco tienen estado CERRADA, CERRADA CON PENDIENTE o DIFERIDA con dueño y fecha.
+- No queda ninguna contradicción entre REQUISITOS_V7.md, DECISIONES.md, POTENCIA_V7.md, ARQUITECTURA_BLOQUES_V7.md, BOM y costo.
+- El BOM canónico tiene una sola cifra y cada línea crítica tiene LCSC o excepción aprobada.
+- La arquitectura física está definida (una o dos placas) y "placa completa" tiene una definición única.
+- El ERC de potencia tiene 0 errores y warnings triados.
+- Existen SESION_DECISIONES y HANDOFF_P1.
+- El commit y el tag existen.
+
+=====================================================================
+8. PROHIBICIONES
+=====================================================================
+
+- No rutear, no generar Gerbers, no modificar el PCB, no pedir fabricación.
+- No inventar PNs, precios, stock ni páginas de datasheet.
+- No cerrar una decisión sin evidencia o sin aprobación del usuario.
+- No crear decisiones duplicadas o contradictorias: enmienda la existente.
+- No hacer push, no comprar, no enviar correos.
+- No usar emojis en documentos.
+- No decir "100 % garantizado": eso se reemplaza por la matriz de evidencia y el registro de riesgos.
+
+=====================================================================
+9. PRIMER MENSAJE QUE DEBES ENVIAR
+=====================================================================
+
+"Leí los archivos y verifiqué el estado real. Antes de la primera pregunta, este es el mapa de inconsistencias: [tabla completa]. ¿Hay alguna decisión o restricción que no esté en los archivos y que deba considerar antes de empezar? Si no, responde 'adelante' y comenzamos por A1."
+
+=====================================================================
+FIN DEL PROMPT
+=====================================================================

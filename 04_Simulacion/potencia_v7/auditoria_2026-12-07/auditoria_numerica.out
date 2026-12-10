@@ -1,0 +1,169 @@
+
+NOTA 2026-12-09: archivo histórico de la auditoría del 2026-12-07. La tasa vigente es 64 kSPS
+(D-015). Las columnas de tasas rechazadas se conservan como evidencia; no usar valores distintos
+de 64 kSPS en documentos vigentes.
+
+==============================================================================
+1. TOLERANCIA DEL BANCO Y PUNTOS POR BARRIDO
+==============================================================================
+C nominal 6,6 mF; tolerancia electrolitica +-20 %: 5,28 / 6,60 / 7,92 mF
+t95 y puntos utiles (0-95 % Voc) para los 8 casos
+caso        C(mF)   t95(ms)     25k     32k     64k
+5A_60V       5.28    60.227    1506    1927    3855
+5A_100V      5.28   100.375    2509    3212    6424
+10A_60V      5.28    30.114     753     964    1927
+10A_100V     5.28    50.188    1255    1606    3212
+15A_60V      5.28    20.076     502     642    1285
+15A_100V     5.28    33.458     836    1071    2141
+22V7_8A8     5.28    12.949     324     414     829
+40V_30A      5.28     6.692     167     214     428
+5A_60V       6.60    75.284    1882    2409    4818
+5A_100V      6.60   125.469    3137    4015    8030
+10A_60V      6.60    37.642     941    1205    2409
+10A_100V     6.60    62.734    1568    2008    4015
+15A_60V      6.60    25.095     627     803    1606
+15A_100V     6.60    41.823    1046    1338    2677
+22V7_8A8     6.60    16.187     405     518    1036
+40V_30A      6.60     8.365     209     268     535
+5A_60V       7.92    90.341    2259    2891    5782
+5A_100V      7.92   150.563    3764    4818    9636
+10A_60V      7.92    45.170    1129    1445    2891
+10A_100V     7.92    75.281    1882    2409    4818
+15A_60V      7.92    30.114     753     964    1927
+15A_100V     7.92    50.188    1255    1606    3212
+22V7_8A8     7.92    19.424     486     622    1243
+40V_30A      7.92    10.038     251     321     642
+
+Minimos:
+  25k: 167 puntos -> FAIL (criterio >=200)
+  32k: 214 puntos -> PASS (criterio >=200)
+  64k: 428 puntos -> PASS (criterio >=200)
+
+Tiempo maximo a 95 % con C +20 %:
+  t95 max = 150.6 ms; t99.9 max = 181.8 ms
+  ventana 5-130 ms: FAIL
+  ventana 5-160 ms: PASS
+  timeout 200 ms:   PASS
+
+Hallazgo: a 25 kSPS el caso 40 V/30 A con C -20 % da 167 puntos (<200).
+El ADS131M04 no tiene 25 kSPS: sus tasas son 64k (8,192 MHz), 32k (4,096 MHz)
+y 16k (2,048 MHz). Con el oscilador de 8,192 MHz la tasa es 64 kSPS: 428 puntos
+en el peor caso, margen 2,14x. Se adopta 64 kSPS y timeout de 200 ms.
+
+==============================================================================
+2. RANGO DEL ADS131M04 Y ATENUADOR DEL CANAL VBANCO
+==============================================================================
+Divisor Vbanco: 998k/18.2k = 55.835:1 (Rtop/Rbot = 54.835)
+ADS131M04: VREF=1.2 V, ganancia 1, FSR diferencial = +-1.2 V
+AMC1311B: ganancia 1 V/V; salida diferencial = entrada (0-2 V lineales)
+
+Sin atenuador:
+  Vbanco que satura el ADC: 67.0 V
+  Vbanco a 100 V -> AMC 1.791 V > 1.2 V: SATURA
+
+Con atenuador diferencial 0,5 (4 x 10k 0,1 %):
+  Vbanco    5.0 V -> AMC  0.090 V -> ADS  0.045 V OK
+  Vbanco   60.0 V -> AMC  1.075 V -> ADS  0.537 V OK
+  Vbanco  100.0 V -> AMC  1.791 V -> ADS  0.895 V OK
+  Vbanco  105.4 V -> AMC  1.888 V -> ADS  0.944 V OK
+  Vbanco  110.0 V -> AMC  1.970 V -> ADS  0.985 V OK
+  Vbanco  131.0 V -> AMC  2.346 V -> ADS  1.173 V OK
+  Fondo de escala referido al banco: 134.0 V
+
+Carga del atenuador por la entrada del ADS (300 kOhm a ganancia 1):
+  R inferior efectiva = 9.677k; relacion real = 0.4918 (error +1.64 %)
+  Error sistematico; se elimina con calibracion de dos puntos.
+
+Presupuesto Vbanco a 5 V (RSS):
+  offset AMC1311B 2,5 mV             139.59 mV
+  ganancia AMC 0,2 %                  10.00 mV
+  divisor 0,1 %                        5.00 mV
+  atenuador 0,1 %                      5.00 mV
+  ADC 0,1 %                            5.00 mV
+  carga 1,64 % (sin calibrar)         82.00 mV
+  RSS sin calibrar = 162.4 mV -> 0.162 V
+  RSS calibrado    = 140.2 mV -> 0.140 V
+  Criterio +-0,5 V: PASS
+
+Hallazgo: la nota de medida decia 0,79 V a 100 V; el datasheet dice que la
+salida diferencial es igual a la entrada (1,82 V a 100 V). Sin atenuador el
+canal satura a 65,8 V. Se corrige la nota y se anade el atenuador 0,5 en P
+(Vbanco) y se exige el mismo atenuador en S (Vpanel).
+
+==============================================================================
+3. LOGICA DE ENCLAVAMIENTO
+==============================================================================
+Combinaciones Q1 probadas: 32; violaciones: 0
+EN_Q1 = CMD_Q1 AND SAFE5 AND OV_OK AND OCP_OK AND REV_FLAG
+Con cualquier entrada en 0 (incluido un cable abierto o un comparador sin
+alimentacion), EN_Q1 = 0: Q1 no cierra. PASS
+
+Combinaciones Q2 probadas: 4; violaciones: 0
+Q2_EN = CMD_Q2 AND NOT CMD_Q1 (PNP Q3). PASS
+
+Tabla resumida (CMD_Q1, CMD_Q2 -> Q1, Q2):
+  0,0 -> Q1=0, Q2=0
+  0,1 -> Q1=0, Q2=True
+  1,0 -> Q1=1, Q2=0
+  1,1 -> Q1=1, Q2=False
+
+Estados de la FSM y sus invariantes:
+  INIT       Q1=0 Q2=0  OK
+  IDLE       Q1=0 Q2=0  OK
+  ARMED      Q1=0 Q2=0  OK
+  SWEEP      Q1=1 Q2=0  OK
+  SETTLE     Q1=0 Q2=0  OK
+  DISCHARGE  Q1=0 Q2=1  OK
+  POST       Q1=0 Q2=0  OK
+  ERROR      Q1=0 Q2=1  OK
+
+Estados prohibidos: Q1 y Q2 cerrados a la vez (no alcanzable por la FSM);
+Q1 cerrado con SAFE5/OV/OCP/REV en 0 (bloqueado por el AND); Q2 cerrado
+durante SWEEP (bloqueado por Q3 y por la FSM). PASS
+
+==============================================================================
+4. TERMICA
+==============================================================================
+Ambiente de diseno: 50 C; limite 80 % de Tj max (175 C) = 140 C
+
+Q1 IRFP4568 (2 en serie): Rds_on 125 C = 8.85 mOhm
+  P = 7.96 W; Tj = 88.6 C (disipador 2 K/W) -> PASS
+
+Q2 IRFP250N: Rds_on 125 C = 112.5 mOhm; P = 1.01 W
+  Tj = 61.5 C (disipador 10 K/W) -> PASS
+
+D_REV MBR30200CT en inversa sostenida (30 A x 0,9 V = 27.0 W, sin disipador):
+  Tj = 1724 C -> FAIL
+
+D_REV MBR30200CT en inversa sostenida (30 A x 0,9 V = 27.0 W, disipador 5 K/W):
+  Tj = 239 C -> FAIL
+
+D_REV MBR30200CT en inversa sostenida (30 A x 0,9 V = 27.0 W, disipador 2 K/W):
+  Tj = 158 C -> FAIL
+  La inversa con Q1 cerrado es un fallo transitorio: el opto y el AND abren Q1
+  en microsegundos. Si el opto falla y Q1 queda cerrado, el diodo no sobrevive
+  sin disipador; el manual exige desconectar ante REV_FLAG bajo.
+
+Shunt HoSRX3920: P = 1.80 W; Tj = 95 C (25 K/W) -> PASS
+
+RD RXLG-200W-33R: 50,5 W medios = 25,3 % de 200 W -> PASS
+
+Fusible KLKD030: 30 A al 100 % de Isc -> marginal; produccion 35 A -> PASS
+Banco: 3 A de descarga; ESR 0,02 Ohm -> 0,18 W total -> PASS
+
+==============================================================================
+5. CASO DE FALLA: OCP, ENERGIA EN Q1 Y SOA
+==============================================================================
+Cortocircuito franco: V=100 V, L lazo=1 uH -> di/dt = 100 A/us
+ t_OCP(us)  I_pico(A)   E_Q1(J)  SOA 100V/10us
+        15       1500      1.12 FAIL (I vs 1000 A a 10 us)
+        10       1000      0.50 PASS (I vs 1000 A a 10 us)
+         8        800      0.32 PASS (I vs 1000 A a 10 us)
+         5        500      0.12 PASS (I vs 1000 A a 10 us)
+
+Hallazgo: con el TLV3012 (6 us) + INA132 (5 us) + AMC3301 (3 us) el OCP
+tarda ~14-15 us y la corriente llega a ~1500 A, por encima de la SOA de 10 us.
+Se recomienda cambiar el comparador de OCP por uno de 40 ns (TLV3201) y
+mantener el INA132: el OCP baja a ~8 us y la corriente a ~800 A, dentro de
+la SOA. El fusible sigue como respaldo. Esta es una accion de diseno, no una
+verificacion: la SOA exacta se mide en el prototipo.

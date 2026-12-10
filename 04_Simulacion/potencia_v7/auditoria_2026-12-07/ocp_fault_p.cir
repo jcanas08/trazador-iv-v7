@@ -1,0 +1,17 @@
+* Auditoria OCP: falla franca a 100 V, L lazo 1 uH, OCP a 8 us
+Vpanel p_in 0 100
+Lloop p_in p_sw 1u
+Vg g 0 PWL(0 0 0.999m 0 1m 12 1.008m 12 1.0081m 0)
+S1 p_sw b+ g 0 SW1
+.model SW1 SW(Ron=5.9m Roff=10Meg Vt=4 Vh=0.5)
+Cbank b+ 0 6.6m IC=0
+Rshort b+ 0 20m
+D1 0 p_sw DTVS
+D2 0 b+ DTVS2
+.model DTVS D(BV=122 IBV=1m RS=6.5 CJO=1n)
+.model DTVS2 D(BV=122 IBV=1m RS=6.5 CJO=1n)
+.tran 0.01u 1.02m 1m 0.01u UIC
+.save v(p_sw) v(b+) i(Vpanel)
+.end
+.print tran v(p_sw) v(b+) i(Vpanel)
+.end

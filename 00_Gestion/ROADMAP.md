@@ -9,22 +9,26 @@
 - [x] Verificar el estado del arte 2023–2026, proyectos, comerciales y normativa.
 - [x] Verificar stock y precio de la cadena de sensado (AMC3301 + ADS131M04 recomendada).
 - [x] Verificar capacidades y precios de JLCPCB (4L 100×150 qty5 = 34,30 USD).
-- [x] **Alcance decidido: 100 V** con 2× AMC3301 + ADS131M04 (D-003).
-- [x] Banco decidido: fijo de 6,6 mF/160 V, sin conmutación (D-010).
-- [x] MCU recomendada: XIAO ESP32-S3 (D-004).
+- [x] **Alcance decidido: 100 V** con AMC3301 (corriente) + **AMC1311BDWVR** (tensión) + B0303S + ADS131M04 (D-003 cerrada 2026-11-09).
+- [x] Banco decidido: fijo de **6,6 mF/100 V (3× C134576) con TVS a 110 V** (D-010; no existe 2200 µF/160 V en LCSC; D-023: 100 V en prototipo y V7-B, ensayo práctico a 85 V).
+- [x] MCU decidida: **ESP32-S3FH4R2** (chip, C3013940, 3,45 USD) — D-004 cerrada.
+- [x] Conmutación decidida: **3 MOSFET + 2× CA-IS3211VBJ + 2× B1212S** — D-009 cerrada.
 - [x] Normativa colombiana revisada (D-011): no es producto RETIE ni control SIC; sí calibración trazable si hay dictamen.
 - [x] Modelo SPICE del panel reescrito y validado; pipeline de modelos de chips (`spice-model-builder`).
 - [x] Toolchain ESP32 verificado (PlatformIO + ESP-IDF), compila y depura sin placa.
 - [x] **Techo de costo definido (D-012):** 100 USD por placa, sin conectores ni carcaza; el alcance restante se decide según el desarrollo.
 - [x] BOM D-010 generado con el banco fijo y el MOSFET de seguridad (`BOM_B_V7A_D010.csv`).
-- [ ] Verificar stock y precio de los 3 condensadores de 2200 µF/160 V y del gate driver TLP5702.
-- [ ] Integrar la lista de piezas confirmadas al BOM y eliminar los 6 `EST`.
+- [x] Precios revalidados 2026-11-09 (`PRECIOS_VERIFICADOS_2026-11-09.md`): TFT 5,98 en JLCPCB (stock 12) y 0 en LCSC; shunt 2 mΩ 5 W HoSRX en LCSC (C18724174, stock 11.766, 0,66); TLP5702 descartado por exigir 15–30 V, reemplazado por **CA-IS3211VBJ** a 12 V.
+- [x] Lista v2 con TFT, RTC y 3 condensadores; BOM actualizado a precios verificados (**≈63,3 USD**, ISO7741 fuera, ESP32-S3FH4R2, AMC3301 (I) + AMC1311B (V) + B0303S, shunt HoSRX de 5 W, 2× CA-IS3211 y 2× B1212S). Quedan los `EST` de protección y alimentación (D-013).
+- [ ] Cerrar D-013 (protección y alimentación) antes de congelar el BOM.
 - **Salida:** `DECISIONES.md` sin entradas ABIERTAS y BOM con todos los LCSC verificados.
 
 ## Fase 1 · Esquemático V7-A (dic 2026)
 
-- [ ] Crear proyecto KiCad V7 (`03_Hardware/V7/`).
+- [x] **Hoja de potencia creada y auditada (2026-12-07):** `03_Hardware/V7/kicad/`, ERC 0 errores, BOM de potencia de 46 líneas verificado (0 problemas de stock); layout manual pendiente.
+- [ ] Rehacer el esquemático como una sola placa P+S+C+X (D-018), usando Mod_MED_V7 y la hoja de potencia como insumos; no son baseline.
 - [ ] Esquemático: banco fijo 6,6 mF, cadena de medida aislada, interruptor MOSFET, alimentación, MCU, TFT/RTC.
+- [ ] Firmware mínimo de bring-up (FSM, SPI del ADS131M04, `safetyStop()`) y plan de ensayo de 22 puntos (D-019).
 - [ ] ERC 0 errores y revisión con las skills `kicad` + `emc`.
 - [ ] Simulación: barrido capacitivo (`spice/pv_sweep.py`), snubber, inrush, divisores.
 - [ ] Presupuesto de incertidumbre con `error-budget` (objetivo U ≤ 3 % k=2).
@@ -32,15 +36,16 @@
 
 ## Fase 2 · PCB y DFM (ene 2027)
 
-- [ ] Layout 4 capas, separación HV/control, ranuras de aislamiento.
+- [ ] Layout 4 capas de la placa única P+S+C+X, separación HV/control y ranuras de aislamiento.
 - [ ] DRC 0 errores y checklist DFM de JLCPCB (`jlcpcb/references/`).
 - [ ] Gerbers, CPL y BOM en formato JLCPCB; verificación con `verificar_bom_jlc.py`.
-- [ ] Pedido de 5 placas + stencil.
+- [ ] Pedido de 5 placas + esténcil para ensamble manual del prototipo (D-021).
 - **Salida:** placa fabricada y ensamblada.
 
 ## Fase 3 · Prototipo y calibración (feb 2027)
 
 - [ ] Bring-up: alimentación, I²C/SPI, sensores, banco.
+- [ ] Prototipo híbrido de banco (D-020): conectores y envolvente compatibles con campo, sin IP67; sirve de banco de pruebas para la V7-B.
 - [ ] Medir el shunt real y corregir la calibración.
 - [ ] Ensayo de doble barrido (IEC 60904-1) y descarga segura.
 - [ ] Calibración a 2 puntos contra patrón.
@@ -66,7 +71,8 @@
 | Riesgo | Mitigación |
 |---|---|
 | El sensor a 100 V no cierra en costo | Bajar a 72 V con INA228 directo, o aceptar 2 placas (medida + aislamiento) |
-| El banco de 6,6 mF/160 V no cabe o cuesta | 2200 µF cubre 22 ms a 100 V/10 A; el barrido sigue siendo válido, pero pierde puntos |
+| El banco de 6,6 mF/100 V no cabe o cuesta | 2200 µF cubre 22 ms a 100 V/10 A; el barrido sigue siendo válido, pero pierde puntos |
 | La irradiancia domina el error | Celda de referencia calibrada o piranómetro con certificado |
 | El firmware del V6 no sirve | Reescribir la FSM con `micros()` y tests en host |
-| JLCPCB sin stock de una parte | Segunda fuente en LCSC o cambio de MPN antes de congelar |
+| JLCPCB/LCSC sin stock de una parte | TFT: LCSC 0, JLCPCB 12 (alcanza para 5 placas justas). Shunt 2 mΩ: LCSC 3, DigiKey 21.565. Tener segunda fuente antes de congelar |
+| El cronograma JPCC está en espera por el desembolso de la Alcaldía; las fechas D-022 son provisionales | Replantear el calendario con JPCC al confirmarse el desembolso (revisión máxima 2027-01-31) |

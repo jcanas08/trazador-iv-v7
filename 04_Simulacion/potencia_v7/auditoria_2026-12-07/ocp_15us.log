@@ -1,0 +1,9 @@
+Error: incomplete or empty netlist
+       or no ".plot", ".print", or ".fourier" lines in batch mode;
+no simulations run!
+
+Note: No compatibility mode selected!
+
+
+Circuit: * auditoria ocp con tlv3012: apertura a 15 us
+

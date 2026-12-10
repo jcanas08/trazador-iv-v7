@@ -1,5 +1,29 @@
 # Estimación de costo de la placa V7-A (sin carcasa ni conectores)
 
+> **Actualización 2026-12-09 (D-018):** la arquitectura vigente es **una sola PCB P+S+C+X**. Las
+> cifras de este documento (63,33 / 82 / 42,96 USD) describen el reparto anterior de dos placas y
+> quedan como referencia histórica hasta regenerar el BOM único. No usar como costo vigente.
+>
+> **Escenario de ensamble (D-021):** prototipo V7-A = ensamble manual con esténcil y reflujo,
+> techo 100 USD; V7-B de campo = PCBA JLCPCB, techo 140–160 USD.
+
+> **Actualización 2026-12-07 (bloque de potencia):** el BOM del bloque de potencia
+> (`BOM_POTENCIA_V7.csv`) suma **42,96 USD/placa** comprando qty 5 (46,96 USD a q1), con 46 líneas
+> verificadas y 0 problemas de stock. Incluye el canal de Vbanco (segundo AMC1311B + B0303S), el
+> OCP (INA132 + TLV3012), el fusible KLKD030 de 600 VDC, la RD de 33 Ω/200 W, Q2 IRFP250N, los
+> terminales de 30 A y el snubber, que la estimación de 63,33 USD no tenía con precio real.
+> Estimación de placa completa con ensamble manual: **≈82 USD** (63,33 − 24,35 de las líneas de
+> potencia viejas + 42,96). Sigue bajo el techo de 100 USD **solo con ensamble manual**; con PCBA
+> el setup de 29 partes Extended (89,03 USD) lleva solo el bloque de potencia a ~64,45 USD/placa y
+> el techo no se sostiene.
+
+> **Actualización 2026-11-09 (tercera pasada):** el BOM `BOM_B_V7A_D010.csv` suma **63,33 USD**
+> con la arquitectura corregida: ISO7741 fuera, ESP32-S3FH4R2 en vez de XIAO, AMC3301 (corriente)
+> + AMC1311BDWVR (tensión) + B0303S, shunt **HoSRX3920-5W-2mR-0.5 %** en LCSC, 2× IRFP4568
+> back-to-back, Q2 IRF540N, 2× CA-IS3211VBJ + 2× B1212S, oscilador de 8,192 MHz y cristal/RF.
+> Detalle y fuentes en `PRECIOS_VERIFICADOS_2026-11-09.md`. La tabla de abajo es la estimación
+> histórica del 2026-09-12; no se recalcula línea por línea para no perder la trazabilidad.
+
 **Decisión del solicitante (2026-11-09):** el techo de **100 USD es por placa** y **no incluye
 conectores ni carcaza**. Se mantienen 100 V / 30 A. El resto se decide según el desarrollo.
 
@@ -73,8 +97,9 @@ que obtener el código C por web o por el catálogo del fabricante.
    stock); LCSC no lo indexa por texto. Alternativa LCSC: C4175647 (misma familia, **1 mΩ**, 5 W,
    0,56 USD, stock 2567), que baja la señal de 60 a 30 mV a 30 A y empeora el offset relativo del
    AMC3301 (0,5 % vs 0,25 %). Preferir el de 2 mΩ aunque venga de DigiKey.
-2. **2200 µF/160 V**: **no existe en LCSC**. El catálogo llega a 100 V (C134576, 2,04 USD). Para
-   160 V hay que ir a Mouser/TME (rompe proveedor único) o aceptar 100 V con TVS. Decisión pendiente.
+2. **2200 µF/160 V**: descartada por D-023. El catálogo de LCSC llega a 100 V (C134576); se usan
+   100 V en prototipo y V7-B, con ensayo práctico a **85 V máximo** (1,18× de margen) y TVS/OV
+   como protección.
 2. **ADS131M04IPWR**: confirmar precio qty 1 y qty 100 en LCSC/TI.
 3. **AMC3301DWER**: confirmar precio qty 1 (la nota de sensado usó 13,22 USD para el conjunto).
 4. **TLP5702**: confirmar que el PN de LCSC es el correcto (hay variantes de 5 V).

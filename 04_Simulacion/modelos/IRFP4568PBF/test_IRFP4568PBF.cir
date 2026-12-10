@@ -1,0 +1,13 @@
+* Test IRFP4568PBF: Rds_on a Vgs=10 V y Vth
+.include IRFP4568PBF.lib
+Vdd d 0 0.5
+Vg g 0 0
+X1 d g 0 IRFP4568PBF
+.dc Vg 0 10 0.1
+.control
+run
+set wr_singlescale
+set wr_vecnames
+wrdata test_dc.txt i(Vdd) v(g)
+.endc
+.end

@@ -1,0 +1,18 @@
+* IRFP4568PBF — MOSFET N-channel behavioral (modelo generado, nivel B/C)
+* Specs: Vds=150 V, Id=171 A, Rds_on=0.0059 Ω, Ciss=5.7e-09 F,
+*        Coss=9e-10 F, Crss=1e-10 F, Vgs_th=3.0 V, Qg=1.5e-07 C
+* Nodos: D, G, S
+.subckt IRFP4568PBF D G S
+
+* Canal: resistencia controlada por Vgs (transición suave alrededor de Vth)
+Bcanal D S I = { V(D,S) / ( 0.0059 + 1 / (1e-6 + 50*max(V(G,S)-3.0,0)) ) }
+
+* Capacidades parásitas
+Cgs G S 5.6e-09
+Cgd G D 1e-10
+Cds D S 8e-10
+
+* Fuga en apagado
+Roff D S 10Meg
+
+.ends IRFP4568PBF

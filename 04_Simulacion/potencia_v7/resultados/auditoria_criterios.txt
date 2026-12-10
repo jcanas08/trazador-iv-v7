@@ -1,0 +1,9 @@
+AUDITORIA DE CRITERIOS - POTENCIA V7 - 2026-12-07
+1. Vbanco<5V en <1s, 8 casos: max t5 = 653.7 ms -> PASS
+2. Descarga vs exponencial: max error = 0.000216 % -> PASS
+3. Carga vs integral: t95 exacta 8.37-125.47 ms; ngspice max diff 0.369 % -> PASS
+4. Puntos a 64 kSPS: min 535, max 8030 -> PASS
+5. RD 33 ohm/200 W: Pmedia 50.5 W (25.3 % de 200 W), t5 653.3 ms -> PASS
+6. Apertura Q1 30 A, Rg=100, L=1uH: Vds max 123.0 V -> PASS
+7. BOM: 46 filas, 0 sin LCSC, estados {'OK'} -> PASS
+8. ERC: ERC messages: 5  Errors 0 -> PASS
