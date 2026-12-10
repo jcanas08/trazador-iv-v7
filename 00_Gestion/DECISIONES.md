@@ -39,11 +39,14 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
   shunt **HoSRX3920-5W-2mR-0.5 %** (C18724174) quedan confirmados pieza por pieza. **Toda la
   cadena de medida está confirmada.**
 - **Documento:** `07_Diseno_V7/DECISION_SENSOR_2026-11-09.md`.
+- **Enmienda 2026-12-10 (D-036):** el shunt pasa a **PANEL+ (lado alto)**, entre la protección de entrada y el drenador de Q1A, con `HGND_I` en el terminal del lado Q1A y un solo AMC3301. Se corrige la razón anterior: el AMC3301 no exige el shunt en el retorno; su común operativo es −0,16…+1 V **respecto a HGND**, y los 100 V quedan sobre la barrera de 5 kVrms. La descarga del banco (BANCO+ → RD → Q2 → PGND) no pasa por el shunt, así que el OCP ve corriente de panel. Detalle en D-036 y `ARQUITECTURA_P1.md` §4.3.
 - **Enmienda 2026-11-09:** el AMC3301 entrega su salida en el **lado de control**; el ADS131M04
   va en ese mismo lado y su SPI se conecta directo al MCU. El **ISO7741 es innecesario** y se
   elimina del BOM. El ADC necesita un reloj externo de **8,192 MHz** en `CLKIN` (oscilador
-  C252332 o MCLK del ESP32-S3). El shunt va en el **retorno** (lado bajo) porque el común del
-  AMC3301 admite −2…+3,4 V respecto a `HGND`. Detalle: `NOTA_MEDIDA_AMC3301_ADS131M04.md`.
+  C252332 o MCLK del ESP32-S3). El shunt se ubicó inicialmente en el **retorno** (lado bajo) para
+  mantener el común del AMC3301 dentro de −2…+3,4 V respecto a `HGND`; **D-036 (2026-12-10) lo mueve
+  a PANEL+** tras verificar que el común operativo es −0,16…+1 V respecto a HGND y que los 100 V
+  quedan sobre la barrera de 5 kVrms. Detalle: `NOTA_MEDIDA_AMC3301_ADS131M04.md`.
 - **Decisión cerrada 2026-11-09 (canal de tensión):** el AMC3301 **no sirve para el divisor**: su
   corriente de polarización de −30 µA y su entrada de 22 kΩ introducen decenas de mV de error. Se
   usa **AMC1311BDWVR** (grado B: 1 GΩ, ±15 nA, 0–2 V, ganancia 1, ±0,2 % de ganancia, ±2,5 mV de
@@ -283,6 +286,9 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
   33,8 A deja 12,7 % sobre Isc (30 A). El OCP es independiente del firmware.
 - **Enmienda 2026-12-09 (B6):** se sustituye TLV3012B por TLV3201 en U17; el BOM y el esquemático
   ya usan TLV3201. No se crea una decisión nueva.
+- **Enmienda 2026-12-10 (D-036):** el INA132 toma la salida del **único AMC3301**, cuyo shunt está
+  en **PANEL+**; el OCP ve corriente de panel (carga y falla), no la descarga del banco (BANCO+ →
+  RD → Q2 → PGND). El umbral de 33,8 A y el TLV3201 no cambian.
 - **Evidencia:** `07_Diseno_V7/POTENCIA_V7.md` §4.5; `POTENCIA_VERIFICACION.md` §11 y §12.2.
 
 ## D-018 · Arquitectura física: una sola PCB P+S+C+X
@@ -318,7 +324,7 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
 - **Decisión:** **prototipo V7-A**: ensamble manual con esténcil y reflujo para QFN/TQFN, resto a mano, techo de **100 USD/placa** (D-012). **V7-B de campo**: PCBA de JLCPCB, techo de **140–160 USD/placa**.
 - **Razón:** decisión del solicitante. El prototipo debe sostener el techo de 100 USD; la V7-B prioriza repetibilidad y calidad de ensamble.
 - **Consecuencia:** el prototipo exige capacidad de reflujo, inspección y retrabajo; la V7-B sube el techo a 140–160 USD; el BOM único se cotiza en ambos escenarios (manual y PCBA) antes de fabricar.
-- **Evidencia:** respuesta del solicitante 2026-12-09; `BOM_POTENCIA_V7_verificado.csv` (48 líneas, 0 problemas); `ESTIMACION_COSTO_PLACA.md`; D-012.
+- **Evidencia:** respuesta del solicitante 2026-12-09; `BOM_POTENCIA_V7_verificado.csv` (49 líneas, 0 problemas; **errata 2026-12-10:** la entrada decía 48, el BOM canónico es de 49 líneas); `ESTIMACION_COSTO_PLACA.md`; D-012.
 - **Archivos afectados:** `DECISIONES.md`, D-012 (enmienda), `07_Diseno_V7/REQUISITOS_V7.md`, `07_Diseno_V7/ESTIMACION_COSTO_PLACA.md`, `00_Gestion/ROADMAP.md`, `README.md`.
 
 ## D-022 · Cantidad y fecha de la primera fabricación: 5 PCB, 4 ensambladas
@@ -447,3 +453,41 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
 - **Consecuencia:** el remoto mostrará el árbol nuevo; los binarios pesados ignorados por `.gitignore` no se suben; `Mod_MED_V7` queda como repo local independiente (sin remoto) y se respalda. **No se manda ninguna PCB a fabricar** (D-034).
 - **Evidencia:** `git log`/`git status`/push verificado; backup `decisiones_2026-12-09.tar.gz` con SHA-256 en `BACKUP.md`.
 - **Archivos afectados:** todo el árbol; `README.md`, `00_Gestion/ESTRUCTURA.md`, `.gitignore`.
+
+## D-036 · Frente de corriente y OCP: un solo shunt en PANEL+ y un solo AMC3301
+
+- **Fecha:** 2026-12-10 · **Estado:** **CERRADA** (decisión bloqueada de P1; no se reabre)
+- **Decisión:** un solo shunt **HoSRX3920-5W-2mR-0,5 %** (2 mΩ, 5 W) en **PANEL+ (lado alto)**, entre la protección de entrada y el drenador de Q1A, con conexión **Kelvin de cuatro hilos** y **guard ring a HGND_I**. Un solo **AMC3301** para corriente. El **OCP** se deriva de la salida del AMC3301: **INA132** como acondicionador diferencial y **TLV3201** como comparador, umbral 33,8 A (0,554 V). Se elimina el shunt duplicado de la hoja de potencia; si la hoja usa el mismo shunt físico, las redes se fusionan; si es un segundo shunt, se borra. Se actualizan D-003 y D-017, `ARQUITECTURA_BLOQUES_V7.md`, `POTENCIA_V7.md`, el BOM y el esquemático.
+- **Verificación del común de 100 V (AMC3301):** el datasheet D-0004 fija el común de entrada **absoluto** en −2 V…VHLDO_OUT y el **operativo** en −0,16…+1 V respecto a **HGND**. Con HGND_I amarrado al terminal del shunt del lado Q1A, el común de operación es ≈+30 mV (mitad de los 60 mV a 30 A); los 100 V del panel quedan entre **HGND_I y GND**, sobre la barrera de aislamiento de **5 kVrms** del AMC3301, no sobre la entrada. La afirmación anterior de D-003 («admite −2…+3,4 V; por eso el shunt va en el retorno») confundía el común absoluto con el operativo y queda corregida; el shunt en el retorno no era un requisito del AMC3301.
+- **Verificación del camino de descarga:** con el shunt en PANEL+ y Q1A/Q1B en serie hacia BANCO+, la descarga del banco sigue la ruta **BANCO+ → RD → Q2 → PGND** y **no** pasa por el shunt. El OCP ve corriente de panel (carga y falla), no corriente de descarga. La traza se verifica en el netlist P1b y en el layout P2a.
+- **Consecuencias:** isla de cobre a potencial PANEL+ alrededor del shunt y de los pines de entrada del AMC3301; ranura/creepage local respecto a GND y PGND; el shunt disipa 1,8 W a 30 A y su derating térmico se verifica en P1d; el OCP conserva la respuesta de ~8 µs ya simulada; el AMC3301 integrado elimina la necesidad de una fuente aislada propia para el canal de corriente.
+- **Evidencia:** datasheet AMC3301 D-0004 (tabla de características eléctricas, VCM absoluto y operativo; aislamiento 5 kVrms); netlists `power.net`/`med.net`; `POTENCIA_VERIFICACION.md` §12.2 (OCP 8 µs); decisión del solicitante 2026-12-10.
+- **Archivos afectados:** `DECISIONES.md` (D-003/D-017 enmendadas), `ARQUITECTURA_BLOQUES_V7.md`, `POTENCIA_V7.md`, `POTENCIA_VERIFICACION.md`, `BOM_POTENCIA_V7.csv`, `03_Hardware/V7/kicad/`, `07_Diseno_V7/MAPA_NETS_P1.md`.
+
+## D-037 · Mecánica provisional de la placa única: contorno 150×230 mm
+
+- **Fecha:** 2026-12-10 · **Estado:** **PROVISIONAL** (se revisa con el solicitante antes de fabricar)
+- **Decisión:** contorno provisional **150×230 mm**, 4 capas, FR4 1,6 mm, cobre exterior 2 oz, 4 agujeros M3, altura máxima 50 mm (banco y disipadores), conectores en los bordes según `MECANICA_PROVISIONAL.md`. La referencia de 100×150 mm **no cabe**: el presupuesto de área da 27.384 mm² necesarios (18.892 de componentes + 35 % de ruteo/creepage + 1.880 de ranuras), con 13.536 mm² útiles en 100×150 (−50,6 %). 140×220 deja +4,7 % y 150×230 deja +17,8 %; se elige 150×230 para no comprimir el ruteo manual de potencia y las distancias HV/control. Si el costo de P1c supera el techo, el fallback es 140×220 con colocación densa, documentado.
+- **Contenido obligatorio:** contorno y cotas, agujeros de montaje, posiciones de conectores, altura máxima por zona, keep-outs (antena, agujeros, bordes), ranuras de aislamiento (isla HGND_I y isla SRC_COM), banda HV/control y zona de antena. Todo el documento lleva la marca **PROVISIONAL**.
+- **Razón:** D-018 exige una sola PCB P+S+C+X; el bloque de potencia (banco, Q1/Q2, disipadores, drivers) no cabe en el contorno de la placa de medida. El área se amplía y se documenta, como autoriza el prompt de P1.
+- **Consecuencia:** el costo de PCB sube respecto a 100×150; se cotiza en P1c y se compara contra el techo de 100 USD. La envolvente provisional (140×190×55 mm) se ajusta al contorno; no se fabrica carcasa en V7-A.
+- **Evidencia:** `07_Diseno_V7/area_budget_p1a.csv` y `scripts/area_budget_p1a.py`; `MECANICA_PROVISIONAL.md`; D-018, D-020, D-034.
+- **Archivos afectados:** `MECANICA_PROVISIONAL.md`, `ARQUITECTURA_P1.md`, `ESTADO_V7.md`, `ESTIMACION_COSTO_PLACA.md`.
+
+## D-038 · Ensamble del prototipo por PCBA parcial (enmienda D-021)
+
+- **Fecha:** 2026-12-10 · **Estado:** **CERRADA** (decisión del solicitante)
+- **Decisión:** el prototipo V7-A se ensambla por **PCBA parcial**: JLCPCB coloca el **SMT fino** (QFN/TQFN, 0402/0603, ICs, pasivos) y el solicitante ensambla **conectores, THT y partes especiales** (borneras, headers, banco snap-in, TO-247, RD externa, módulos). El **CPL** debe marcar **DNP** y las partes manuales; el BOM se separa en líneas SMT y manuales. Se mantiene el techo de **100 USD/placa** para el prototipo.
+- **Razón:** el ADS131M04 (TQFN 0,5 mm) y el ESP32-S3 (QFN-56) no son soldables a mano con repetibilidad; el ensamble manual completo ya demostró ser el punto débil del intento anterior. La PCBA parcial compra repetibilidad donde importa y deja al solicitante el ensamble de potencia, que requiere inspección y torque propios.
+- **Consecuencia:** el BOM/CPL de P1c debe declarar por línea `SMT`, `MANUAL` o `DNP`; el setup de partes Extended se paga una vez para 5 placas; las partes manuales no entran al CPL de JLCPCB. El techo de 100 USD se verifica con la cotización real, no con la suma de componentes.
+- **Evidencia:** decisión del solicitante 2026-12-10; D-021; `ESTIMACION_COSTO_PLACA.md` §2 (el ensamble manual completo es el escenario que sostiene el techo, con la salvedad del TQFN).
+- **Archivos afectados:** `DECISIONES.md` (D-021 enmendada), `BOM_V7_UNIFICADO.csv`, `CPL`, `ESTIMACION_COSTO_PLACA.md`, `REQUISITOS_V7.md` (REQ-COST-01).
+
+## D-039 · Autonomía hasta el paquete de fabricación y QA visual obligatorio
+
+- **Fecha:** 2026-12-10 · **Estado:** **CERRADA** (instrucción del solicitante)
+- **Decisión:** el agente llega hasta **layout, DRC/DFM y paquete de fabricación**; **no ordena, no paga, no sube a JLCPCB para comprar y no fabrica**. Puede hacer commits locales en las ramas de fase; **no hace push a master**; el push de ramas de fase y tags a `origin` queda **autorizado** por el solicitante (2026-12-10), y el merge/push de master se hace solo con aprobación explícita por gate. Todo esquemático, layout, simulación y preview de fabricación se **renderiza y revisa con visión** antes de declarar un gate; no es opcional y no se limita al final. Si visión no está disponible, se usa `vision ask`; si tampoco, el gate se detiene y se reporta.
+- **Razón:** el solicitante quiere un paquete revisable, no una compra; la inspección visual es la única barrera que detecta solapamientos, etiquetas mal puestas y descripciones pobres que el ERC/DRC no ven.
+- **Consecuencia:** cada fase deja reporte, imágenes en `00_Gestion/qa_visual/<fase>/`, commit y tag; el pedido y el pago son del solicitante.
+- **Evidencia:** instrucción del solicitante 2026-12-10; D-031, D-034; skill `trazador-iv-playbook` → `references/autonomia-p1-p2.md`.
+- **Archivos afectados:** `00_Gestion/ESTADO_V7.md`, `00_Gestion/EXPERIMENTOS.md`, `00_Gestion/qa_visual/`.

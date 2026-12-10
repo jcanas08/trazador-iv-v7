@@ -1,5 +1,9 @@
 # Cadena de medida V7: AMC3301 (corriente) + AMC1311B (tensión) + ADS131M04
 
+> **Nota 2026-12-10:** D-036 mueve el shunt de corriente a **PANEL+ (lado alto)**; las referencias
+> al shunt en el retorno de este documento son históricas. La topología vigente está en
+> `ARQUITECTURA_P1.md` §4.3 y `POTENCIA_V7.md` §3.
+
 **Fecha:** 2026-11-09 · **Base:** D-003, datasheets D-0004 (AMC3301), AMC1311, AMC3330 y
 D-0005 (ADS131M04). **Corrección:** el AMC3301 **no** sirve para el canal de tensión; se cambia
 por el AMC1311. El ISO7741 sigue fuera.

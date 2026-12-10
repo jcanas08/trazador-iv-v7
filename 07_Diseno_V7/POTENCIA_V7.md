@@ -120,25 +120,27 @@ queda registrada como D-015.
 ## 3. Topología variante B
 
 ```
-PANEL+ ──[F1]──┬──[Q1A]──[Q1B]──┬── BANCO+ ──┬── C1||C2||C3 ──┬── PGND
-               │   (back-to-back)│            │                 │
-              D1 TVS             │           D2 TVS             │
-               │                 │            │                 │
-PANEL− ────────┴──[RS 2 mΩ]──────┴────────────┴──[RD]──[Q2]────┘
+PANEL+ ──[F1]──┬──[RS 2 mΩ]──[Q1A]──[Q1B]──┬── BANCO+ ──┬── C1||C2||C3 ──┬── PGND
+               │   (Kelvin)   (back-to-back)│             │                 │
+              D1 TVS                        │            D2 TVS             │
+               │                            │             │                 │
+PANEL− ────────┴────────────────────────────┴─────────────┴──[RD]──[Q2]─────┘
                │                 │
           AMC3301 (I)       AMC1311B (Vbanco)
                │                 │
           ADS131M04 AIN1     ADS131M04 AIN3
 ```
 
-- **Q1A/Q1B en panel+**, surtidores comunes en `SRC_COM`; drenadores a `PANEL+` y `BANCO+`.
-  Apagados, los diodos de cuerpo quedan enfrentados y bloquean en ambos sentidos.
+- **Q1A/Q1B en panel+**, surtidores comunes en `SRC_COM`; drenadores a `PANEL+` (a través del shunt) y `BANCO+`. Apagados, los diodos de cuerpo quedan enfrentados y bloquean en ambos sentidos.
 - **Q2/RD en el banco** (`BANCO+ → RD → Q2 → PGND`). Al abrir Q1, el banco queda referenciado a
   PGND y se descarga; el panel queda a su Voc, aislado. La variante A (Q1 en el retorno) dejaba
   el banco a 64 V a 500 ms y está descartada.
-- **Shunt en el retorno** (`PANEL− → RS → PGND`), Kelvin de 4 hilos; `HGND_I` del AMC3301 se toma
-  del terminal del shunt del lado `INN`. El AMC3301 admite −2…+3,4 V de común; por eso el shunt
-  va en el retorno y no en el panel+.
+- **Shunt en PANEL+ (lado alto, D-036)**: `PANEL+ → RS → Q1A`, Kelvin de 4 hilos, `HGND_I` en el
+  terminal del lado Q1A. El común operativo del AMC3301 es ≈+30 mV respecto a HGND (rango −0,16…+1 V);
+  los 100 V quedan sobre la barrera de 5 kVrms, no sobre la entrada. La nota anterior («admite
+  −2…+3,4 V; por eso el shunt va en el retorno») confundía el común absoluto con el operativo y
+  queda corregida. La descarga `BANCO+ → RD → Q2 → PGND` no pasa por el shunt: el OCP ve corriente
+  de panel, no de descarga.
 - **Banco− = PGND**. El divisor de Vbanco se referencia a `PANEL−` (GND1_HV), que está a 60 mV de
   PGND a 30 A; el error de 60 mV es 0,06 % de 100 V y se incluye en el presupuesto.
 - **Barrera:** funcional, no reforzada. AMC3301/AMC1311B 5 kVrms; B0303S/B1212S 1,5 kV; la

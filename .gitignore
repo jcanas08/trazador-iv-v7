@@ -43,3 +43,18 @@ Mod_MED_V7/
 04_Simulacion/potencia_v7/d009_investigacion/resultados/topo_*.csv
 04_Simulacion/potencia_v7/d009_investigacion/resultados/apertura_*.csv
 04_Simulacion/potencia_v7/d009_investigacion/resultados/reversa_*.csv
+
+# Evidencia visual de fases (pequeña, versionada)
+!07_Diseno_V7/figuras/*.pdf
+!07_Diseno_V7/figuras/*.png
+!00_Gestion/qa_visual/**/*.pdf
+!00_Gestion/qa_visual/**/*.png
+
+# Auxiliares de LaTeX
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+
+# Scratch de sesión
+.scratch_*/

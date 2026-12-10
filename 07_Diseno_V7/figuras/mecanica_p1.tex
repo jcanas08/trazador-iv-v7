@@ -1,0 +1,58 @@
+\documentclass[tikz,border=6mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize, x=0.058cm, y=0.058cm,
+  zone/.style={draw, line width=0.4pt, align=center, inner sep=1pt},
+  dim/.style={<->, line width=0.4pt},
+  conn/.style={fill=black!75, text=white, font=\tiny, inner sep=1.5pt, rounded corners=1pt},
+  pad/.style={fill=black!75, draw=black!75},
+]
+% Contorno 150 x 230 mm
+\draw[line width=0.8pt, rounded corners=3] (0,0) rectangle (150,230);
+
+% Zonas
+\fill[red!6]  (0,190) rectangle (85,230);   \node[zone, draw=red!40, text width=70] at (44,210) {Entrada / protección\\J\_PANEL, D1, opto, D\_REV};
+\fill[red!10] (0,145) rectangle (85,190);   \node[zone, draw=red!40, text width=70] at (42,164) {Q1A/Q1B + disipador\\snubber, R\_G};
+\fill[red!7]  (0,100) rectangle (85,145);   \node[zone, draw=red!40, text width=70] at (42,122) {BANCO 3$\times$2200 $\mu$F\\D2, bleed, Vbanco};
+\fill[red!10] (0,50)  rectangle (85,100);   \node[zone, draw=red!40, text width=38] at (28,78)  {Q2 + RD\\2$\times$ CA-IS3211};
+\node[zone, draw=red!40, text width=28] at (67,78) {B1212S\\2$\times$};
+\fill[red!5]  (0,0)   rectangle (85,50);    \node[zone, draw=red!40, text width=52] at (66,24)  {Bucks 3,3 V / 12 V\\LM5164};
+\fill[gray!25] (85,0) rectangle (91,230);   \node[font=\tiny, rotate=90] at (88,115) {banda HV/CTRL 6 mm};
+\fill[blue!4] (91,145) rectangle (150,195); \node[zone, draw=blue!40, text width=52] at (120,166) {Vpanel + ADC\\reloj 8,192 MHz};
+\fill[blue!7] (91,95)  rectangle (150,145); \node[zone, draw=blue!40, text width=52] at (120,118) {ESP32-S3 + RF\\cristal 40 MHz};
+\fill[blue!4] (91,45)  rectangle (150,95);  \node[zone, draw=blue!40, text width=52] at (120,68)  {USB-C, SD\\TFT, RTC};
+\fill[blue!3] (91,0)   rectangle (150,45);  \node[zone, draw=blue!40, text width=52] at (120,20)  {UART, DS18B20\\test points};
+\fill[pattern=north east lines, pattern color=orange!70] (115,198) rectangle (140,224);
+\node[font=\tiny, align=center] at (127,211) {ANTENA\\keep-out};
+
+% Agujeros de montaje H1-H4
+\foreach \x/\y/\h/\ax/\ay in {7.5/7.5/H1/11/9, 142.5/7.5/H2/139/9, 7.5/222.5/H3/11/220, 142.5/222.5/H4/138/218} {
+  \draw[dashed, line width=0.3pt] (\x,\y) circle (3);
+  \draw[fill=white, line width=0.5pt] (\x,\y) circle (1.6);
+  \node[font=\tiny, anchor=south east] at (\ax,\ay) {\h};
+}
+
+% Símbolos de conectores (posición explícita)
+\fill[pad] (3,204) rectangle (18,209);    \node[conn, anchor=south west] at (3,210) {J\_PANEL};
+\fill[pad] (3,58)  rectangle (18,63);     \node[conn, anchor=south west] at (3,64)  {J\_RD};
+\fill[pad] (141,47) rectangle (148,52);   \node[conn, anchor=east] at (139,49.5)   {J\_USB};
+\fill[pad] (124,227) rectangle (130,230); \node[conn, anchor=east] at (122,228)    {J\_SMA};
+\fill[pad] (112,176) rectangle (132,178); \node[conn, anchor=south west] at (112,179) {J\_TFT};
+\fill[pad] (125,148) rectangle (141,150); \node[conn, anchor=south west] at (125,151) {J\_SD};
+\fill[pad] (120,126) rectangle (132,128); \node[conn, anchor=south west] at (120,129) {J\_RTC};
+\fill[pad] (94,4)  rectangle (108,6);     \node[conn, anchor=south west] at (94,7)  {J\_UART};
+\fill[pad] (110,4) rectangle (120,6);     \node[conn, anchor=south west] at (110,7) {J\_DS18B20};
+
+% Cota horizontal y vertical
+\draw[dim] (0,-10) -- (150,-10) node[midway, below, font=\tiny] {150 mm};
+\draw[dim] (-14,0) -- (-14,230) node[midway, left, font=\tiny, rotate=90] {230 mm};
+% Nota de agujeros
+\node[font=\tiny, anchor=north west, text width=90] at (0,-16) {H1--H4: Ø3,2 mm, centros a 7,5 mm de los bordes; keep-out Ø6 mm.};
+% Nota PROVISIONAL
+\node[font=\footnotesize\bfseries, anchor=north west] at (0,246) {PROVISIONAL --- rev. 1.0 (2026-12-10)};
+\end{tikzpicture}
+\end{document}

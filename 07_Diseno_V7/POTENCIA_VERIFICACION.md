@@ -19,7 +19,7 @@ validado**. Los scripts y CSV están en `04_Simulacion/potencia_v7/`; las figura
 | Puntos por barrido | Conteo a 64 kSPS | 535–8030 | ≥200 | Cumple |
 | Apertura de Q1 a 30 A | ngspice behavioral | 123 V con Rg=100 Ω/1 µH; 150 V con 5 µH | ≤150 V o avalancha acotada | Cumple con límite de cable |
 | RD | Cálculo exacto | 50,5 W medios (25,3 % de 200 W); t5 653 ms | ≤60 %; <1 s | Cumple |
-| BOM | Verificador LCSC en vivo | 48/48 OK, 0 problemas | 100 % LCSC/stock | Cumple |
+| BOM | Verificador LCSC en vivo | 49/49 OK, 0 problemas | 100 % LCSC/stock | Cumple |
 | ERC | `kicad-cli sch erc` | 0 errores, 8 advertencias | 0 errores | Cumple |
 | Térmica | Cálculo analítico | Tj Q1 88,6 °C; Q2 61,5 °C | <140 °C | Cumple |
 | Vbanco | Presupuesto RSS | ±0,137 V a 5 V; ±0,28 V a 105 V | ±0,5 V | Cumple |
