@@ -371,6 +371,7 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
 - **Razón:** REQ-MET-01/04; el presupuesto U(k=2) ≤ 3 % exige G ≤ 1 % y traslado a STC ≤ 1,0 %; con G ±2 % el presupuesto da 3,88 % y no cumple. La celda de referencia en el plano del panel es la opción más simple y compatible con el trazador.
 - **Consecuencia:** no cambia el BOM; el plan de ensayo debe incluir certificado, dos puntos y la hoja de calibración; el solicitante confirma el laboratorio y la fecha. Si no hay celda, la decisión se reabre y la exactitud se declara como **caracterización**, no como exactitud.
 - **Evidencia:** `REQUISITOS_V7.md` REQ-MET-01/04; `POTENCIA_VERIFICACION.md` §10; `ROADMAP.md` Fase 3; respuesta del solicitante 2026-12-09.
+- **Verificación 2026-12-10 (Drive del proyecto Pérgola UAM):** el equipo comprado con la orden 9959 / factura 62507 UAM (SUCONEL, 2026-07-28) es un **UNI-T UT381PV**, medidor de radiación solar portátil, rango 0–1400 W/m², exactitud **±(5,0 % rdg + 5 dgts)** (datasheet UNI-T). No es una celda de referencia calibrada ni un piranómetro de laboratorio; no se encontró certificado de calibración en Drive. Se activa el fallback de esta decisión: **caracterización, no exactitud**, salvo que el laboratorio aporte un patrón calibrado con U_G ≤1 % (k=2).
 - **Archivos afectados:** `DECISIONES.md`, `07_Diseno_V7/REQUISITOS_V7.md`, `07_Diseno_V7/POTENCIA_VERIFICACION.md`, `00_Gestion/ROADMAP.md`.
 
 ## D-027 · EMC: pre-compliance, no certificación

@@ -25,9 +25,9 @@ pendiente con dueño y fecha.
 | REQ-EL-01 | Diseño 0–100 V/30 A; atenuador 0,5 en BOM; ERC 0 errores; simulación de conmutación | Parcial | Ensayo a 85 V y 30 A, layout; ensayo/P2; 2027-01-31 |
 | REQ-EL-02 | Simulación de 8 casos; 428–8030 puntos a 64 kSPS | Simulación | Panel real y IEC 60904-1 al doble de velocidad; P2; 2027-02-28 |
 | REQ-EL-05 | D-015: 5–200 ms, ≥200 puntos, 64 kSPS, timeout 200 ms | Simulación | Verificación en prototipo; P2; 2027-02-28 |
-| REQ-MET-01 | DS18B20 C9753 (±0,5 °C); G pendiente de celda UAM (D-026) | Parcial | Certificado y dos puntos de G; solicitante; 2027-01-15 |
+| REQ-MET-01 | DS18B20 C9753 (±0,5 °C); el equipo comprado hallado es UNI-T UT381PV (±5 % rdg), no un patrón calibrado | Parcial | Confirmar patrón calibrado o declarar caracterización; solicitante; 2027-01-15 |
 | REQ-MET-03 | Descarga simulada 330–654 ms; RD 33 Ω/200 W; SAFE5 | Simulación | Ensayo de descarga y banco <5 V; P2; 2027-01-31 |
-| REQ-MET-04 | Presupuesto GUM: con G ±2 % da 3,88 % y no cumple | Abierto | Celda calibrada UAM (D-026); solicitante; 2027-01-15 |
+| REQ-MET-04 | Presupuesto GUM: con G ±2 % da 3,88 %; el UT381PV ±5 % no permite U(k=2) ≤3 % | Abierto | Fallback: caracterización, no exactitud (D-026); solicitante; 2027-01-15 |
 | REQ-SEG-01 | AMC3301/AMC1311 + CA-IS3211; GND1 al 0 V aislado (D-033); ERC 0 errores, 8 warnings por triar | Diseño | Layout, creepage y ensayo de aislamiento; P2; 2027-01-31 |
 | REQ-SEG-02 | RD, Q2 IRFP250N, bleed 4×100 kΩ, testigo; simulación | Simulación | Ensayo de descarga y testigo; P2; 2027-01-31 |
 | REQ-SEG-03 | KLKD030 30 A/600 VDC; OV 100,0 V; TVS SMCJ110A | Diseño/BOM | Ensayo de surge a 85 V y 100 V; P2; 2027-01-31 |
@@ -49,7 +49,7 @@ pendiente con dueño y fecha.
 | D-009: errata 3 e interlock pendientes | El BOM no se congela; el FET de V7-B queda a 0 % de margen si el interlock falla | Implementar snubber en Q1A, D_G1 en serie, enclavamiento Vbanco<5 V y ensayo de polaridad inversa | Diseño/ensayo | 2027-01-31 |
 | Polaridad inversa + banco cargado: 199,4 V en un FET | IRFP4668 200 V a 0 % de margen; IRFP4568 150 V en avalancha | Enclavamiento duro Vbanco<5 V + ensayo; riesgo aceptado y documentado (D-009) | Diseño/ensayo | 2027-01-31 |
 | Plan de ensayo de 22 puntos sin escribir | No hay criterio operativo para el prototipo | Criterios en POTENCIA_VERIFICACION; plan en P1/P2 (D-032) | Atenea/solicitante | 2027-01-15 |
-| D-026: celda de referencia UAM sin confirmar | Sin G ≤1 % no se verifica U(k=2) ≤3 % | Confirmar celda, certificado y dos puntos; si no, caracterización | Solicitante | 2027-01-15 |
+| D-026: referencia de G sin confirmar | El UT381PV hallado es ±5 %, no un patrón calibrado; sin G ≤1 % no se declara exactitud | Confirmar celda/piranómetro con certificado o declarar caracterización | Solicitante | 2027-01-15 |
 | ERC: 8 advertencias (huellas y GND1) | No se congela el esquemático | Corregir bibliotecas y GND1 al 0 V aislado (D-033); re-correr ERC | Layout/P2 | 2026-12-31 |
 | PCB definitiva antes de cerrar arquitectura/precios/simulaciones | Repetir el ciclo de placas “intento” | D-034: no fabricar hasta cerrar D-009/errata 3, BOM P+S+C+X verificado, simulaciones y ERC/DRC | Solicitante | 2027-01-31 |
 | Surge del banco C134576 a 85/100 V | La TVS no es dump; riesgo de sobretensión | Ensayo de surge y secuencia estricta | Ensayo/P2 | 2027-01-31 |
