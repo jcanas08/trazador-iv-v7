@@ -118,7 +118,7 @@ pendiente con dueño y fecha.
   ≈5,3 A y PGND 1,0 mm ≈2,4 A para 30 A; sin planos (capas internas con 755/659 pistas y 0
   zonas). Fanout: U7 QFN-56 P0,4 y J4 P0,5; 20 no conectados; via-in-pad 0,4/0,2 probado en J4
   da 27 violaciones; requiere 2 oz + pours de 10,7–16,4 mm y via-in-pad 0,45/0,2 (HDI) o revisar
-  colocación. Esquemático: textos encimados en hojas 2–4. 3D: 39 huellas sin modelo. Detalle en
+  colocación. Esquemático: textos encimados en hojas 2–10. 3D: 39 huellas sin modelo. Detalle en
   `AUDITORIA_INTEGRAL_V7A_2026-12-10.md`.
 - **Pendiente:** rediseñar potencia y fanout, corregir textos del esquemático, rutear las 10
   nets restantes y DRC 0/0; luego P2c (Gerbers/CPL/STEP/PEDIDO_LISTO). No se ordenó, no se pagó,

@@ -26,7 +26,7 @@ colocado, tag `v7-p2a`). **P2b bloqueado por rediseño**: netclasses, `.kicad_dr
 violaciones DRC**. La auditoría integral detectó que **la potencia está subdimensionada** (3,0
 mm/1 oz ≈5,3 A; PGND 1,0 mm ≈2,4 A para 30 A) y que el fanout de U7 (QFN-56 P0,4) y J4 (USB-C
 P0,5) no cierra con 4 capas/1 oz; requiere pours de 2 oz y via-in-pad 0,45/0,2 (HDI) o revisar
-la colocación. Esquemático: textos encimados en hojas 2–4. 3D: 39 huellas sin modelo. Ver
+la colocación. Esquemático: textos encimados en hojas 2–10. 3D: 39 huellas sin modelo. Ver
 `00_Gestion/AUDITORIA_INTEGRAL_V7A_2026-12-10.md`. No se creó `v7-p2b`, no se generaron Gerbers,
 no se ordenó, no se pagó, no se fabricó.
 

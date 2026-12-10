@@ -66,14 +66,25 @@ via-in-pad/HDI (0,45/0,2 mm, relleno) o una revisión de colocación/fanout.
 
 ## 4. Esquemático — defectos visuales
 
-La hoja 1 (diagrama de bloques) está limpia. Las hojas 2–4 tienen texto superpuesto:
+La hoja 1 (diagrama de bloques) está limpia. Las **hojas 2–10** tienen texto superpuesto:
 
-- **Hoja 2 (01_Input):** designadores/valores duplicados o encimados en R1/R2/R3; referencias
-  ilegibles.
+- **Hoja 2 (01_Input):** designadores/valores duplicados o encimados en R1/R2/R3.
 - **Hoja 3 (02_Sense_I):** etiquetas jerárquicas de U2 (AMC3301) sobre los nombres de pin;
   textos de NT3/F1/NT4/F2 y de la cadena C5–C10 encimados.
 - **Hoja 4 (03_Sense_V):** etiquetas de U3 (AMC1311B) sobre el cuerpo; U5/B0303S y la cadena
   C12–C19 con valores sobre los símbolos; conectores W1/W2/W5 apretados.
+- **Hoja 5 (04_ADC):** U4 (ADS131M04) con nombres de pin sobre el cuerpo; RC R8–R15/C24–C28
+  con valores sobre las pistas; C29–C33 y R21 encimados.
+- **Hoja 6 (05_Clock_Power):** bloque OS y LM5160 con etiquetas sobre pines; nota de diseño
+  sobre C33; R27/R29/R38/R39 con valores sobre el cuerpo.
+- **Hoja 7 (06_MCU):** U7 (ESP32-S3) es el peor caso: nombres de pin, referencia y valor
+  encimados; U9 (USB-C), J4, J6, J5 y el cristal con etiquetas sobre el cuerpo.
+- **Hoja 8 (07_Power):** R54/R65 (CA-IS3211), U9 (LM324), RV2 y los MOSFET con etiquetas
+  giradas sobre el símbolo; bancos de resistencias apretados.
+- **Hoja 9 (08_Supplies):** C90 con `PGOOD_12V`/`GND` encimados; U23/U24 con `+3V3_OR` sobre
+  la pista; C69/C71 sobre el cable.
+- **Hoja 10 (09_TestPoints):** J12/J20 con referencia y valor encimados; C20 con `C20`/`100n`
+  superpuestos.
 
 No hay cruces de cables ni cortos; es un problema de **colocación de textos**. Se corrige
 reubicando campos/etiquetas y regenerando el PDF, sin cambiar la netlist.
