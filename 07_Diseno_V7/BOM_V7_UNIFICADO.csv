@@ -1,0 +1,110 @@
+bloque,designador,funcion,descripcion,mpn,lcsc_pn,cantidad,montaje,dnp,en_techo,alternativa,nota,fuente,precio_q1_usd,precio_q100_usd,stock_lcsc
+P1,P:F1,Fusible de entrada,"Fusible 30 A 600 V DC, 10x38 mm, fast-acting",KLKD030.T,C142957,1,MANUAL,,si,0SPF030.HXR C315888 (sin stock); DigiKey KLKD030,stock 5 = exacto para 5 placas; segunda fuente DigiKey,POTENCIA,6.2733,4.4112,5
+P1,"P:J_PANEL,J_RD",Bornes de potencia,"Bornera 2P 7.62 mm, 30 A / 300 V",DB910-7.62-2P-GN-S,C395876,2,MANUAL,,no,XY636-7.62-2P C557969,,POTENCIA,0.3490,0.2798,4295
+P1,P:J_PWR,Entrada de alimentacion,"Bornera 3P 7.62 mm, 30 A / 300 V",DB910-7.62-3P-GN-S,C395877,1,MANUAL,,no,DB910-7.62-4P C430614,,POTENCIA,0.5291,0.2967,1972
+P1,"P:D1,D2",TVS de entrada y de banco,"TVS 110 VWM 177 V clamp, 1.5 kW, SMC",SMCJ110A,C2990111,2,SMT,,si,"SMCJ110A C4154636 (TWGMC, stock 375)",,POTENCIA,0.1080,0.0933,2855
+P1,P:D_REV,Clamp de polaridad inversa,"Schottky dual 30 A 200 V, TO-220 (2 mitades en paralelo)",MBR30200CT,C7502759,1,MANUAL,,si,MBR30200FCT C53238111,,POTENCIA,0.3855,0.2945,9141
+P1,P:U13,Detector de polaridad inversa,"Optoacoplador 5 kV, SMD-4",LTV-817S-TA1-C,C109227,1,SMT,,si,LTV-817S-TA1-B C109226,,POTENCIA,0.0813,0.0604,134090
+P1,P:R_OPTO,Serie del LED del opto,"22 kOhm 2 W 2512, 200 V",CRH2512F22K0E04Z,C175352,1,SMT,,si,CRCW251222K0FKEG,,POTENCIA,0.0598,0.0475,1300
+P1,P:D_OPTO,Proteccion inversa del LED,1N4148W SOD-123,1N4148W,C81598,1,SMT,,si,1N4148WS C2128,,POTENCIA,0.0124,0.0125,2152850
+P2,"P:Q1A,Q1B",Corte bidireccional,MOSFET N 150 V 171 A 5.9 mOhm TO-247,IRFP4568PBF,C2920,2,MANUAL,,si,"IPP200N15N3 G (150 V, 3.8 mOhm, verificar SOA)",,POTENCIA,2.3223,1.3709,12583
+P2,"P:U6A,U6B",Drivers de compuerta,"Driver aislado 5.7 kVrms, 5/6 A, UVLO 8 V, SOIC-6",CA-IS3211VBJ,C7422552,2,SMT,,si,SiLM5350MBDCM (verificar),,POTENCIA,0.4632,0.2832,15039
+P2,"P:PS1A,PS1B",Alimentacion aislada de drivers,"DC-DC 12 V/12 V 1 W 1.5 kV, SIP-4",B1212S-1WR3,C474031,2,MANUAL,,si,B1212S-1WR3 C55111136 (ReSine),,POTENCIA,1.1032,0.6385,1311
+P3,"P:C1,C2,C3",Banco capacitivo,Electrolitico 2200 uF/100 V 105 C snap-in,RGA222M2ABK-2245,C134576,3,MANUAL,,si,"Nichicon UBY2A222MHL (Mouser, fuera de LCSC)",,POTENCIA,2.4652,1.6958,1383
+P3,P:R_BLEED,Bleed permanente,100 kOhm 1206 1% 250 mW (4 en paralelo = 25 kOhm),1206W4F1003T5E,C17900,4,SMT,,si,RC1206FR-07100KL,,POTENCIA,0.0096,0.0047,237600
+P4,P:RD,Resistencia de descarga,"33 Ohm 200 W chassis, RXLG, +-5%",RXLG-200W-33R-J,C47278851,1,MANUAL,,si,"RX24-200W-33R-J (Hongda, verificar stock)",stock 37; no alcanza para 100 placas,POTENCIA,6.3392,4.3553,37
+P4,P:Q2,Interruptor de descarga,MOSFET N 200 V 30 A 75 mOhm TO-247,IRFP250NPBF,C2580,1,MANUAL,,si,"IRF640N (200 V, 180 mOhm, TO-220)",,POTENCIA,1.0026,0.5088,20877
+P5,P:R_G_ON,Resistencia de encendido,10 Ohm 0603 1%,0603WAF100JT5E,C22859,2,SMT,,si,0603WAF100JT5E,,POTENCIA,0.0021,0.0014,539380
+P5,"P:R_G_OFF,R_LED+P:R_VI",Apagado lento y LED de driver,220 Ohm 0402 1% (2 en paralelo = 110 Ohm en Q1 + 2 LED),0402WGF2200TCE,C25091,5,SMT,,si,0402WGF2200TCE,linea P duplicada por MPN unificada,POTENCIA,0.0018,0.0020,226000
+P5,"P:R_GS+P:R_PU+M:R16,R23,R31,R32,R33,R34",Pull-down de compuerta,10 kOhm 0402 1%,0402WGF1002TCE,C25744,13,SMT,,si,0402WGF1002TCE,linea P duplicada por MPN unificada | mismo MPN en MED (10k),POTENCIA,0.0028,0.0010,3384700
+P5,P:D_G,Diodo de apagado rapido,BAT54WS SOD-323,BAT54WS-7-F,C124205,2,SMT,,si,BAT54W C7502705,,POTENCIA,0.1114,0.1018,54325
+P5,P:C_DEC,Desacople 100 nF,100 nF 16 V X7R 0402,CL05B104KO5NNNC,C1525,12,SMT,,si,CL05B104KO5NNNC,,POTENCIA,0.0031,0.0021,12137600
+P5,"P:C_BULK+M:C16,C18,C56",Bulk 10 uF,10 uF 25 V X5R 0805,CL21A106KAYNNNE,C15850,11,SMT,,si,CL21A106KAYNNNE,mismo MPN en MED (10uF),POTENCIA,0.0422,0.0224,1756860
+P5,"P:C_1U+M:C25+M:C4,C6,C13,C15,C27,C30,C41,C53,C54,C55,C57",Desacople 1 uF,1 uF 50 V X5R 0603,CL10A105KB8NNNC,C15849,16,SMT,,si,CL10A105KB8NNNC,mismo MPN en MED (1uF),POTENCIA,0.0145,0.0088,1687400
+P6,P:R_SN,Snubber de Q1,10 Ohm 2 W 2512 250 V,HoCR2512-2W-10R-5%,C5123625,1,SMT,,si,2x18 Ohm 1 W C2934052 en paralelo,,POTENCIA,0.1108,0.0948,47135
+P6,P:C_SN,Snubber de Q1,"10 nF 630 V film, paso 7.5 mm",MPE103J2J07AJ22600,C506848,1,MANUAL,,si,10 nF 250 V X7R 1808 C20539440,,POTENCIA,0.0415,0.0420,1832
+S,P:U3B+M:U3,Canal de Vbanco,"Amplificador aislado 0-2 V, 1 GOhm, grado B, SOIC-8",AMC1311BDWVR,C783598,2,SMT,,si,AMC1311BQDWVR (verificar),mismo MPN en MED (AMC1311BDWVR),POTENCIA,2.7341,1.7764,11347
+C,P:U16+M:PS2,Alimentacion aislada de U3B,"DC-DC 3.3 V/3.3 V 1 W 1.5 kV, SIP-4",B0303S-1WR3,C7465185,2,MANUAL,,si,B0303S-1WR3,mismo MPN en MED (B0303S-1WR3),POTENCIA,1.0631,0.6184,7623
+P7,"P:R_DIV3A,R_DIV3B","Divisor de Vbanco, rama alta",499 kOhm 0.1% 25 ppm 0603 (2 en serie = 998 kOhm),TC0325B499KT5F,C53109418,2,SMT,,si,2x249 kOhm 0.1% en serie,,POTENCIA,0.0204,0.0206,650
+P7,P:R_DIV4,"Divisor de Vbanco, rama baja",18.2 kOhm 0.1% 25 ppm 0603,RT0603BRD0718K2L,C861175,1,SMT,,si,RT0603BRD0718K2L,,POTENCIA,0.0562,0.0563,5520
+P7,P:C_DIV2,Filtro del divisor,1 nF 50 V X7R 0402,0402B102K500NT,C1523,1,SMT,,si,0402B102K500NT,,POTENCIA,0.0038,0.0017,1404200
+P7,P:C_VI,Filtro de entrada de U3B,100 pF 50 V C0G 0402,0402CG101J500NT,C1546,1,SMT,,si,0402CG101J500NT,,POTENCIA,0.0030,0.0016,1700700
+P7,"P:U14,U18",Amplificador diferencial,"INA132UA, ganancia 1, SOIC-8",INA132UA/2K5,C38199,2,SMT,,si,INA132U/2K5 C2057349,,POTENCIA,1.7736,1.1184,6526
+P7,"P:U9,U15",Comparadores de 5 V y 100 V,"TLV3012BIDBVR, comparador + referencia 1.242 V",TLV3012BIDBVR,C20345924,2,SMT,,si,TLV3012AIDBVR C62505 (stock 2); TLV3011 + TL431,,POTENCIA,2.0443,1.4721,837
+P7,P:U17,Comparador de OCP de 40 ns,"TLV3201AIDBVR, comparador 40 ns SOT-23-5",TLV3201AIDBVR,C105188,1,SMT,,si,TLV3201AIDCKR C130037 (SC-70-5),OCP 8 us; q1 LCSC 0.8738 / q100 0.5682,POTENCIA,0.8738,0.5682,44733
+P7,"P:U10,U11,U12",Compuertas AND de habilitacion,74LVC1G08GW SOT-353,74LVC1G08GW,C52140431,3,SMT,,si,74LVC1G08FW5-7 C150443,,POTENCIA,0.0582,0.0351,6748
+P7,"P:Q3,Q4",Interlock de descarga y testigo,MMBT3906 PNP SOT-23,MMBT3906,C7420354,2,SMT,,si,MMBT3906LT1G C53444,,POTENCIA,0.0118,0.0119,440800
+P7,P:D_LED,Testigo de banco cargado,LED rojo 0603,KT-0603R,C2286,1,SMT,,si,KT-0603R,,POTENCIA,0.0077,0.0078,7701200
+P7,"P:R_TH5,R_THOCP",Umbral 5 V y 35 A,12.4 kOhm 0.1% 25 ppm 0603,TNPW060312K4BEEA,C4264927,2,SMT,,si,12.4 kOhm 1% C855341 (sin stock),precio q1 alto; alternativa 1% sin stock,POTENCIA,0.5475,0.3299,266
+P7,P:R_THOV,Umbral 100 V,8.45 kOhm 0.1% 25 ppm 0603,RT0603BRD078K45L,C861590,1,SMT,,si,7.15 kOhm 1%,q1 LCSC 0.0402 / q100 0.0307 (tier 20-199),POTENCIA,0.0402,0.0307,25640
+P7,"P:R_THB+P:R_ATT1,R_ATT2,R_ATT3,R_ATT4","Umbral 100 V y 35 A, rama baja",10 kOhm 0.1% 25 ppm 0603,RT0603BRD0710KL,C95204,6,SMT,,si,10 kOhm 0.1%,linea P duplicada por MPN unificada,POTENCIA,0.0302,0.0238,469460
+P7,P:R_TH1K,"Umbral 5 V, rama baja",1 kOhm 0.1% 25 ppm 0603,RT0603BRD071KL,C110776,1,SMT,,si,1 kOhm 0.1%,,POTENCIA,0.0280,0.0278,309620
+P7,P:R_HYS,Histeresis de comparadores,1 MOhm 1206 1%,CRG1206F1M0,C4141712,3,SMT,,si,1 MOhm 0603 C22356470 (sin stock retail),,POTENCIA,0.0280,0.0284,300
+P7,P:R_PD,Pull-down de fallo seguro,100 kOhm 0603 1%,0603WAF1003T5E,C25803,3,SMT,,si,0603WAF1003T5E,,POTENCIA,0.0029,0.0020,6430000
+P7,"P:R_B+M:R37,R38",Base de PNP de interlock,4.7 kOhm 0402 1%,0402WGF4701TCE,C25900,4,SMT,,si,0402WGF4701TCE,mismo MPN en MED (4.7k),POTENCIA,0.0020,0.0012,5504300
+P7,"P:R_LED3+M:R8,R9,R10,R11,R12,R13,R14,R15",Serie del LED testigo,1 kOhm 0402 1%,0402WGF1001TCE,C11702,9,SMT,,si,0402WGF1001TCE,mismo MPN en MED (1k),POTENCIA,0.0013,0.0010,12321400
+P7,"P:J_S,J_C",Interconexion con S y C,"Header 2x5 2.54 mm, caja IDC",2.54-2*5P,C5665,2,MANUAL,,no,BH254V-10P C492442,,POTENCIA,0.1041,0.0871,145760
+P7,P:U_TEMP,Sensor de temperatura del panel,"Sensor digital 1-Wire, ±0,5 °C, TO-92",DS18B20+,C9753,1,MANUAL,,si,"DS18B20(UMW) C376006 (0,65 USD)",LCSC q1 1.1623 / q100 0.7655; JLC assembly 1.2310; stock JLC 79284; conector 3P externo,POTENCIA,1.1623,0.7655,79284
+S,M:C1,1nF 200V C0G,Capacitor_SMD:C_0603_1608Metric,TCC0603COG102J500CT,C376765,1,SMT,,si,,,MED,,,
+S,"M:C10,C12,C14,C17,C19+M:C5,C8,C26,C28,C29,C44,C45,C46,C47,C48,C49,C50,C51,C52",100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,19,SMT,,si,,,MED,,,
+S,M:C11,100pF C0G,Capacitor_SMD:C_0402_1005Metric,CL05C101JB51PNC,C472445,1,SMT,,si,,,MED,,,
+S,M:C2,10nF C0G,Capacitor_SMD:C_0603_1608Metric,CC0603X7R50V103KN,C53084448,1,SMT,,si,,,MED,,,
+S,"M:C20,C21,C22,C23",10nF C0G,Capacitor_SMD:C_0402_1005Metric,AC0402KRX7R9BB103,C277500,4,SMT,,si,,,MED,,,
+S,M:C24,220nF,Capacitor_SMD:C_0402_1005Metric,0402B224K160NT,C192432,1,SMT,,si,,,MED,,,
+S,"M:C31,C32",4.7uF 100V,Capacitor_SMD:C_1210_3225Metric,-,,2,MANUAL,,si,,Excepcion D-030/D-005/D-013: sin LCSC verificado; no inventar PN.,MED,,,
+S,M:C33,100nF 100V,Capacitor_SMD:C_0805_2012Metric,C0805C104K1RACTU,C3151888,1,SMT,,si,,,MED,,,
+S,"M:C34,C35",22uF,Capacitor_SMD:C_1210_3225Metric,GCM32ER71A226KE12L,C913632,2,SMT,,si,,,MED,,,
+S,M:C36,100nF,Capacitor_SMD:C_0603_1608Metric,CL10B104KA8NNNC,C1590,1,SMT,,si,,,MED,,,
+S,M:C37,2.2nF,Capacitor_SMD:C_0402_1005Metric,C0402C202J3GACAUTO,C1845704,1,SMT,,si,,,MED,,,
+S,"M:C3,C7,C9,C38",1nF,Capacitor_SMD:C_0402_1005Metric,GCM1555C1H102JA16D,C437434,4,SMT,,si,,,MED,,,
+S,"M:C39,C40",15pF C0G,Capacitor_SMD:C_0402_1005Metric,0402CG150J500NT,C1548,2,SMT,,si,,,MED,,,
+S,M:C42,1.2pF,Capacitor_SMD:C_0402_1005Metric,-,,1,MANUAL,,si,,Excepcion D-030/D-005/D-013: sin LCSC verificado; no inventar PN. Sin LCSC verificable al 2026-12-10; excepcion D-030.,MED,,,
+S,M:C43,1.8pF,Capacitor_SMD:C_0402_1005Metric,-,,1,MANUAL,,si,,Excepcion D-030/D-005/D-013: sin LCSC verificado; no inventar PN. Sin LCSC verificable al 2026-12-10; excepcion D-030.,MED,,,
+S,M:D3,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,USBLC6-2SC6-MS,C3029034,1,SMT,si,no,,DNP en MED. ,MED,,,
+S,M:FB1,600R@100MHz,Resistor_SMD:R_0603_1608Metric,GZ1608D601TF,C1002,1,SMT,,si,,Ferrita 600R 0603 verificada en vivo (stock 1011286); Z/f por confirmar en hoja de datos en P2a.,MED,,,
+X,M:J1,Conector (superseded),"PANEL Connector_Phoenix_MC:PhoenixContact_MC_1,5_2-G-3.81_1x02_P3.81mm_Horizontal (MED; sin LCSC)",-,,0,MANUAL,superseded,no,,Superseded por P:J_PANEL/J_RD (DB910 7.62mm 30A); confirmar en P1b,MED,,,
+X,M:J2,Conector (superseded),"SALIDA Connector_Phoenix_MC:PhoenixContact_MC_1,5_2-G-3.81_1x02_P3.81mm_Horizontal (MED; sin LCSC)",-,,0,MANUAL,superseded,no,,Superseded por P:J_PANEL/J_RD (DB910 7.62mm 30A); confirmar en P1b,MED,,,
+X,M:J3,SENS_G_T,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,-,,1,MANUAL,si,no,,DNP en MED. Excepcion D-030/D-005/D-013: sin LCSC verificado; no inventar PN.,MED,,,
+X,M:J4,USB-C,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,TYPE-C-31-M-12,C165948,1,SMT,,no,,,MED,,,
+X,M:J5,ANT/SMA,Connector_Coaxial:SMA_Amphenol_132289_EdgeMount,-,,1,MANUAL,si,no,,DNP en MED. Excepcion D-030/D-005/D-013: sin LCSC verificado; no inventar PN.,MED,,,
+X,M:J6,JTAG/UART,Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical,-,,1,MANUAL,si,no,,DNP en MED. Excepcion D-030/D-005/D-013: sin LCSC verificado; no inventar PN.,MED,,,
+X,M:J7,TFT,Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical,-,,1,MANUAL,si,no,,DNP en MED. Excepcion D-030/D-005/D-013: sin LCSC verificado; no inventar PN.,MED,,,
+X,M:J8,microSD,Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical,-,,1,MANUAL,si,no,,DNP en MED. Excepcion D-030/D-005/D-013: sin LCSC verificado; no inventar PN.,MED,,,
+X,M:J9,RTC,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical,-,,1,MANUAL,si,no,,DNP en MED. Excepcion D-030/D-005/D-013: sin LCSC verificado; no inventar PN.,MED,,,
+C,M:L1,150uH,Inductor_SMD:L_6.3x6.3_H3,-,,1,MANUAL,,si,,Excepcion D-030/D-005/D-013: sin LCSC verificado; no inventar PN. D-013: buck definitivo abierto; inductor 150uH sin LCSC verificado.,MED,,,
+C,M:L2,2.4nH,Resistor_SMD:R_0402_1005Metric,LQG15HN2N4S02D,C913678,1,SMT,,si,,,MED,,,
+PCB,M:NT1,GND1_HV-PGND,NetTie:NetTie-2_SMD_Pad2.0mm,-,,1,PCB,,si,,,MED,,,
+PCB,M:NT2,PGND-GND,NetTie:NetTie-2_SMD_Pad2.0mm,-,,1,PCB,,si,,,MED,,,
+PCB,M:NT3,VIN_FUSED-SHUNT_HI,NetTie:NetTie-2_SMD_Pad2.0mm,-,,1,PCB,,si,,,MED,,,
+PCB,M:NT4,SHUNT_LO-SHUNT_LO_S,NetTie:NetTie-2_SMD_Pad2.0mm,-,,1,PCB,,si,,,MED,,,
+S,M:R1,1M 0.1% 25ppm,Resistor_SMD:R_2512_6332Metric,-,,1,MANUAL,,si,,Excepcion D-030/D-005/D-013: sin LCSC verificado; no inventar PN. Excepcion C1 (D-005): compra local/Mouser/DigiKey; PN al comprar.,MED,,,
+S,M:R2,18.2k 0.1% 25ppm,Resistor_SMD:R_0603_1608Metric,-,,1,MANUAL,,si,,Excepcion D-030/D-005/D-013: sin LCSC verificado; no inventar PN. Excepcion C1 (D-005): compra local/Mouser/DigiKey; PN al comprar.,MED,,,
+S,"M:R17,R18,R19,R20,R21",22,Resistor_SMD:R_0402_1005Metric,RT0402BRD0722RL,C852651,5,SMT,,si,,,MED,,,
+S,M:R22,33,Resistor_SMD:R_0402_1005Metric,RTT0233R0FTH,C102986,1,SMT,,si,,,MED,,,
+S,M:R24,41.2k,Resistor_SMD:R_0402_1005Metric,RC0402FR-0741K2L,C185416,1,SMT,,si,,,MED,,,
+S,M:R25,88.7k,Resistor_SMD:R_0402_1005Metric,RT0402BRD0788K7L,C852939,1,SMT,,si,,,MED,,,
+S,M:R26,49.9k,Resistor_SMD:R_0402_1005Metric,-,,1,MANUAL,,si,,Excepcion D-030/D-005/D-013: sin LCSC verificado; no inventar PN. Sin LCSC verificable al 2026-12-10; excepcion D-030.,MED,,,
+S,"M:R27,R28,R30",100k,Resistor_SMD:R_0402_1005Metric,0402WGF1003TCE,C25741,3,SMT,,si,,,MED,,,
+S,M:R29,39.2k,Resistor_SMD:R_0402_1005Metric,-,,1,MANUAL,,si,,Excepcion D-030/D-005/D-013: sin LCSC verificado; no inventar PN. Sin LCSC verificable al 2026-12-10; excepcion D-030.,MED,,,
+S,"M:R35,R36",5.1k,Resistor_SMD:R_0402_1005Metric,0402WGF5101TCE,C25905,2,SMT,,si,,,MED,,,
+S,"M:R3,R4",10,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710RL,C861082,2,SMT,,si,,,MED,,,
+S,M:R5,47k,Resistor_SMD:R_0402_1005Metric,ERJ2GEJ473X,C400523,1,SMT,,si,,,MED,,,
+S,M:R6,100,Resistor_SMD:R_0402_1005Metric,CRCW0402100RFKEDC,C844713,1,SMT,,si,,,MED,,,
+S,M:R7,0R,Resistor_SMD:R_0402_1005Metric,0603WAF0000T5E,C21189,1,SMT,,si,,,MED,,,
+S,M:RS1,2mOhm 5W 0.5% 25ppm,MED:Shunt_3920_4T_Kelvin,HoSRX3920-5W-2mR-0.5%,C18724174,1,MANUAL,,si,, D-036: shunt unico en PANEL+ (el de retorno de 07_Power se elimina en P1b).,MED,,,
+X,M:SW1,RESET,Button_Switch_SMD:SW_SPST_B3S-1000,-,,1,MANUAL,,si,,Excepcion D-030/D-005/D-013: sin LCSC verificado; no inventar PN.,MED,,,
+X,M:SW2,BOOT,Button_Switch_SMD:SW_SPST_B3S-1000,-,,1,MANUAL,,si,,Excepcion D-030/D-005/D-013: sin LCSC verificado; no inventar PN.,MED,,,
+PCB,M:TP1,+3V3,TestPoint:TestPoint_Pad_D1.5mm,-,,1,PCB,,si,,,MED,,,
+PCB,M:TP10,EN_3V3,TestPoint:TestPoint_Pad_D1.5mm,-,,1,PCB,,si,,,MED,,,
+PCB,M:TP11,DBG_TX,TestPoint:TestPoint_Pad_D1.5mm,-,,1,PCB,,si,,,MED,,,
+PCB,M:TP2,PGND,TestPoint:TestPoint_Pad_D1.5mm,-,,1,PCB,,si,,,MED,,,
+PCB,M:TP3,VIN_FUSED,TestPoint:TestPoint_Pad_D1.5mm,-,,1,PCB,,si,,,MED,,,
+PCB,M:TP7,CLK_8192,TestPoint:TestPoint_Pad_D1.5mm,-,,1,PCB,,si,,,MED,,,
+PCB,M:TP8,V_OUTP,TestPoint:TestPoint_Pad_D1.5mm,-,,1,PCB,,si,,,MED,,,
+PCB,M:TP9,I_OUTP,TestPoint:TestPoint_Pad_D1.5mm,-,,1,PCB,,si,,,MED,,,
+S,M:U2,AMC3301DWER,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,AMC3301DWER,C2869778,1,SMT,,si,,,MED,,,
+C,M:U4,ADS131M04IPWR,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,ADS131M04IPWR,C2862562,1,SMT,,si,,,MED,,,
+C,M:U5,LM5164,Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm,-,,1,MANUAL,,si,,"Excepcion D-030/D-005/D-013: sin LCSC verificado; no inventar PN. D-013: buck definitivo abierto; sin LCSC (solo variante Q1 C2072225, stock 1).",MED,,,
+X,M:U7,ESP32-S3FH4R2,Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm,ESP32-S3FH4R2,C3013940,1,SMT,,si,,,MED,,,
+C,M:Y1,40MHz,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,K3A400000810,C18209102,1,SMT,,si,,,MED,,,
+C,M:Y2,3N08192G33YC,Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm,3N08192G33YC,C252332,1,SMT,,si,,,MED,,,

@@ -1,5 +1,12 @@
 # Estimación de costo de la placa V7-A (sin carcasa ni conectores)
 
+> **P1c 2026-12-10 (pendiente decisión del solicitante):** BOM unificado P+S+C+X
+> `BOM_V7_UNIFICADO.csv` (109 líneas; `BOM_VERIFICACION_V7.md`): componentes verificados
+> **68,48 USD/placa** (qty 5) + PCB+sténcil ref 7,17 + fee PCBA 26,20 →
+> **manual 75,65 (cabe)** / **PCBA parcial 101,84 (no cabe en 100)**,
+> antes de 11 excepciones sin precio, re-cotizado del PCB 150×230 y envío.
+> Veredicto y STOP en `BOM_VERIFICACION_V7.md` §4; REQ-COST-01 sin cambios hasta la decisión.
+
 > **Cifra vigente (D-029, 2026-12-09):** BOM del bloque de potencia `BOM_POTENCIA_V7.csv`,
 > **49 líneas, 0 problemas**; **47,07 USD/placa de componentes a q1** (235,36 USD para 5 placas).
 > Con setup Extended (95,17 USD) el total es **330,53 USD** para 5 (66,11 USD/placa) antes del
