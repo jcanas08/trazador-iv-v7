@@ -131,3 +131,14 @@ pendiente con dueño y fecha.
 - Usar: “verificado por datasheet”, “verificado en simulación”, “verificado en BOM/ERC”,
   “pendiente de ensayo” o “diseñado para”.
 - Este archivo se actualiza al cerrar cada ensayo o al cambiar un riesgo.
+
+## 0d. Estado P2a (2026-12-10)
+
+- PCB `Trazador_V7A_Unica.kicad_pcb` de 150×230 mm, 4 capas, 279 huellas (275 comps + 4 M3).
+- Colocación por regiones con empaquetado en rejilla: **0 courtyards, 0 clearance, 0 cortos**;
+  199 warnings de serigrafía y 499 unconnected (sin rutear) triados.
+- Renders 2D/3D y QA visual en `00_Gestion/qa_visual/p2a/`; reporte en `00_Gestion/REPORTE_P2A.md`.
+- Limitación declarada: creepage HV/control, Kelvin, guard ring y keepout de antena requieren
+  revisión humana antes de rutear.
+- P2b (ruteo) y P2c (fabricación) **no ejecutados**; plan y bloqueo en `00_Gestion/HANDOFF_P2B.md`.
+  No se ordenó, no se pagó, no se fabricó.
