@@ -145,6 +145,13 @@ El esquemático **`V7_conmutacion_B.asc`** es la fuente gráfica de verdad (topo
 pin por pin contra el netlist; S1b figura como `S1b src bp g1 src` — terminales conmutados,
 válido porque el switch es bilateral). Los `.cir` siguen disponibles para batch sin GUI.
 
+> **Redibujo 2026-12-10:** el `.asc` se reorganizó en rejilla de 16 mil (fila de potencia,
+> diodos de cuerpo arriba, capacidades abajo, etiquetas g1/src/g2 y panel de directivas a la
+> derecha). El netlist exportado es equivalente al original y los cinco `.meas` dan los mismos
+> valores (Vbank_140m = 99,99997 V; Vbank_690m = 0,23981 V; Vpv_690m = 99,99997 V;
+> Ipanel_30m = −9,99539 A; Ird_200m = 5,44599 A). Original en
+> `ltspice/_backup_asc_2026-12-10/`.
+
 ## 8. Pendientes que esta simulación destapó
 
 1. **Aprobar la variante B** y actualizar D-009, el layout y la nota de conmutación.
