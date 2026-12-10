@@ -75,7 +75,7 @@
 		(effects (font (size 1.6 1.6)) (justify left bottom))
 		(uuid "03a4eb97-ea5c-4feb-b7eb-296b19cb60c1")
 	)
-	(text "Rev A  2026-11-18  PCB 4 capas, stackup JLCPCB 1 oz / 1,6 mm."
+	(text "Rev R2  2026-12-10  PCB 4 capas, 170x240 mm, 2 oz exterior / 1 oz interno, 1,6 mm."
 		(at 330 393 0)
 		(effects (font (size 1.6 1.6)) (justify left bottom))
 		(uuid "ca760c80-5068-44ad-8ce4-699eb0b7b2f2")

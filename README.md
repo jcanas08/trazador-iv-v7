@@ -19,16 +19,13 @@ Objetivo <3 % en Pmax corregido a STC. El prototipo V7-A mantiene el techo de **
 ensamble manual; la V7-B de campo va a PCBA con techo de **140–160 USD** (D-021). **No hay PCB
 definitiva hasta cerrar arquitectura, BOM completo y simulaciones (D-034).**
 
-**Avance 2026-12-10:** **P1 cerrado** (esquemático único de 275 componentes y 163 redes, ERC 0/0;
-BOM de 136 líneas, 96,18 USD/placa en ensamble manual) y **P2a cerrado** (PCB de 150×230 mm
-colocado, tag `v7-p2a`). **P2b bloqueado por rediseño**: netclasses, `.kicad_dru`, `pinpad`/
-`netdiff` y ruteo parcial de **3763 pistas, 508 vías, 20 objetos no conectados (10 nets) y 14
-violaciones DRC**. La auditoría integral detectó que **la potencia está subdimensionada** (3,0
-mm/1 oz ≈5,3 A; PGND 1,0 mm ≈2,4 A para 30 A) y que el fanout de U7 (QFN-56 P0,4) y J4 (USB-C
-P0,5) no cierra con 4 capas/1 oz; requiere pours de 2 oz y via-in-pad 0,45/0,2 (HDI) o revisar
-la colocación. Esquemático: textos encimados en hojas 2–10. 3D: 39 huellas sin modelo. Ver
-`00_Gestion/AUDITORIA_INTEGRAL_V7A_2026-12-10.md`. No se creó `v7-p2b`, no se generaron Gerbers,
-no se ordenó, no se pagó, no se fabricó.
+**Avance 2026-12-10:** **R2** (rama `p2b-ruteo`): tablero **170×240 mm**, 4 capas, 2 oz exterior,
+bloques funcionales etiquetados y **12 zonas de potencia** (GND/PGND/PANEL/BANCO/SHUNT/SRC);
+DRC **0 errores**, 39 warnings de serigrafía y **499 no conectados** de señal. Es un plano de
+planta/potencia, **no** una placa ruteada. Ver `00_Gestion/REPORTE_R2_2026-12-10.md`.
+**P1** cerrado (esquemático 275 componentes/163 redes, ERC 0/0; BOM 136 líneas) y **P2a**
+original cerrado (`v7-p2a`). **P2b/P2c bloqueados** por ruteo, fanout fino y DFM. No se creó
+`v7-p2b`, no se generaron Gerbers, no se ordenó, no se pagó, no se fabricó.
 
 ## Mapa
 

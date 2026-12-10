@@ -120,6 +120,10 @@ pendiente con dueño y fecha.
   da 27 violaciones; requiere 2 oz + pours de 10,7–16,4 mm y via-in-pad 0,45/0,2 (HDI) o revisar
   colocación. Esquemático: textos encimados en hojas 2–10. 3D: 39 huellas sin modelo. Detalle en
   `AUDITORIA_INTEGRAL_V7A_2026-12-10.md`.
+- **R2 2026-12-10:** `Trazador_V7A_R2.kicad_pcb` 170×240, 4 capas, 2 oz exterior, bloques
+  etiquetados y 12 zonas de potencia (GND In1, PGND In2, PANEL/BANCO/SHUNT/SRC F/B). DRC **0
+  errores**, 39 warnings de serigrafía, **499 no conectados** de señal. Es plano de planta y
+  potencia, no ruteo final. Ver `REPORTE_R2_2026-12-10.md`.
 - **Pendiente:** rediseñar potencia y fanout, corregir textos del esquemático, rutear las 10
   nets restantes y DRC 0/0; luego P2c (Gerbers/CPL/STEP/PEDIDO_LISTO). No se ordenó, no se pagó,
   no se fabricó.

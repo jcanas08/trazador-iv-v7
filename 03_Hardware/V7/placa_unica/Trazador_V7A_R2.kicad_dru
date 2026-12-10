@@ -1,0 +1,32 @@
+(version 1)
+# Reglas DRC de la placa unica V7-A.
+# Los anchos de potencia/HV se exigen en tramos largos; los stubs cortos de
+# fanout en pads finos quedan exentos (neckdown), con minimo global de 0.10 mm.
+
+(rule "JLC min clearance"
+	(constraint clearance (min 0.09mm))
+	(condition "A.Type != 'Text' && B.Type != 'Text'"))
+
+(rule "HV clearance 1.0 mm"
+	(constraint clearance (min 1.0mm))
+	(condition "A.Type != 'Text' && B.Type != 'Text' && !(A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent) && (A.NetClass == 'HV' || B.NetClass == 'HV')"))
+
+(rule "Isolated domain 0.8 mm"
+	(constraint clearance (min 0.8mm))
+	(condition "A.Type != 'Text' && B.Type != 'Text' && !(A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent) && (A.NetClass == 'ISO' || B.NetClass == 'ISO')"))
+
+(rule "HV vs SELV 1.0 mm"
+	(constraint clearance (min 1.0mm))
+	(condition "A.Type != 'Text' && B.Type != 'Text' && !(A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent) && ((A.NetClass == 'HV' && B.NetClass == 'PWR') || (B.NetClass == 'HV' && A.NetClass == 'PWR'))"))
+
+(rule "Ancho minimo senal en tramos largos"
+	(constraint track_width (min 0.15mm))
+	(condition "(A.NetClass == 'Default' || A.NetClass == 'DIFF' || A.NetClass == 'CLK') && A.Length > 2mm"))
+
+(rule "Ancho minimo potencia en tramos largos"
+	(constraint track_width (min 1.0mm))
+	(condition "A.NetClass == 'PWR' && A.NetName != 'GND' && A.Length > 2mm"))
+
+(rule "Ancho HV en tramos largos"
+	(constraint track_width (min 3.0mm))
+	(condition "A.NetClass == 'HV' && A.Length > 3mm"))

@@ -625,3 +625,15 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
 - **Evidencia:** `AUDITORIA_INTEGRAL_V7A_2026-12-10.md`, `qa_visual/p2b/3d/`,
   `qa_visual/p2b/DRC_P2B_WIP.json`; los tableros de prueba A*/via-in-pad quedan en `/tmp` y no se
   integran.
+
+## D-046 · R2: tablero 170×240, bloques funcionales y 12 zonas de potencia
+
+- **Fecha:** 2026-12-10 · **Estado:** **CERRADO** como plano de planta/potencia; ruteo pendiente
+- **Decisión:** se crea `Trazador_V7A_R2.kicad_pcb`, 170×240 mm, esquinas biseladas, 4 capas,
+  **2 oz exterior / 1 oz interior**, con bloques funcionales etiquetados y 12 zonas: GND (In1),
+  PGND (In2), PANEL+ y BANCO+ en F/B, SHUNT_PWR_N y SRC_COM en F/B con prioridades 0–3.
+- **Verificación:** DRC **0 errores** (39 warnings de serigrafía), 499 no conectados (señales sin
+  rutear), ERC 0/0. Title block y dimensiones 170×240 / 2 oz en el tablero.
+- **Pendiente:** ruteo de señales, unión de buses de potencia, limpieza de textos del esquemático,
+  DFM y Gerbers. No se crea tag ni se ordena.
+- **Evidencia:** `REPORTE_R2_2026-12-10.md`, `qa_visual/p2a_r2/3d/`, `PDF/Trazador_V7A_R2.pdf`.

@@ -42,7 +42,11 @@ fabricó.
 - [x] GUM: U(k=2) = 6,62 % con UT381PV (caracterización); 2,97 % con celda calibrada (P1d/P1e).
 - **Salida:** esquemático congelado + BOM con LCSC + informe de revisión. Tags `v7-p1b`…`v7-p1e`.
 
-## Fase 2 · PCB y DFM (ene 2027) — P2b BLOQUEADO POR REDISEÑO
+## Fase 2 · PCB y DFM (ene 2027) — R2: PLANO DE PLANTA/POTENCIA; RUTEO PENDIENTE
+
+- [x] **R2:** tablero 170×240 mm, 4 capas, 2 oz exterior, esquinas biseladas, bloques
+  etiquetados y 12 zonas de potencia; DRC 0 errores, 39 warnings, 499 no conectados de señal.
+- [ ] Rutear señales y unir buses de potencia; DRC 0/0; DFM; Gerbers/CPL/STEP; tag `v7-p2b`.
 
 - [x] Layout 4 capas de la placa única P+S+C+X, 150×230 mm, 275 componentes y 4 agujeros M3; colocación con 0 solapes de courtyard y 0 clearance HV/ISO tras las correcciones (P2a, tag `v7-p2a`).
 - [x] Errata 3 de D-009 implementada en el esquemático y el layout (P1b/P2a).
