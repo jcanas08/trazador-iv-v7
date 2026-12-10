@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/jc/Projects/Trazador/03_Hardware/V7/placa_unica/Trazador_V7A_Unica.kicad_sch")
-		(date "2026-12-10T02:31:04")
+		(date "2026-12-10T03:23:06")
 		(tool "Eeschema 10.0.8")
 		(textvar
 			(name "ASSEMBLY_NOTES")
@@ -665,7 +665,7 @@
 				(names "/01 Entrada, proteccion y divisor/")
 				(tstamps "/c4c689ce-d4a2-49cb-a460-10b3802f82f3/")
 			)
-			(tstamps "05fd4686-5a7d-47bd-a157-4424c747559b")
+			(tstamps "5f608d49-849f-4d92-9019-b139961e185c")
 			(units
 				(unit
 					(name "A")
@@ -725,7 +725,7 @@
 				(names "/01 Entrada, proteccion y divisor/")
 				(tstamps "/c4c689ce-d4a2-49cb-a460-10b3802f82f3/")
 			)
-			(tstamps "9c0dcee4-4dff-4c88-a825-0e33c1e607d4")
+			(tstamps "8325d271-e200-4067-8237-81a5c54dcead")
 			(units
 				(unit
 					(name "A")
@@ -785,7 +785,7 @@
 				(names "/01 Entrada, proteccion y divisor/")
 				(tstamps "/c4c689ce-d4a2-49cb-a460-10b3802f82f3/")
 			)
-			(tstamps "c8cce932-c0ce-45d2-b3d0-db89c7c3f719")
+			(tstamps "a67904e0-bb85-4d11-8657-305bf44c1955")
 			(units
 				(unit
 					(name "A")
@@ -9460,7 +9460,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "e9c04949-7abb-4696-97e7-0bec40492772")
+			(tstamps "7ae7dbf2-2943-42a4-ac3f-7ba27cfb869b")
 			(units
 				(unit
 					(name "A")
@@ -9518,7 +9518,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "23f0f8c9-a49b-4efd-9761-d594c97eebee")
+			(tstamps "006c3844-4f69-4306-9134-cee21edc051b")
 			(units
 				(unit
 					(name "A")
@@ -9576,7 +9576,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "dfb3069a-15c2-4add-aaaf-37f331a10e00")
+			(tstamps "f46efd23-e3e3-459b-a421-d54b6c0c0b1a")
 			(units
 				(unit
 					(name "A")
@@ -9634,7 +9634,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "56c06a85-332d-466f-a7b5-14c51a120618")
+			(tstamps "2c914aed-0d9e-4fba-9588-5de87917215d")
 			(units
 				(unit
 					(name "A")
@@ -9692,7 +9692,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "7be538a7-cd13-4534-b4ff-5e328a7ba2cb")
+			(tstamps "f91b2c94-c13c-4ae2-94a8-9019463841bc")
 			(units
 				(unit
 					(name "A")
@@ -9750,7 +9750,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "85078fa1-0634-4eeb-9cda-74f2d0475484")
+			(tstamps "a8ffaad5-0a59-4a01-b2cd-47bf8c2dcde8")
 			(units
 				(unit
 					(name "A")
@@ -9808,7 +9808,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "0e9051a9-5588-47de-98cd-c41de9339bbf")
+			(tstamps "77a573a1-7633-49e7-9eb0-fee8cd32ae75")
 			(units
 				(unit
 					(name "A")
@@ -9866,7 +9866,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "ed547f73-15bc-4f51-9214-79ca4c5a4c2b")
+			(tstamps "c15be25c-a67d-484e-8271-5a22af871a4c")
 			(units
 				(unit
 					(name "A")
@@ -9924,7 +9924,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "58647b8d-f795-46f0-a050-8bf2c6272bdb")
+			(tstamps "520465a2-adb7-4063-ae0b-25bed85218e6")
 			(units
 				(unit
 					(name "A")
@@ -9982,7 +9982,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "0c14a6ca-9b9f-47b1-90f5-2ff66405e233")
+			(tstamps "8ad70051-f771-41cb-92c7-c714cf60434c")
 			(units
 				(unit
 					(name "A")
@@ -10040,7 +10040,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "311646d5-334c-4b3a-9b41-13fc85afcd94")
+			(tstamps "29d67f7d-48ba-4652-a849-202431c21163")
 			(units
 				(unit
 					(name "A")
@@ -10098,7 +10098,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "b1291acb-5c41-4ad3-a403-c7538e24ff1a")
+			(tstamps "cba17d0c-1bcc-4887-9f0d-7ef44aeddae5")
 			(units
 				(unit
 					(name "A")
@@ -10156,7 +10156,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "1c4f35c3-fa01-4eb8-ae29-b43a94556300")
+			(tstamps "66fb13d9-6966-4f08-98aa-a1372a6776b7")
 			(units
 				(unit
 					(name "A")
@@ -10214,7 +10214,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "fa7281c9-c055-4bc1-8d24-95a039075eae")
+			(tstamps "ec5f3adc-00c6-4bea-a4f2-c16e7f5c0fb1")
 			(units
 				(unit
 					(name "A")
@@ -10272,7 +10272,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "46cfeb12-f85a-448e-94a6-8142c20a99ee")
+			(tstamps "5135cdc9-b0ca-43e9-887b-67ea7a5c8a4d")
 			(units
 				(unit
 					(name "A")
@@ -10330,7 +10330,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "28a26689-dd71-49bf-8cf2-65963620a833")
+			(tstamps "45ccbbeb-42f8-4690-a150-b674768cf36b")
 			(units
 				(unit
 					(name "A")
@@ -10388,7 +10388,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "dc4a886b-62c1-4c08-86f7-3fbb177f4c43")
+			(tstamps "3b87948e-cfce-4749-bad0-59e70233b34a")
 			(units
 				(unit
 					(name "A")
@@ -10446,7 +10446,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "7e2ad8ce-595f-408e-a7d8-b95686dd1934")
+			(tstamps "f3a1f737-7420-43c9-9569-2def777b6fd6")
 			(units
 				(unit
 					(name "A")
@@ -10504,7 +10504,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "dc9dd68a-6620-4f56-88a3-760e9e4e46d1")
+			(tstamps "a9273444-aed7-40f1-a8cf-a1d2c50b9b53")
 			(units
 				(unit
 					(name "A")
@@ -10562,7 +10562,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "cf195974-88c7-4907-b68f-0795f4d75981")
+			(tstamps "0fc0dab2-ae96-4dda-a241-683c57d97add")
 			(units
 				(unit
 					(name "A")
@@ -10620,7 +10620,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "908c2200-e82e-463e-8cd1-79f4776005df")
+			(tstamps "797109ae-5321-49a8-9b77-239835791427")
 			(units
 				(unit
 					(name "A")
@@ -10678,7 +10678,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "cdce4419-478a-4922-ac80-ff0d9e160783")
+			(tstamps "5c875ce9-383f-461c-ba0c-99b4fc8f3e60")
 			(units
 				(unit
 					(name "A")
@@ -10736,7 +10736,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "99d22712-8254-4138-a9dd-a9fd26e3888e")
+			(tstamps "bf4221b3-90f7-428f-9a25-e796f58af424")
 			(units
 				(unit
 					(name "A")
@@ -10794,7 +10794,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "935a878d-8a2a-4e9d-af47-6bdf6916740e")
+			(tstamps "070ead4a-6b0b-43b2-ab61-16eeb5a4bcc9")
 			(units
 				(unit
 					(name "A")
@@ -10852,7 +10852,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "9a4771bd-2302-4b3d-ba9d-545efdbc8e23")
+			(tstamps "da6c7202-585c-439c-93da-b27cd6396cf7")
 			(units
 				(unit
 					(name "A")
@@ -10910,7 +10910,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "d62bc11c-4115-46d0-8cb0-b00d0396591a")
+			(tstamps "6bb9bd5d-25ac-42fd-8afa-aa3008214f6a")
 			(units
 				(unit
 					(name "A")
@@ -10968,7 +10968,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "717b01d1-a7a9-445d-8aad-98ba025a2e2d")
+			(tstamps "a589f414-4e39-421a-b479-50b45d53449e")
 			(units
 				(unit
 					(name "A")
@@ -11026,7 +11026,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "060eedd8-b961-41dc-a2f6-a3da780b916d")
+			(tstamps "1841f97f-353c-4d0b-a847-56c3036d0657")
 			(units
 				(unit
 					(name "A")
@@ -11084,7 +11084,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "444c64e5-4c24-4de0-84f7-d52f633423a2")
+			(tstamps "c307663d-5b20-4d02-9620-3596eb4e46be")
 			(units
 				(unit
 					(name "A")
@@ -11142,7 +11142,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "6db6c3bb-025e-4600-8404-bb74469cbf56")
+			(tstamps "025e23eb-3dde-4b6c-a75e-e1941b9b8890")
 			(units
 				(unit
 					(name "A")
@@ -11200,7 +11200,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "bc746fb7-df55-41c3-8530-a5759c353690")
+			(tstamps "fb7c6c4e-07d9-4f86-b76a-ac86cee17607")
 			(units
 				(unit
 					(name "A")
@@ -11219,7 +11219,7 @@
 			(ref "D23")
 			(value "MBR30200CT")
 			(footprint "Package_TO_SOT_THT:TO-220-3_Vertical")
-			(description "Diodo de libre circulacion del banco")
+			(description "Diodo de libre circulacion del banco (A1/A2 a PGND, K a BANCO+)")
 			(fields
 				(field
 					(name "LCSC") "C7502759")
@@ -11231,11 +11231,11 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Diodo de libre circulacion del banco")
+					(name "Description") "Diodo de libre circulacion del banco (A1/A2 a PGND, K a BANCO+)")
 			)
 			(libsource
 				(lib "V7A")
-				(part "Trazador_D")
+				(part "Trazador_D_DualCC")
 				(description "")
 			)
 			(property
@@ -11258,16 +11258,19 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "e704c16e-4e92-4ea8-9518-d6f175755780")
+			(tstamps "3cc5fcb8-b053-4fa6-9a55-fe4a2923fe46")
 			(units
 				(unit
 					(name "A")
 					(pins
 						(pin
-							(num "2")
+							(num "1")
 						)
 						(pin
-							(num "1")
+							(num "3")
+						)
+						(pin
+							(num "2")
 						)
 					)
 				)
@@ -11277,7 +11280,7 @@
 			(ref "D24")
 			(value "MBR30200CT")
 			(footprint "Package_TO_SOT_THT:TO-220-3_Vertical")
-			(description "Diodo de libre circulacion del banco")
+			(description "Diodo de libre circulacion del banco (A1/A2 a PGND, K a BANCO+)")
 			(fields
 				(field
 					(name "LCSC") "C7502759")
@@ -11289,11 +11292,11 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Diodo de libre circulacion del banco")
+					(name "Description") "Diodo de libre circulacion del banco (A1/A2 a PGND, K a BANCO+)")
 			)
 			(libsource
 				(lib "V7A")
-				(part "Trazador_D")
+				(part "Trazador_D_DualCC")
 				(description "")
 			)
 			(property
@@ -11316,16 +11319,19 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "e2957505-1e5c-44c6-a9a1-08ec3474827e")
+			(tstamps "1387b639-bab7-4d72-aff8-7e591b79fb41")
 			(units
 				(unit
 					(name "A")
 					(pins
 						(pin
-							(num "2")
+							(num "1")
 						)
 						(pin
-							(num "1")
+							(num "3")
+						)
+						(pin
+							(num "2")
 						)
 					)
 				)
@@ -11374,7 +11380,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "0a6a19c2-1903-44f1-b85d-cca351ebb464")
+			(tstamps "a8edf4e2-9d85-4557-89dd-632a177aef21")
 			(units
 				(unit
 					(name "A")
@@ -11432,7 +11438,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "20788255-0265-48f3-a53c-e98bb8f060db")
+			(tstamps "529b5eb6-29d5-42ac-b88c-4dea9e265dda")
 			(units
 				(unit
 					(name "A")
@@ -11490,7 +11496,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "5e457d26-3328-43dd-b655-b9c5f9e42848")
+			(tstamps "6be6fd09-6fe9-4929-af5f-2ca3630865f7")
 			(units
 				(unit
 					(name "A")
@@ -11549,7 +11555,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "4fe94909-3f51-4279-bbb3-47df5a984465")
+			(tstamps "dab81d2a-ae48-4979-b606-e2e3744a8dcc")
 			(units
 				(unit
 					(name "A")
@@ -11608,7 +11614,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "5b545a60-9d7d-45b0-8a37-87389100efd9")
+			(tstamps "c60e3600-b7e9-4c3e-b5da-9e07945f6c56")
 			(units
 				(unit
 					(name "A")
@@ -11668,7 +11674,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "dc147387-f570-49bf-ba06-161bea79bd44")
+			(tstamps "451b50db-5639-42ad-9ae1-59377672a08c")
 			(units
 				(unit
 					(name "A")
@@ -11726,7 +11732,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "45cbd568-2c01-4504-a373-0f25345f7685")
+			(tstamps "56b9dab1-f20d-45de-aeb8-b0fc30ccbba1")
 			(units
 				(unit
 					(name "A")
@@ -11790,7 +11796,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "60982c4c-a604-4341-9d88-438a0221c7af")
+			(tstamps "50864178-4443-487a-ba0c-2347692e396b")
 			(units
 				(unit
 					(name "A")
@@ -11854,7 +11860,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "fd36ceda-814b-4d58-a5c9-8ad0947229ed")
+			(tstamps "a3ee9664-0471-412c-b510-97ef6fc94d30")
 			(units
 				(unit
 					(name "A")
@@ -11915,7 +11921,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "ca237ba8-4f39-43e3-b6da-1945ad29b8d8")
+			(tstamps "03cade9f-6ef9-401e-b56c-21c408980d71")
 			(units
 				(unit
 					(name "A")
@@ -11976,7 +11982,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "26988848-9af3-45b4-8d0e-a477b5bb65e4")
+			(tstamps "19a9ab59-0d44-4f78-b173-1b7d50692187")
 			(units
 				(unit
 					(name "A")
@@ -12037,7 +12043,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "83d839b5-f7cd-47ed-b717-bd52bf20af29")
+			(tstamps "048299a7-f6b3-46e8-bac6-d1ac389a45c4")
 			(units
 				(unit
 					(name "A")
@@ -12098,7 +12104,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "4c2f0f3d-2cdc-40b4-ab93-4f96e66775ab")
+			(tstamps "6233bcce-b800-41da-9677-bad7630dd9c4")
 			(units
 				(unit
 					(name "A")
@@ -12159,7 +12165,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "e5a3b437-cc46-4b50-ae2a-e78af80a1648")
+			(tstamps "963721fd-70c1-4739-9ec8-7b3d1a995143")
 			(units
 				(unit
 					(name "A")
@@ -12217,7 +12223,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "4910a899-fb5b-43a3-bac3-a59651589eca")
+			(tstamps "b2991fac-d570-4f37-b0cc-f6b8745b6773")
 			(units
 				(unit
 					(name "A")
@@ -12275,7 +12281,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "fbb8eafb-e147-4f89-a3b2-effa685f346b")
+			(tstamps "ed7d997a-a0fb-44a1-9030-b269adf38369")
 			(units
 				(unit
 					(name "A")
@@ -12333,7 +12339,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "69f4a72e-d9a3-42a4-af69-bb41e2d9d9f1")
+			(tstamps "4fd5fadb-96db-498b-8f0c-a739efb41b0e")
 			(units
 				(unit
 					(name "A")
@@ -12391,7 +12397,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "f757e66e-cafb-46c3-95f4-5fcb8da8a86d")
+			(tstamps "efca26e7-a0a7-493d-a70b-6d7fd7a13288")
 			(units
 				(unit
 					(name "A")
@@ -12449,7 +12455,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "a24ff1b5-82a6-43df-87fd-f09f1b6ca0e1")
+			(tstamps "93d5d4ce-c678-4839-8fb1-8a5d7f94e126")
 			(units
 				(unit
 					(name "A")
@@ -12507,7 +12513,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "8146ca8e-016a-4507-9446-8c2d5f41731a")
+			(tstamps "3fb8c1ec-9fdd-4652-84bd-7a7eedc23934")
 			(units
 				(unit
 					(name "A")
@@ -12565,7 +12571,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "038aca10-624f-478e-bdce-e92ea96f390a")
+			(tstamps "73b80545-8127-470c-af1a-77a63e89bf8c")
 			(units
 				(unit
 					(name "A")
@@ -12623,7 +12629,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "9ba4cbe2-69d7-4384-a5ef-70ef6c36f70a")
+			(tstamps "83ca5cd6-a8d0-41fa-9890-d01fe571eb89")
 			(units
 				(unit
 					(name "A")
@@ -12681,7 +12687,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "94cdaaf9-630c-443b-b4e1-1c92c6bd6664")
+			(tstamps "f9a21272-bd70-4066-a3bf-b24a0791782b")
 			(units
 				(unit
 					(name "A")
@@ -12739,7 +12745,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "92cc3547-3223-456b-bf62-062524db50f0")
+			(tstamps "a4ea6081-75cb-4f9b-a199-0afdc859a036")
 			(units
 				(unit
 					(name "A")
@@ -12797,7 +12803,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "b8c18e83-ab03-44d3-9196-6211943026f9")
+			(tstamps "85dea82d-221c-4c5e-aa7f-44db66d5bafc")
 			(units
 				(unit
 					(name "A")
@@ -12855,7 +12861,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "c64590e6-5541-41fc-b10b-b5cb9d250d31")
+			(tstamps "11b2105d-f812-4fdb-90bb-25b6c429e44a")
 			(units
 				(unit
 					(name "A")
@@ -12913,7 +12919,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "c9ff7871-3c7f-48ca-9b77-bae55adc1a3f")
+			(tstamps "a1936aee-c648-49f6-a28e-f407b2d1f453")
 			(units
 				(unit
 					(name "A")
@@ -12971,7 +12977,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "33251872-da65-4d66-9740-69728c893643")
+			(tstamps "9532b84b-b581-46e1-a15f-6a92485bd61d")
 			(units
 				(unit
 					(name "A")
@@ -13029,7 +13035,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "e1a87b97-596d-46e9-9242-8bbf859fe47a")
+			(tstamps "5575c021-2143-4d08-a418-b3307276b3b3")
 			(units
 				(unit
 					(name "A")
@@ -13087,7 +13093,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "37b8c7f4-dedd-4e0a-b1ef-2f594ad7ef1a")
+			(tstamps "4c148f9d-d38d-456e-a8f3-b0393df0ae6d")
 			(units
 				(unit
 					(name "A")
@@ -13145,7 +13151,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "6ca2d8be-5666-4171-aee0-e417965df96e")
+			(tstamps "74af9024-412c-42ba-9832-a7f98835dd20")
 			(units
 				(unit
 					(name "A")
@@ -13203,7 +13209,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "db5a666b-cc64-4d00-8e32-7a0684d6dd9f")
+			(tstamps "aad3d143-2068-469c-bfe3-3a8e33b8c5a3")
 			(units
 				(unit
 					(name "A")
@@ -13261,7 +13267,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "bb89753e-ba5c-4516-a5b4-9a23178465bd")
+			(tstamps "fc3199f6-9e59-4b0b-8fd2-b25fe15c0b63")
 			(units
 				(unit
 					(name "A")
@@ -13319,7 +13325,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "c4da42da-bb9c-45d5-9a69-a465739ce5d8")
+			(tstamps "4bc6c54c-05de-490c-a092-78d51d17cb28")
 			(units
 				(unit
 					(name "A")
@@ -13377,7 +13383,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "0b7af653-ca05-4419-886f-e45de2c35bca")
+			(tstamps "974b47b0-6e4e-4229-90c9-e0530e86cfb7")
 			(units
 				(unit
 					(name "A")
@@ -13435,7 +13441,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "f89dc449-1619-4de3-91b7-8bc46065fd34")
+			(tstamps "24f39d5e-c6eb-4646-bf2d-626c094f124d")
 			(units
 				(unit
 					(name "A")
@@ -13493,7 +13499,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "193288d3-2cc2-4da3-979b-70980b10661c")
+			(tstamps "eb2ab46b-aa7b-4106-a109-208d6b8acd62")
 			(units
 				(unit
 					(name "A")
@@ -13551,7 +13557,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "7cb77d75-4a33-4dab-b650-58fd53430995")
+			(tstamps "795145db-f2a8-4bec-b2d0-2cd25613bc88")
 			(units
 				(unit
 					(name "A")
@@ -13609,7 +13615,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "bbf0de5f-f179-4baf-8e1e-421991655e6e")
+			(tstamps "fbe2eb1a-d3c8-4f59-a6f9-1254ced91caf")
 			(units
 				(unit
 					(name "A")
@@ -13667,7 +13673,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "5c8a6a03-b167-475d-a691-d50f75315b92")
+			(tstamps "dec6244d-4680-43cb-b719-1e2abb4a5e0f")
 			(units
 				(unit
 					(name "A")
@@ -13725,7 +13731,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "3caa35dc-a026-4c48-a525-88003050c281")
+			(tstamps "4a35ed5c-ebb2-43fb-808b-00b3663b6c42")
 			(units
 				(unit
 					(name "A")
@@ -13783,7 +13789,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "59b2cb64-6f6e-4059-807c-575a8791c8b5")
+			(tstamps "0bee490a-ed33-4295-aba8-698b36699956")
 			(units
 				(unit
 					(name "A")
@@ -13841,7 +13847,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "7b239614-b041-43a2-aa81-d8200c81c7c7")
+			(tstamps "013a9d06-2623-4b29-ac31-79ed394248d5")
 			(units
 				(unit
 					(name "A")
@@ -13899,7 +13905,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "261e8861-ee31-4670-b635-bc8044cb83b6")
+			(tstamps "c004c0f3-585a-4550-a7d3-ff605529e6a0")
 			(units
 				(unit
 					(name "A")
@@ -13957,7 +13963,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "b09c1add-72b9-493f-ab37-8a61ec582ab1")
+			(tstamps "1608a647-4b81-4e2a-aaf2-36a1ae6522a9")
 			(units
 				(unit
 					(name "A")
@@ -14015,7 +14021,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "f47ec75a-b41e-46e3-bf0b-b0d4d4906174")
+			(tstamps "ac0133f4-64d1-4668-b6e9-773f90792da3")
 			(units
 				(unit
 					(name "A")
@@ -14073,7 +14079,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "91adab71-500c-4b48-a64b-5a7246695d84")
+			(tstamps "9af3afb1-7d66-47f2-8479-4d9e0f0f2e9b")
 			(units
 				(unit
 					(name "A")
@@ -14131,7 +14137,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "73d5585a-0a28-45e7-ab50-74184aa2c098")
+			(tstamps "e5ac5f2e-0804-49ff-974b-700cf744b9b4")
 			(units
 				(unit
 					(name "A")
@@ -14189,7 +14195,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "ba132052-a750-4c1a-b312-4677f28883ab")
+			(tstamps "6c8560d4-4d85-4428-8d5f-2fa7d9db8ef9")
 			(units
 				(unit
 					(name "A")
@@ -14247,7 +14253,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "00786a46-c7ca-4f64-b29c-d3ea60565504")
+			(tstamps "55f271e8-ff19-4027-b8f2-425817025e75")
 			(units
 				(unit
 					(name "A")
@@ -14305,7 +14311,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "913bfb07-042f-4f18-8f2c-e211fbd5907a")
+			(tstamps "c781b522-2459-4cb8-b0a0-a9ea9033a094")
 			(units
 				(unit
 					(name "A")
@@ -14363,7 +14369,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "220e6e7a-52c3-4e54-9aa4-80ac38fd9f25")
+			(tstamps "337230c1-00e3-4148-bc06-9f9e1813d6a3")
 			(units
 				(unit
 					(name "A")
@@ -14421,7 +14427,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "25eda518-a1c0-4b93-8d05-be6edfadbd64")
+			(tstamps "43f1c68f-abde-4861-82ff-0d88efbd7fb5")
 			(units
 				(unit
 					(name "A")
@@ -14479,7 +14485,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "46c38a3f-d3ab-4bc5-8556-9cb1e242d828")
+			(tstamps "ffde0130-59fe-47d6-bec2-94367d5ade99")
 			(units
 				(unit
 					(name "A")
@@ -14537,7 +14543,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "e61697f9-36e1-4917-a4d5-2002b09d7ad0")
+			(tstamps "97ed5d70-133f-40b6-adc3-bdfa036ae9a9")
 			(units
 				(unit
 					(name "A")
@@ -14595,7 +14601,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "b3dee919-5dbe-4251-8b40-9462e9585c0d")
+			(tstamps "6eb3a9b3-4bc4-4428-aa88-58fd93133e32")
 			(units
 				(unit
 					(name "A")
@@ -14653,7 +14659,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "8e7f28be-237a-499a-8cb5-2aa194dc4678")
+			(tstamps "b27d4bd7-6331-490b-82b9-d1658f346fa7")
 			(units
 				(unit
 					(name "A")
@@ -14723,7 +14729,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "f4cfca90-dfcf-4086-ba22-9b1b38ab7d33")
+			(tstamps "7f51bac4-73ab-4058-a250-e03784292bfb")
 			(units
 				(unit
 					(name "A")
@@ -14790,7 +14796,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "f6f18beb-2669-432d-8e53-7e7441490861")
+			(tstamps "f8a157bd-de47-46ef-b39b-95b74853785f")
 			(units
 				(unit
 					(name "A")
@@ -14857,7 +14863,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "8a520cab-3265-4a81-8eb0-32fa5111d798")
+			(tstamps "c92d76de-8542-421c-88a0-1af22f5fefb1")
 			(units
 				(unit
 					(name "A")
@@ -14924,7 +14930,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "3602cee7-67bd-486c-ab72-69e06fabdc73")
+			(tstamps "828af67f-313f-4336-a3bb-7df821817c56")
 			(units
 				(unit
 					(name "A")
@@ -14988,7 +14994,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "4251884a-a4e6-418b-b1ba-1b0c57bcf58f")
+			(tstamps "ed612d61-db96-41a7-892c-23757dfd6cc8")
 			(units
 				(unit
 					(name "A")
@@ -15064,7 +15070,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "05501008-f29e-4165-a52c-972098fe2736")
+			(tstamps "426b8555-cd72-4a5a-a902-d3f0ad8e95b3")
 			(units
 				(unit
 					(name "A")
@@ -15134,7 +15140,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "2bb947e8-ce58-4ef6-a76d-686d60b173f4")
+			(tstamps "6e520743-5ec4-4e8a-9e36-73cc890e8f48")
 			(units
 				(unit
 					(name "A")
@@ -15198,7 +15204,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "81657e76-e884-4907-ab04-def6c5b3ea5d")
+			(tstamps "37f8b5de-6cef-4fc2-bdbd-785fc0f5e83c")
 			(units
 				(unit
 					(name "A")
@@ -15265,7 +15271,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "a9680515-aa5c-47d8-bee8-3587026e75d6")
+			(tstamps "5340f64a-be86-4dac-872c-806ac066b018")
 			(units
 				(unit
 					(name "A")
@@ -15341,7 +15347,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "dd2fd4d3-f091-497b-b20a-f8b0883f8b97")
+			(tstamps "bffe6782-0e04-45f7-b7d9-e885409a2c17")
 			(units
 				(unit
 					(name "A")
@@ -15417,7 +15423,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "e7bce1e0-85b1-424a-a458-88cf26ea984b")
+			(tstamps "96b92f11-74a2-497c-99e8-51b0d7244fb6")
 			(units
 				(unit
 					(name "A")
@@ -15493,7 +15499,7 @@
 				(names "/07 Potencia y conmutacion/")
 				(tstamps "/a07c0a07-0000-4000-8000-000000000007/")
 			)
-			(tstamps "bb508ed0-1d84-4526-b44c-b90f60ca72fe")
+			(tstamps "b9c6ccc4-fb81-43ed-a7a2-51e793dba670")
 			(units
 				(unit
 					(name "A")
@@ -15571,7 +15577,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "d18fe48e-b526-419f-bb1e-1c29f7a117af")
+			(tstamps "ee322054-1286-496b-83a8-78471031bfbd")
 			(units
 				(unit
 					(name "A")
@@ -15631,7 +15637,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "9826e076-3584-4b50-b664-0248849949e6")
+			(tstamps "9a6bb1c6-3691-48d6-9f99-caef7a3911e6")
 			(units
 				(unit
 					(name "A")
@@ -15691,7 +15697,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "c238a24d-46e3-493c-aad8-908455dd72d0")
+			(tstamps "b4f7f293-f1ad-4300-9273-201de90b03e4")
 			(units
 				(unit
 					(name "A")
@@ -15751,7 +15757,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "f427b467-33bb-4ccf-80f6-828a42fa8409")
+			(tstamps "960e8c94-63f8-4b27-a493-2b9e9a962a3c")
 			(units
 				(unit
 					(name "A")
@@ -15811,7 +15817,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "91a0b5f0-046b-42d0-96ce-4a5f4c442af4")
+			(tstamps "5e991691-e617-4518-a995-9cd45a44bf8b")
 			(units
 				(unit
 					(name "A")
@@ -15871,7 +15877,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "4fccc622-9390-42b9-bf7a-8976090241f3")
+			(tstamps "42b4826d-24be-4bb0-abb8-b909950c9a42")
 			(units
 				(unit
 					(name "A")
@@ -15929,7 +15935,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "fee6374a-bb12-4603-b402-f75c3e39529e")
+			(tstamps "2234a96b-aafe-47ae-9865-7d81092a4367")
 			(units
 				(unit
 					(name "A")
@@ -15987,7 +15993,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "740ef22c-a80e-4e84-a372-8b0c4c6b6fc3")
+			(tstamps "1e1e0110-f97e-436c-9b05-b9c9900386d9")
 			(units
 				(unit
 					(name "A")
@@ -16045,7 +16051,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "927f96f6-1b1c-4afa-bb58-a0ea2fe7e718")
+			(tstamps "e2ddf592-1fa2-49d8-bbaa-1f60f3f6263b")
 			(units
 				(unit
 					(name "A")
@@ -16103,7 +16109,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "5893490b-bfb3-4f9f-9183-1db54553459a")
+			(tstamps "ebc29397-ca34-448d-aea5-b0f4bdfe7eec")
 			(units
 				(unit
 					(name "A")
@@ -16161,7 +16167,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "3921f8d5-f03e-47d4-9ec3-9526ab88a7f6")
+			(tstamps "6b7461d0-2a6f-476b-b181-daa739cc25c9")
 			(units
 				(unit
 					(name "A")
@@ -16219,7 +16225,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "6505db3f-f88d-4640-b0e0-53edf3a0c44a")
+			(tstamps "8a76975d-a649-4c12-b56c-53807d62cea0")
 			(units
 				(unit
 					(name "A")
@@ -16279,7 +16285,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "09401fae-36e7-474a-8e6a-7f02091d4ccc")
+			(tstamps "43cd6f75-43b8-497b-a38f-62f255cf0685")
 			(units
 				(unit
 					(name "A")
@@ -16337,7 +16343,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "a66373cf-450c-4399-a757-ec680052965f")
+			(tstamps "257fb171-81c3-46e7-9121-f59f5213dc29")
 			(units
 				(unit
 					(name "A")
@@ -16395,7 +16401,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "880d2e63-7e73-4cbc-ab6d-791efb667c25")
+			(tstamps "c8b8526a-6ea5-4a3e-abe9-422eae7ae6df")
 			(units
 				(unit
 					(name "A")
@@ -16455,7 +16461,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "64da215f-44ca-49fe-b88a-3e7b3d09dd9e")
+			(tstamps "818558d8-f50d-47c9-9436-29faf6dd08b4")
 			(units
 				(unit
 					(name "A")
@@ -16513,7 +16519,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "a28053e2-d29f-4dcb-be58-66064a3a17de")
+			(tstamps "7a7c4572-1ea3-4a07-8ae8-330326828dc7")
 			(units
 				(unit
 					(name "A")
@@ -16571,7 +16577,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "c7a5b2b5-7cd6-451d-94e8-e754d9e8786a")
+			(tstamps "54c1be0b-9758-4612-b66e-05a12b07f8d9")
 			(units
 				(unit
 					(name "A")
@@ -16631,7 +16637,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "7942636e-7a15-4aa0-a6f2-a6b3af83d4bd")
+			(tstamps "abdf8ccd-04c7-489b-b7ca-f53ad1763991")
 			(units
 				(unit
 					(name "A")
@@ -16689,7 +16695,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "b2aea948-dea8-434c-8148-9f2faa676ca3")
+			(tstamps "96309cd8-4810-4809-be37-8e2bd9bbd01c")
 			(units
 				(unit
 					(name "A")
@@ -16749,7 +16755,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "0c128f67-28c9-43ad-9e57-7ddcba61eacc")
+			(tstamps "e2a2a1c9-1d57-4569-bb38-55d89df85c7e")
 			(units
 				(unit
 					(name "A")
@@ -16807,7 +16813,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "020e9178-4894-43e0-a9c2-22cc47bd1485")
+			(tstamps "58a3da84-44bd-4848-b0d1-491f588e76e4")
 			(units
 				(unit
 					(name "A")
@@ -16895,7 +16901,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "8a48729f-1f6c-47d1-bdb7-76333aa02f90")
+			(tstamps "0d7519bd-82d5-4754-b207-784b2d0684fb")
 			(units
 				(unit
 					(name "A")
@@ -16971,7 +16977,7 @@
 				(names "/08 Alimentacion 12 V y USB/")
 				(tstamps "/a08c0a08-0000-4000-8000-000000000008/")
 			)
-			(tstamps "1bb1b2f1-6f7b-42d0-b53f-a98f429bec84")
+			(tstamps "c8c40b2a-7809-4ff1-a91d-2c636e3cbb65")
 			(units
 				(unit
 					(name "A")
@@ -17041,7 +17047,7 @@
 				(names "/09 Test points y DS18B20/")
 				(tstamps "/a09c0a09-0000-4000-8000-000000000009/")
 			)
-			(tstamps "030fc520-0af1-4029-a886-47aaef8b8248")
+			(tstamps "bb15f20f-1b23-4858-95be-5b18c73f70c6")
 			(units
 				(unit
 					(name "A")
@@ -17101,7 +17107,7 @@
 				(names "/09 Test points y DS18B20/")
 				(tstamps "/a09c0a09-0000-4000-8000-000000000009/")
 			)
-			(tstamps "94d2b607-df24-4cbb-920b-c14fccd84ef3")
+			(tstamps "fb70c37c-e632-4520-86c5-175f7ed97fec")
 			(units
 				(unit
 					(name "A")
@@ -17162,7 +17168,7 @@
 				(names "/09 Test points y DS18B20/")
 				(tstamps "/a09c0a09-0000-4000-8000-000000000009/")
 			)
-			(tstamps "c357204e-c357-4345-8c9d-ce5236e69b9e")
+			(tstamps "d71aff2f-536a-446e-bcb9-ec4d2c7a4319")
 			(units
 				(unit
 					(name "A")
@@ -17222,7 +17228,7 @@
 				(names "/09 Test points y DS18B20/")
 				(tstamps "/a09c0a09-0000-4000-8000-000000000009/")
 			)
-			(tstamps "5509ac06-c474-4aac-ab91-1b1892dee48a")
+			(tstamps "a33ac866-8bc7-443b-ae08-5a217bf4b206")
 			(units
 				(unit
 					(name "A")
@@ -17279,7 +17285,7 @@
 				(names "/09 Test points y DS18B20/")
 				(tstamps "/a09c0a09-0000-4000-8000-000000000009/")
 			)
-			(tstamps "23bf1107-3835-4008-a164-1a522c0c3c18")
+			(tstamps "0ba42543-63b4-4739-9fee-5525c709fd27")
 			(units
 				(unit
 					(name "A")
@@ -17336,7 +17342,7 @@
 				(names "/09 Test points y DS18B20/")
 				(tstamps "/a09c0a09-0000-4000-8000-000000000009/")
 			)
-			(tstamps "3588396d-414e-4395-a45d-54151922efe0")
+			(tstamps "7e7d7754-cea1-4578-b146-918b4f884a61")
 			(units
 				(unit
 					(name "A")
@@ -17393,7 +17399,7 @@
 				(names "/09 Test points y DS18B20/")
 				(tstamps "/a09c0a09-0000-4000-8000-000000000009/")
 			)
-			(tstamps "2ca925a7-cf63-4057-a40d-f4c26f965e13")
+			(tstamps "b2710ce3-dcd9-49d1-ba87-411ae8386702")
 			(units
 				(unit
 					(name "A")
@@ -17450,7 +17456,7 @@
 				(names "/09 Test points y DS18B20/")
 				(tstamps "/a09c0a09-0000-4000-8000-000000000009/")
 			)
-			(tstamps "f6ac94fd-9033-44dc-b487-2659391c5d3c")
+			(tstamps "08c50dc5-c19c-4f95-968b-6cd2e301fe0f")
 			(units
 				(unit
 					(name "A")
@@ -17507,7 +17513,7 @@
 				(names "/09 Test points y DS18B20/")
 				(tstamps "/a09c0a09-0000-4000-8000-000000000009/")
 			)
-			(tstamps "6f8fe803-9077-45b8-a637-4719b629d153")
+			(tstamps "54ae15d9-7926-4657-b689-4c5184f80c39")
 			(units
 				(unit
 					(name "A")
@@ -17564,7 +17570,7 @@
 				(names "/09 Test points y DS18B20/")
 				(tstamps "/a09c0a09-0000-4000-8000-000000000009/")
 			)
-			(tstamps "9816c3ac-d225-4f33-91f5-4f060008b0e4")
+			(tstamps "c38a7fbe-c7ce-4c79-a0ac-279c81103ef4")
 			(units
 				(unit
 					(name "A")
@@ -17621,7 +17627,7 @@
 				(names "/09 Test points y DS18B20/")
 				(tstamps "/a09c0a09-0000-4000-8000-000000000009/")
 			)
-			(tstamps "dd31ebb1-c3ba-4b31-be12-9dae2c84200a")
+			(tstamps "ac54372e-9f0b-4d41-babe-5fcc6e729b1d")
 			(units
 				(unit
 					(name "A")
@@ -17678,7 +17684,7 @@
 				(names "/09 Test points y DS18B20/")
 				(tstamps "/a09c0a09-0000-4000-8000-000000000009/")
 			)
-			(tstamps "2c89a029-d668-4f2e-a7ed-c067f3b607dd")
+			(tstamps "de9b2233-05a4-48db-bb84-324af21c3080")
 			(units
 				(unit
 					(name "A")
@@ -17735,7 +17741,7 @@
 				(names "/09 Test points y DS18B20/")
 				(tstamps "/a09c0a09-0000-4000-8000-000000000009/")
 			)
-			(tstamps "4267ac1b-dd75-41c2-846d-c532020db736")
+			(tstamps "3664ee9f-51ac-4109-8bdd-442ef000df0d")
 			(units
 				(unit
 					(name "A")
@@ -17792,7 +17798,7 @@
 				(names "/09 Test points y DS18B20/")
 				(tstamps "/a09c0a09-0000-4000-8000-000000000009/")
 			)
-			(tstamps "5c8cc684-ed78-4ae8-a32d-a9ba7c21da11")
+			(tstamps "36eb2fcc-c808-4eac-a0c8-63bf8db0e6b2")
 			(units
 				(unit
 					(name "A")
@@ -17849,7 +17855,7 @@
 				(names "/09 Test points y DS18B20/")
 				(tstamps "/a09c0a09-0000-4000-8000-000000000009/")
 			)
-			(tstamps "e956bee4-89a6-45b1-a1a3-ff5a7dad6922")
+			(tstamps "93569208-a4ff-47ec-8ca3-184fc0af7a9a")
 			(units
 				(unit
 					(name "A")
@@ -17906,7 +17912,7 @@
 				(names "/09 Test points y DS18B20/")
 				(tstamps "/a09c0a09-0000-4000-8000-000000000009/")
 			)
-			(tstamps "5ad2e682-5dad-45cf-9bd1-496a1e4b8326")
+			(tstamps "37660732-15c7-4ec7-9c98-9e0abd0d71dc")
 			(units
 				(unit
 					(name "A")
@@ -17963,7 +17969,7 @@
 				(names "/09 Test points y DS18B20/")
 				(tstamps "/a09c0a09-0000-4000-8000-000000000009/")
 			)
-			(tstamps "bfdd2f98-617e-4465-8a20-db449cc60cf9")
+			(tstamps "e8fa38ee-0fdd-4f7c-8fcc-319434ddbd2f")
 			(units
 				(unit
 					(name "A")
@@ -18020,7 +18026,7 @@
 				(names "/09 Test points y DS18B20/")
 				(tstamps "/a09c0a09-0000-4000-8000-000000000009/")
 			)
-			(tstamps "9c6d89ec-ff0b-41d6-bbbf-57bcda055af7")
+			(tstamps "a412ced8-fd6f-4f05-bfad-19c5e0750811")
 			(units
 				(unit
 					(name "A")
@@ -18077,7 +18083,7 @@
 				(names "/09 Test points y DS18B20/")
 				(tstamps "/a09c0a09-0000-4000-8000-000000000009/")
 			)
-			(tstamps "adb2eef4-f1ca-4e03-be1f-e71679e22f07")
+			(tstamps "e126ce40-68f6-4911-900a-9fbde083c40c")
 			(units
 				(unit
 					(name "A")
@@ -18134,7 +18140,7 @@
 				(names "/09 Test points y DS18B20/")
 				(tstamps "/a09c0a09-0000-4000-8000-000000000009/")
 			)
-			(tstamps "d499f7ea-ff6d-42ff-8e2e-8197f3aed467")
+			(tstamps "20d3c8d5-678c-4347-afe1-bf41680eeb83")
 			(units
 				(unit
 					(name "A")
@@ -20070,6 +20076,42 @@
 		)
 		(libpart
 			(lib "V7A")
+			(part "Trazador_D_DualCC")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "Trazador_D_DualCC")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "A2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "V7A")
 			(part "Trazador_FUSE")
 			(fields
 				(field
@@ -21351,7 +21393,7 @@
 		(net
 			(code "9")
 			(name "ADC_CS")
-			(class "Default")
+			(class "CLK")
 			(node
 				(ref "R17")
 				(pin "1")
@@ -21367,7 +21409,7 @@
 		(net
 			(code "10")
 			(name "ADC_CS_F")
-			(class "Default")
+			(class "CLK")
 			(node
 				(ref "R17")
 				(pin "2")
@@ -21383,7 +21425,7 @@
 		(net
 			(code "11")
 			(name "ADC_DIN")
-			(class "Default")
+			(class "CLK")
 			(node
 				(ref "R19")
 				(pin "1")
@@ -21399,7 +21441,7 @@
 		(net
 			(code "12")
 			(name "ADC_DIN_F")
-			(class "Default")
+			(class "CLK")
 			(node
 				(ref "R19")
 				(pin "2")
@@ -21415,7 +21457,7 @@
 		(net
 			(code "13")
 			(name "ADC_DOUT")
-			(class "Default")
+			(class "CLK")
 			(node
 				(ref "R20")
 				(pin "2")
@@ -21431,7 +21473,7 @@
 		(net
 			(code "14")
 			(name "ADC_DOUT_F")
-			(class "Default")
+			(class "CLK")
 			(node
 				(ref "R20")
 				(pin "1")
@@ -21447,7 +21489,7 @@
 		(net
 			(code "15")
 			(name "ADC_DRDY")
-			(class "Default")
+			(class "CLK")
 			(node
 				(ref "R21")
 				(pin "2")
@@ -21463,7 +21505,7 @@
 		(net
 			(code "16")
 			(name "ADC_DRDY_F")
-			(class "Default")
+			(class "CLK")
 			(node
 				(ref "R21")
 				(pin "1")
@@ -21479,7 +21521,7 @@
 		(net
 			(code "17")
 			(name "ADC_SCLK")
-			(class "Default")
+			(class "CLK")
 			(node
 				(ref "R18")
 				(pin "1")
@@ -21495,7 +21537,7 @@
 		(net
 			(code "18")
 			(name "ADC_SCLK_F")
-			(class "Default")
+			(class "CLK")
 			(node
 				(ref "R18")
 				(pin "2")
@@ -21511,7 +21553,7 @@
 		(net
 			(code "19")
 			(name "ADC_SYNC")
-			(class "Default")
+			(class "CLK")
 			(node
 				(ref "R16")
 				(pin "2")
@@ -21533,7 +21575,7 @@
 		(net
 			(code "20")
 			(name "AIN0N")
-			(class "Default")
+			(class "DIFF")
 			(node
 				(ref "C20")
 				(pin "2")
@@ -21554,7 +21596,7 @@
 		(net
 			(code "21")
 			(name "AIN0P")
-			(class "Default")
+			(class "DIFF")
 			(node
 				(ref "C20")
 				(pin "1")
@@ -21581,7 +21623,7 @@
 		(net
 			(code "22")
 			(name "AIN1N")
-			(class "Default")
+			(class "DIFF")
 			(node
 				(ref "C21")
 				(pin "2")
@@ -21602,7 +21644,7 @@
 		(net
 			(code "23")
 			(name "AIN1P")
-			(class "Default")
+			(class "DIFF")
 			(node
 				(ref "C21")
 				(pin "1")
@@ -21629,7 +21671,7 @@
 		(net
 			(code "24")
 			(name "AIN2N")
-			(class "Default")
+			(class "DIFF")
 			(node
 				(ref "C22")
 				(pin "2")
@@ -21650,7 +21692,7 @@
 		(net
 			(code "25")
 			(name "AIN2P")
-			(class "Default")
+			(class "DIFF")
 			(node
 				(ref "C22")
 				(pin "1")
@@ -21671,7 +21713,7 @@
 		(net
 			(code "26")
 			(name "AIN3N")
-			(class "Default")
+			(class "DIFF")
 			(node
 				(ref "C23")
 				(pin "2")
@@ -21692,7 +21734,7 @@
 		(net
 			(code "27")
 			(name "AIN3P")
-			(class "Default")
+			(class "DIFF")
 			(node
 				(ref "C23")
 				(pin "1")
@@ -21843,14 +21885,14 @@
 			)
 			(node
 				(ref "D23")
-				(pin "1")
-				(pinfunction "K_1")
+				(pin "2")
+				(pinfunction "K_2")
 				(pintype "passive")
 			)
 			(node
 				(ref "D24")
-				(pin "1")
-				(pinfunction "K_1")
+				(pin "2")
+				(pinfunction "K_2")
 				(pintype "passive")
 			)
 			(node
@@ -21960,7 +22002,7 @@
 		(net
 			(code "37")
 			(name "CLK_8192")
-			(class "Default")
+			(class "CLK")
 			(node
 				(ref "R22")
 				(pin "2")
@@ -21981,7 +22023,7 @@
 		(net
 			(code "38")
 			(name "CLK_RAW")
-			(class "Default")
+			(class "CLK")
 			(node
 				(ref "R22")
 				(pin "1")
@@ -23429,7 +23471,7 @@
 		(net
 			(code "65")
 			(name "I_OUTN")
-			(class "Default")
+			(class "DIFF")
 			(node
 				(ref "R11")
 				(pin "1")
@@ -23457,7 +23499,7 @@
 		(net
 			(code "66")
 			(name "I_OUTP")
-			(class "Default")
+			(class "DIFF")
 			(node
 				(ref "R10")
 				(pin "1")
@@ -23638,7 +23680,7 @@
 		(net
 			(code "75")
 			(name "OSC_OE")
-			(class "Default")
+			(class "CLK")
 			(node
 				(ref "R23")
 				(pin "2")
@@ -23901,14 +23943,26 @@
 			)
 			(node
 				(ref "D23")
-				(pin "2")
-				(pinfunction "A_2")
+				(pin "1")
+				(pinfunction "A1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D23")
+				(pin "3")
+				(pinfunction "A2_3")
 				(pintype "passive")
 			)
 			(node
 				(ref "D24")
-				(pin "2")
-				(pinfunction "A_2")
+				(pin "1")
+				(pinfunction "A1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D24")
+				(pin "3")
+				(pinfunction "A2_3")
 				(pintype "passive")
 			)
 			(node
@@ -24497,7 +24551,7 @@
 		(net
 			(code "102")
 			(name "SD_SCK")
-			(class "Default")
+			(class "CLK")
 			(node
 				(ref "J8")
 				(pin "1")
@@ -24797,7 +24851,7 @@
 		(net
 			(code "115")
 			(name "TFT_SCK")
-			(class "Default")
+			(class "CLK")
 			(node
 				(ref "J7")
 				(pin "1")
@@ -24984,7 +25038,7 @@
 		(net
 			(code "124")
 			(name "USB_DM")
-			(class "Default")
+			(class "DIFF")
 			(node
 				(ref "D3")
 				(pin "3")
@@ -25019,7 +25073,7 @@
 		(net
 			(code "125")
 			(name "USB_DP")
-			(class "Default")
+			(class "DIFF")
 			(node
 				(ref "D3")
 				(pin "1")
@@ -25119,7 +25173,7 @@
 		(net
 			(code "129")
 			(name "V2_OUTN")
-			(class "Default")
+			(class "DIFF")
 			(node
 				(ref "R69")
 				(pin "1")
@@ -25148,7 +25202,7 @@
 		(net
 			(code "130")
 			(name "V2_OUTP")
-			(class "Default")
+			(class "DIFF")
 			(node
 				(ref "R68")
 				(pin "1")
@@ -25374,7 +25428,7 @@
 		(net
 			(code "137")
 			(name "V_OUTN")
-			(class "Default")
+			(class "DIFF")
 			(node
 				(ref "R9")
 				(pin "1")
@@ -25396,7 +25450,7 @@
 		(net
 			(code "138")
 			(name "V_OUTP")
-			(class "Default")
+			(class "DIFF")
 			(node
 				(ref "R8")
 				(pin "1")
@@ -25439,7 +25493,7 @@
 		(net
 			(code "141")
 			(name "XTAL_N")
-			(class "Default")
+			(class "CLK")
 			(node
 				(ref "C40")
 				(pin "1")
@@ -25461,7 +25515,7 @@
 		(net
 			(code "142")
 			(name "XTAL_P")
-			(class "Default")
+			(class "CLK")
 			(node
 				(ref "C39")
 				(pin "1")

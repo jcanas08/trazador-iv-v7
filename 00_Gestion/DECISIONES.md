@@ -563,3 +563,22 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
 - **Evidencia:** `BOM_V7_UNIFICADO.csv`, `BOM_V7_UNIFICADO_verificado_final.csv`,
   `CPL_V7_P1C.csv`, `COSTO_P1C_ESCENARIOS.csv`, `REPORTE_P1C.md`, verificación en vivo con
   `verificar_bom_jlc.py --qty 5`.
+
+## D-042 · Corrección de pin/pad D23/D24 y shield J4 (P2b)
+
+- **Fecha:** 2026-12-10 · **Estado:** **CERRADA** (corrección de pinout; no cambia requisitos)
+- **Contexto:** `kicad-ops pinpad 03_Hardware/V7/placa_unica` (nuevo verbo 0.2.0) detectó 1 pin
+  sin pad (J4 `S1`), 4 nets del PCB distintas del netlist y 2 pads sin net en D23/D24. El
+  datasheet Diodes Inc. del MBR30200CT dice pin 1 = A1, pin 2 = K, pin 3 = A2; el símbolo
+  `Trazador_D` tenía 1 = K y 2 = A, dejaba A2 flotante y habría invertido el diodo en el cobre
+  (ánodo en BANCO+, cátodo en PGND: corto del banco al energizar).
+- **Decisión:** crear `V7A:Trazador_D_DualCC` (A1/K/A2); D23/D24 con A1 y A2 a `PGND`, K a
+  `BANCO+`; renumerar los 4 pads `SH` de J4 a `S1` y atarlos a `GND`. El PCB se corrigió con
+  `03_Hardware/V7/tools_p2b/fix_pinpad_p2b.py`; respaldo en
+  `00_Gestion/backup_p2b_pinpad_20261210_032338/`.
+- **Verificación:** ERC 0/0; `pinpad` PASS (0 pines sin pad, 0 nets PCB≠netlist, 0 pads sin net;
+  solo H1-H4 extra, que son agujeros M3); `netdiff` 100 % (163/163 nets, 756/756 conexiones).
+  No cambia BOM ni CPL.
+- **Archivos:** `03_Hardware/V7/tools_p1b/gen_sheets_p1b.py`, `07_Power.kicad_sch`,
+  `lib/V7A.kicad_sym`, `Trazador_V7A_Unica.kicad_pcb`, `POTENCIA_V7.md`, `MAPA_NETS_P1.md`,
+  `00_Gestion/REPORTE_PINPAD_2026-12-10.md`.

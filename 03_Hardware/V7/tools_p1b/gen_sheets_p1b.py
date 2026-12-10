@@ -98,6 +98,10 @@ SYMS = {
     "Trazador_D": sym("Trazador_D", "D", [
         ("1", "K", "passive", 5.08, 0, 180),
         ("2", "A", "passive", -5.08, 0, 0)]),
+    "Trazador_D_DualCC": sym("Trazador_D_DualCC", "D", [
+        ("1", "A1", "passive", -7.62, 2.54, 0),
+        ("2", "K", "passive", 7.62, 0, 180),
+        ("3", "A2", "passive", -7.62, -2.54, 0)]),
     "Trazador_OPTO": sym("Trazador_OPTO", "U", [
         ("1", "A", "input", -7.62, 2.54, 0),
         ("2", "K", "input", -7.62, -2.54, 0),
@@ -223,10 +227,12 @@ def gen_power():
           {"1": "BANCO+", "2": "PGND"}, desc="Banco capacitivo 2200 uF/100 V")
     A("D20", "Trazador_D", "SMCJ110A", FPS["SMC"], "C2990111", "SMCJ110A", 147.32, 111.76,
       {"1": "BANCO+", "2": "PGND"}, desc="TVS del banco 110 V")
-    A("D23", "Trazador_D", "MBR30200CT", FPS["TO220"], "C7502759", "MBR30200CT", 147.32, 132.08,
-      {"1": "BANCO+", "2": "PGND"}, desc="Diodo de libre circulacion del banco")
-    A("D24", "Trazador_D", "MBR30200CT", FPS["TO220"], "C7502759", "MBR30200CT", 147.32, 147.32,
-      {"1": "BANCO+", "2": "PGND"}, desc="Diodo de libre circulacion del banco")
+    A("D23", "Trazador_D_DualCC", "MBR30200CT", FPS["TO220"], "C7502759", "MBR30200CT", 147.32, 132.08,
+      {"1": "PGND", "2": "BANCO+", "3": "PGND"},
+      desc="Diodo de libre circulacion del banco (A1/A2 a PGND, K a BANCO+)")
+    A("D24", "Trazador_D_DualCC", "MBR30200CT", FPS["TO220"], "C7502759", "MBR30200CT", 147.32, 147.32,
+      {"1": "PGND", "2": "BANCO+", "3": "PGND"},
+      desc="Diodo de libre circulacion del banco (A1/A2 a PGND, K a BANCO+)")
     for i, y in enumerate([167.64, 182.88, 198.12, 213.36], 1):
         A(f"R_BLEED{i}", "Trazador_R", "100k", FPS["R1206"], "C17900", "1206W4F1003T5E", 147.32, y,
           {"1": "BANCO+", "2": "PGND"}, desc="Bleed permanente del banco")
@@ -374,6 +380,8 @@ def gen_power():
         (400, 72, "ENCLAVAMIENTO: Vbanco < 5 V (SAFE5) antes de cerrar Q1; con panel invertido", 1.8),
         (400, 78, "y banco cargado un FET ve 199,4 V (riesgo D-009, ensayo de polaridad inversa).", 1.8),
         (400, 92, "U19: AMC1311B del canal Vbanco (AIN3). Salida referida a GND (GND2).", 1.8),
+        (400, 104, "D23/D24 MBR30200CT: pin 1/3 anodos a PGND, pin 2 catodo comun a BANCO+;", 1.8),
+        (400, 110, "dos mitades en paralelo por empaque: 15 A por mitad, 30 A por empaque.", 1.8),
     ]
     sh.notes = notes
     return sh

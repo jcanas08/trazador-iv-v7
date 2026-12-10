@@ -36,6 +36,10 @@ alias en el texto. `SHUNT_SNS_N` es `HGND_I`; se usa `HGND_I`.
 | `GND1_HV` | U16 B0303S pin 3 | AMC1311B pin 3/4, divisores | TP8 | ISO_V | 0 V aislado = PGND; no unir a GND |
 | `HGND_I` | RS pad S− | AMC3301 INN, VDD1 decoupling | TP7 | ISO_HI | Flota a PANEL+; ranura 8 mm |
 
+**D23/D24 (MBR30200CT, TO-220-3):** pin 1 = A1 y pin 3 = A2 van a `PGND`; pin 2 = K va a
+`BANCO+`. El símbolo es `V7A:Trazador_D_DualCC`; no usar el `Trazador_D` de 2 pines. El datasheet
+Diodes Inc. da 15 A por mitad y 30 A por empaque; con D23 y D24 (4 mitades) el clamp es de 60 A.
+
 ## 3. Sensado de corriente (B11)
 
 | Net | Origen | Destino | Conector/TP | Clase | Nota |

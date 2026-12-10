@@ -82,8 +82,27 @@ pendiente con dueño y fecha.
   traslado 1,0 % da **2,97 %**, en el límite de REQ-MET-04. La cadena sola da 0,94 %.
 - Plan de ensayo de 22 puntos en `07_Diseno_V7/PLAN_ENSAYO_V7.md`; handoff en
   `00_Gestion/HANDOFF_P2.md`; ERC/PDF/tabla en `00_Gestion/qa_visual/p1e/`.
-- Pendiente: aprobación de la lista de excepciones del BOM; P2a (colocación), P2b (ruteo),
-  P2c (paquete). No se ordenó, no se pagó, no se fabricó.
+- Pendiente: aprobación de la lista de excepciones del BOM; P2b (ruteo) y P2c (paquete).
+  P2a quedó cerrado el 2026-12-10. No se ordenó, no se pagó, no se fabricó.
+
+## 0d. Estado P2a/P2b (2026-12-10)
+
+- **P2a cerrado:** PCB `Trazador_V7A_Unica.kicad_pcb` de 150×230 mm, 4 capas, 275 componentes
+  y 4 agujeros M3; colocación por hojas con empaquetado en rejilla de 0,5 mm; 0 solapes de
+  courtyard y 0 violaciones de clearance HV/ISO tras las correcciones (R51/J11, R52/R49,
+  R31/C42, R86/C86, R87/C87). Tag `v7-p2a`.
+- **P2b en curso (gate no pasado):** netclasses HV 25 / ISO 16 / PWR 20 / CLK 18 / DIFF 10 /
+  RF 2 / Default 51; `.kicad_dru` reparado (7 reglas activas). `kicad-ops board` detectó 3
+  solapes que `kicad-cli` no veía (D23/D24, Q2/U16, C58/H1) y se corrigieron. Ruteo **no
+  ejecutado**: 0 pistas, 499 objetos no conectados. Sin tag `v7-p2b`.
+- **D-042 (pin/pad):** `kicad-ops pinpad` 0.2.0 encontró el shield J4 (`S1` vs pads `SH`) y el
+  pinout invertido de D23/D24 (MBR30200CT: 1=A1, 2=K, 3=A2). Se creó `Trazador_D_DualCC`,
+  A1/A2→PGND y K→BANCO+, y se renumeraron los pads de J4 a `S1`. Verificación: ERC 0/0,
+  `pinpad` PASS, `netdiff` 100 % (163/163 nets, 756/756 conexiones).
+- **Pendiente:** ruteo manual de 163 nets, triaje de 199 warnings `silk_over_copper`, DRC/DFM
+  final y P2c (Gerbers/CPL/STEP/PEDIDO_LISTO). No se ordenó, no se pagó, no se fabricó.
+- **Evidencia:** `00_Gestion/REPORTE_PINPAD_2026-12-10.md`, `REPORTE_P2B_REGLAS.md`,
+  `00_Gestion/qa_visual/p2b/`, `00_Gestion/DECISIONES.md` D-042.
 
 ## 1. Matriz de evidencia P1
 
@@ -117,7 +136,7 @@ pendiente con dueño y fecha.
 | Polaridad inversa + banco cargado: 199,4 V en un FET | IRFP4668 200 V a 0 % de margen; IRFP4568 150 V en avalancha | Enclavamiento duro Vbanco<5 V + ensayo; riesgo aceptado y documentado (D-009) | Diseño/ensayo | 2027-01-31 |
 | Plan de ensayo de 22 puntos escrito (P1e) | Criterio operativo en PLAN_ENSAYO_V7.md; ejecución en prototipo | Plan listo, ensayo pendiente | Ensayo/P2; dueño Atenea/solicitante; 2027-01-15 |
 | D-026: celda de referencia UAM sin confirmar | Sin G ≤1 % no se verifica U(k=2) ≤3 % | Confirmar celda, certificado y dos puntos; si no, caracterización | Solicitante | 2027-01-15 |
-| ERC: 8 advertencias triadas (P1e) | No se congela el esquemático único (no existe; P1b pendiente) | D-033 a P1b (GND1 + huellas); insumos congelados en REVISION_P1E.md | Layout/P2 | 2026-12-31 |
+| ERC final 0/0; 199 warnings de serigrafía y 499 unconnected por ruteo | El esquemático no se congela hasta cerrar P2b; la serigrafía no es eléctrica | Triar `silk_over_copper` y rutear; evidencia en `REPORTE_P2B_REGLAS.md` y `REPORTE_PINPAD_2026-12-10.md` | Layout/P2 | 2027-01-31 |
 | PCB definitiva antes de cerrar arquitectura/precios/simulaciones | Repetir el ciclo de placas “intento” | D-034: no fabricar hasta cerrar D-009/errata 3, BOM P+S+C+X verificado, simulaciones y ERC/DRC | Solicitante | 2027-01-31 |
 | Surge del banco C134576 a 85/100 V | La TVS no es dump; riesgo de sobretensión | Ensayo de surge y secuencia estricta | Ensayo/P2 | 2027-01-31 |
 | Apertura de Q1 a 30 A con 5 µH | Avalancha/SOA en V7-B | Ensayo de apertura y cable ≤2 m/1 µH en prototipo | Ensayo/P2 | 2027-01-31 |

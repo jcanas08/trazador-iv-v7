@@ -207,8 +207,9 @@ Tres capas, en orden de actuación:
    apagado y `REV_FLAG` queda alto por el pull-up de 10 kΩ; con polaridad inversa el LED conduce,
    el fototransistor satura y `REV_FLAG` baja. `REV_FLAG` es una entrada del AND de habilitación
    de Q1: si está bajo, Q1 no cierra aunque el firmware lo ordene.
-4. **Clamp del banco:** D_REV = MBR30200CT (dual 30 A/200 V, dos mitades en paralelo = 60 A) de
-   PGND a BANCO+. La simulación de inversa (panel −100 V con Rs 3,3 Ω, Q1 cerrado 20 µs) muestra
+4. **Clamp del banco:** D_REV = 2× MBR30200CT (dual common-cathode 200 V; 15 A por mitad, 30 A
+   por empaque; con las cuatro mitades en paralelo = 60 A) de PGND a BANCO+. La simulación de
+   inversa (panel −100 V con Rs 3,3 Ω, Q1 cerrado 20 µs) muestra
    que el banco absorbe la corriente (se carga a −0,09 V), el D_REV solo lo clampa (38 µA) y el Q1
    lleva los 30 A durante ~20 µs hasta que el opto lo abre; el D_REV no se estresa. Si el opto
    falla, el Q1 sostiene 5,3 W (Tj ~65 °C) y el banco queda a −0,09 V; el manual exige desconectar
@@ -262,7 +263,7 @@ primaria no depende del opto.
 |---|---|---|---:|---|
 | F1 KLKD030 | 30 A, 600 VDC, I²t 1409 A²s | 30 A continuo; 5000 A de falla | 1,00× en corriente; 50 kA de ruptura | Respaldo de cableado/banco |
 | D1/D2 SMCJ110A | 110 VWM, 177 V clamp, 1,5 kW | 122 V ruptura; transitorios | 1,10× en tensión | Clamp transitorio |
-| D_REV MBR30200CT | 200 V, 30 A por mitad (60 A) | Clamp del banco; el Q1 lleva 30 A/20 µs | 2,0× en tensión | Clamp de polaridad |
+| D_REV 2× MBR30200CT | 200 V, 15 A por mitad; 30 A por empaque; 60 A con 4 mitades | Clamp del banco; el Q1 lleva 30 A/20 µs | 2,0× en tensión | Clamp de polaridad |
 | Q1 IRFP4568 | 150 V, 171 A, 5,9 mΩ | 100 V, 30 A | 1,5× V; 5,7× I | Corte |
 | Q2 IRFP250N | 200 V, 30 A, 75 mΩ | 100 V, 3 A | 2,0× V; 10× I | Descarga |
 | RS HoSRX3920 | 5 W, ±0,5 %, 25 ppm | 1,8 W a 30 A | 2,8× | Sensado |
