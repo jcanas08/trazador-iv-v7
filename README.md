@@ -22,9 +22,10 @@ definitiva hasta cerrar arquitectura, BOM completo y simulaciones (D-034).**
 **Avance 2026-12-10:** **P1 cerrado** (esquemático único de 275 componentes y 163 redes, ERC 0/0;
 BOM de 136 líneas, 96,18 USD/placa en ensamble manual) y **P2a cerrado** (PCB de 150×230 mm
 colocado, tag `v7-p2a`). **P2b en curso**: netclasses, `.kicad_dru`, `pinpad`/`netdiff` y DRC de
-colocación cerrados; el ruteo de 163 redes sigue pendiente (0 pistas, 499 unconnected de DRC).
-Mod_MED_V7 se cerró como insumo de nivel 3 (ERC 0, DRC 0, BOM 110/133 con LCSC y 9 gaps). No se
-ordenó, no se pagó, no se fabricó.
+colocación cerrados; el ruteo asistido con Freerouting dejó **3763 pistas, 508 vías, 20 objetos
+no conectados (10 nets) y 14 violaciones DRC** (8 errores). No se creó `v7-p2b`; faltan 10 nets
+para una sesión manual. Mod_MED_V7 se cerró como insumo de nivel 3 (ERC 0, DRC 0, BOM 110/133
+con LCSC y 9 gaps). No se ordenó, no se pagó, no se fabricó.
 
 ## Mapa
 

@@ -104,7 +104,7 @@ bloque,designador,funcion,descripcion,mpn,lcsc_pn,cantidad,montaje,dnp,en_techo,
 07_Power.kicad_sch,RD1,Resistencia de descarga externa 33R/200W,33R 200W | Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,RXLG-200W-33R-J,C47278851,1,MANUAL,,si,,,NETLIST,6.3392,37,OK
 02_Sense_I.kicad_sch,RS1,Shunt Kelvin 2 mOhm 5 W,2mOhm 5W 0.5% 25ppm | MED:Shunt_3920_4T_Kelvin,HoSRX3920-5W-2mR-0.5%,C18724174,1,MANUAL,,si,,shunt Kelvin,NETLIST,0.6572,11063,OK
 07_Power.kicad_sch,U16,"DC-DC aislado 3,3 V para el lado alto",B0303S-1WR3 | ModP_Local:SIP4_2.54mm,B0303S-1WR3,C7465185,1,MANUAL,,si,,,NETLIST,1.0631,7569,OK
-"05_Clock_Power.kicad_sch,08_Supplies.kicad_sch","U5,U22","Buck 120 V/0,65 A (pinout LM5164); 3,3 V",LM5169 | Package_SON:WSON-8-1EP_4x4mm_P0.8mm_EP2.6x3mm,LM5169FNGUR,C43351170,2,MANUAL,,si,,,NETLIST,5.0319,19,OK
+"05_Clock_Power.kicad_sch,08_Supplies.kicad_sch","U5,U22","Buck 120 V/0,65 A (pinout LM5164); 3,3 V",LM5169 | Package_SON:WSON-8-1EP_4x4mm_P0.8mm_EP2.6x3mm,LM5169FNGUR,C43351170,2,MANUAL,,si,"DigiKey 296-LM5169FNGURCT-ND, 128 en stock, 2.85 USD (2026-12-10); LM5017 C34355 stock 11629 (pierde PGOOD)",LCSC 0; comprar en DigiKey o usar LM5017 con supervisor,NETLIST,5.0319,0,SIN_STOCK
 05_Clock_Power.kicad_sch,NT1,Union unica GND1_HV a PGND,GND1_HV-PGND | NetTie:NetTie-2_SMD_Pad2.0mm,,-,1,COBRE,,no,,,NETLIST,,,COBRE
 05_Clock_Power.kicad_sch,NT2,Union unica PGND a GND,PGND-GND | NetTie:NetTie-2_SMD_Pad2.0mm,,-,1,COBRE,,no,,,NETLIST,,,COBRE
 02_Sense_I.kicad_sch,NT3,Kelvin: fuerza y sensado lado alto,VIN_FUSED-SHUNT_HI | NetTie:NetTie-2_SMD_Pad2.0mm,,-,1,COBRE,,no,,,NETLIST,,,COBRE

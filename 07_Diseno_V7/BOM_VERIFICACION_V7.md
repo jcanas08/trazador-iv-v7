@@ -42,6 +42,22 @@
 - C723512: 0; usar 39 kΩ 1 % o buscar equivalente 0,1 %.
 - C3151888: 0; usar C597289 (stock 15) o equivalente 100 V.
 
+## Actualización 2026-12-10 08:51 (LCSC en vivo)
+
+Segunda consulta del BOM contra LCSC/JLCPCB antes de cerrar el paquete de P2c:
+
+- **87 OK**, 45 `NO_ENCONTRADO` (30 son cobre TP/NT y 15 son las excepciones mecánicas
+  heredadas, no fallos) y **4 SIN_STOCK**: C2, C31/C32/C61/C62, C33/C63 y U5/U22.
+- **U5/U22 LM5169FNGUR:** LCSC C43351170 quedó en **0** (a las 02:47 había 19). No se cambia el
+  diseño: DigiKey tiene **296-LM5169FNGURCT-ND, 128 unidades a 2,85 USD** (consulta 2026-12-10).
+  Alternativa de diseño: LM5017 C34355 (stock 11.629) pierde PGOOD y exige supervisor.
+- Costo de componentes: 400,47 USD por 5 placas = **80,09 USD/placa** a precio LCSC. Si U5/U22 se
+  compran en DigiKey a 2,85 USD, el manual baja de 96,18 a **≈91,82 USD/placa**.
+- C2, C33/C63 y R29 siguen con alternativa (C277500, C597289 y C25783); C31/C32/C61/C62 y el
+  resto de excepciones requieren selección final antes de comprar.
+
+No se ordenó ni se pagó nada.
+
 ## Nota
 
 El BOM no inventa PNs: toda línea sin LCSC tiene una razón (herencia de Mod_MED, pieza

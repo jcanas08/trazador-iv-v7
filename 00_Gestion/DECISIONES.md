@@ -582,3 +582,30 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
 - **Archivos:** `03_Hardware/V7/tools_p1b/gen_sheets_p1b.py`, `07_Power.kicad_sch`,
   `lib/V7A.kicad_sym`, `Trazador_V7A_Unica.kicad_pcb`, `POTENCIA_V7.md`, `MAPA_NETS_P1.md`,
   `00_Gestion/REPORTE_PINPAD_2026-12-10.md`.
+
+## D-043 · Ruteo P2b: intento automático y bloqueo por 10 nets
+
+- **Fecha:** 2026-12-10 · **Estado:** **CERRADA como diagnóstico, no como gate**
+- **Contexto:** no hay sesión CAD manual; se usó Freerouting 2.6 sobre el DSN de KiCad, 4 capas,
+  en pasadas incrementales. La tarjeta pedía ruteo manual de potencia/sensado; se documenta la
+  desviación.
+- **Resultado:** mejor tablero con **3763 pistas, 508 vías, 20 objetos no conectados (10 nets)**
+  y **14 violaciones DRC** (8 errores: 5 clearance, 3 hole; 6 warnings: 4 silk, 2 dangling).
+  Las brechas de 6–170 mm son ramas completas; 46 pines finos quedaron sin fanout. Los parches
+  directos (`repair_*`) se descartaron porque crean decenas de cortos.
+- **Decisión:** no se crea `v7-p2b`; no se generan Gerbers definitivos; no se ordena ni se paga.
+  `tools_p2c/gen_fab.py` queda listo y se niega a generar mientras DRC no sea 0/0. Se requiere
+  ruteo manual de las 10 nets o via-in-pad/revisión de placement.
+- **Evidencia:** `00_Gestion/REPORTE_P2B_RUTEO.md`, `AUDITORIA_INTEGRAL_P2B.md`, DRC JSON.
+
+## D-044 · Reglas de ancho con neckdown y mínimo 0,10 mm
+
+- **Fecha:** 2026-12-10 · **Estado:** **CERRADA** (regla de DFM; no cambia el diseño eléctrico)
+- **Contexto:** el router deja stubs de 0,10–0,19 mm en pads finos; la regla plana de 1,0 mm
+  (PWR) y 3,0 mm (HV) los marcaba como error, y el mínimo de placa de 0,20 mm también.
+- **Decisión:** en `.kicad_dru`, los anchos de 1,0 mm (PWR) y 3,0 mm (HV) se exigen solo en
+  tramos **> 2 mm / > 3 mm**; los stubs cortos quedan exentos (neckdown). El mínimo de placa
+  baja a **0,10 mm** (JLC acepta 0,09 mm). El mínimo de señal en tramos largos sigue en 0,15 mm.
+- **Verificación:** `kicad-ops dru` carga 7 reglas; el DRC del tablero parcial elimina los 35
+  `track_width` y los 5 `copper_edge_clearance`.
+- **Archivos:** `03_Hardware/V7/placa_unica/Trazador_V7A_Unica.kicad_dru`.
