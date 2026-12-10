@@ -33,3 +33,13 @@ __pycache__/
 # ivx es un repo independiente con su propio .git
 tools/ivx/
 06_Investigacion/2026-11_Actualizacion_SoA/pvtrace/pvtrace_repo/
+
+# Repos independientes y respaldos locales
+Mod_MED_V7/
+**/.history/
+*.tar.gz
+
+# Resultados crudos de simulación D-009 (se regeneran; viven en disco)
+04_Simulacion/potencia_v7/d009_investigacion/resultados/topo_*.csv
+04_Simulacion/potencia_v7/d009_investigacion/resultados/apertura_*.csv
+04_Simulacion/potencia_v7/d009_investigacion/resultados/reversa_*.csv

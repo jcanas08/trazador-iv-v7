@@ -1,13 +1,13 @@
 # Estructura del proyecto Trazador I-V
 
-**Última actualización:** 2026-11-09 (reorganización completa del hub).
+**Última actualización:** 2026-12-09 (cierre P0: decisiones, estado, D-009 y organización del árbol).
 
 ## Mapa
 
 ```
 ~/Projects/Trazador/
 ├── README.md                  Índice maestro y regla de trabajo
-├── 00_Gestion/                Gobernanza: decisiones, roadmap, estructura, estado
+├── 00_Gestion/                Decisiones, roadmap, estructura, estado, sesión, handoff e investigación D-009
 ├── 01_Documentacion/          Teoría y documentación técnica (vault Obsidian)
 ├── 02_Firmware/               Código embebido (v6 histórico + v7 en desarrollo)
 ├── 03_Hardware/
@@ -16,27 +16,29 @@
 │   │   ├── esquematicos/      PDFs del esquemático (8 hojas)
 │   │   ├── fabricacion/       Layout, gerbers, CPL
 │   │   └── kicad_link ->      Proyecto KiCad vivo (no duplicar)
-│   ├── V7/                    Diseño nuevo (vacío hasta cerrar sensor/MCU)
+│   ├── V7/                    Diseño V7: KiCad, ERC, BOM, layout de trabajo (sin PCB definitiva)
 │   └── librerias/             Símbolos y footprints (easyeda2kicad)
 ├── 04_Simulacion/
-│   ├── ltspice/               Fuentes .asc/.lib/.net (V5 y V6)
+│   ├── ltspice/               Fuentes .asc/.lib/.net (V5, V6 y conmutación V7)
 │   ├── ngspice/               Testbenches propios (barrido capacitivo V7)
 │   ├── modelos/               Modelos de panel, relé, SCR, amplificadores
+│   ├── potencia_v7/           Envelope, criterios y d009_investigacion (7 topologías)
 │   └── resultados/            Salidas de simulación (analisis_v6)
 ├── 05_Biblioteca/             Papers, datasheets, normas, fichas, BibTeX
 ├── 06_Investigacion/
 │   ├── 2026-09_EstadoDelArte_V7/   Investigación de septiembre (histórica)
-│   └── 2026-11_Actualizacion_SoA/  Actualización de noviembre (esta sesión)
-├── 07_Diseno_V7/              Requisitos, factibilidad, notas, BOM, lista confirmada
+│   └── 2026-11_Actualizacion_SoA/  Actualización de noviembre
+├── 07_Diseno_V7/              Requisitos v1.18, factibilidad, notas, BOM canónico, lista confirmada
 ├── 08_Informes/
 │   ├── 2026-07_Ensayo_150W/        Reporte y datasheet del panel
-│   └── 2026-11_Informe_V6_V7/      Informe LaTeX (PDF + fuentes + anexos)
+│   └── 2026-11_Informe_V6_V7/      Informe LaTeX y recuento de hardware
 ├── 09_Convocatorias/
 │   ├── RREDSI_2026/                Ponencia y paper
 │   └── YCAF_2026/                  Anexos A–F (espejo; canónico en ~/Documents/Trabajo/JPCC)
 ├── 10_Medios/                 Fotos de campo, renders, canvas
-├── 11_Archivo/                Respaldo original (Trazador.rar)
-└── tools/                     Herramientas propias (ivx, scripts)
+├── 11_Archivo/                Respaldo original y Mod_P archivado
+├── Mod_MED_V7/                Repo local independiente (insumo D-018, sin remoto); no versionado aquí
+└── tools/                     Herramientas propias (ivx, scripts); ivx es repo independiente
 ```
 
 ## Reglas
@@ -53,6 +55,12 @@
    para bibliografía. Sin espacios ni acentos en nombres de script.
 5. **Nada se borra sin respaldo.** El árbol previo a la reorganización está en
    `~/.hermes/cache/scratch/trazador_backup/Trazador_pre_reorg_20261109_0421.tar.gz`.
+6. **No hay PCB definitiva hasta D-034.** No se manda a fabricar hasta cerrar la arquitectura,
+   unificar y verificar el BOM P+S+C+X con precios/stock, completar las simulaciones y triar
+   ERC/DRC. `Mod_MED_V7` y los layouts de trabajo son insumos, no la placa a fabricar.
+7. **Repos independientes:** `Mod_MED_V7/` y `tools/ivx/` son repos locales con su propio `.git`;
+   no se versionan dentro de este árbol. Sus documentos se respaldan en
+   `00_Gestion/backup_decisiones_2026-12-09/` cuando cambian.
 
 ## Mapa de migración (2026-11-09)
 

@@ -37,18 +37,21 @@
 ## Fase 2 · PCB y DFM (ene 2027)
 
 - [ ] Layout 4 capas de la placa única P+S+C+X, separación HV/control y ranuras de aislamiento.
+- [ ] Implementar la errata 3 de D-009 (snubber en Q1A, D_G1 en serie, enclavamiento Vbanco<5 V) antes del layout.
 - [ ] DRC 0 errores y checklist DFM de JLCPCB (`jlcpcb/references/`).
 - [ ] Gerbers, CPL y BOM en formato JLCPCB; verificación con `verificar_bom_jlc.py`.
-- [ ] Pedido de 5 placas + esténcil para ensamble manual del prototipo (D-021).
+- [ ] **Solo si D-034 está abierta:** pedido de 5 placas + esténcil para ensamble manual del prototipo (D-021).
 - **Salida:** placa fabricada y ensamblada.
 
 ## Fase 3 · Prototipo y calibración (feb 2027)
 
+- [ ] Plan de ensayo de 22 puntos, presupuesto GUM y calibración de dos puntos (D-032) antes del bring-up.
 - [ ] Bring-up: alimentación, I²C/SPI, sensores, banco.
 - [ ] Prototipo híbrido de banco (D-020): conectores y envolvente compatibles con campo, sin IP67; sirve de banco de pruebas para la V7-B.
 - [ ] Medir el shunt real y corregir la calibración.
 - [ ] Ensayo de doble barrido (IEC 60904-1) y descarga segura.
-- [ ] Calibración a 2 puntos contra patrón.
+- [ ] Pre-compliance EMC: conducido y radiado según REQ-EMC-01 (D-027).
+- [ ] Calibración a 2 puntos contra patrón (celda de referencia calibrada del laboratorio UAM, D-026).
 - **Salida:** prototipo que mide y guarda CSV con G/T.
 
 ## Fase 4 · Validación publicable (mar–abr 2027)
@@ -72,7 +75,7 @@
 |---|---|
 | El sensor a 100 V no cierra en costo | Bajar a 72 V con INA228 directo, o aceptar 2 placas (medida + aislamiento) |
 | El banco de 6,6 mF/100 V no cabe o cuesta | 2200 µF cubre 22 ms a 100 V/10 A; el barrido sigue siendo válido, pero pierde puntos |
-| La irradiancia domina el error | Celda de referencia calibrada o piranómetro con certificado |
+| La irradiancia domina el error | Celda de referencia calibrada del laboratorio UAM (D-026); si no hay, caracterización, no exactitud |
 | El firmware del V6 no sirve | Reescribir la FSM con `micros()` y tests en host |
 | JLCPCB/LCSC sin stock de una parte | TFT: LCSC 0, JLCPCB 12 (alcanza para 5 placas justas). Shunt 2 mΩ: LCSC 3, DigiKey 21.565. Tener segunda fuente antes de congelar |
 | El cronograma JPCC está en espera por el desembolso de la Alcaldía; las fechas D-022 son provisionales | Replantear el calendario con JPCC al confirmarse el desembolso (revisión máxima 2027-01-31) |

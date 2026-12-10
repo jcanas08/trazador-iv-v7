@@ -1,4 +1,4 @@
-# Trazador de Curvas I-V ⚖️
+# Trazador de Curvas I-V
 
 Instrumento portátil de bajo costo para medir la curva I-V de paneles fotovoltaicos mediante
 **carga capacitiva**, con MCU ESP32, sensor de precisión y corrección a STC.
@@ -12,36 +12,46 @@ V6 construido y ensayado con un panel de 150 W (evidencia débil: sin CSV crudo)
 rediseño**: 0–100 V / 0–30 A, banco **fijo de 6,6 mF/100 V** (D-010), cadena **AMC3301 (I) +
 AMC1311B (V) + ADS131M04** (D-003), MCU **ESP32-S3FH4R2** (D-004). **Arquitectura física decidida
 (D-018): una sola PCB P+S+C+X**; Mod_MED_V7 y la hoja de potencia son intentos/insumos, no
-baseline. La primera fabricación es un prototipo híbrido de banco (D-020); la unidad de campo V7-B se deriva tras las verificaciones. Objetivo <3 % en Pmax corregido a STC. El prototipo V7-A mantiene el techo de **100 USD** con ensamble manual; la V7-B de campo va a PCBA con techo de **140–160 USD** (D-021).
+baseline. **D-009 aprobada con errata 3** (2026-12-10): variante B, Q1 2× IRFP4568 en prototipo /
+2× IRFP4668 200 V en V7-B, Q2 IRFP250N, enclavamiento Vbanco<5 V. La primera fabricación es un
+prototipo híbrido de banco (D-020); la unidad de campo V7-B se deriva tras las verificaciones.
+Objetivo <3 % en Pmax corregido a STC. El prototipo V7-A mantiene el techo de **100 USD** con
+ensamble manual; la V7-B de campo va a PCBA con techo de **140–160 USD** (D-021). **No hay PCB
+definitiva hasta cerrar arquitectura, BOM completo y simulaciones (D-034).**
 
 ## Mapa
 
 | Carpeta | Qué hay |
 |---|---|
-| `00_Gestion/` | Decisiones (ADR), roadmap, estructura y estado del proyecto |
+| `00_Gestion/` | Decisiones (ADR), roadmap, estructura, estado, sesión y handoff |
 | `01_Documentacion/` | Teoría: proyecto, hardware, firmware, software, referencias |
 | `02_Firmware/` | Código embebido (V6 histórico; V7 en `v7/`) |
 | `03_Hardware/` | V5, V6 (esquemáticos, fabricación, KiCad vivo), V7, librerías |
-| `04_Simulacion/` | LTspice (V5/V6), ngspice (barrido capacitivo V7), modelos validados y pipeline de chips |
+| `04_Simulacion/` | LTspice (V5/V6), ngspice (barrido capacitivo V7), modelos, `potencia_v7/d009_investigacion` |
 | `05_Biblioteca/` | 37 papers, 12 datasheets, 11 normas IEC/NTC (60 documentos), fichas, BibTeX |
 | `06_Investigacion/` | Estado del arte sep-2026 (histórico) y nov-2026: papers, proyectos/PVTrace, sensado, normativa, JLCPCB, toolchain |
-| `07_Diseno_V7/` | Requisitos v1.2, factibilidad, notas de arquitectura, BOM |
-| `08_Informes/` | Ensayo 150 W (jul-2026) e informe V6→V7 (nov-2026) |
+| `07_Diseno_V7/` | Requisitos v1.18, factibilidad, notas de arquitectura, BOM canónico |
+| `08_Informes/` | Ensayo 150 W (jul-2026), informe V6→V7 (nov-2026) y recuento de hardware |
 | `09_Convocatorias/` | RREDSI 2026 y YCAF 2026 |
 | `10_Medios/` | Fotos de campo, renders, canvas |
-| `11_Archivo/` | Respaldo original |
-| `tools/` | Utilidades propias (`ivx`, scripts) |
+| `11_Archivo/` | Respaldo original y mod_p archivado |
+| `Mod_MED_V7/` | Repo local independiente (insumo D-018, sin remoto); no versionado en este árbol |
+| `tools/` | Utilidades propias (`ivx`, scripts); `ivx` es repo independiente |
 
 ## Documentos para empezar
 
 1. `00_Gestion/DECISIONES.md` — qué está decidido y qué falta.
-2. `07_Diseno_V7/REQUISITOS_V7.md` — el pliego congelado (v1.2 + enmienda v1.3).
-3. `01_Documentacion/02-DESARROLLO-TEORIA-FIRMWARE.md` — por qué funciona el método y cómo se
+2. `00_Gestion/ESTADO_V7.md` — matriz de evidencia P1 y riesgos residuales.
+3. `07_Diseno_V7/REQUISITOS_V7.md` — el pliego vigente (v1.18).
+4. `01_Documentacion/02-DESARROLLO-TEORIA-FIRMWARE.md` — por qué funciona el método y cómo se
    orquesta el barrido.
-4. `05_Biblioteca/INDICE.md` — todo lo que se puede citar, con su ficha.
-5. `06_Investigacion/2026-11_Actualizacion_SoA/` — estado del arte, PVTrace, sensado, normativa
+5. `05_Biblioteca/INDICE.md` — todo lo que se puede citar, con su ficha.
+6. `06_Investigacion/2026-11_Actualizacion_SoA/` — estado del arte, PVTrace, sensado, normativa
    colombiana, capacidades de JLCPCB y toolchain ESP32.
-6. `04_Simulacion/modelos/README.md` — modelos de panel y de chips, con su validación.
+7. `04_Simulacion/modelos/README.md` — modelos de panel y de chips, con su validación.
+8. `00_Gestion/INVESTIGACION_D009_2026-12-10.md` — veredicto de la topología de corte y descarga.
+9. `00_Gestion/SESION_DECISIONES_2026-12-09.md` y `00_Gestion/HANDOFF_P1.md` — cierre P0 y
+   entradas para la siguiente fase.
 
 ## Hardware vivo (no duplicado, 2,2 GB)
 
@@ -82,7 +92,7 @@ python3 04_Simulacion/modelos/modelo_spice.py validate --mpn AMC3301
 python3 ~/.hermes/skills/error-budget/scripts/gum_budget.py --caso trazador
 
 # Validar el BOM contra LCSC/JLCPCB
-python3 ~/.hermes/skills/jlcpcb/scripts/verificar_bom_jlc.py 07_Diseno_V7/BOM_B_V7A_D010.csv
+python3 ~/.hermes/skills/jlcpcb/scripts/verificar_bom_jlc.py 07_Diseno_V7/BOM_POTENCIA_V7.csv
 ```
 
 ## Fuentes originales (no se borraron)

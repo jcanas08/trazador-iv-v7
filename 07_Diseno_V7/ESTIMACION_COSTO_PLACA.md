@@ -1,5 +1,13 @@
 # Estimación de costo de la placa V7-A (sin carcasa ni conectores)
 
+> **Cifra vigente (D-029, 2026-12-09):** BOM del bloque de potencia `BOM_POTENCIA_V7.csv`,
+> **49 líneas, 0 problemas**; **47,07 USD/placa de componentes a q1** (235,36 USD para 5 placas).
+> Con setup Extended (95,17 USD) el total es **330,53 USD** para 5 (66,11 USD/placa) antes del
+> ensamble. PCB 4L 100×150 qty 5: 34,30 USD de referencia; esténcil y envío por cotizar. Las cifras
+> 41,21, 42,96, 45,91, 63,33 y 82 de este documento son **históricas**. La placa completa P+S+C+X
+> se cotiza al unificar el BOM de medida/control en P1/P2; este documento no debe citarse como
+> costo de placa completa.
+
 > **Actualización 2026-12-09 (D-018):** la arquitectura vigente es **una sola PCB P+S+C+X**. Las
 > cifras de este documento (63,33 / 82 / 42,96 USD) describen el reparto anterior de dos placas y
 > quedan como referencia histórica hasta regenerar el BOM único. No usar como costo vigente.

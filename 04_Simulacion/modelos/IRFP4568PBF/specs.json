@@ -11,9 +11,9 @@
     "Rds_on": 0.0059,
     "Vgs_th": 3.0,
     "Qg": 1.5e-07,
-    "Ciss": 5.7e-09,
-    "Coss": 9e-10,
-    "Crss": 1e-10
+    "Ciss": 1.047e-08,
+    "Coss": 9.77e-10,
+    "Crss": 2.03e-10
   },
-  "notas": "Specs del datasheet Infineon (Vds 150 V, Id 171 A, Rds_on max 5.9 mOhm a Vgs 10 V, Ciss/Coss/Crss tipicos, Qg 150 nC). Modelo de conmutacion de primer orden: no modela avalancha ni la curva de salida; el diodo de cuerpo se agrega externo en el netlist."
+  "notas": "Specs del datasheet Infineon Rev. 2.1 (Vds 150 V, Id 171 A, Rds_on max 5.9 mOhm a Vgs 10 V; Ciss 10.47 nF, Coss 977 pF, Crss 203 pF; Qg 150 nC). Ciss corregido 2026-12-10: el valor previo 5.7 nF era erróneo (subestimaba tau_off 1.8x). Modelo de conmutacion de primer orden: no modela avalancha ni la curva de salida; el diodo de cuerpo se agrega externo en el netlist."
 }

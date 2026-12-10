@@ -67,10 +67,15 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
 
 ## D-005 · Proveedor de fabricación y partes
 
-- **Fecha:** 2026-11-09 · **Estado:** CERRADA
+- **Fecha:** 2026-11-09 · **Estado:** CERRADA (enmendada 2026-12-09, C1)
 - **Decisión:** JLCPCB para PCB y PCBA; LCSC como catálogo de partes.
 - **Consecuencia:** todo el BOM debe tener LCSC Part Number y pasar el verificador
-  `~/.hermes/skills/jlcpcb/scripts/verificar_bom_jlc.py` antes de congelar.
+  `~/.hermes/skills/jlcpcb/scripts/verificar_bom_jlc.py` antes de congelar, **salvo la excepción
+  documentada de C1**.
+- **Enmienda 2026-12-09 (C1):** se autoriza **compra local preferente o Mouser/DigiKey** para
+  **R1/R2** (divisor 55:1, 1 MΩ/18,2 kΩ, 0,1 %, 25 ppm) si no hay LCSC verificado; el resto del
+  BOM sigue en LCSC. Se registra la excepción de proveedor y el sobrecosto. El **AMC1311B C783598**
+  tiene stock 9.075 (el “stock 0” era obsoleto) y la tapa de 160 V queda descartada (D-023).
 
 ## D-006 · Corrección a STC en el PC, no en el MCU
 
@@ -95,11 +100,12 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
 
 ## D-009 · Conmutación del banco: 3 MOSFET + 2 drivers CA-IS3211
 
-- **Fecha:** 2026-11-09 · **Estado:** **CERRADA CON PENDIENTE DE APROBACIÓN** (aprobación diferida a investigación, 2026-12-09; variante B, Q2 de 200 V y red de compuerta lenta pendientes de confirmación del solicitante)
+- **Fecha:** 2026-11-09 · **Estado:** **CERRADA CON PENDIENTE** (aprobada 2026-12-10 con errata 3; implementación y ensayos en P2/P3)
 - **Enmienda 2026-12-09 (investigación):** el solicitante deja la aprobación pendiente y encarga una investigación independiente (teoría + simulaciones propias) para confirmar la configuración ideal del corte y la descarga; dueño: Atenea; revisión: 2026-12-10. El BOM no se congela hasta el veredicto.
 - **Decisión:** Q1a/Q1b = **2× IRFP4568PBF** en back-to-back (surtidores comunes, 150 V, 171 A,
-  5,9 mΩ) para corte bidireccional; Q2 = **IRF540NPBF** (100 V, 33 A, 44 mΩ) en la rama de
-  descarga; **2× CA-IS3211VBJ** (5,7 kVrms, 5/6 A, UVLO 8 V, 12 V) + **2× B1212S-1WR3** (uno por
+  5,9 mΩ) para corte bidireccional en el **prototipo**; **V7-B: 2× IRFP4668PBF 200 V (D-025)**.
+  Q2 = **IRFP250NPBF** (200 V, 30 A, 75 mΩ, C2580) en la rama de descarga (**errata 2 aplicada**);
+  **2× CA-IS3211VBJ** (5,7 kVrms, 5/6 A, UVLO 8 V, 12 V) + **2× B1212S-1WR3** (uno por
   referencia: Q1 flota en el surtidor común, Q2 está en PGND).
 - **Descartado:** TLP5702H (exige VCC 15–30 V; el BOM proponía 12 V), AM1SS-1215S-1WR3 (3,23 USD),
   HF105F/HF49FD (no conmutan 100 VDC), VS-25TTS16 (sin stock).
@@ -197,7 +203,18 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
   - **OCP:** INA132 (C38199) + **TLV3201 (C105188)** a 33,8 A, que abre Q1 en ~8 µs; los TLV3012B quedan en U9/U15 para SAFE5/OV. El fusible queda como respaldo de cableado/banco.
   - **Sigue abierto:** segunda fuente de B1212S/banco/RD/Q1, ensayo de surge del C134576 a 122 V
     y la caída en caliente de 0,741 V, aceptada en B5 (D-024).
-- **Regla:** no se congela el BOM de fabricación mientras la variante B de D-009 no esté aprobada.
+  - **Enmienda 2026-12-09 (C2):** las segundas fuentes se califican para V7-B/producción (D-028,
+    revisión 2027-02-28); el prototipo usa stock LCSC y compra 6–10 fusibles de repuesto.
+- **Investigación 2026-12-10 (subagente):** veredicto: la **variante B es la topología correcta e ideal** (7 topologías simuladas en ngspice; descarga 0,72 V en 652 ms, panel aislado 0,1 µA, BANCO−=PGND, Vbanco válido). No se aprueba tal cual: requiere **errata 3** con cinco correcciones:
+  1. Snubber 10 Ω + 10 nF en **Q1A (PANEL+↔SRC_COM)**, no de SRC a PGND; hoy no está instanciado en `gen_power.py`.
+  2. `D_G1` (BAT54WS) **en serie** con `R_G_ON1` 10 Ω (o quitar la R); hoy está en paralelo y anula la limitación.
+  3. **Vds de un solo FET:** el par no reparte la tensión; un FET ve 99,0 V normal y **199,4 V** con panel invertido + banco cargado. El IRFP4668 200 V de V7-B queda a 0 % de margen; el IRFP4568 150 V del prototipo entra en avalancha. Se requiere enclavamiento duro Vbanco<5 V o Q1 250-300 V en V7-B (decisión pendiente).
+  4. `specs.json` del IRFP4568: Ciss **10,47 nF**, no 5,7 nF; τ_off 1,15 µs y E_off ≈1,7 mJ/evento.
+  5. Redacción de P2: el par bloquea la diferencia completa; no la mitad por FET.
+- **Informe:** `00_Gestion/INVESTIGACION_D009_2026-12-10.md`; netlists y resultados en `04_Simulacion/potencia_v7/d009_investigacion/`.
+- **Aprobación del solicitante (2026-12-10):** se aprueba la **variante B** con la **errata 3** (C1–C5) y con **IRFP4668PBF 200 V en V7-B**; el prototipo mantiene IRFP4568PBF 150 V. El caso de **199,4 V** (panel invertido + banco cargado) se controla con **enclavamiento duro Vbanco < 5 V antes de conectar el panel** (hardware/FSM) y **ensayo de polaridad inversa**. Se acepta el riesgo residual documentado: si el enclavamiento falla, el IRFP4668 queda a 0 % de margen y el IRFP4568 entra en avalancha.
+- **Estado:** **CERRADA CON PENDIENTE** (errata 3, enclavamiento y ensayos en P2/P3; dueño: diseño/ensayo; revisión: 2027-01-31). El BOM de fabricación no se congela hasta implementar la errata 3 y triar el ERC.
+- **Regla:** no se congela el BOM de fabricación hasta implementar la errata 3 de D-009 y triar el ERC.
 - **Enmienda 2026-12-09 (D-023):** se mantienen TVS SMCJ110A y OV 100,0 V; la tapa de 160 V queda
   descartada. El ensayo práctico es a **85 V máximo** y el de surge cubre 85 V y 100 V.
 
@@ -333,9 +350,100 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
 
 ## D-025 · Q1 de la V7-B: IRFP4668PBF de 200 V
 
-- **Fecha:** 2026-12-09 · **Estado:** **CERRADA** (decisión del solicitante; verificación PASS)
+- **Fecha:** 2026-12-09 · **Estado:** **CERRADA** (enmendada 2026-12-10: IRFP4668 200 V con enclavamiento Vbanco<5 V; riesgo 199,4 V documentado)
 - **Decisión:** la **V7-B** usa **2× IRFP4668PBF** (200 V, 9,7 mΩ, C2921) para Q1; el **prototipo** mantiene **2× IRFP4568PBF** (150 V, 5,9 mΩ) con cable ≤2 m/1 µH. La caída en V7-B sube a ≈0,79 V y se acepta (≤0,80 V), sin afectar la medición.
 - **Razón:** verificación con el datasheet Infineon Rev. 2.2 (2024-10-30): **VDSS 200 V**, Id 130 A (92 A a 100 °C), **EAS 760 mJ**, Tj 175 °C, RthJC 0,29 °C/W; la aplicación es 30 A, 150,3 V pico con 5 µH, **E = 2,25 mJ**, muy por debajo de EAS; Tj estimada ≈110 °C con disipador 2 K/W. Ciss 10,72 nF (1,9× el IRFP4568), por lo que el apagado con 110 Ω es más lento; revisar R_G_OFF en P2/P3.
 - **Consecuencia:** BOM de V7-B: Q1 = **C2921** (2,14 USD, stock 7072); el prototipo mantiene **C2920**. El criterio P6 se extiende a **≤0,80 V en V7-B**. No hay cambio en la medición. D-009 queda enmendada para V7-B.
 - **Evidencia:** datasheet IRFP4668 Rev. 2.2, absolute maximum ratings (VDSS 200 V, Id 130 A, EAS 760 mJ, Tj 175 °C, RthJC 0,29 °C/W, Ciss 10,72 nF); cálculo 0,5·L·I² = 2,25 mJ; respuesta del solicitante 2026-12-09.
 - **Archivos afectados:** `DECISIONES.md`, D-009 (enmienda), D-024 (criterio), `07_Diseno_V7/REQUISITOS_V7.md`, `07_Diseno_V7/POTENCIA_V7.md`, `07_Diseno_V7/POTENCIA_VERIFICACION.md`, `07_Diseno_V7/ARQUITECTURA_BLOQUES_V7.md`, BOM de V7-B.
+- **Enmienda 2026-12-10 (D-009):** se mantiene **IRFP4668PBF 200 V en V7-B** con **enclavamiento duro Vbanco < 5 V** antes de conectar el panel y **ensayo de polaridad inversa**; no se adopta el FET de 250 V. El riesgo residual de 199,4 V con panel invertido + banco cargado queda documentado en D-009.
+
+## D-026 · Referencia de irradiancia G: celda calibrada del laboratorio UAM
+
+- **Fecha:** 2026-12-09 · **Estado:** **CERRADA CON PENDIENTE** (confirmar disponibilidad, modelo, certificado y fecha en el laboratorio UAM; dueño: solicitante; revisión: 2027-01-15)
+- **Decisión:** G se mide con una **celda de referencia calibrada** (mini-módulo con certificado vigente) del **laboratorio de energía solar de la UAM**, prestada o rentada; calibración de dos puntos (oscuridad/200 W/m² y ~1000 W/m² o clear-sky) y registro del certificado. Si el laboratorio no dispone de celda calibrada, se usa un piranómetro calibrado del mismo laboratorio o se reabre la decisión.
+- **Razón:** REQ-MET-01/04; el presupuesto U(k=2) ≤ 3 % exige G ≤ 1 % y traslado a STC ≤ 1,0 %; con G ±2 % el presupuesto da 3,88 % y no cumple. La celda de referencia en el plano del panel es la opción más simple y compatible con el trazador.
+- **Consecuencia:** no cambia el BOM; el plan de ensayo debe incluir certificado, dos puntos y la hoja de calibración; el solicitante confirma el laboratorio y la fecha. Si no hay celda, la decisión se reabre y la exactitud se declara como **caracterización**, no como exactitud.
+- **Evidencia:** `REQUISITOS_V7.md` REQ-MET-01/04; `POTENCIA_VERIFICACION.md` §10; `ROADMAP.md` Fase 3; respuesta del solicitante 2026-12-09.
+- **Archivos afectados:** `DECISIONES.md`, `07_Diseno_V7/REQUISITOS_V7.md`, `07_Diseno_V7/POTENCIA_VERIFICACION.md`, `00_Gestion/ROADMAP.md`.
+
+## D-027 · EMC: pre-compliance, no certificación
+
+- **Fecha:** 2026-12-09 · **Estado:** **CERRADA**
+- **Decisión:** el prototipo hace **pre-compliance EMC**, no certificación: plan de **conducido 150 kHz–30 MHz** y **radiado 30 MHz–1 GHz**, con LISN/antenas y analizador de espectro si están disponibles; layout con lazos pequeños, filtros y apantallamiento. No se declara conformidad CE/IEC 61326-1. Si JPCC o una venta futura la exigen, se añade certificación como fase con presupuesto.
+- **Razón:** el alcance es prototipo de laboratorio y validación publicable; una certificación formal cuesta miles de USD y semanas de laboratorio acreditado, mientras que el pre-compliance detecta el ruido de conmutación y del ADC a bajo costo.
+- **Consecuencia:** +actividades de ensayo, sin cambio de BOM; el layout debe cumplir las reglas de `POTENCIA_V7.md` §9.3; el informe dirá “pre-compliance”, no “certificado”.
+- **Evidencia:** respuesta del solicitante 2026-12-09; REQ-EMC-01; plan de ensayo P1/P2.
+- **Archivos afectados:** `DECISIONES.md`, `07_Diseno_V7/REQUISITOS_V7.md` (v1.14), `07_Diseno_V7/POTENCIA_VERIFICACION.md` §10, `00_Gestion/ROADMAP.md` Fase 3.
+
+## D-028 · Segundas fuentes: prototipo con LCSC, producción con alternativa
+
+- **Fecha:** 2026-12-09 · **Estado:** **CERRADA CON PENDIENTE** (calificar alternativas para V7-B/producción; dueño: compras/diseño; revisión: 2027-02-28)
+- **Decisión:** el prototipo de **5 placas** usa el **stock LCSC**; se compran **6–10 fusibles KLKD030** de repuesto. Antes de la V7-B se califican: **B1212S** (Mornsun/DigiKey), **RD 33 Ω/200 W** equivalente, **Q1 IRFP4668 C2921** (ya es la pieza de V7-B) y **fusible KLKD030** en DigiKey. No cambia el BOM del prototipo.
+- **Razón:** el stock actual cubre 5 placas (B1212S 1.311; RD 37; Q1 12.550; fusible 5 exacto); la segunda fuente es requisito de producción, no del primer lote.
+- **Consecuencia:** +compra de repuestos; sin cambio de diseño; el plan de calificación verifica footprint, especificación y ensayo de la alternativa.
+- **Evidencia:** stock LCSC verificado 2026-12-09; respuesta del solicitante 2026-12-09.
+- **Archivos afectados:** `DECISIONES.md`, D-013 (enmienda), BOM (nota de repuestos), `07_Diseno_V7/POTENCIA_V7.md` P1/P4/P5, `00_Gestion/ROADMAP.md`.
+
+## D-029 · BOM canónico del bloque de potencia y costo único
+
+- **Fecha:** 2026-12-09 · **Estado:** **CERRADA**
+- **Decisión:** `BOM_POTENCIA_V7.csv` (**49 líneas**) es la fuente canónica; `BOM_POTENCIA_V7_verificado.csv` se regenera como copia verificada. La cifra vigente es **47,07 USD/placa de componentes a q1** (**235,36 USD** para 5 placas; 0 problemas en `verificar_bom_jlc.py`). El setup Extended es **95,17 USD** y el total con setup **330,53 USD** (66,11 USD/placa) antes del ensamble. Las cifras 41,21, 42,96, 45,91, 63,33 y 82 quedan **históricas**.
+- **Razón:** el BOM de 49 líneas es el único que incluye el DS18B20 (D-016), el U17 TLV3201 (D-017) y R_THOV con precio; el verificador da 0 problemas. El techo de 100 USD sigue holgado con ensamble manual.
+- **Consecuencia:** `ESTIMACION_COSTO_PLACA.md` se regenera con la cifra vigente; REQ-COST-01 se actualiza; el BOM de la placa completa P+S+C+X se genera en P1/P2 y no se confunde con el del bloque de potencia.
+- **Evidencia:** `verificar_bom_jlc.py` 2026-12-09 (49 filas, 0 problemas, 235,36 USD/5, 47,07 USD/placa); `BOM_POTENCIA_V7.csv`.
+- **Archivos afectados:** `DECISIONES.md`, `BOM_POTENCIA_V7.csv`, `BOM_POTENCIA_V7_verificado.csv`, `07_Diseno_V7/ESTIMACION_COSTO_PLACA.md`, `07_Diseno_V7/REQUISITOS_V7.md`, `07_Diseno_V7/POTENCIA_V7.md`, `07_Diseno_V7/POTENCIA_VERIFICACION.md`.
+
+## D-030 · Partes sin LCSC: excepción manual documentada
+
+- **Fecha:** 2026-12-09 · **Estado:** **CERRADA**
+- **Decisión:** los **test points y net ties** son cobre del PCB (sin PN y sin colocación); los headers/conectores con LCSC se incluyen en el BOM; cualquier parte sin LCSC se registra como **“manual/excepción”** con designador, especificación, cantidad y dueño. **No se inventan PNs.** El CPL solo lleva partes con PN; las manuales van en lista aparte.
+- **Razón:** JLCPCB exige PN y designador; un pad de cobre o un net tie no es un componente comprable; inventar un PN hace fallar el ensamble y contamina el BOM.
+- **Consecuencia:** el BOM canónico de 49 líneas no cambia; la lista de excepciones de la placa única se genera en P1/P2; `BOM_VERIFICACION.md` documenta la regla y las excepciones actuales.
+- **Evidencia:** BOM 49/49 verificado; `Mod_MED_V7/Manufacturing/Assembly/BOM_VERIFICACION.md`; respuesta del solicitante 2026-12-09.
+- **Archivos afectados:** `DECISIONES.md`, `Mod_MED_V7/Manufacturing/Assembly/BOM_VERIFICACION.md`, `07_Diseno_V7/POTENCIA_V7.md` §11.1, `07_Diseno_V7/ESTIMACION_COSTO_PLACA.md`.
+
+## D-031 · Criterio de seguridad y promesas: matriz de evidencia
+
+- **Fecha:** 2026-12-09 · **Estado:** **CERRADA**
+- **Decisión:** se prohíbe “100 % garantizado” y “funcionalidad garantizada”; toda afirmación P1 se respalda con la **matriz de evidencia** y el **registro de riesgos residuales** de `00_Gestion/ESTADO_V7.md`.
+- **Razón:** no existe evidencia para una garantía absoluta; la matriz distingue simulación, datasheet, BOM verificado y ensayo pendiente, y los riesgos tienen dueño y fecha.
+- **Consecuencia:** los documentos usarán “verificado por datasheet”, “verificado en simulación”, “pendiente de ensayo” o “diseñado para”; el ESTADO_V7 se actualiza al cerrar cada ensayo.
+- **Evidencia:** `00_Gestion/ESTADO_V7.md`; requisitos P1; respuesta del solicitante 2026-12-09.
+- **Archivos afectados:** `DECISIONES.md`, `00_Gestion/ESTADO_V7.md`, `07_Diseno_V7/REQUISITOS_V7.md` §8.
+
+## D-032 · Plan de ensayo: criterios y responsable
+
+- **Fecha:** 2026-12-09 · **Estado:** **CERRADA CON PENDIENTE** (plan detallado en P1/P2; dueño: Atenea/solicitante; revisión: 2027-01-15)
+- **Decisión:** el plan de ensayo debe cubrir **22 puntos**, **presupuesto de error GUM**, **calibración de dos puntos** y verificación **IEC 60904-1 al doble de velocidad**. Se registran los criterios y se difiere el plan operativo a P1/P2.
+- **Razón:** el plan depende de la celda calibrada de la UAM (D-026) y del prototipo físico; escribirlo ahora inventaría fechas, recursos y orden de ensayos.
+- **Consecuencia:** `POTENCIA_VERIFICACION.md` y el `HANDOFF_P1.md` listan los criterios; el plan se completa antes del bring-up.
+- **Evidencia:** `POTENCIA_VERIFICACION.md` §10/§11; D-026; respuesta del solicitante 2026-12-09.
+- **Archivos afectados:** `DECISIONES.md`, `07_Diseno_V7/POTENCIA_VERIFICACION.md`, `00_Gestion/ROADMAP.md`, `00_Gestion/HANDOFF_P1.md`.
+
+## D-033 · Triage del ERC: huellas y GND1 aislada
+
+- **Fecha:** 2026-12-09 · **Estado:** **CERRADA CON PENDIENTE** (corrección en P2/P3; dueño: layout/P2; revisión: 2026-12-31)
+- **Decisión:** corregir las **7 advertencias de huellas** (agregar `ModP_Local`; reemplazar `TerminalBlock_bornier-*` por las huellas reales) y referenciar **GND1 del U3B (AMC1311B)** al **0 V aislado** (B0303S/HGND), **no** a GND. Re-correr el ERC; no se congela el esquemático hasta 0 errores y las 8 advertencias triadas.
+- **Razón:** GND1 es la tierra aislada del lado alto; unirla a GND rompe la barrera funcional y la premisa de que la potencia no afecta al control. Las huellas faltantes impiden un DRC/DFM confiable.
+- **Consecuencia:** cambios de esquemático y librerías en P2/P3; no se modifica el PCB en esta sesión. El ERC actual (0 errores, 8 advertencias) queda documentado y no se congela.
+- **Evidencia:** `ERC_POTENCIA.rpt` 2026-12-09; respuesta del solicitante 2026-12-09.
+- **Archivos afectados:** `DECISIONES.md`, `03_Hardware/V7/kicad/ERC_POTENCIA.rpt`, `07_Diseno_V7/POTENCIA_V7.md` §1.1/§12, `07_Diseno_V7/ARQUITECTURA_BLOQUES_V7.md` P5, `00_Gestion/ESTADO_V7.md`.
+
+## D-034 · Compuerta de fabricación: no hay PCB definitiva hasta cerrar arquitectura, precios y simulaciones
+
+- **Fecha:** 2026-12-09 · **Estado:** **CERRADA** (regla de gobernanza)
+- **Decisión:** no se manda a fabricar ninguna **PCB definitiva** hasta que: (1) todas las decisiones de arquitectura estén cerradas o con pendiente aprobado; (2) el BOM de la placa completa **P+S+C+X** esté unificado, verificado y con precios/stock; (3) las simulaciones de arquitectura (D-009/apertura/descarga/térmica/EMC) estén completas; (4) ERC/DRC no tengan warnings sin explicar. `Mod_MED_V7` y los layouts de trabajo son **insumos**, no la placa a fabricar.
+- **Razón:** decisión del solicitante; el aislamiento y la independencia potencia-control son críticos; fabricar antes de cerrar la arquitectura arriesga repetir el ciclo de placas “intento”.
+- **Consecuencia:** el pedido de 5 placas de D-021 queda **condicionado** a esta compuerta; el `HANDOFF_P1` lista los criterios de apertura. No se pide fabricación en esta sesión.
+- **Evidencia:** respuesta del solicitante 2026-12-09; D-018, D-021, D-029, D-033.
+- **Archivos afectados:** `DECISIONES.md`, `00_Gestion/ROADMAP.md`, `00_Gestion/ESTADO_V7.md`, `00_Gestion/HANDOFF_P1.md`, `07_Diseno_V7/REQUISITOS_V7.md` §8.
+
+## D-035 · Publicación del árbol P0: reemplazo del árbol anterior y push
+
+- **Fecha:** 2026-12-09 · **Estado:** **CERRADA** (instrucción del solicitante)
+- **Decisión:** reemplazar el árbol de la rama `master` por el **estado local corregido y actualizado** (commit nuevo, sin reescritura de historia), con tag **`v7-p0-decisiones`** y push a `origin` (`https://github.com/jcanas08/trazador-iv-v7.git`). Backup local de los documentos y de los cambios de `Mod_MED_V7` en `00_Gestion/backup_decisiones_2026-12-09/`. El árbol anterior queda en el commit padre; **no se hace force-push**.
+- **Razón:** el árbol anterior está desactualizado (arquitectura, BOM, decisiones); el solicitante quiere una sola verdad publicada y un árbol de carpetas coherente.
+- **Consecuencia:** el remoto mostrará el árbol nuevo; los binarios pesados ignorados por `.gitignore` no se suben; `Mod_MED_V7` queda como repo local independiente (sin remoto) y se respalda. **No se manda ninguna PCB a fabricar** (D-034).
+- **Evidencia:** `git log`/`git status`/push verificado; backup `decisiones_2026-12-09.tar.gz` con SHA-256 en `BACKUP.md`.
+- **Archivos afectados:** todo el árbol; `README.md`, `00_Gestion/ESTRUCTURA.md`, `.gitignore`.

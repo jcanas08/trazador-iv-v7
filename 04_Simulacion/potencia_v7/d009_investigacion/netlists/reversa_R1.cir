@@ -1,0 +1,42 @@
+* D009 bloqueo en apagado: banco +100 V, panel 0 V
+.param Vp=0 Vb=100
+.options gmin=1e-12 reltol=1e-6 abstol=1e-12 vntol=1e-9 method=gear
+.tran 5u 100m 0 5u UIC
+
+* fuente de panel rigida con 3,3 Ohm (peor caso de inversa) + 1 mOhm de medida
+Vp pvs 0 {Vp}
+Rpv pvs pvt 3.3
+Rm pvt pvn 1m
+Cpvn pvn 0 100n
+Lcab pvn pvp 1u
+
+* banco
+Cbank bp 0 6.6m IC={Vb}
+Rbleed bp 0 25k
+
+* Q1 back-to-back en panel+, apagado (Vgs=0)
+S1a pvp src g1 src SW1
+S1b bp src g1 src SW1
+D1a src pvp DB
+D1b src bp DB
+Cgs1 g1 src 10.067n
+Cgd1 g1 pvp 203p
+Cgd1b g1 bp 203p
+Cds1 pvp src 774p
+Cds1b bp src 774p
+Rgs1 g1 src 10k
+* fuga equivalente de IDSS (peor caso caliente ~250 uA a 100 V): fija el reparto DC del nodo flotante
+Rleak1 pvp src 1Meg
+Rleak1b bp src 1Meg
+Vg1 g1 src 0
+
+.model SW1 SW(Ron=5.9m Roff=1G Vt=4 Vh=1)
+.model DB  D(Is=1e-12 Rs=1m N=1.2 Cjo=100p)
+
+.control
+set wr_singlescale
+set wr_vecnames
+run
+wrdata /home/jc/Projects/Trazador/04_Simulacion/potencia_v7/d009_investigacion/resultados/reversa_R1.csv v(bp) v(pvp) v(pvn) v(src) v(pvp,src) v(bp,src) v(pvt,pvn)
+.endc
+.end

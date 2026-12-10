@@ -1,0 +1,7 @@
+topologia;descarga;t_desc_ms;vbank_final_V;ipanel_final_A;panel_aislado;vds_q1_max_V;vds_q2_off_V;nota
+T1 original (Q1 retorno);NO;;99.9902;3.0082155;NO;0,62 (par);100;banco atrapado; RD descarga el panel
+T2 variante B (Q1 panel+);SI;652.1;0.7194;1e-07;SI;99.04;100;cumple todo
+T3 Q1 panel+ / Q2 retorno / RD fija (Q2 cerrado);parcial;;94.357;1e-07;SI;99.08;100;Voc truncado a 93,7 V; carga +15%
+T3b idem, Q2 abierto;NO;;0.0;1e-07;SI;99.64;99,3;el banco no se carga; RD hace de carga
+T4 Q1 retorno + Q3/RD en el banco;SI;653.0;0.72;0.0040001;NO;99,3 (par);99,4;banco- termina en +99,3 V
+T5 Q1 en retorno del panel + Q3/RD;SI;652.1;0.72;1e-07;NO;99,3 (par);100;panel- termina en -99,3 V

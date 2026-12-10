@@ -31,15 +31,15 @@ KiCad que pasa ERC con **0 errores**. Los números principales:
 | Caída de lazo a 30 A | 0,564 V a 25 °C; 0,741 V a 125 °C | sección 9 |
 | Tj de Q1 (peor caso, 50 °C ambiente, disipador 2 K/W) | 88,6 °C (<140 °C = 80 % de 175 °C) | sección 9 |
 | Error de Vbanco a 5 V | ±0,14 V (RSS) | sección 10 |
-| BOM de potencia | 48 líneas, 0 problemas de stock, 41,21 USD/placa a qty 5 | `BOM_POTENCIA_V7_verificado.csv` |
-| ERC hoja de potencia | 0 errores, 8 advertencias | `03_Hardware/V7/kicad/ERC_POTENCIA.rpt` |
+| BOM de potencia | 49 líneas, 0 problemas de stock, 47,07 USD/placa de componentes a q1 (235,36 USD/5; D-029) | `BOM_POTENCIA_V7.csv` |
+| ERC hoja de potencia | 0 errores, 8 advertencias (huellas + GND1; triaje D-033, no congelar) | `03_Hardware/V7/kicad/ERC_POTENCIA.rpt` |
 
 ### 1.1 Estado final por sub-bloque
 
 | Sub-bloque | Estado | Qué falta / dueño |
 |---|---|---|
 | **P1 · Entrada, protección y detección** | Cerrado con pendientes | Fusible KLKD030 30 A/600 VDC (C142957) en prototipo y V7-B (B4); a 30 A queda al 100 % de Isc y el OCP es la protección primaria. Pendiente: segunda fuente del B1212S. Dueño: compras/diseño. |
-| **P2 · Corte bidireccional** | Cerrado con pendiente de aprobación | Variante B (Q1 en panel+) simulada y documentada; **aprobación del solicitante pendiente**. D-009 actualizada como hipótesis. Prototipo: 2× IRFP4568PBF 150 V; V7-B: 2× IRFP4668PBF 200 V (D-025). |
+| **P2 · Corte bidireccional** | Cerrado (aprobado 2026-12-10, D-009) | Variante B aprobada con **errata 3** (snubber en Q1A, D_G1 en serie, Vds de un solo FET, Ciss 10,47 nF, redacción P2). Prototipo: 2× IRFP4568PBF 150 V; V7-B: 2× IRFP4668PBF 200 V con **enclavamiento duro Vbanco<5 V** y ensayo de polaridad inversa. |
 | **P3 · Banco y techo** | Cerrado con pendiente de verificación | 3×2200 µF/100 V + TVS 110 V; derating de tensión 1,0×. Verificar en ensayo la tensión de surge del C134576 y aceptar que la TVS no es un dump. Dueño: ensayo. |
 | **P4 · Descarga segura y bleed** | Cerrado | RD 33 Ω/200 W, Q2 IRFP250N (200 V), bleed 4×100 kΩ. Cálculo térmico y de tiempos completo. |
 | **P5 · Accionamiento y alimentación aislada** | Cerrado con pendiente de segunda fuente | 2× CA-IS3211VBJ + 2× B1212S. B1212S C474031 stock 1311; segunda fuente Mornsun/DigiKey pendiente. |
@@ -276,8 +276,7 @@ primaria no depende del opto.
 
 - **Q1A/Q1B:** 2× IRFP4568PBF, 150 V, 171 A, 5,9 mΩ máx a Vgs = 10 V, TO-247 (C2920, stock
   12583, 2,32 USD).
-- **Back-to-back con surtidores comunes.** Apagados, Q1A bloquea `PANEL+ → SRC_COM` y Q1B bloquea
-  `BANCO+ → SRC_COM`; la serie no conduce en ningún sentido. Encendidos, la caída es
+- **Back-to-back con surtidores comunes.** Apagados, el par bloquea la diferencia completa en ambos sentidos; **un solo FET soporta toda la tensión** (el otro queda puenteado por su diodo de cuerpo). En operación normal la diferencia es ≤100 V; con panel invertido y banco cargado puede llegar a **199,4 V en un FET** (errata 3, D-009). Encendidos, la caída es
   `I·(2·Rds_on)`.
 - **Por qué no un solo MOSFET:** su diodo de cuerpo conduce en un sentido; no corta la carga o no
   bloquea la polaridad inversa. El par cuesta 5,9 mΩ extra (0,18 V a 30 A).
@@ -290,10 +289,10 @@ primaria no depende del opto.
   15039, 0,46 USD). Alimentado por PS1A B1212S-1WR3 (12 V/12 V, 1 W, 1,5 kV; C474031, stock 1311).
 - **Entrada:** GPIO 3,3 V → 220 Ω → LED del driver (≈9,5 mA), cátodo a GND. El LED está en serie
   con la salida del AND de habilitación (`EN_Q1`).
-- **Salida:** `VOUT → R_G_ON 10 Ω + D_G BAT54WS` en paralelo con `R_G_OFF 2×220 Ω = 110 Ω`.
+- **Salida:** `VOUT → (R_G_ON 10 Ω + D_G BAT54WS en serie)` en paralelo con `R_G_OFF 2×220 Ω = 110 Ω`. **Errata 3:** el BAT54 debe ir en serie con la 10 Ω; el esquemático actual lo tiene en paralelo y anula la limitación.
   - Encendido: el diodo conduce, 10 Ω, giro rápido; el banco está a 0 V, la pérdida de encendido
     es baja.
-  - Apagado: el diodo bloquea, 110 Ω, giro lento (~1,2 µs con Ciss 5,6 nF). Es deliberado: abrir
+  - Apagado: el diodo bloquea, 110 Ω, giro lento (~1,15 µs con Ciss 10,47 nF del datasheet; el modelo tenía 5,7 nF). Es deliberado: abrir
     30 A con 10 Ω produce un pico inductivo que llega a 150 V; con 110 Ω baja a 123 V.
 - **Pull-down:** 10 kΩ de compuerta a `SRC_COM`; si el driver no está alimentado, Q1 queda abierto.
 - **UVLO:** si el B1212S pierde el rail de 12 V, el CA-IS3211 apaga por UVLO (8 V). Si el control
@@ -302,7 +301,7 @@ primaria no depende del opto.
 
 ### 5.3 Apertura con corriente
 
-La simulación de apertura a 30 A con un cable de 1 µH y snubber 10 Ω + 10 nF da:
+La simulación de apertura a 30 A con un cable de 1 µH y snubber 10 Ω + 10 nF **en Q1A (PANEL+↔SRC_COM)** da:
 
 | Rg de apagado | L cable | Vds máx de Q1A | Vpanel máx | Resultado |
 |---:|---:|---:|---:|---|
@@ -318,11 +317,17 @@ explícita. Se acepta como caso extremo con el Q1 de 150 V y se verifica en ensa
 se recomienda Q1 de 200 V (IRFP4668 o IXTH220N20X4). La apertura normal ocurre con I ≈ 0 (fin de carga), no
 con 30 A.
 
+> **Errata 3 (2026-12-10):** con el snubber en **Q1A (PANEL+↔SRC_COM)** y R_G_OFF 110 Ω, el pico a
+> 1 µH baja a **108,0 V**; sin snubber o con el snubber de SRC a PGND queda en **124,6 V**; con
+> 5 µH sin snubber, **153,8 V**. El par no reparte Vds: un FET soporta toda la diferencia
+> (199,4 V en polaridad inversa).
+
 ### 5.4 Estado de P2
 
-Cerrado técnicamente; **la variante B no está aprobada por el solicitante**. D-009 se actualiza
-como “cerrada con errata B pendiente de aprobación”. No se congela el BOM de fabricación hasta
-que el solicitante confirme la variante B.
+Cerrado técnicamente y **aprobado por el solicitante el 2026-12-10** (D-009). Queda pendiente la
+**errata 3**: snubber en Q1A, D_G1 en serie con R_G_ON, enclavamiento duro Vbanco<5 V, Ciss
+10,47 nF y redacción de P2. No se congela el BOM de fabricación hasta implementar la errata 3 y
+triar el ERC.
 
 ---
 
@@ -628,23 +633,21 @@ para Vbanco, con el costo de perder la simultaneidad de G/T (no crítica).
 
 ## 11. BOM de potencia y costo
 
-El BOM completo está en `07_Diseno_V7/BOM_POTENCIA_V7.csv` (48 líneas) y la salida del
-verificador en `BOM_POTENCIA_V7_verificado.csv`:
+El BOM completo está en `07_Diseno_V7/BOM_POTENCIA_V7.csv` (49 líneas) y la copia verificada en
+`BOM_POTENCIA_V7_verificado.csv`:
 
 ```
-filas: 48
+filas: 49
 problemas: 0
-total componentes 5 placas: 229,54 USD (45,91 USD/placa con el criterio del verificador)
-precio real qty 5: 206,07 USD (41,21 USD/placa)
+total componentes 5 placas: 235,36 USD (47,07 USD/placa a q1)
 setup Extended (31 partes únicas): 95,17 USD
-total con setup: 324,71 USD (64,94 USD/placa)
+total con setup: 330,53 USD (66,11 USD/placa)
 ```
 
-**Lectura:** el BOM de potencia es 41,21 USD/placa con compra qty 5. El total de la placa V7
-(medida + control + potencia) queda alrededor de 82 USD con ensamble manual, dentro del techo de
-100 USD de D-012; con PCBA de JLCPCB el setup de 29 partes Extended (89,03 USD) empuja el costo por
-placa a ~66 USD solo de potencia, y el techo de 100 USD no se sostiene. La decisión de ensamble
-manual o parcial sigue vigente.
+**Lectura:** el BOM del bloque de potencia es **47,07 USD/placa de componentes a q1**. Con PCB,
+esténcil y envío la placa sigue por debajo de 100 USD con ensamble manual (D-021). La estimación
+histórica de placa completa (~82 USD, medida + control + potencia) no es la cifra vigente; el BOM
+único P+S+C+X se cierra en P1/P2.
 
 ### 11.1 Líneas críticas y segunda fuente
 
@@ -698,10 +701,10 @@ congela el BOM de fabricación hasta que el solicitante apruebe la variante B y 
 | Criterio 7: Vbanco ±0,5 V y aislamiento | RSS ±0,140 V a 5 V; AMC1311B 5 kVrms/B0303S 1,5 kV | Cumple |
 | Criterio 8: secuencia prohibida no alcanzable | AND SAFE5/OV/OCP/REV + PNP Q3 + FSM | Cumple |
 | Criterio 9: sin comando/alimentación/reset, Q1 abierto | UVLO 8 V + 10 k pull-down + pull-down en AND | Cumple |
-| Criterio 10: BOM 100 % LCSC/stock, segunda fuente | 46/46 OK y verificador 0 errores; 4 piezas críticas sin segunda fuente LCSC (banco, RD, Q1, fusible) | **Parcial**: no cumple la segunda fuente; bloquea el congelamiento del BOM |
+| Criterio 10: BOM 100 % LCSC/stock, segunda fuente | 49/49 OK y verificador 0 errores; 4 piezas críticas sin segunda fuente LCSC (banco, RD, Q1, fusible), calificadas para V7-B (D-028) | **Parcial**: el prototipo usa stock LCSC; la segunda fuente es requisito de V7-B |
 | Criterio 11: ERC 0 errores | `ERC_POTENCIA.rpt`: 0 errores, 8 advertencias | Cumple |
 | Criterio 12: P1–P7 con estado final | Tabla 1.1 | Cumple |
-| Criterio 13 (auditoría): la TVS no puede clampar la falla ni la apertura de 30 A | `ocp_resumen.txt`; `reversa.log` | **Pendiente de decisión:** Q1 de 200 V o aceptación formal del riesgo |
+| Criterio 13 (auditoría): la TVS no puede clampar la falla ni la apertura de 30 A | `ocp_resumen.txt`; `reversa.log`; D-009 | **Aprobado:** Q1 V7-B IRFP4668 200 V con enclavamiento Vbanco<5 V; riesgo residual 199,4 V documentado |
 
 ---
 

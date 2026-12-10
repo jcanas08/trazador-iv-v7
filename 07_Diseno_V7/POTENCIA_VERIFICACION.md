@@ -209,13 +209,13 @@ El ERC no valida el layout ni el ruteo: la hoja es de potencia y el layout es ma
 
 ## 8. BOM
 
-- Archivo: `07_Diseno_V7/BOM_POTENCIA_V7.csv` (48 líneas).
+- Archivo: `07_Diseno_V7/BOM_POTENCIA_V7.csv` (49 líneas); copia verificada
+  `BOM_POTENCIA_V7_verificado.csv`.
 - Verificador: `python3 ~/.hermes/skills/jlcpcb/scripts/verificar_bom_jlc.py
   BOM_POTENCIA_V7.csv -o BOM_POTENCIA_V7_verificado.csv --qty 5`.
-- Resultado (2026-12-09): `filas: 48`, `problemas: 0`; todas las líneas con LCSC, MPN, stock y precio.
-- Costo: 229,54 USD las 5 placas = **45,91 USD/placa con precio q1**; 30 partes Extended → setup
-  92,10 USD; total con setup 321,64 USD (64,33 USD/placa). La cifra de 41,21 USD/placa a qty 5 no
-  se reproduce con el verificador actual y queda bajo revisión C3.
+- Resultado (2026-12-09): `filas: 49`, `problemas: 0`; todas las líneas con LCSC, MPN, stock y precio.
+- Costo: **235,36 USD las 5 placas = 47,07 USD/placa de componentes a q1**; 31 partes Extended →
+  setup 95,17 USD; total con setup 330,53 USD (66,11 USD/placa). D-029.
 - Fecha de consulta: 2026-12-09. Los precios y el stock envejecen; revalidar antes de comprar.
 
 **Líneas con stock justo:** F1 KLKD030 (5 unidades = exacto para 5 placas), RD (37), R_TH5/OCP
@@ -279,10 +279,13 @@ Los hashes cambian si se regeneran los archivos; se registran para la entrega de
    del shunt en el prototipo, con termopar.
 5. **TVS y surge.** El modelo de la TVS es aproximado; no se simuló la energía de un transitorio
    real ni la tensión de surge del C134576. Ensayo de surge pendiente.
-6. **Vbanco.** El presupuesto RSS es de datasheet; la exactitud real se verifica con calibración
-   de dos puntos en el prototipo.
+6. **Vbanco y G.** El presupuesto RSS es de datasheet; la exactitud real se verifica con calibración
+   de dos puntos en el prototipo. G se calibra con la celda de referencia del laboratorio UAM
+   (certificado vigente, D-026); sin ella, la exactitud se declara como caracterización.
 7. **ERC y layout.** El ERC es 0 errores, pero el layout no existe; las reglas de §9.3 son
    requisitos, no una verificación de DRC. No se ruteó la PCB.
+8. **EMC.** No hay pre-compliance; el plan conducido/radiado se define en P1/P2 (D-027, REQ-EMC-01);
+   el layout debe cumplir las reglas de §9.3.
 
 ---
 
@@ -299,7 +302,7 @@ Los hashes cambian si se regeneran los archivos; se registran para la entrega de
 | 7 | Vbanco ±0,5 V y aislamiento | **Cumple:** ±0,140 V a 5 V; 1,5 kV efectivos |
 | 8 | Secuencia prohibida no alcanzable | **Cumple:** AND SAFE5/OV/OCP/REV + PNP Q3 + FSM |
 | 9 | Sin comando/alimentación/reset, Q1 abierto | **Cumple:** UVLO 8 V + pull-down 10 kΩ |
-| 10 | BOM 100 % LCSC/stock, segunda fuente | **Parcial:** 48/48 OK y verificador 0 errores; 4 piezas críticas sin segunda fuente LCSC (banco, RD, Q1, fusible); no se congela el BOM |
+| 10 | BOM 100 % LCSC/stock, segunda fuente | **Parcial:** 49/49 OK y verificador 0 errores; 4 piezas críticas sin segunda fuente LCSC (banco, RD, Q1, fusible); D-028 las califica para V7-B |
 | 11 | ERC 0 errores | **Cumple:** 0 errores, 8 advertencias |
 | 12 | P1–P7 con estado final | **Cumple:** tabla 1.1 de `POTENCIA_V7.md` |
 
@@ -356,9 +359,11 @@ punto débil.
 
 **Tolerancia del banco y puntos:** 32 kSPS → 214 puntos con C −20 % (PASS justo); **64 kSPS → 428 puntos (PASS, 2,14×), tasa vigente**. El barrido máximo con C +20 % es 150,6 ms a 95 % y 181,8 ms a 99,9 %; la ventana de 200 ms lo cubre.
 
-**Compuerta:** R_G_ON 10 Ω con Ciss 5,6 nF → τ ≈ 56 ns; R_G_OFF 110 Ω → τ ≈ 616 ns; el pull-down
+**Compuerta:** R_G_ON 10 Ω con Ciss 10,47 nF → τ ≈ 105 ns; R_G_OFF 110 Ω → τ ≈ 1,15 µs; el pull-down
 de 10 kΩ y el UVLO de 8 V mantienen Q1 abierto sin alimentación. La apertura de 30 A con 110 Ω y
-1 µH da 123 V; con 5 µH el Q1 entra en avalancha a 150 V y la TVS no lo protege.
+1 µH da 123 V; con 5 µH el Q1 entra en avalancha a 150 V y la TVS no lo protege. **Errata 3:** con
+el snubber en Q1A (PANEL+↔SRC_COM) el pico a 1 µH baja a 108,0 V; el par no reparte Vds (199,4 V
+en polaridad inversa).
 
 ### 12.3 Huellas y materiales
 
@@ -372,8 +377,8 @@ de 10 kΩ y el UVLO de 8 V mantienen Q1 abierto sin alimentación. La apertura d
 - El fusible **KLKD030.T 30 A/600 VDC** (C142957, stock 5) se mantiene en prototipo y V7-B (B4);
   el de 35 A clase J se descarta. A 30 A queda al 100 % de Isc; el OCP es la protección primaria.
 - El Q1 de la V7-B es **IRFP4668PBF** (C2921, 7 072, 2,14 USD, 9,7 mΩ; 200 V, EAS 760 mJ), que sube la caída a ≈0,79 V, aceptada (D-025). El IXTH220N20X4 no se adopta.
-- La RD **RXLG-200W-33R-J** tiene 37 en stock (2026-12-09); el BOM verificado queda en 48/48
-  líneas OK; el costo vigente se recalcula en §8 (45,91 USD/placa q1).
+- La RD **RXLG-200W-33R-J** tiene 37 en stock (2026-12-09); el BOM verificado queda en 49/49
+  líneas OK; el costo vigente es 47,07 USD/placa de componentes a q1 (D-029, §8).
 
 ### 12.4 MCP de LTspice
 

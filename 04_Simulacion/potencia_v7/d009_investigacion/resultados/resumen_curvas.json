@@ -1,0 +1,50 @@
+{
+  "A": {
+    "t_40V_ms": 26.4,
+    "t_80V_ms": 52.8,
+    "vbank_max": 99.99,
+    "ip_at_vbank40": 9.999,
+    "ip_at_vbank80": 9.999,
+    "ip_mean_0_60ms": 9.999
+  },
+  "B": {
+    "t_40V_ms": 26.4,
+    "t_80V_ms": 52.8,
+    "vbank_max": 99.99,
+    "ip_at_vbank40": 9.999,
+    "ip_at_vbank80": 9.999,
+    "ip_mean_0_60ms": 9.999
+  },
+  "C1": {
+    "t_40V_ms": 28.2,
+    "t_80V_ms": 60.6,
+    "vbank_max": 93.74,
+    "ip_at_vbank40": 9.999,
+    "ip_at_vbank80": 9.999,
+    "ip_mean_0_60ms": 9.999
+  },
+  "C2": {
+    "t_40V_ms": null,
+    "t_80V_ms": null,
+    "vbank_max": 0.0,
+    "ip_at_vbank40": null,
+    "ip_at_vbank80": null,
+    "ip_mean_0_60ms": 3.014
+  },
+  "D": {
+    "t_40V_ms": 26.4,
+    "t_80V_ms": 52.8,
+    "vbank_max": 99.99,
+    "ip_at_vbank40": 9.999,
+    "ip_at_vbank80": 9.999,
+    "ip_mean_0_60ms": 9.999
+  },
+  "F": {
+    "t_40V_ms": 26.4,
+    "t_80V_ms": 52.8,
+    "vbank_max": 99.99,
+    "ip_at_vbank40": 9.999,
+    "ip_at_vbank80": 9.999,
+    "ip_mean_0_60ms": 9.999
+  }
+}
