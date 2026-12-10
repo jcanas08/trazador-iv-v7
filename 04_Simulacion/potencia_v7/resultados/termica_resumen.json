@@ -1,0 +1,52 @@
+{
+  "Q1": [
+    {
+      "FET": "Q1A/Q1B IRFP4568 (canonico, Rds frio)",
+      "P_por_FET_W": 7.97,
+      "Tj_C": 88.7,
+      "referencia": "POTENCIA_V7.md 9.2 (88,6-88,7 C)",
+      "criterio_Tj_menor_140_C": true
+    },
+    {
+      "FET": "prototipo_IRFP4568_0V741",
+      "P_por_FET_W": 11.12,
+      "Tj_C": 104.5,
+      "referencia": "D-024/D-025, Tamb 50 C, HS 2 K/W compartido",
+      "criterio_Tj_menor_140_C": true
+    },
+    {
+      "FET": "V7B_IRFP4668_0V79",
+      "P_por_FET_W": 11.85,
+      "Tj_C": 106.8,
+      "referencia": "D-024/D-025, Tamb 50 C, HS 2 K/W compartido",
+      "criterio_Tj_menor_140_C": true
+    }
+  ],
+  "Q2_descarga": {
+    "I_pico_A": 3.023,
+    "P_pico_W": 0.686,
+    "E_por_descarga_J": 0.0748,
+    "Tj_pico_sobre_Tamb_C": 7.82,
+    "veredicto": "pulso de ms: la Tj sube <8 C sobre Tamb; Q2 no necesita disipador grande"
+  },
+  "RD": {
+    "P_pico_W": 303.0,
+    "E_banco_J": 33.0,
+    "P_media_durante_descarga_W": 50.5,
+    "fraccion_nominal_200W_pct": 25.2,
+    "P_media_con_reposo_5s_W": 5.84,
+    "referencia": "POTENCIA_V7.md 9.2 (50,5 W; 25,3 %)",
+    "criterio_menor_60_pct": true
+  },
+  "banco_rizado": {
+    "dVdt_V_s": 4545.0,
+    "P_ESR_pico_W": 9.0,
+    "veredicto": "el ESR de 10 mOhm disipa <10 W de pico durante ms; sin calentamiento sostenido"
+  },
+  "shunt": {
+    "P_a_30A_W": 1.8,
+    "deriva_50C_pct": 0.125,
+    "veredicto": "1,8 W (<5 W nominales); la deriva aporta 0,125 % a la cadena de corriente, incluida en el GUM"
+  },
+  "supuestos": "Tamb campo 40 C / lab 25 C; RthHS Q1 2 K/W, Q2 10 K/W; RthJC 0,40 (4568) / 0,29 (4668) K/W; sin FEM"
+}

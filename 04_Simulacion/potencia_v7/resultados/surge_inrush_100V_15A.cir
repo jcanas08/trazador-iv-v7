@@ -1,0 +1,25 @@
+* S1 inrush inrush_100V_15A: panel 15.0A/100.0V a banco descargado
+.param Isc=15.0 Voc=100.0 N=1.3 Rs=0.333333 Rp=6666.67 Cbank=6.6m
+.param Vt=0.02585
+.options gmin=1e-9 reltol=1e-3 abstol=1e-9 method=gear
+.tran 5u 0.5 0 5u UIC
+.ic V(bp)=0 V(pvin)=0
+Bpanel pneg pvin I={Isc-Isc*exp((min(V(pvin,pneg),Voc)-Voc)/(N*Vt))-V(pvin,pneg)/Rp}
+Rspv pvin pv {Rs}
+Cppv pv 0 1u
+Cpneg pneg 0 1u
+Lcab pv pv2 1u
+* S1 arranca cerrado (= conexion directa a banco descargado, sin evento abrupto)
+Vg g 0 DC 12
+S1 pv2 bp g 0 SW
+.model SW SW(Ron=11.8m Roff=1G Vt=4 Vh=1)
+Cbank bp 0 {Cbank} IC=0
+Dtvsb 0 bp DTVS
+.model DTVS D(BV=122 IBV=1m RS=6.5 CJO=1n)
+Rshunt pneg pneg2 2m
+Rcab pneg2 0 5m
+.control
+run
+wrdata resultados/surge_inrush_100V_15A.csv v(bp) v(pneg2) v(pv,pneg)
+.endc
+.end

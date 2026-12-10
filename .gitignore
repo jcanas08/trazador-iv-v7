@@ -58,3 +58,7 @@ Mod_MED_V7/
 
 # Scratch de sesión
 .scratch_*/
+
+# P1d: CSV crudos de ngspice (se regeneran; ~10 MB cada uno)
+04_Simulacion/potencia_v7/resultados/*.csv
+!04_Simulacion/potencia_v7/resultados/verificacion_secuencia.csv

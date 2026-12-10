@@ -1,0 +1,13 @@
+[
+  {"nombre": "Repetibilidad (tipo A)", "valor_pct": 0.15, "distribucion": "ninguna", "sensibilidad": 1.0},
+  {"nombre": "Shunt 2 mOhm 0,5 % + deriva 25 ppm", "valor_pct": 0.55, "distribucion": "uniforme", "sensibilidad": 1.0},
+  {"nombre": "Ganancia AMC3301 0,3 %", "valor_pct": 0.3, "distribucion": "uniforme", "sensibilidad": 1.0},
+  {"nombre": "Offset AMC3301/shunt (60 uV / 60 mV)", "valor_pct": 0.1, "distribucion": "uniforme", "sensibilidad": 1.0},
+  {"nombre": "Cuantizacion ADS131M04 24 bits", "valor_pct": 0.001, "distribucion": "uniforme", "sensibilidad": 1.0},
+  {"nombre": "Divisor de tension 3x0,1 % RSS", "valor_pct": 0.173, "distribucion": "uniforme", "sensibilidad": 1.0},
+  {"nombre": "Ganancia AMC1311B 0,2 %", "valor_pct": 0.2, "distribucion": "uniforme", "sensibilidad": 1.0},
+  {"nombre": "NTC DS18B20 +-0,5 C (gamma -0,35 %/C)", "valor_pct": 0.175, "distribucion": "uniforme", "sensibilidad": 1.0},
+  {"nombre": "Irradiancia UT381PV +-5 % rdg + 5 dgts", "valor_pct": 5.05, "distribucion": "uniforme", "sensibilidad": 1.0},
+  {"nombre": "Traslado a STC (IEC 60891, sin patron)", "valor_pct": 1.5, "distribucion": "ninguna", "sensibilidad": 1.0},
+  {"nombre": "Interpolacion MPP", "valor_pct": 0.3, "distribucion": "uniforme", "sensibilidad": 1.0}
+]

@@ -1,0 +1,38 @@
+{
+  "S1_inrush": [
+    {
+      "caso": "inrush_40V_30A",
+      "ngspice": "ok",
+      "I_pico_A": 30.0,
+      "dVdt_max_V_s": 4684.0,
+      "Vbanco_final_V": 40.0,
+      "E_banco_J": 5.28
+    },
+    {
+      "caso": "inrush_100V_5A",
+      "ngspice": "ok",
+      "I_pico_A": 5.0,
+      "dVdt_max_V_s": 780.0,
+      "Vbanco_final_V": 100.0,
+      "E_banco_J": 33.0
+    },
+    {
+      "caso": "inrush_100V_15A",
+      "ngspice": "ok",
+      "I_pico_A": 15.0,
+      "dVdt_max_V_s": 2347.0,
+      "Vbanco_final_V": 100.0,
+      "E_banco_J": 33.0
+    }
+  ],
+  "S2_dump_TVS": {
+    "E_dump_5uH_30A_mJ": 2.25,
+    "TVS_SMCJ110A_Pppm_W": 1500,
+    "margen_ordenes": 2.8,
+    "veredicto": "el dump cabe en la TVS con margen de ~2,9 ordenes; el pico de Vds lo fija el clamp (~150-180 V), no la energia"
+  },
+  "S3_banco_vs_TVS": {
+    "E_banco_100V_J": 33.0,
+    "veredicto": "33 J destruirian la TVS: no es dump del banco, solo barrera de transitorios; la descarga es RD+Q2"
+  }
+}

@@ -52,6 +52,23 @@ pendiente con dueño y fecha.
 - Pendiente: aprobación de la lista de excepciones; P1d debe medir la carga de 3,3 V y cerrar
   C2/C33/C63/R29 e inductores.
 
+## 0b-ter. Estado P1d (2026-12-10)
+
+- Simulaciones: errata 3 (Vds 89,5 V a 1 µH y 150,3 V a 5 µH), reversa (199 V en R2), surge
+  (33 J a 100 V), térmica Q1 (88,7/104,5/106,8 °C, todas <140 °C), cadena (OCP 33,8 A, respuesta
+  8,04 µs, headroom 25,5 %).
+- GUM: **U(k=2) = 6,62 %** con UT381PV; la cadena sola da 0,94 %. Se declara caracterización, no
+  exactitud (D-026); U≤3 % queda pendiente de un patrón calibrado.
+- DFMEA de 14 modos en `07_Diseno_V7/DFMEA_V7.md`; RPN ≥80: F-04 ringing (96), F-09 térmica (96),
+  F-07 firmware (84), F-02 OVP (81). Banderas rojas: Vds 150,3 V vs FET de 150 V, RD 50,5 W,
+  LM5169 0,65 A.
+- Figuras: 6, regeneradas y revisadas con visión; se corrigieron recortes, leyendas y la
+  desincronización del GUM.
+- Evidencia: `00_Gestion/REPORTE_P1D.md`, `07_Diseno_V7/DFMEA_V7.md`,
+  `04_Simulacion/potencia_v7/resultados/*.json`, `04_Simulacion/potencia_v7/figuras/p1d_*.png`,
+  `00_Gestion/qa_visual/p1d/`.
+- Pendiente P1e: plan de ensayo de 22 puntos, calibración de dos puntos, IEC 60904-1 y handoff P2.
+
 ## 0c. Estado P1e (2026-12-10) — cierre P1 acotado a insumos
 
 - P1b/P1c/P1d **no se ejecutaron**: no existe esquemático único, ni BOM P+S+C+X, ni DFMEA.

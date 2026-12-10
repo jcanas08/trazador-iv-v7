@@ -1,0 +1,75 @@
+{
+  "E3a_snubber": [
+    {
+      "caso": "snub_Q1A_1uH",
+      "ngspice": "ok",
+      "I_antes_A": 29.989,
+      "Vds_max_Q1A_V": 89.5,
+      "Vpanel_max_V": 95.0
+    },
+    {
+      "caso": "snub_Q1A_5uH",
+      "ngspice": "ok",
+      "I_antes_A": 29.819,
+      "Vds_max_Q1A_V": 150.3,
+      "Vpanel_max_V": 155.8
+    },
+    {
+      "caso": "snub_SRCGND_1uH",
+      "ngspice": "ok",
+      "I_antes_A": 29.989,
+      "Vds_max_Q1A_V": 92.2,
+      "Vpanel_max_V": 97.6
+    },
+    {
+      "caso": "snub_SRCGND_5uH",
+      "ngspice": "ok",
+      "I_antes_A": 29.818,
+      "Vds_max_Q1A_V": 150.3,
+      "Vpanel_max_V": 155.8
+    }
+  ],
+  "E3b_reversa": [
+    {
+      "caso": "R1_banco_cargado",
+      "ngspice": "ok",
+      "Vpanel_V": 0,
+      "Vbanco_V": 100,
+      "Vds_Q1A_V": -0.57,
+      "Vds_Q1B_V": 99.37
+    },
+    {
+      "caso": "R2_inversa_banco_cargado",
+      "ngspice": "ok",
+      "Vpanel_V": -100,
+      "Vbanco_V": 100,
+      "Vds_Q1A_V": -0.59,
+      "Vds_Q1B_V": 199.34
+    },
+    {
+      "caso": "R3_panel_Voc_banco_0",
+      "ngspice": "ok",
+      "Vpanel_V": 100,
+      "Vbanco_V": 0,
+      "Vds_Q1A_V": 99.43,
+      "Vds_Q1B_V": -0.57
+    }
+  ],
+  "E3c_compuerta": {
+    "Ciss_nF": 10.47,
+    "tau_on_Rg10_ns": 104.7,
+    "tau_off_Rg110_ns": 1151.7,
+    "E_off_mJ_evento": 1.7,
+    "D_G1_BAT54WS": "en SERIE con R_G_ON 10 ohm (o quitar la R); en paralelo anula la limitacion de encendido y el tau_on deja de mandar"
+  },
+  "E3d_enclavamiento": {
+    "divisor_Vbanco": 55.835,
+    "V_en_ADC_a_5V_mV": 89.55,
+    "cuentas_ADC_a_5V": 625994,
+    "tolerancia_divisor_pct": 0.173,
+    "banda_5V_mV": 0.155,
+    "margen_sobre_LSB_cuentas": 62599,
+    "veredicto": "el umbral de 5 V cae a ~625k cuentas con banda de tolerancia <0,2 %: el enclavamiento distingue 5 V del ruido y del offset con margen de 4 ordenes de magnitud"
+  },
+  "validez": "MOSFET behavioral nivel B sin avalancha; picos de Vds comparan configuraciones, no predicen vida del FET"
+}
