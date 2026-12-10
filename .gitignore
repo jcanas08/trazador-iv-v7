@@ -1,3 +1,11 @@
+# LTspice: salidas generadas; las referencias verificadas sí se versionan
+04_Simulacion/ltspice/**/*.log
+04_Simulacion/ltspice/**/*.db
+04_Simulacion/ltspice/**/*.net
+!04_Simulacion/ltspice/reference_net/*.net
+*.net.preqa
+*.asc.bak
+
 # Binarios pesados e inmutables: viven en disco y en el respaldo, no en git
 *.pdf
 *.rar

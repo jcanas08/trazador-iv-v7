@@ -5,6 +5,9 @@ abrir, simular y leer sin sorpresas. La regla es simple: **un esquemático no es
 terminado hasta que su netlist exportado sea equivalente al original, la
 simulación dé las mismas corrientes y el render se vea limpio.**
 
+El procedimiento completo, con fases y catálogo de errores, está en
+[`../PIPELINE_SIMULACION.md`](../PIPELINE_SIMULACION.md).
+
 ## Herramientas
 
 | Archivo | Qué hace |
@@ -13,18 +16,23 @@ simulación dé las mismas corrientes y el render se vea limpio.**
 | `compare_net.py` | Compara dos netlists de LTspice salvo renombrado de nodos; R/C/L se aceptan en cualquier orientación. |
 | `qa_asc.py` | Exporta el `.asc` a `.net` con Wine y, si se le da una referencia, verifica equivalencia. |
 | `render_asc.py` | Renderiza el `.asc` con `ltspice-mcp` a PNG/SVG y lista hallazgos de layout/quality. |
+| `check_all_asc.py` | Regresión de los siete esquemáticos contra `../reference_net/`; falla si uno no es equivalente o tiene mojibake. |
+| `templates/layout_base.py` | Plantilla ejecutable para un circuito nuevo. |
+| `install_git_hooks.sh` | Instala el `pre-commit` que ejecuta la regresión si se commitea un `.asc`. |
 
 ## Flujo obligatorio
 
 1. **Guardar el netlist de referencia** antes de tocar el esquemático:
    ```bash
    python3 tools/qa_asc.py ruta/al/esquematico.asc --keep
-   mv ruta/al/esquematico.net /tmp/referencia.net
+   mv ruta/al/esquematico.net ../reference_net/<nombre>.net
    ```
+   Para los circuitos existentes ya hay referencia en `../reference_net/`.
 2. **Redibujar** con `asc_lib.py` (o editar a mano respetando la rejilla).
 3. **Verificar equivalencia**:
    ```bash
-   python3 tools/qa_asc.py ruta/al/esquematico.asc --reference /tmp/referencia.net
+   python3 tools/qa_asc.py ruta/al/esquematico.asc \
+     --reference ../reference_net/<nombre>.net
    ```
    Debe decir `EQUIVALENT` (o solo diferencias de nombres de nodos en fuentes;
    en ese caso comparar corrientes de elementos tras simular).
@@ -38,6 +46,21 @@ simulación dé las mismas corrientes y el render se vea limpio.**
    cables ortogonales, bloques alineados. El checker del MCP no evalúa los
    `WINDOW`, así que el render es la prueba real.
 6. Solo entonces hacer commit.
+
+## Regresión y hook
+
+```bash
+# todos los esquemáticos contra su referencia
+python3 tools/check_all_asc.py
+
+# instalar el pre-commit (una vez por clon)
+tools/install_git_hooks.sh
+```
+
+El hook solo actúa si hay un `.asc` en el índice; ejecuta `check_all_asc.py` y
+bloquea el commit si un netlist dejó de ser equivalente o si aparece el mojibake
+`1Âµ`. Para un circuito nuevo, añadirlo a la tabla `CASES` de
+`check_all_asc.py` y guardar su referencia.
 
 ## Reglas de dibujo
 
@@ -95,12 +118,13 @@ simulación dé las mismas corrientes y el render se vea limpio.**
 
 ```bash
 cd 04_Simulacion/ltspice
+python3 tools/check_all_asc.py
 python3 tools/qa_asc.py V7_conmutacion/V7_conmutacion_B.asc \
-  --reference /tmp/v7_original.net
+  --reference reference_net/V7_conmutacion_B.net
 tools/render_asc.py V7_conmutacion/V7_conmutacion_B.asc --out /tmp/v7.png
 ```
 
-Repetir para `Simulation_Solar_Panels`, `Simulation_High_side`,
+Repetir el render para `Simulation_Solar_Panels`, `Simulation_High_side`,
 `Simulation_Power_Circuit_Mosfet_Complete`,
 `Simulation_Power_Circuit_Relay_Complete` y
 `Simulaciones_LTSpice/Simulation_Power_Circuit_Relay_Complete`.

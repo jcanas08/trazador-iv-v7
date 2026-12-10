@@ -1,0 +1,25 @@
+#!/bin/sh
+# Pre-commit hook: no permitir un .asc sin verificar.
+#
+# Instalar con: tools/install_git_hooks.sh
+# Se ejecuta solo si hay un .asc en el índice.
+
+set -eu
+
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+
+staged_asc=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.asc$' || true)
+if [ -z "$staged_asc" ]; then
+    exit 0
+fi
+
+echo "[ltspice] verificando esquemáticos modificados..."
+printf '%s\n' "$staged_asc" | sed 's/^/  - /'
+
+if ! command -v wine >/dev/null 2>&1; then
+    echo "[ltspice] ERROR: wine no está disponible; no se puede verificar el netlist." >&2
+    exit 1
+fi
+
+python3 04_Simulacion/ltspice/tools/check_all_asc.py

@@ -59,10 +59,13 @@ env -u WAYLAND_DISPLAY WINEDEBUG=-all ltspice -b rc_tran2.cir   # → rc_tran2.r
 ## Esquemáticos `.asc`: convención y QA (2026-12-10)
 
 Los siete esquemáticos del repositorio se redibujaron sobre rejilla de 16 mil y
-se verificaron contra su netlist original y su simulación. Antes de crear o
-editar un `.asc`, seguir `ltspice/tools/README.md`: exportar el netlist de
-referencia, comparar con `compare_net.py`, simular y renderizar. La skill de
-Atenea `ltspice-schematic-layout` contiene el mismo procedimiento y los scripts.
+se verificaron contra su netlist de referencia y su simulación. El procedimiento
+obligatorio, con fases, comandos y catálogo de errores, está en
+[`ltspice/PIPELINE_SIMULACION.md`](ltspice/PIPELINE_SIMULACION.md); las reglas
+para agentes están en [`AGENTS.md`](../AGENTS.md). Antes de crear o editar un
+`.asc`: guardar la referencia, comparar con `qa_asc.py`, simular y renderizar.
+La skill de Atenea `ltspice-schematic-layout` contiene el mismo procedimiento y
+los scripts; `ltspice/tools/check_all_asc.py` verifica los siete de una vez.
 
 ## Evidencia
 
