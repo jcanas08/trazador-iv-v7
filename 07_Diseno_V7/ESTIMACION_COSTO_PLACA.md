@@ -126,3 +126,19 @@ que obtener el código C por web o por el catálogo del fabricante.
 Ningún precio de esta tabla entra al BOM congelado sin pasar por
 `~/.hermes/skills/jlcpcb/scripts/verificar_bom_jlc.py` y sin que el LCSC tenga stock. Los `e` son
 para planear, no para comprar.
+
+## Actualización P1c (2026-12-10)
+
+Con el BOM unificado verificado (136 líneas) y la sustitución D-041 (LM5169 en U5/U22):
+
+| Escenario | Componentes | PCB 150×230 | Stencil | Ensamble | Total | Techo |
+|---|---:|---:|---:|---:|---:|---:|
+| Manual, LM5169 | 80,09 | 15,78 | 0,31 | 0,00 | **96,18** | 100 |
+| PCBA parcial, LM5169 | 80,09 | 15,78 | 0,31 | 26,20 | 122,38 | 100 |
+| Manual, LM5017 (alternativa) | 73,54 | 15,78 | 0,31 | 0,00 | 89,63 | 100 |
+| PCBA parcial, LM5017 | 73,54 | 15,78 | 0,31 | 26,20 | 115,83 | 100 |
+
+El PCB se estima escalando por área el dato de 100×150 (6,86 → 15,78 USD); la cotización real
+es de P2c. El fee de ensamble es la cota superior Economic; una cotización real puede bajarlo,
+pero el escenario PCBA no cabe en 100 con la geometría actual. El escenario manual con LM5169
+es el autorizado (D-041).

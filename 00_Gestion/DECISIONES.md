@@ -537,3 +537,29 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
   páginas en `00_Gestion/qa_visual/p1b/`; `REVISION_ESQUEMATICO.md` §2-§9.
 - **Archivos afectados:** `DECISIONES.md` (D-009, D-016, D-033 enmendadas), `ESTADO_V7.md`,
   `MAPA_NETS_P1.md` (erratas), `03_Hardware/V7/placa_unica/`, `00_Gestion/REPORTE_P1B.md`.
+
+## D-041 · Sustitución de los buck LM5164 por LM5169 y cierre de costo P1c
+
+- **Fecha:** 2026-12-10 · **Estado:** **CERRADA** (autorizada por el usuario en el gate de costo;
+  sustitución reversible, no cambia requisitos P1)
+- **Contexto:** el BOM con 2× LM5164 daba 101,40 USD/placa en componentes (15,69 USD cada uno,
+  stock LCSC = 1) y no cabía en el techo de 100 ni con ensamble manual. El usuario autorizó
+  sustituir los dos buck por LM5017 y ensamblaje manual (89,63 USD/placa).
+- **Decisión:** se implementa **LM5169FNGUR** (LCSC C43351170, 5,0319 USD, stock 19) en U5 y
+  U22 en lugar del LM5017. Razón: el LM5169 tiene **pinout idéntico al LM5164**
+  (GND/VIN/EN/RON/FB/PGOOD/BST/SW/EP), **conserva PGOOD** y 120 V absolutos; el LM5017 pierde
+  PGOOD y exigiría un supervisor externo. Costo manual 96,18 USD/placa (cabe en 100). El LM5017
+  queda como alternativa si el stock del LM5169 (19) no alcanza; se necesitan 10.
+- **Carga de 3,3 V:** media ≈215 mA, pico ≈470 mA (WiFi); LM5169 0,65 A → 72 % en pico.
+  **Diseñado para**; se mide en P1d. Si el pico supera 0,6 A, se vuelve al LM5164 o se añade
+  supervisor al LM5017.
+- **Correcciones asociadas:** C73 10 nF 630 V film THT y R53 10 Ω 2 W 2512 (snubber; el 1206
+  no soporta el ringing); L3 pasa a huella de inductor 6,3×6,3; D3/J3/J5-J9 se declaran
+  poblados (no DNP). ERC 0/0 tras los cambios.
+- **Excepciones del BOM:** 15 líneas heredadas/mecánicas (R1, R26, C42, C43, C31/C32/C61/C62,
+  L1, L3, SW1, SW2, J3, J5-J9) y 3 con stock 0 (C2, C33/C63, R29) con alternativa propuesta.
+  La lista está en `00_Gestion/REPORTE_P1C.md` y requiere aprobación del usuario antes de
+  ordenar.
+- **Evidencia:** `BOM_V7_UNIFICADO.csv`, `BOM_V7_UNIFICADO_verificado_final.csv`,
+  `CPL_V7_P1C.csv`, `COSTO_P1C_ESCENARIOS.csv`, `REPORTE_P1C.md`, verificación en vivo con
+  `verificar_bom_jlc.py --qty 5`.

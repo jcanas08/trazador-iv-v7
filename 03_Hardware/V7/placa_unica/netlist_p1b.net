@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/jc/Projects/Trazador/03_Hardware/V7/placa_unica/Trazador_V7A_Unica.kicad_sch")
-		(date "2026-12-10T01:56:23")
+		(date "2026-12-10T02:31:04")
 		(tool "Eeschema 10.0.8")
 		(textvar
 			(name "ASSEMBLY_NOTES")
@@ -3381,9 +3381,6 @@
 				(name "Sheetfile")
 				(value "04_ADC.kicad_sch")
 			)
-			(property
-				(name "dnp")
-			)
 			(sheetpath
 				(names "/04 ADC ADS131M04/")
 				(tstamps "/5a6002a2-9009-4ab2-adf5-84f73ae345d2/")
@@ -6046,10 +6043,14 @@
 		)
 		(comp
 			(ref "U5")
-			(value "LM5164")
-			(footprint "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm")
-			(description "Buck sincrono 6-100 V, 1 A")
+			(value "LM5169")
+			(footprint "Package_SON:WSON-8-1EP_4x4mm_P0.8mm_EP2.6x3mm")
+			(description "Buck 120 V/0,65 A (pinout LM5164); 3,3 V")
 			(fields
+				(field
+					(name "LCSC") "C43351170")
+				(field
+					(name "MPN") "LM5169FNGUR")
 				(field
 					(name "LCSC Part #")
 				)
@@ -6060,17 +6061,25 @@
 					(name "Manufacturer")
 				)
 				(field
-					(name "Footprint") "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm")
+					(name "Footprint") "Package_SON:WSON-8-1EP_4x4mm_P0.8mm_EP2.6x3mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Buck sincrono 6-100 V, 1 A")
+					(name "Description") "Buck 120 V/0,65 A (pinout LM5164); 3,3 V")
 			)
 			(libsource
 				(lib "MED")
 				(part "LM5164")
 				(description "LM5164 buck sincrono 100 V")
+			)
+			(property
+				(name "LCSC")
+				(value "C43351170")
+			)
+			(property
+				(name "MPN")
+				(value "LM5169FNGUR")
 			)
 			(property
 				(name "LCSC Part #")
@@ -7470,9 +7479,6 @@
 				(name "Sheetfile")
 				(value "06_MCU.kicad_sch")
 			)
-			(property
-				(name "dnp")
-			)
 			(sheetpath
 				(names "/06 MCU ESP32-S3/")
 				(tstamps "/944e73ed-73da-4f98-85b6-deee8964a941/")
@@ -7728,9 +7734,6 @@
 				(name "Sheetfile")
 				(value "06_MCU.kicad_sch")
 			)
-			(property
-				(name "dnp")
-			)
 			(sheetpath
 				(names "/06 MCU ESP32-S3/")
 				(tstamps "/944e73ed-73da-4f98-85b6-deee8964a941/")
@@ -7797,9 +7800,6 @@
 			(property
 				(name "Sheetfile")
 				(value "06_MCU.kicad_sch")
-			)
-			(property
-				(name "dnp")
 			)
 			(sheetpath
 				(names "/06 MCU ESP32-S3/")
@@ -7886,9 +7886,6 @@
 				(name "Sheetfile")
 				(value "06_MCU.kicad_sch")
 			)
-			(property
-				(name "dnp")
-			)
 			(sheetpath
 				(names "/06 MCU ESP32-S3/")
 				(tstamps "/944e73ed-73da-4f98-85b6-deee8964a941/")
@@ -7974,9 +7971,6 @@
 				(name "Sheetfile")
 				(value "06_MCU.kicad_sch")
 			)
-			(property
-				(name "dnp")
-			)
 			(sheetpath
 				(names "/06 MCU ESP32-S3/")
 				(tstamps "/944e73ed-73da-4f98-85b6-deee8964a941/")
@@ -8061,9 +8055,6 @@
 			(property
 				(name "Sheetfile")
 				(value "06_MCU.kicad_sch")
-			)
-			(property
-				(name "dnp")
 			)
 			(sheetpath
 				(names "/06 MCU ESP32-S3/")
@@ -9602,18 +9593,16 @@
 		)
 		(comp
 			(ref "C73")
-			(value "10n")
-			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(value "10nF 630V")
+			(footprint "Capacitor_THT:C_Disc_D7.5mm_W5.0mm_P7.50mm")
 			(description "Snubber Q1A (errata 3)")
 			(fields
 				(field
-					(name "LCSC")
-				)
+					(name "LCSC") "C506848")
 				(field
-					(name "MPN")
-				)
+					(name "MPN") "MPE103J2J07AJ22600")
 				(field
-					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+					(name "Footprint") "Capacitor_THT:C_Disc_D7.5mm_W5.0mm_P7.50mm")
 				(field
 					(name "Datasheet")
 				)
@@ -9627,11 +9616,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "")
+				(value "C506848")
 			)
 			(property
 				(name "MPN")
-				(value "")
+				(value "MPE103J2J07AJ22600")
 			)
 			(property
 				(name "Sheetname")
@@ -12477,18 +12466,16 @@
 		)
 		(comp
 			(ref "R53")
-			(value "10R")
-			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(value "10R 2W")
+			(footprint "Resistor_SMD:R_2512_6332Metric")
 			(description "Snubber Q1A (errata 3)")
 			(fields
 				(field
-					(name "LCSC")
-				)
+					(name "LCSC") "C5123625")
 				(field
-					(name "MPN")
-				)
+					(name "MPN") "HoCR2512-2W-10R-5%")
 				(field
-					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+					(name "Footprint") "Resistor_SMD:R_2512_6332Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -12502,11 +12489,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "")
+				(value "C5123625")
 			)
 			(property
 				(name "MPN")
-				(value "")
+				(value "HoCR2512-2W-10R-5%")
 			)
 			(property
 				(name "Sheetname")
@@ -16250,7 +16237,7 @@
 		(comp
 			(ref "L3")
 			(value "100uH 1A")
-			(footprint "Capacitor_SMD:C_1210_3225Metric")
+			(footprint "Inductor_SMD:L_6.3x6.3_H3")
 			(description "Inductor del buck de 12 V")
 			(fields
 				(field
@@ -16260,7 +16247,7 @@
 					(name "MPN")
 				)
 				(field
-					(name "Footprint") "Capacitor_SMD:C_1210_3225Metric")
+					(name "Footprint") "Inductor_SMD:L_6.3x6.3_H3")
 				(field
 					(name "Datasheet")
 				)
@@ -16779,22 +16766,21 @@
 		)
 		(comp
 			(ref "U22")
-			(value "LM5164")
-			(footprint "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm")
-			(description "Buck 100 V -> 12 V/0,2 A")
+			(value "LM5169")
+			(footprint "Package_SON:WSON-8-1EP_4x4mm_P0.8mm_EP2.6x3mm")
+			(description "Buck 120 V/0,65 A (pinout LM5164); 12 V")
 			(fields
 				(field
-					(name "LCSC")
-				)
+					(name "LCSC") "C43351170")
 				(field
-					(name "MPN") "LM5164")
+					(name "MPN") "LM5169FNGUR")
 				(field
-					(name "Footprint") "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm")
+					(name "Footprint") "Package_SON:WSON-8-1EP_4x4mm_P0.8mm_EP2.6x3mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Buck 100 V -> 12 V/0,2 A")
+					(name "Description") "Buck 120 V/0,65 A (pinout LM5164); 12 V")
 			)
 			(libsource
 				(lib "V7A")
@@ -16803,11 +16789,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "")
+				(value "C43351170")
 			)
 			(property
 				(name "MPN")
-				(value "LM5164")
+				(value "LM5169FNGUR")
 			)
 			(property
 				(name "Sheetname")

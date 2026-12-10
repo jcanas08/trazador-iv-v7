@@ -2160,7 +2160,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "dc6b1217-73d8-4e9a-8a92-667436727ab9")
 		(property "Reference" "J3"
 			(at 250.19 57.15 0)

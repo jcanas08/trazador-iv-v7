@@ -1062,19 +1062,19 @@
       (at 88.9 144.94 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
-    (property "Value" "10R"
+    (property "Value" "10R 2W"
       (at 88.9 164.94 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
-    (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+    (property "Footprint" "Resistor_SMD:R_2512_6332Metric"
       (at 88.9 154.94 0)
       (hide yes)
     )
-    (property "LCSC" ""
+    (property "LCSC" "C5123625"
       (at 88.9 154.94 0)
       (hide yes)
     )
-    (property "MPN" ""
+    (property "MPN" "HoCR2512-2W-10R-5%"
       (at 88.9 154.94 0)
       (hide yes)
     )
@@ -1112,19 +1112,19 @@
       (at 88.9 160.18 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
-    (property "Value" "10n"
+    (property "Value" "10nF 630V"
       (at 88.9 180.18 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
-    (property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+    (property "Footprint" "Capacitor_THT:C_Disc_D7.5mm_W5.0mm_P7.50mm"
       (at 88.9 170.18 0)
       (hide yes)
     )
-    (property "LCSC" ""
+    (property "LCSC" "C506848"
       (at 88.9 170.18 0)
       (hide yes)
     )
-    (property "MPN" ""
+    (property "MPN" "MPE103J2J07AJ22600"
       (at 88.9 170.18 0)
       (hide yes)
     )

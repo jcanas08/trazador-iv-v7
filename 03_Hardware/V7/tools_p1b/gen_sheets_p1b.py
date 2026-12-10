@@ -198,9 +198,9 @@ def gen_power():
       {"1": "U20_VOUT", "2": "GATE_Q1"}, desc="Apagado Q1 110R (2x220R)")
     A("R_G_OFF1B", "Trazador_R", "220R", FPS["R0402"], "C25091", "0402WGF2200TCE", 88.9, 139.7,
       {"1": "U20_VOUT", "2": "GATE_Q1"}, desc="Apagado Q1 110R (2x220R)")
-    A("R_SN1", "Trazador_R", "10R", FPS["R1206"], "", "", 88.9, 154.94,
+    A("R_SN1", "Trazador_R", "10R 2W", FPS["R2512"], "C5123625", "HoCR2512-2W-10R-5%", 88.9, 154.94,
       {"1": "SHUNT_PWR_N", "2": "SNUB_A"}, desc="Snubber Q1A (errata 3)")
-    A("C_SN1", "Trazador_C", "10n", FPS["C1206"], "", "", 88.9, 170.18,
+    A("C_SN1", "Trazador_C", "10nF 630V", "Capacitor_THT:C_Disc_D7.5mm_W5.0mm_P7.50mm", "C506848", "MPE103J2J07AJ22600", 88.9, 170.18,
       {"1": "SNUB_A", "2": "SRC_COM"}, desc="Snubber Q1A (errata 3)")
     A("U20", "Trazador_CA_IS3211", "CA-IS3211VBJ", FPS["SOIC8"], "C7422552", "CA-IS3211VBJ",
       88.9, 195.58, {"1": "Q1_LED_A", "2": "NC", "3": "GND", "4": "SRC_COM", "5": "U20_VOUT",
@@ -398,10 +398,10 @@ def gen_supplies():
         footprint=FPS["SC706"], datasheet="https://www.ti.com/lit/ds/symlink/lm66100.pdf"))
     A = sh.add
     # buck 12 V (LM5164)
-    A("U22", "LM5164", "LM5164", "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm",
-      "", "LM5164", 60.96, 30.48,
+    A("U22", "LM5164", "LM5169", "Package_SON:WSON-8-1EP_4x4mm_P0.8mm_EP2.6x3mm",
+      "C43351170", "LM5169FNGUR", 60.96, 30.48,
       {"1": "PGND", "2": "PANEL+", "3": "EN_12V", "4": "RON_12V", "5": "FB_12V",
-       "6": "PGOOD_12V", "7": "BST_12V", "8": "SW_12V", "9": "PGND"}, desc="Buck 100 V -> 12 V/0,2 A")
+       "6": "PGOOD_12V", "7": "BST_12V", "8": "SW_12V", "9": "PGND"}, desc="Buck 120 V/0,65 A (pinout LM5164); 12 V")
     A("R39", "Trazador_R", "100k", FPS["R0402"], "C25744", "0402WGF1002TCE", 30.48, 60.96,
       {"1": "RON_12V", "2": "GND"}, desc="RON del buck de 12 V (~294 kHz)")
     A("R40", "Trazador_R", "100k 1%", FPS["R0402"], "C25744", "0402WGF1002TCE", 30.48, 76.2,
@@ -424,7 +424,7 @@ def gen_supplies():
       {"1": "PANEL+", "2": "PGND"}, desc="Capacitor de entrada del buck de 12 V")
     A("C64", "Trazador_C", "2.2nF", FPS["C0402"], "", "", 60.96, 106.68,
       {"1": "BST_12V", "2": "SW_12V"}, desc="Capacitor de bootstrap")
-    A("L3", "Trazador_L", "100uH 1A", FPS["C1210"], "", "", 60.96, 121.92,
+    A("L3", "Trazador_L", "100uH 1A", "Inductor_SMD:L_6.3x6.3_H3", "", "", 60.96, 121.92,
       {"1": "SW_12V", "2": "+12V_SYS"}, desc="Inductor del buck de 12 V")
     A("C65", "Trazador_C", "10uF 25V", FPS["C1210"], "", "", 60.96, 144.78,
       {"1": "+12V_SYS", "2": "GND"}, desc="Capacitor de salida del buck de 12 V")

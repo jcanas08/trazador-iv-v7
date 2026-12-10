@@ -1,3 +1,5 @@
 escenario,componentes_usd,pcb_ref_usd,stencil_usd,assembly_fee_usd,total_placa_usd,techo_usd,cabe,notas
-manual_completo,68.48,6.86,0.31,0.00,75.65,100,si,Sin fee JLCPCB; TQFN/QFN a stencil+reflujo propio (D-038 salvedad)
-pcba_parcial,68.48,6.86,0.31,26.20,101.84,100,no,"Fee Economic cota superior (40 extended unicas, sin exencion preferred); cotizacion real pendiente"
+manual_LM5169,80.09,15.78,0.31,0.00,96.18,100,si,"Componentes q1 + PCB 150x230 estimado + stencil; LM5169 stock 19, PGOOD conservado"
+pcba_parcial_LM5169,80.09,15.78,0.31,26.20,122.38,100,no,Economic cota superior; LM5169 stock 19 alcanza para 5 placas
+manual_LM5017,73.54,15.78,0.31,0.00,89.63,100,si,"Alternativa LM5017 (1,7546 USD, stock 11.629); pierde PGOOD y requiere circuito adicional"
+pcba_parcial_LM5017,73.54,15.78,0.31,26.20,115.83,100,no,Alternativa LM5017 + fee Economic cota superior

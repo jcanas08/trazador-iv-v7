@@ -1219,15 +1219,23 @@
 			(at 149.86 157.48 0)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Value" "LM5164"
+		(property "Value" "LM5169"
 			(at 149.86 162.56 0)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm"
+		(property "Footprint" "Package_SON:WSON-8-1EP_4x4mm_P0.8mm_EP2.6x3mm"
 			(at 149.86 160.02 0)
 			(effects (font (size 1.27 1.27)) hide)
 		)
-		(property "Datasheet" ""
+		(property "LCSC" "C43351170"
+      (at 149.86 160.02 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "MPN" "LM5169FNGUR"
+      (at 149.86 160.02 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "Datasheet" ""
 			(at 149.86 160.02 0)
 			(effects (font (size 1.27 1.27)) hide)
 		)
@@ -1243,7 +1251,7 @@
 			(at 149.86 160.02 0)
 			(effects (font (size 1.27 1.27)) hide)
 		)
-		(property "Description" "Buck sincrono 6-100 V, 1 A"
+		(property "Description" "Buck 120 V/0,65 A (pinout LM5164); 3,3 V"
 			(at 149.86 160.02 0)
 			(effects (font (size 1.27 1.27)) hide)
 		)

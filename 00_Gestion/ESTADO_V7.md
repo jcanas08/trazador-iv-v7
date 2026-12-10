@@ -15,8 +15,7 @@ pendiente con dueño y fecha.
 - Área: 27.384 mm² necesarios; 100×150 no cabe (−50,6 %), 150×230 deja +17,8 %.
 - QA visual: diagrama de bloques y plano de planta revisados en dos pasadas; sin defectos
   bloqueantes. Evidencia en `00_Gestion/qa_visual/p1a/`.
-- Pendiente: P1b (esquemático único), P1c (BOM unificado), P1d (simulaciones/DFMEA/error budget),
-  P1e (ERC final, plan de ensayo, handoff P2).
+- Pendiente: P1d (simulaciones/DFMEA/error budget), P1e (ERC final, plan de ensayo, handoff P2).
 
 ## 0b. Estado P1b (2026-12-10)
 
@@ -36,6 +35,22 @@ pendiente con dueño y fecha.
 - Pendiente para P1c: LCSC/stock/precio de las partes nuevas y CPL; huella real de la bornera
   7,62 mm (placeholder Wuerth). Para P1d: térmica del shunt, DFMEA y GUM. Para P2a: creepage de
   HGND_I/SRC_COM/GND1_HV y colocación de C72 junto a U2.
+
+## 0b-bis. Estado P1c (2026-12-10)
+
+- BOM unificado de **136 líneas**: 88 OK con LCSC/stock, 30 de cobre (TP/NT), 15 excepciones
+  heredadas/mecánicas y 3 con stock 0 y alternativa propuesta (C2, C33/C63, R29).
+- Costo: componentes **80,09 USD/placa**; manual (PCB 150×230 estimado + stencil) **96,18
+  USD/placa**, cabe en 100; PCBA parcial 122,38, no cabe. CPL de 106 líneas (86 SMT, 20 MANUAL)
+  sin X/Y hasta P2a.
+- Decisión D-041: U5/U22 pasan de LM5164 a **LM5169FNGUR** (C43351170, 5,0319 USD, stock 19,
+  120 V/0,65 A, pinout LM5164, conserva PGOOD); carga de 3,3 V ≈215 mA media / 470 mA pico.
+  C73/R53 corregidos a 10 nF 630 V film y 10 Ω 2 W 2512; L3 con huella de inductor; D3/J3/J5-J9
+  poblados.
+- Evidencia: `BOM_V7_UNIFICADO.csv`, `BOM_V7_UNIFICADO_verificado_final.csv`, `CPL_V7_P1C.csv`,
+  `COSTO_P1C_ESCENARIOS.csv`, `00_Gestion/REPORTE_P1C.md`, `BOM_VERIFICACION_V7.md`.
+- Pendiente: aprobación de la lista de excepciones; P1d debe medir la carga de 3,3 V y cerrar
+  C2/C33/C63/R29 e inductores.
 
 ## 0c. Estado P1e (2026-12-10) — cierre P1 acotado a insumos
 

@@ -1,0 +1,292 @@
+{
+ "10nF C0G|0603": [
+  "C53084448",
+  "CC0603X7R50V103KN",
+  "X7R en lugar de C0G; heredado de Mod_MED, revisar en P1d"
+ ],
+ "10nF C0G|0402": [
+  "C277500",
+  "AC0402KRX7R9BB103",
+  "X7R en lugar de C0G; heredado de Mod_MED, revisar en P1d"
+ ],
+ "22|0402": [
+  "C852651",
+  "RT0402BRD0722RL",
+  "0.1% en lugar de 1%; heredado de Mod_MED"
+ ],
+ "33|0402": [
+  "C102986",
+  "RTT0233R0FTH",
+  "1%; heredado de Mod_MED"
+ ],
+ "41.2k|0402": [
+  "C185416",
+  "RC0402FR-0741K2L",
+  "1%; heredado de Mod_MED"
+ ],
+ "47k|0402": [
+  "C25792",
+  "0402WGF4702TCE",
+  "1%; reemplaza C400523 (5%)"
+ ],
+ "100|0402": [
+  "C844713",
+  "CRCW0402100RFKEDC",
+  "1%; heredado de Mod_MED"
+ ],
+ "1k|0402": [
+  "C11702",
+  "0402WGF1001TCE",
+  "1%"
+ ],
+ "10k|0402": [
+  "C25744",
+  "0402WGF1002TCE",
+  "1%"
+ ],
+ "100k|0402": [
+  "C25741",
+  "0402WGF1003TCE",
+  "1%"
+ ],
+ "4.7k|0402": [
+  "C25900",
+  "0402WGF4701TCE",
+  "1%"
+ ],
+ "5.1k|0402": [
+  "C25905",
+  "0402WGF5101TCE",
+  "1%"
+ ],
+ "220|0402": [
+  "C25091",
+  "0402WGF2200TCE",
+  "1%"
+ ],
+ "11k 1%|0402": [
+  "C25749",
+  "0402WGF1102TCE",
+  "1%"
+ ],
+ "22k|0402": [
+  "C25768",
+  "0402WGF2202TCE",
+  "1%"
+ ],
+ "110k 1%|0402": [
+  "C25745",
+  "0402WGF1103TCE",
+  "1%"
+ ],
+ "0R|0603": [
+  "C21189",
+  "0603WAF0000T5E",
+  "puente 0 ohm"
+ ],
+ "10|0603": [
+  "C22859",
+  "0603WAF100JT5E",
+  "10 ohm 1%"
+ ],
+ "100k|0603": [
+  "C25803",
+  "0603WAF1003T5E",
+  "1%"
+ ],
+ "1M|1206": [
+  "C4141712",
+  "CRG1206F1M0",
+  "1%"
+ ],
+ "100k|1206": [
+  "C17900",
+  "1206W4F1003T5E",
+  "1%"
+ ],
+ "1nF|0402": [
+  "C1523",
+  "0402B102K500NT",
+  "50V X7R"
+ ],
+ "100pF C0G|0402": [
+  "C1546",
+  "0402CG101J500NT",
+  "50V C0G"
+ ],
+ "15pF C0G|0402": [
+  "C1548",
+  "0402CG150J500NT",
+  "50V C0G"
+ ],
+ "2.2nF|0402": [
+  "C338130",
+  "0402B222K500CT",
+  "50V X7R"
+ ],
+ "100nF|0402": [
+  "C1525",
+  "CL05B104KO5NNNC",
+  "16V X7R"
+ ],
+ "100nF|0603": [
+  "C1590",
+  "CL10B104KA8NNNC",
+  "50V X7R"
+ ],
+ "100nF 100V|0805": [
+  "C3151888",
+  "C0805C104K1RACTU",
+  "100V X7R"
+ ],
+ "220nF|0402": [
+  "C2976455",
+  "CL05B224KA5VPNC",
+  "25V X7R"
+ ],
+ "1uF|0603": [
+  "C15849",
+  "CL10A105KB8NNNC",
+  "50V X5R"
+ ],
+ "10uF|0805": [
+  "C15850",
+  "CL21A106KAYNNNE",
+  "25V X5R"
+ ],
+ "22uF|1210": [
+  "C913632",
+  "GCM32ER71A226KE12L",
+  "10V X7R; verificar riel en P1d"
+ ],
+ "10uF 25V|1210": [
+  "C2803391",
+  "CL32B106KAJVPNE",
+  "25V X7R, stock bajo"
+ ],
+ "2.4nH|0402": [
+  "C913678",
+  "LQG15HN2N4S02D",
+  "inductor RF"
+ ],
+ "600R@100MHz|0603": [
+  "C1002",
+  "GZ1608D601TF",
+  "ferrita"
+ ],
+ "18.2k 0.1% 25ppm|0603": [
+  "C861175",
+  "RT0603BRD0718K2L",
+  "0.1% 25ppm"
+ ],
+ "88.7k|0402": [
+  "C852939",
+  "RT0402BRD0788K7L",
+  "0.1%"
+ ],
+ "39.2k|0402": [
+  "C723512",
+  "RT0402BRD0739K2L",
+  "0.1% 25ppm, stock 12"
+ ],
+ "2mOhm 5W 0.5% 25ppm|Shunt_3920_4T_Kelvin": [
+  "C18724174",
+  "HoSRX3920-5W-2mR-0.5%",
+  "shunt Kelvin"
+ ],
+ "2200uF/100V|SnapIn": [
+  "C134576",
+  "RGA222M2ABK-2245",
+  "100V 105C"
+ ],
+ "LM5164|SOIC-8-1EP": [
+  "C2072225",
+  "LM5164QDDARQ1",
+  "buck 100V"
+ ],
+ "AP2112K-3.3|SOT-23-5": [
+  "C23380830",
+  "AP2112K-3.3TRG1",
+  "LDO USB"
+ ],
+ "LM66100DCK|SC-70-6": [
+  "C2869734",
+  "LM66100DCKR",
+  "OR ideal"
+ ],
+ "DS18B20|PinHeader_1x03": [
+  "C9753",
+  "DS18B20+",
+  "sensor externo; J12 es solo conector"
+ ],
+ "AMC3301DWER|SOIC-16W": [
+  "C2869778",
+  "AMC3301DWER",
+  "AMC3301 aislado"
+ ],
+ "AMC1311BDWVR|SOIC-8": [
+  "C783598",
+  "AMC1311BDWVR",
+  "AMC1311 aislado"
+ ],
+ "ADS131M04IPWR|TSSOP-20": [
+  "C2862562",
+  "ADS131M04IPWR",
+  "ADC 24 bits"
+ ],
+ "ESP32-S3FH4R2|QFN-56": [
+  "C3013940",
+  "ESP32-S3FH4R2",
+  "MCU"
+ ],
+ "40MHz|Crystal_SMD_3225": [
+  "C18209102",
+  "K3A400000810",
+  "cristal 40 MHz"
+ ],
+ "3N08192G33YC|Oscillator": [
+  "C252332",
+  "3N08192G33YC",
+  "oscilador 8,192 MHz"
+ ],
+ "USB-C|USB_C": [
+  "C165948",
+  "TYPE-C-31-M-12",
+  "receptaculo USB-C"
+ ],
+ "USBLC6-2SC6|SOT-23-6": [
+  "C3029034",
+  "USBLC6-2SC6-MS",
+  "ESD USB"
+ ],
+ "B0303S-1WR3|SIP4": [
+  "C7465185",
+  "B0303S-1WR3",
+  "DC/DC aislado 3V3"
+ ],
+ "PANEL MC4|TerminalBlock": [
+  "C395876",
+  "DB910-7.62-2P-GN-S",
+  "bornera 2P 7,62"
+ ],
+ "RD externa|TerminalBlock": [
+  "C395876",
+  "DB910-7.62-2P-GN-S",
+  "bornera 2P 7,62"
+ ],
+ "10nF 630V|": [
+  "C506848",
+  "MPE103J2J07AJ22600",
+  "film 630 V"
+ ],
+ "10R 2W|2512": [
+  "C5123625",
+  "HoCR2512-2W-10R-5%",
+  "snubber 2 W"
+ ],
+ "LM5164|SOIC-8": [
+  "C2072225",
+  "LM5164QDDARQ1",
+  "buck 100V"
+ ]
+}
