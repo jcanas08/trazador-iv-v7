@@ -82,8 +82,10 @@ Pruebas sintéticas de `netdiff` (mutando el netlist en memoria):
 - `pinpad`: **PASS**.
 - `netdiff`: **100 %** contra el netlist exportado.
 - BOM/CPL: sin cambios (mismo MPN y huella).
-- Ruteo: **pendiente**; el PCB sigue con 499 objetos no conectados y 0 pistas.
-- Serigrafía: 199 warnings `silk_over_copper` sin triar; no bloquean el pin/pad.
+- Ruteo: **parcial**; mejor tablero con 3763 pistas, 508 vías, 20 objetos no conectados y 14
+  violaciones DRC (8 errores). Detalle y worklist en `REPORTE_P2B_RUTEO.md`.
+- Serigrafía: quedan 4 warnings `silk_over_copper` en el tablero parcial; los 199 de la
+  colocación se redujeron ocultando referencias/valores. No bloquean el pin/pad.
 
 ## 5. Reproducibilidad
 

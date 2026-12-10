@@ -2,8 +2,9 @@
 
 **Fecha:** 2026-12-10 · **Rama:** `p1e-cierre` (desde `v7-p1d`) · **Tag:** `v7-p1-cerrado-final`
 **Estado (2026-12-10):** P1 cerrado; P2a cerrado (`v7-p2a`); P2b en curso (netclasses, `.kicad_dru`,
-`pinpad`/`netdiff` y DRC de colocación cerrados; ruteo pendiente). Este documento conserva el punto
-de partida de P2; el estado vigente está en `00_Gestion/ESTADO_V7.md` y
+`pinpad`/`netdiff`, DRC de colocación y ruteo parcial con 3763 pistas/508 vías; quedan 20
+unconnected y 14 violaciones). Este documento conserva el punto de partida de P2; el estado
+vigente está en `00_Gestion/ESTADO_V7.md`, `00_Gestion/REPORTE_P2B_RUTEO.md` y
 `00_Gestion/AUDITORIA_INTEGRAL_P2B.md`. **No se ordenó, no se pagó, no se fabricó.**
 
 ## 1. Qué entrega P1

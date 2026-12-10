@@ -45,7 +45,7 @@ fabricó.
 
 - [x] Layout 4 capas de la placa única P+S+C+X, 150×230 mm, 275 componentes y 4 agujeros M3; colocación con 0 solapes de courtyard y 0 clearance HV/ISO tras las correcciones (P2a, tag `v7-p2a`).
 - [x] Errata 3 de D-009 implementada en el esquemático y el layout (P1b/P2a).
-- [ ] DRC 0 errores y checklist DFM de JLCPCB (`jlcpcb/references/`): hay 0 clearance/cortos/courtyards; quedan 199 warnings `silk_over_copper` y 499 unconnected mientras se rutea (P2b).
+- [ ] DRC 0 errores y checklist DFM de JLCPCB (`jlcpcb/references/`): el mejor tablero tiene **14 violaciones (8 errores) y 20 unconnected (10 nets)**; faltan el ruteo manual de esas 10 nets y los 3 cruces con NT2/NT4/NT5 (P2b).
 - [ ] Gerbers, CPL y BOM en formato JLCPCB: `tools_p2c/gen_fab.py` preparado, sin ejecutar; verificación con `verificar_bom_jlc.py` al cerrar P2c.
 - [ ] **Solo si D-034 está abierta:** pedido de 5 placas + esténcil para ensamble manual del prototipo (D-021).
 - **Salida:** placa fabricada y ensamblada.

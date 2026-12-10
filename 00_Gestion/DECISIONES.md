@@ -596,7 +596,8 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
 - **Decisión:** no se crea `v7-p2b`; no se generan Gerbers definitivos; no se ordena ni se paga.
   `tools_p2c/gen_fab.py` queda listo y se niega a generar mientras DRC no sea 0/0. Se requiere
   ruteo manual de las 10 nets o via-in-pad/revisión de placement.
-- **Evidencia:** `00_Gestion/REPORTE_P2B_RUTEO.md`, `AUDITORIA_INTEGRAL_P2B.md`, DRC JSON.
+- **Evidencia:** `00_Gestion/REPORTE_P2B_RUTEO.md`, `AUDITORIA_INTEGRAL_P2B.md`, DRC JSON en
+  `00_Gestion/qa_visual/p2b/DRC_P2B_WIP.json`.
 
 ## D-044 · Reglas de ancho con neckdown y mínimo 0,10 mm
 

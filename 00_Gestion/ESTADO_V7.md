@@ -152,7 +152,7 @@ pendiente con dueño y fecha.
 | Polaridad inversa + banco cargado: 199,4 V en un FET | IRFP4668 200 V a 0 % de margen; IRFP4568 150 V en avalancha | Enclavamiento duro Vbanco<5 V + ensayo; riesgo aceptado y documentado (D-009) | Diseño/ensayo | 2027-01-31 |
 | Plan de ensayo de 22 puntos escrito (P1e) | Criterio operativo en PLAN_ENSAYO_V7.md; ejecución en prototipo | Plan listo, ensayo pendiente | Ensayo/P2; dueño Atenea/solicitante; 2027-01-15 |
 | D-026: celda de referencia UAM sin confirmar | Sin G ≤1 % no se verifica U(k=2) ≤3 % | Confirmar celda, certificado y dos puntos; si no, caracterización | Solicitante | 2027-01-15 |
-| ERC final 0/0; 199 warnings de serigrafía y 499 unconnected por ruteo | El esquemático no se congela hasta cerrar P2b; la serigrafía no es eléctrica | Triar `silk_over_copper` y rutear; evidencia en `REPORTE_P2B_REGLAS.md` y `REPORTE_PINPAD_2026-12-10.md` | Layout/P2 | 2027-01-31 |
+| ERC final 0/0; 20 unconnected y 14 violaciones DRC en el ruteo parcial | El esquemático no se congela hasta cerrar P2b; la serigrafía no es eléctrica | Rutear las 10 nets restantes y corregir NT2/NT4/NT5; evidencia en `REPORTE_P2B_RUTEO.md` | Layout/P2 | 2027-01-31 |
 | PCB definitiva antes de cerrar arquitectura/precios/simulaciones | Repetir el ciclo de placas “intento” | D-034: no fabricar hasta cerrar D-009/errata 3, BOM P+S+C+X verificado, simulaciones y ERC/DRC | Solicitante | 2027-01-31 |
 | Surge del banco C134576 a 85/100 V | La TVS no es dump; riesgo de sobretensión | Ensayo de surge y secuencia estricta | Ensayo/P2 | 2027-01-31 |
 | Apertura de Q1 a 30 A con 5 µH | Avalancha/SOA en V7-B | Ensayo de apertura y cable ≤2 m/1 µH en prototipo | Ensayo/P2 | 2027-01-31 |

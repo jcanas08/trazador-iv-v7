@@ -49,6 +49,7 @@ decenas de cortos y cruces (p. ej. 72 `shorting_items` con 15 tracks directos). 
 
 Las brechas de 40–170 mm no son “huecos” de 2 mm: son **ramas completas sin rutear**. El
 fanout dejó 46 pines finos sin escapar; el router no encontró salida en QFN/TQFN de 0,5 mm.
+El DRC completo está en `00_Gestion/qa_visual/p2b/DRC_P2B_WIP.json`.
 
 ### Errores DRC
 

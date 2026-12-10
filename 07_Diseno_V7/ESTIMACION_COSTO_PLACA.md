@@ -142,3 +142,8 @@ El PCB se estima escalando por área el dato de 100×150 (6,86 → 15,78 USD); l
 es de P2c. El fee de ensamble es la cota superior Economic; una cotización real puede bajarlo,
 pero el escenario PCBA no cabe en 100 con la geometría actual. El escenario manual con LM5169
 es el autorizado (D-041).
+
+**Actualización 2026-12-10:** LCSC dejó el LM5169FNGUR en **0**; DigiKey
+296-LM5169FNGURCT-ND tiene **128 a 2,85 USD**. Si U5/U22 se compran allí, el manual baja a
+**≈91,82 USD/placa**. No se cambia el diseño; la alternativa LM5017 sigue disponible pero
+pierde PGOOD. No se ordenó ni se pagó.

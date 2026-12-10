@@ -1,0 +1,829 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-10T10:36:22",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "key": "silk_overlap"
+        },
+        {
+            "description": "Text height out of range",
+            "key": "text_height"
+        },
+        {
+            "description": "Text thickness out of range",
+            "key": "text_thickness"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "key": "pth_inside_courtyard"
+        },
+        {
+            "description": "NPTH inside courtyard",
+            "key": "npth_inside_courtyard"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        },
+        {
+            "description": "Footprint not found in libraries",
+            "key": "lib_footprint_issues"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "Trazador_V7A_Unica.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [+12V_SYS] en (F.Cu), longitud 0,0308 mm",
+                    "pos": {
+                        "x": 38.9532,
+                        "y": 78.5268
+                    },
+                    "uuid": "ed799e15-dcea-4dc4-9941-00a942bc8b66"
+                },
+                {
+                    "description": "Pista [+12V_SYS] en (GND), longitud 1,5517 mm",
+                    "pos": {
+                        "x": 27.175,
+                        "y": 54.055
+                    },
+                    "uuid": "b9886233-c59f-4dea-8e9c-fcc62c8ab73e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [USB_DP] en (F.Cu), longitud 2,2740 mm",
+                    "pos": {
+                        "x": 112.232,
+                        "y": 21.795
+                    },
+                    "uuid": "b3587e46-4ac6-4973-8808-e3782e0150d3"
+                },
+                {
+                    "description": "Pad 26 [USB_DP] de U7 en F.Cu",
+                    "pos": {
+                        "x": 110.475,
+                        "y": 62.1125
+                    },
+                    "uuid": "9729dd5e-0203-4c15-a219-42636b403e74"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad A7 [USB_DM] de J4 en F.Cu",
+                    "pos": {
+                        "x": 107.615,
+                        "y": 7.27
+                    },
+                    "uuid": "b6eeeded-3d9f-4693-8549-195bf403030e"
+                },
+                {
+                    "description": "Pad B7 [USB_DM] de J4 en F.Cu",
+                    "pos": {
+                        "x": 106.615,
+                        "y": 7.27
+                    },
+                    "uuid": "d9afc2ef-f6b5-4831-b061-5b77065e81a5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [USB_DM] de D3 en F.Cu",
+                    "pos": {
+                        "x": 109.9575,
+                        "y": 23.695
+                    },
+                    "uuid": "742a4823-6f0f-4d58-a3b1-d6175184a010"
+                },
+                {
+                    "description": "Pad A7 [USB_DM] de J4 en F.Cu",
+                    "pos": {
+                        "x": 107.615,
+                        "y": 7.27
+                    },
+                    "uuid": "b6eeeded-3d9f-4693-8549-195bf403030e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 11 [ADC_SYNC] de U7 en F.Cu",
+                    "pos": {
+                        "x": 105.2375,
+                        "y": 60.075
+                    },
+                    "uuid": "d27726b8-37c6-425e-9b43-7cd37258dab3"
+                },
+                {
+                    "description": "Pad 11 [ADC_SYNC] de U4 en F.Cu",
+                    "pos": {
+                        "x": 53.7575,
+                        "y": 213.47
+                    },
+                    "uuid": "fb4a1844-ae01-489c-ae27-8e2ae31a6182"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 41 [PGOOD_12V] de U7 en F.Cu",
+                    "pos": {
+                        "x": 112.1125,
+                        "y": 56.475
+                    },
+                    "uuid": "f746bb15-a818-48bf-9094-d36b33f93548"
+                },
+                {
+                    "description": "Pista [PGOOD_12V] en (F.Cu), longitud 3,6130 mm",
+                    "pos": {
+                        "x": 108.975,
+                        "y": 131.118
+                    },
+                    "uuid": "a5804f0a-9407-4ae2-8628-be5b2a83a9db"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad PTH 2 [TFT_MOSI] de J7",
+                    "pos": {
+                        "x": 101.815,
+                        "y": 61.355
+                    },
+                    "uuid": "92d36d0e-9b36-469d-8791-4c8be1f9b040"
+                },
+                {
+                    "description": "Pad 13 [TFT_MOSI] de U7 en F.Cu",
+                    "pos": {
+                        "x": 105.2375,
+                        "y": 60.875
+                    },
+                    "uuid": "4f4e08bc-0a96-4080-a704-5a56a1aeb9d8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [AMC_VIN] en (F.Cu), longitud 0,9800 mm",
+                    "pos": {
+                        "x": 48.485,
+                        "y": 161.015
+                    },
+                    "uuid": "85a48118-cdd7-445d-b6ef-4a1c6dbfc1ce"
+                },
+                {
+                    "description": "Pad 2 [AMC_VIN] de U3 en F.Cu",
+                    "pos": {
+                        "x": 48.27,
+                        "y": 143.11
+                    },
+                    "uuid": "84a6c932-a024-43e3-907d-f0388bdf636b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 6 [PGOOD_3V3] de U5 en F.Cu",
+                    "pos": {
+                        "x": 104.6125,
+                        "y": 100.195
+                    },
+                    "uuid": "e36cd30d-299c-42c9-9801-1d2783e85e24"
+                },
+                {
+                    "description": "Pad 2 [PGOOD_3V3] de R27 en F.Cu",
+                    "pos": {
+                        "x": 110.985,
+                        "y": 97.515
+                    },
+                    "uuid": "c73a00ab-daa6-46e4-bc82-468bee31a987"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [PGOOD_3V3] de R27 en F.Cu",
+                    "pos": {
+                        "x": 110.985,
+                        "y": 97.515
+                    },
+                    "uuid": "c73a00ab-daa6-46e4-bc82-468bee31a987"
+                },
+                {
+                    "description": "Pad 40 [PGOOD_3V3] de U7 en F.Cu",
+                    "pos": {
+                        "x": 112.1125,
+                        "y": 56.875
+                    },
+                    "uuid": "23d48ab0-5e3a-46df-82b8-64dd5663c570"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [ADC_SCLK] de R18 en F.Cu",
+                    "pos": {
+                        "x": 59.965,
+                        "y": 221.515
+                    },
+                    "uuid": "f8c83f29-dd53-4be8-870a-d095200ca158"
+                },
+                {
+                    "description": "Pad 6 [ADC_SCLK] de U7 en F.Cu",
+                    "pos": {
+                        "x": 105.2375,
+                        "y": 58.075
+                    },
+                    "uuid": "8bb8a852-dbf4-4033-abee-4725bd86acad"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [CMD_Q2] en (GND), longitud 43,2203 mm",
+                    "pos": {
+                        "x": 81.9037,
+                        "y": 108.046
+                    },
+                    "uuid": "5fc1e748-5f8a-444d-a1af-b99af693190d"
+                },
+                {
+                    "description": "Pad 52 [CMD_Q2] de U7 en F.Cu",
+                    "pos": {
+                        "x": 107.675,
+                        "y": 55.2375
+                    },
+                    "uuid": "b1394cea-e3d2-4f17-bbaf-07ca47aba939"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 10 [DS18B20] de U7 en F.Cu",
+                    "pos": {
+                        "x": 105.2375,
+                        "y": 59.675
+                    },
+                    "uuid": "464e2aba-d8c1-40a4-a01e-b6a488ee2d07"
+                },
+                {
+                    "description": "Pista [DS18B20] en (PWR), longitud 1,7098 mm",
+                    "pos": {
+                        "x": 103.024,
+                        "y": 172.564
+                    },
+                    "uuid": "ef37ab6c-ce40-41e6-95c7-5e82f6b318e4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [ADC_CS] de R17 en F.Cu",
+                    "pos": {
+                        "x": 59.965,
+                        "y": 219.515
+                    },
+                    "uuid": "988a1cc1-b3a7-4de0-bebb-b957e8ca47a3"
+                },
+                {
+                    "description": "Pad 9 [ADC_CS] de U7 en F.Cu",
+                    "pos": {
+                        "x": 105.2375,
+                        "y": 59.275
+                    },
+                    "uuid": "f09f66a9-a304-4d23-b1e8-f2e0d1037f22"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 49 [DBG_TX] de U7 en F.Cu",
+                    "pos": {
+                        "x": 108.875,
+                        "y": 55.2375
+                    },
+                    "uuid": "6eeeff3f-002c-4092-a4e6-0ad9a4357eac"
+                },
+                {
+                    "description": "Pista [DBG_TX] en (GND), longitud 1,8180 mm",
+                    "pos": {
+                        "x": 103.8,
+                        "y": 57.3628
+                    },
+                    "uuid": "836abb7a-58f9-4fa5-9a7d-c3567b561857"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad PTH 1 [SD_SCK] de J8",
+                    "pos": {
+                        "x": 106.315,
+                        "y": 18.314999
+                    },
+                    "uuid": "4b829419-d1bb-4293-a52a-936201032927"
+                },
+                {
+                    "description": "Pad 17 [SD_SCK] de U7 en F.Cu",
+                    "pos": {
+                        "x": 106.875,
+                        "y": 62.1125
+                    },
+                    "uuid": "c324938f-43c8-4968-80db-32ac0a223f85"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad PTH 3 [SD_MISO] de J8",
+                    "pos": {
+                        "x": 106.315,
+                        "y": 23.394999
+                    },
+                    "uuid": "e406eaea-3b98-4a11-a7d9-5d5fbaf1753a"
+                },
+                {
+                    "description": "Pad 19 [SD_MISO] de U7 en F.Cu",
+                    "pos": {
+                        "x": 107.675,
+                        "y": 62.1125
+                    },
+                    "uuid": "2c59beab-8d37-46b7-8f7e-75e86e55a7da"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad PTH 5 [SD_CD] de J8",
+                    "pos": {
+                        "x": 106.315,
+                        "y": 28.474999
+                    },
+                    "uuid": "0ffa0b6b-4779-4178-b24f-d92a18e2d99c"
+                },
+                {
+                    "description": "Pad 38 [SD_CD] de U7 en F.Cu",
+                    "pos": {
+                        "x": 112.1125,
+                        "y": 57.675
+                    },
+                    "uuid": "c825e422-be85-4ac0-bde1-547c4d832129"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [I2C_SCL] en (B.Cu), longitud 4,5326 mm",
+                    "pos": {
+                        "x": 109.52,
+                        "y": 71.06
+                    },
+                    "uuid": "3895f649-e71d-473b-a632-948eca44b57e"
+                },
+                {
+                    "description": "Pad 24 [I2C_SCL] de U7 en F.Cu",
+                    "pos": {
+                        "x": 109.675,
+                        "y": 62.1125
+                    },
+                    "uuid": "623031d7-0a1d-46c7-a895-553535783642"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 44 [RTC_INT] de U7 en F.Cu",
+                    "pos": {
+                        "x": 110.875,
+                        "y": 55.2375
+                    },
+                    "uuid": "14e8bce2-930e-4a55-850a-a55f5290f969"
+                },
+                {
+                    "description": "Pista [RTC_INT] en (PWR), longitud 0,5911 mm",
+                    "pos": {
+                        "x": 104.678,
+                        "y": 55.2645
+                    },
+                    "uuid": "69271b78-fee3-454b-bc3f-432d39dcb430"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Infracción de margen (clase de red 'HV' margen 0,2000 mm; real 0,0000 mm)",
+            "items": [
+                {
+                    "description": "Pista [BST_3V3] en (F.Cu), longitud 4,1352 mm",
+                    "pos": {
+                        "x": 108.903,
+                        "y": 103.119
+                    },
+                    "uuid": "65e2c79b-fdcd-43fa-87ce-912bde07958e"
+                },
+                {
+                    "description": "Polígono [<no net>] de NT2 en F.Cu",
+                    "pos": {
+                        "x": 106.5,
+                        "y": 103.0
+                    },
+                    "uuid": "f11058fa-1532-423c-b9be-d50d9d8f4312"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen (clase de red 'HV' margen 0,2000 mm; real 0,1690 mm)",
+            "items": [
+                {
+                    "description": "Pista [BST_3V3] en (F.Cu), longitud 3,1127 mm",
+                    "pos": {
+                        "x": 111.104,
+                        "y": 107.47
+                    },
+                    "uuid": "6fe11f11-bec0-4b27-a943-13012c5f06e9"
+                },
+                {
+                    "description": "Polígono [<no net>] de NT2 en F.Cu",
+                    "pos": {
+                        "x": 106.5,
+                        "y": 103.0
+                    },
+                    "uuid": "f11058fa-1532-423c-b9be-d50d9d8f4312"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen (clase de red 'HV' margen 0,2000 mm; real 0,0000 mm)",
+            "items": [
+                {
+                    "description": "Pista [BST_3V3] en (F.Cu), longitud 2,1500 mm",
+                    "pos": {
+                        "x": 108.903,
+                        "y": 105.269
+                    },
+                    "uuid": "9286005b-c490-4b15-b5f2-7843b7d8858c"
+                },
+                {
+                    "description": "Polígono [<no net>] de NT2 en F.Cu",
+                    "pos": {
+                        "x": 106.5,
+                        "y": 103.0
+                    },
+                    "uuid": "f11058fa-1532-423c-b9be-d50d9d8f4312"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen de agujero (restricciones de configuración de placa para agujeros margen 0,2540 mm; real 0,0000 mm)",
+            "items": [
+                {
+                    "description": "Polígono [<no net>] de NT5 en F.Cu",
+                    "pos": {
+                        "x": 29.5,
+                        "y": 74.0
+                    },
+                    "uuid": "58b922a3-f37a-4ad3-938b-b62500848bf4"
+                },
+                {
+                    "description": "Vía [SHUNT_PWR_N] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 31.8296,
+                        "y": 75.5982
+                    },
+                    "uuid": "58e4d3c6-0266-42d8-a57c-6bb9ad999567"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Infracción de margen de agujero (restricciones de configuración de placa para agujeros margen 0,2540 mm; real 0,2380 mm)",
+            "items": [
+                {
+                    "description": "Polígono [<no net>] de NT4 en F.Cu",
+                    "pos": {
+                        "x": 6.0,
+                        "y": 151.0
+                    },
+                    "uuid": "b7189734-9fd5-494c-b948-e1b9890bad88"
+                },
+                {
+                    "description": "Vía [SHUNT_PWR_N] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 9.1711,
+                        "y": 150.612
+                    },
+                    "uuid": "4d9ca3ec-7aa8-4e84-9bba-3f3ca5afe19a"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Infracción de margen (clase de red 'PWR' margen 0,2000 mm; real 0,1700 mm)",
+            "items": [
+                {
+                    "description": "Pista [THOV] en (F.Cu), longitud 0,7865 mm",
+                    "pos": {
+                        "x": 37.7603,
+                        "y": 62.2147
+                    },
+                    "uuid": "57055865-b81f-46ce-859e-548eb7ae22a1"
+                },
+                {
+                    "description": "Pista [REF_1242] en (F.Cu), longitud 0,6646 mm",
+                    "pos": {
+                        "x": 38.4871,
+                        "y": 63.9879
+                    },
+                    "uuid": "faf16c00-9e68-45b7-9af5-a3ece631afd5"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen (clase de red 'PWR' margen 0,2000 mm; real 0,1700 mm)",
+            "items": [
+                {
+                    "description": "Pista [THOV] en (F.Cu), longitud 2,3954 mm",
+                    "pos": {
+                        "x": 37.7603,
+                        "y": 63.0012
+                    },
+                    "uuid": "7f3f6cf0-45e3-46f7-83c0-d07a50e72dc4"
+                },
+                {
+                    "description": "Pista [REF_1242] en (F.Cu), longitud 0,6646 mm",
+                    "pos": {
+                        "x": 38.4871,
+                        "y": 63.9879
+                    },
+                    "uuid": "faf16c00-9e68-45b7-9af5-a3ece631afd5"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen de agujero (restricciones de configuración de placa para agujeros margen 0,2540 mm; real 0,0000 mm)",
+            "items": [
+                {
+                    "description": "Polígono [<no net>] de NT2 en F.Cu",
+                    "pos": {
+                        "x": 106.5,
+                        "y": 103.0
+                    },
+                    "uuid": "f11058fa-1532-423c-b9be-d50d9d8f4312"
+                },
+                {
+                    "description": "Vía [PGND] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 107.66,
+                        "y": 103.027
+                    },
+                    "uuid": "a24fa64a-834a-40a4-86ae-0e38257e0223"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de PS2 en F.Silkscreen",
+                    "pos": {
+                        "x": 49.175,
+                        "y": 139.055
+                    },
+                    "uuid": "a1d9a183-8063-486c-a6ed-a2dc363fb7c5"
+                },
+                {
+                    "description": "Pad PTH 1 [GND] de PS2",
+                    "pos": {
+                        "x": 49.175,
+                        "y": 139.055
+                    },
+                    "uuid": "713892b2-ded0-4cc3-8036-c4a57111fb80"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de PS4 en F.Silkscreen",
+                    "pos": {
+                        "x": 27.175,
+                        "y": 54.055
+                    },
+                    "uuid": "2c723ac0-3c03-4a26-ba3f-be7d92d3e4af"
+                },
+                {
+                    "description": "Pad PTH 1 [+12V_SYS] de PS4",
+                    "pos": {
+                        "x": 27.175,
+                        "y": 54.055
+                    },
+                    "uuid": "6765eacf-39b5-456b-90d3-cd00cc80314c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de PS3 en F.Silkscreen",
+                    "pos": {
+                        "x": 7.175,
+                        "y": 51.055
+                    },
+                    "uuid": "28edbb09-66d6-4804-905b-0d4cadb38d25"
+                },
+                {
+                    "description": "Pad PTH 1 [+12V_SYS] de PS3",
+                    "pos": {
+                        "x": 7.175,
+                        "y": 51.055
+                    },
+                    "uuid": "c4baf984-f46e-4402-b322-917c4565b8a0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segmento de U16 en F.Silkscreen",
+                    "pos": {
+                        "x": 47.175,
+                        "y": 89.055
+                    },
+                    "uuid": "2703acab-bebf-48f4-b9fa-71657937506a"
+                },
+                {
+                    "description": "Pad PTH 1 [+3V3] de U16",
+                    "pos": {
+                        "x": 47.175,
+                        "y": 89.055
+                    },
+                    "uuid": "3d3ef48f-1599-49d3-8004-2ef44d09ddc1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [+3V3] en (PWR), longitud 0,1056 mm",
+                    "pos": {
+                        "x": 31.859,
+                        "y": 64.0261
+                    },
+                    "uuid": "36f11386-4fcc-46d6-9dd0-25ed0d5cf5dc"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Pista [+12V_Q2] en (PWR), longitud 0,3667 mm",
+                    "pos": {
+                        "x": 43.2193,
+                        "y": 82.4957
+                    },
+                    "uuid": "5d9447ab-f85e-4ae9-853a-0f78ce2089e7"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        }
+    ]
+}

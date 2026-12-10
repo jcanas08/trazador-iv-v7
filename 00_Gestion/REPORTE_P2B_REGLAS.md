@@ -63,6 +63,14 @@ en `.kicad_dru`, no en la clase, para no contar pad-contra-pad dentro de la mism
 - Netclasses: `07_Diseno_V7/netclasses_trazador_v7a.yaml`
 - QA: `00_Gestion/qa_visual/p2b/`
 
+## Actualización 2026-12-10 10:40 — ruteo parcial
+
+Se intentó el ruteo con Freerouting 2.6 (DSN KiCad, 4 capas, pasadas incrementales). El mejor
+tablero tiene **3763 pistas, 508 vías, 20 objetos no conectados (10 nets) y 14 violaciones DRC**
+(8 errores: 5 clearance, 3 hole; 6 warnings: 4 silk, 2 dangling). Las brechas de 6–170 mm son
+ramas completas; 46 pines QFN/TQFN de 0,5 mm quedaron sin fanout. No se creó `v7-p2b` ni se
+generaron Gerbers. Worklist y causa en `REPORTE_P2B_RUTEO.md`.
+
 ## Próximo paso
 
 Rutear a mano, en este orden: planos GND/PWR y vías térmicas; potencia (PANEL+ → F1 → RS1 →
