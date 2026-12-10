@@ -24,6 +24,12 @@ decenas de cortos y cruces (p. ej. 72 `shorting_items` con 15 tracks directos). 
 | Warnings | 4 `silk_over_copper`, 2 `track_dangling` |
 | Fanout de pines SMD | 632/678 (93,2 %) |
 
+Nota de conteo: Freerouting reporta **5 “connection(s) open”** en las pasadas incrementales
+inc3/inc4, pero el DRC reporta **20 `unconnected_items` en 10 nets**. La cifra válida es la del
+DRC; el contador del router es a nivel de net y no ve los ítems duplicados por extremo. Las
+pasadas inc1–inc4 quedan como evidencia en `/tmp/v7_inc*.ses`; el tablero importado es el de
+inc5.
+
 ### Nets no conectadas (brecha entre ítems)
 
 | Net | Brecha | Ítems |
