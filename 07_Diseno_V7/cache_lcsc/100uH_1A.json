@@ -1,0 +1,63 @@
+{
+  "query": "100uH 1A",
+  "count": 4,
+  "total_matches": 12,
+  "components": [
+    {
+      "lcsc_code": "C72630",
+      "lcsc_id": 72630,
+      "mpn": "VLU0810-101K",
+      "manufacturer": "",
+      "package": "\u63d2\u4ef6",
+      "description": "0.65mm 1.1A 100uH 220m\u03a9 Drum-core inductor \u00b110% \u63d2\u4ef6 Color Ring Inductors / Through Hole Inductors ROHS",
+      "is_basic": false,
+      "stock": 37300,
+      "price_usd": 0.1671,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C23376544",
+      "lcsc_id": 23376544,
+      "mpn": "SMW3416S101ATT",
+      "manufacturer": "",
+      "package": "SMD-4P,3.4x1.6mm",
+      "description": "-40\u2103~+85\u2103 100uH@100kHz 120mA 2 3\u03a9 50V SMD-4P,3.4x1.6mm Common Mode Filters ROHS",
+      "is_basic": false,
+      "stock": 3965,
+      "price_usd": 0.0414,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C278371",
+      "lcsc_id": 278371,
+      "mpn": "CDRH127/LDNP-101MC",
+      "manufacturer": "",
+      "package": "SMD-4P,12x12mm",
+      "description": "100uH 151m\u03a9 2.1A Magnetic Shielded Inductor \u00b120% SMD-4P,12x12mm Power Inductors ROHS",
+      "is_basic": false,
+      "stock": 2411,
+      "price_usd": 0.6377,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C5380241",
+      "lcsc_id": 5380241,
+      "mpn": "XR8*10-101K-L",
+      "manufacturer": "",
+      "package": "\u63d2\u4ef6,D8xL10mm",
+      "description": "0.3mm 100uH 1A 250m\u03a9 Drum-core inductor \u00b110% \u63d2\u4ef6,D8xL10mm Color Ring Inductors / Through Hole Inductors ROHS",
+      "is_basic": false,
+      "stock": 1928,
+      "price_usd": 0.133,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    }
+  ]
+}

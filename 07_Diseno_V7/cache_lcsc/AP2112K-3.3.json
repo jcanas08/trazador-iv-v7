@@ -1,0 +1,63 @@
+{
+  "query": "AP2112K-3.3",
+  "count": 4,
+  "total_matches": 12,
+  "components": [
+    {
+      "lcsc_code": "C23380830",
+      "lcsc_id": 23380830,
+      "mpn": "AP2112K-3.3TRG1",
+      "manufacturer": "",
+      "package": "SOT-23-5",
+      "description": "-40\u2103~+85\u2103@(Ta) 1 10uA 3.3V 320mV@(600mA) 5.5V 600mA 75dB@(1kHz) Fixed Over Temperature Protection Positive SOT-23-5 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS",
+      "is_basic": false,
+      "stock": 101728,
+      "price_usd": 0.1113,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C22365427",
+      "lcsc_id": 22365427,
+      "mpn": "AP2112K-3.3TRG1(MS)",
+      "manufacturer": "",
+      "package": "SOT-23-5",
+      "description": "-40\u2103~+125\u2103@(Tj) 1 2uA 3.3V 320mV@(600mA) 600mA 6V 75dB@(1kHz) Fixed Over Current Protection\u3001Over Temperature Protection\u3001Enable Positive SOT-23-5 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS",
+      "is_basic": false,
+      "stock": 53502,
+      "price_usd": 0.0797,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C176944",
+      "lcsc_id": 176944,
+      "mpn": "AP2112K-1.8TRG1",
+      "manufacturer": "",
+      "package": "SOT-25",
+      "description": "-40\u2103~+85\u2103@(Ta) 1 1.8V 500mV@(600mA) 50uVrms 55uA 600mA 65dB@(1kHz) 6V Fixed Over Current Protection\u3001Over Temperature Protection\u3001Enable Positive SOT-25 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS",
+      "is_basic": false,
+      "stock": 31012,
+      "price_usd": 0.173,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C51118",
+      "lcsc_id": 51118,
+      "mpn": "AP2112K-3.3TRG1",
+      "manufacturer": "",
+      "package": "SOT-25-5",
+      "description": "-40\u2103~+85\u2103@(Ta) 1 250mV@(600mA) 3.3V 50uVrms 55uA 600mA 65dB@(1kHz) 6V Fixed Over Current Protection\u3001Thermal Shutdown\u3001Enable control Positive SOT-25-5 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS",
+      "is_basic": false,
+      "stock": 18961,
+      "price_usd": 0.1724,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    }
+  ]
+}

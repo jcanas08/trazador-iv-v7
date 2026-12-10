@@ -1,35 +1,30 @@
-ERC report (2026-12-10T01:05:56, Encoding UTF8)
+ERC report (2026-12-10T02:31:11, Encoding UTF8)
 Report includes: Errors, Warnings
 
 ***** Sheet /
-[footprint_link_issues]: La huella 'TerminalBlock_bornier-2_P7.62mm' no se encontró en la biblioteca 'TerminalBlock'
-    ; warning
-    @(40.64 mm, 25.40 mm): Símbolo J_PANEL_IN [Trazador_CONN2]
-[footprint_link_issues]: La configuración actual no incluye la biblioteca de huellas 'ModP_Local'
-    ; warning
-    @(88.90 mm, 215.90 mm): Símbolo PS1A [Trazador_B1212S]
-[footprint_link_issues]: La configuración actual no incluye la biblioteca de huellas 'ModP_Local'
-    ; warning
-    @(88.90 mm, 347.98 mm): Símbolo RS [Trazador_SHUNT4]
-[footprint_link_issues]: La huella 'TerminalBlock_bornier-2_P7.62mm' no se encontró en la biblioteca 'TerminalBlock'
-    ; warning
-    @(147.32 mm, 238.76 mm): Símbolo J_RD [Trazador_CONN2]
-[ground_pin_not_ground]: El pin GND1 no está conectado a la red de tierra
-    ; warning
-    @(195.58 mm, 162.56 mm): Symbol U3B Pin 4 [GND1, Entrada de alimentación, Línea]
-[footprint_link_issues]: La configuración actual no incluye la biblioteca de huellas 'ModP_Local'
-    ; warning
-    @(205.74 mm, 25.40 mm): Símbolo PS1B [Trazador_B1212S]
-[footprint_link_issues]: La configuración actual no incluye la biblioteca de huellas 'ModP_Local'
-    ; warning
-    @(205.74 mm, 281.94 mm): Símbolo U16 [Trazador_B0303S]
-[footprint_link_issues]: La huella 'TerminalBlock_bornier-3_P7.62mm' no se encontró en la biblioteca 'TerminalBlock'
-    ; warning
-    @(381.00 mm, 25.40 mm): Símbolo J_PWR [Trazador_CONN3]
 
- ** ERC messages: 8  Errors 0  Warnings 8
+***** Sheet /01 Entrada, proteccion y divisor/
+
+***** Sheet /02 Canal de corriente (AMC3301)/
+
+***** Sheet /03 Canal de tension (AMC1311B)/
+
+***** Sheet /04 ADC ADS131M04/
+
+***** Sheet /05 Reloj y alimentacion/
+
+***** Sheet /06 MCU ESP32-S3/
+
+***** Sheet /07 Potencia y conmutacion/
+
+***** Sheet /08 Alimentacion 12 V y USB/
+
+***** Sheet /09 Test points y DS18B20/
+
+ ** ERC messages: 0  Errors 0  Warnings 0
 
  ** Ignored checks:
+    - Label connected to only one pin
     - Global label only appears once in the schematic
     - Four connection points are joined together
     - SPICE model issue

@@ -1,0 +1,1 @@
+887f2928792a13c8aac0d08f41012b9a4606ecb5bfd6aebb0b8e49a9b7c40823  00_Gestion/backup_p1b_pre_reinicio_20261210/placa_unica_pre.tar.zst

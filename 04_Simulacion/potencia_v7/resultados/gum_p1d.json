@@ -1,0 +1,108 @@
+{
+  "fuentes": [
+    {
+      "nombre": "Repetibilidad (tipo A)",
+      "valor_pct": 0.15,
+      "distribucion": "ninguna",
+      "sensibilidad": 1.0,
+      "u_estandar_pct": 0.15,
+      "contribucion_pct": 0.15,
+      "peso_pct": 0.2
+    },
+    {
+      "nombre": "Shunt 2 mOhm 0,5 % + deriva 25 ppm",
+      "valor_pct": 0.55,
+      "distribucion": "uniforme",
+      "sensibilidad": 1.0,
+      "u_estandar_pct": 0.3175426480542942,
+      "contribucion_pct": 0.3175426480542942,
+      "peso_pct": 0.9
+    },
+    {
+      "nombre": "Ganancia AMC3301 0,3 %",
+      "valor_pct": 0.3,
+      "distribucion": "uniforme",
+      "sensibilidad": 1.0,
+      "u_estandar_pct": 0.17320508075688773,
+      "contribucion_pct": 0.17320508075688773,
+      "peso_pct": 0.3
+    },
+    {
+      "nombre": "Offset AMC3301/shunt (60 uV / 60 mV)",
+      "valor_pct": 0.1,
+      "distribucion": "uniforme",
+      "sensibilidad": 1.0,
+      "u_estandar_pct": 0.05773502691896258,
+      "contribucion_pct": 0.05773502691896258,
+      "peso_pct": 0.0
+    },
+    {
+      "nombre": "Cuantizacion ADS131M04 24 bits",
+      "valor_pct": 0.001,
+      "distribucion": "uniforme",
+      "sensibilidad": 1.0,
+      "u_estandar_pct": 0.0005773502691896258,
+      "contribucion_pct": 0.0005773502691896258,
+      "peso_pct": 0.0
+    },
+    {
+      "nombre": "Divisor de tension 3x0,1 % RSS",
+      "valor_pct": 0.173,
+      "distribucion": "uniforme",
+      "sensibilidad": 1.0,
+      "u_estandar_pct": 0.09988159656980526,
+      "contribucion_pct": 0.09988159656980526,
+      "peso_pct": 0.1
+    },
+    {
+      "nombre": "Ganancia AMC1311B 0,2 %",
+      "valor_pct": 0.2,
+      "distribucion": "uniforme",
+      "sensibilidad": 1.0,
+      "u_estandar_pct": 0.11547005383792516,
+      "contribucion_pct": 0.11547005383792516,
+      "peso_pct": 0.1
+    },
+    {
+      "nombre": "NTC DS18B20 +-0,5 C (gamma -0,35 %/C)",
+      "valor_pct": 0.175,
+      "distribucion": "uniforme",
+      "sensibilidad": 1.0,
+      "u_estandar_pct": 0.10103629710818451,
+      "contribucion_pct": 0.10103629710818451,
+      "peso_pct": 0.1
+    },
+    {
+      "nombre": "Irradiancia UT381PV +-5 % rdg + 5 dgts",
+      "valor_pct": 5.05,
+      "distribucion": "uniforme",
+      "sensibilidad": 1.0,
+      "u_estandar_pct": 2.9156188594076102,
+      "contribucion_pct": 2.9156188594076102,
+      "peso_pct": 77.5
+    },
+    {
+      "nombre": "Traslado a STC (IEC 60891, sin patron)",
+      "valor_pct": 1.5,
+      "distribucion": "ninguna",
+      "sensibilidad": 1.0,
+      "u_estandar_pct": 1.5,
+      "contribucion_pct": 1.5,
+      "peso_pct": 20.5
+    },
+    {
+      "nombre": "Interpolacion MPP",
+      "valor_pct": 0.3,
+      "distribucion": "uniforme",
+      "sensibilidad": 1.0,
+      "u_estandar_pct": 0.17320508075688773,
+      "contribucion_pct": 0.17320508075688773,
+      "peso_pct": 0.3
+    }
+  ],
+  "u_combinada_pct": 3.312252758068643,
+  "U_expandida_pct": 6.624505516137286,
+  "k": 2.0,
+  "dominante": "Irradiancia UT381PV +-5 % rdg + 5 dgts",
+  "aporte_dominante_pct": 77.5
+}

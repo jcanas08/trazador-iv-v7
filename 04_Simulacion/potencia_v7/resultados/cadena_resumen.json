@@ -1,0 +1,39 @@
+{
+  "M1_divisores": {
+    "divisor_Vpanel": 55.945,
+    "divisor_Vbanco": 55.835,
+    "tolerancia_RSS_pct": 0.173
+  },
+  "M2_headroom": {
+    "Vpanel_satura_AMC_V": 111.9,
+    "Vpanel_saturaria_ADC_V": 134.3,
+    "V_en_ADC_a_100V_V": 0.894,
+    "margen_ADC_a_100V_pct": 25.5,
+    "veredicto": "a 100 V el ADC ve ~0,9 V: margen ~25 % sobre FSR; el AMC satura a ~111,7 V, por encima del OV de 100,0 V; el ADC nunca satura primero"
+  },
+  "M3_OCP": {
+    "I_trip_A": 33.8,
+    "V_shunt_mV": 67.6,
+    "V_umbral_OCP_V": 0.554,
+    "banda_tolerancia_pct": 0.56,
+    "banda_trip_A": [
+      33.61,
+      33.99
+    ],
+    "margen_sobre_Isc_30A_pct": 12.7
+  },
+  "M4_tiempo_OCP": {
+    "t_AMC3301_us": 3.0,
+    "t_INA132_us": 5.0,
+    "t_TLV3201_us": 0.04,
+    "t_driver_us": 1.0,
+    "t_total_us": 8.04,
+    "consecuencia": "falla franca a 100 V: 846 A / 0,38 J, dentro de SOA (auditoria 2026-12-07); con TLV3012 seria FAIL"
+  },
+  "M5_RSS_cadena": {
+    "u_lectura_V_pct": 0.269,
+    "u_lectura_I_pct": 0.585,
+    "u_lectura_P_pct": 0.644,
+    "nota": "es solo la cadena electrica (k=1, sin G ni STC); el numero declarable sale del GUM con la referencia real (UT381PV)"
+  }
+}

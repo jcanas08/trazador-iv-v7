@@ -131,6 +131,7 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
   el BOM de fabricación hasta esa confirmación.**
 - **Documento:** `07_Diseno_V7/NOTA_CONMUTACION_MOSFET.md`; `07_Diseno_V7/POTENCIA_V7.md` §5.
 - **Enmienda 2026-12-09 (D-025):** para la **V7-B**, Q1 pasa a **2× IRFP4668PBF** (200 V, 9,7 mΩ, C2921); el prototipo mantiene **2× IRFP4568PBF** (150 V, 5,9 mΩ) con cable ≤2 m/1 µH.
+- **Implementación P1b (2026-12-10):** en el esquemático único el snubber de la errata 3 se conecta a **SHUNT_PWR_N ↔ SRC_COM** (drenador real de Q1A), no a PANEL+, porque D-036 intercala el shunt entre PANEL+ y el drenador. `D22` BAT54WS queda en serie con R50 (10 Ω), R51/R52 (2×220 Ω) en el apagado y R49 10 kΩ de pull-down; verificado en netlist (`REVISION_ESQUEMATICO.md` §6).
 
 ## D-010 · Banco capacitivo fijo de 6,6 mF / 100 V
 
@@ -270,7 +271,10 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
 - **Enmienda 2026-12-09 (B7):** se sustituye el ADC interno del ESP32-S3 por el DS18B20 en GPIO5.
   No cambia la asignación de los cuatro canales del ADS.
 - **Evidencia:** `07_Diseno_V7/POTENCIA_V7.md` §10.1; hoja KiCad `Trazador_V7.kicad_sch`; LCSC
-  C9753 (`--details`: stock 79.284, 1,231 USD); datasheet Maxim DS18B20 (±0,5 °C de −10 a +85 °C).
+  C9753 (`--details`: stock 79.284, 1.231 USD); datasheet Maxim DS18B20 (±0,5 °C de −10 a +85 °C).
+- **Implementación P1b (2026-12-10):** GPIO5 estaba ocupado por `ADC_DRDY` en `Mod_MED_V7`; se
+  movió `ADC_DRDY` a GPIO37 y GPIO5 quedó para el DS18B20 (pin 10 de U7). No cambia la decisión,
+  solo se resuelve la colisión de pin. Evidencia: netlist `DS18B20 = U7.10`, `ADC_DRDY = U7.42`.
 
 ## D-017 · OCP hardware a 33,8 A en la hoja de potencia
 
@@ -371,6 +375,7 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
 - **Razón:** REQ-MET-01/04; el presupuesto U(k=2) ≤ 3 % exige G ≤ 1 % y traslado a STC ≤ 1,0 %; con G ±2 % el presupuesto da 3,88 % y no cumple. La celda de referencia en el plano del panel es la opción más simple y compatible con el trazador.
 - **Consecuencia:** no cambia el BOM; el plan de ensayo debe incluir certificado, dos puntos y la hoja de calibración; el solicitante confirma el laboratorio y la fecha. Si no hay celda, la decisión se reabre y la exactitud se declara como **caracterización**, no como exactitud.
 - **Evidencia:** `REQUISITOS_V7.md` REQ-MET-01/04; `POTENCIA_VERIFICACION.md` §10; `ROADMAP.md` Fase 3; respuesta del solicitante 2026-12-09.
+- **Verificación 2026-12-10 (Drive del proyecto Pérgola UAM):** el equipo comprado con la orden 9959 / factura 62507 UAM (SUCONEL, 2026-07-28) es un **UNI-T UT381PV**, medidor de radiación solar portátil, rango 0–1400 W/m², exactitud **±(5,0 % rdg + 5 dgts)** (datasheet UNI-T). No es una celda de referencia calibrada ni un piranómetro de laboratorio; no se encontró certificado de calibración en Drive. Se activa el fallback de esta decisión: **caracterización, no exactitud**, salvo que el laboratorio aporte un patrón calibrado con U_G ≤1 % (k=2).
 - **Archivos afectados:** `DECISIONES.md`, `07_Diseno_V7/REQUISITOS_V7.md`, `07_Diseno_V7/POTENCIA_VERIFICACION.md`, `00_Gestion/ROADMAP.md`.
 
 ## D-027 · EMC: pre-compliance, no certificación
@@ -434,6 +439,11 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
 - **Razón:** GND1 es la tierra aislada del lado alto; unirla a GND rompe la barrera funcional y la premisa de que la potencia no afecta al control. Las huellas faltantes impiden un DRC/DFM confiable.
 - **Consecuencia:** cambios de esquemático y librerías en P2/P3; no se modifica el PCB en esta sesión. El ERC actual (0 errores, 8 advertencias) queda documentado y no se congela.
 - **Evidencia:** `ERC_POTENCIA.rpt` 2026-12-09; respuesta del solicitante 2026-12-09.
+- **Implementación P1b (2026-12-10):** corregida en el esquemático único. `GND1` del AMC1311B de
+  Vbanco (U19) va a `GND1_HV`; el atenuador de salida R_ATT3/4 va a `GND` (GND2); las huellas
+  `ModP_Local`/`TerminalBlock` se resolvieron con la tabla de huellas del proyecto y una huella
+  7,62 mm real (Wuerth 691311400102, placeholder a confirmar en P1c). ERC 0/0. Pendiente:
+  verificación de creepage en el layout (P2a).
 - **Archivos afectados:** `DECISIONES.md`, `03_Hardware/V7/kicad/ERC_POTENCIA.rpt`, `07_Diseno_V7/POTENCIA_V7.md` §1.1/§12, `07_Diseno_V7/ARQUITECTURA_BLOQUES_V7.md` P5, `00_Gestion/ESTADO_V7.md`.
 
 ## D-034 · Compuerta de fabricación: no hay PCB definitiva hasta cerrar arquitectura, precios y simulaciones
@@ -491,3 +501,65 @@ Formato: una entrada por decisión, con fecha, estado y la razón. Las decisione
 - **Consecuencia:** cada fase deja reporte, imágenes en `00_Gestion/qa_visual/<fase>/`, commit y tag; el pedido y el pago son del solicitante.
 - **Evidencia:** instrucción del solicitante 2026-12-10; D-031, D-034; skill `trazador-iv-playbook` → `references/autonomia-p1-p2.md`.
 - **Archivos afectados:** `00_Gestion/ESTADO_V7.md`, `00_Gestion/EXPERIMENTOS.md`, `00_Gestion/qa_visual/`.
+
+## D-040 · Correcciones de integración del esquemático único P1b
+
+- **Fecha:** 2026-12-10 · **Estado:** **CERRADA** (correcciones reversibles y de bajo impacto;
+  no cambian requisitos P1 ni el alcance de D-018/D-019)
+- **Decisión:** se aceptan como implementación de P1b las 20 correcciones documentadas en
+  `03_Hardware/V7/placa_unica/REVISION_ESQUEMATICO.md` §2. Las principales:
+  1. Entrada única: `J_PANEL`/`F1` KLKD030 externo/`D1` SMCJ110A; se elimina el juego duplicado
+     de `01_Input` y el placeholder 5×20 DNP.
+  2. `PANEL_IN+` = nodo crudo; `PANEL+` = nodo protegido (tras F1).
+  3. Shunt único `RS1` 2 mΩ en PANEL+; `Q5` drena `SHUNT_PWR_N`; `NT5` une `HGND_I` a
+     `SHUNT_PWR_N`.
+  4. `GND1_HV` para U19.3/4 y el divisor de Vbanco; atenuador de salida a `GND` (D-033).
+  5. Dos rieles aislados con nombre propio: `+3V3_ISO_V` (PS2/U3) y `+3V3_ISO_B` (U16/U19).
+  6. `D22` BAT54WS en serie con R50; snubber R53+C73 en `SHUNT_PWR_N`↔`SRC_COM` (D-009 errata 3).
+  7. `U2.13` LDO_OUT → `U2.16` DCDC_IN, con C72 100 nF (datasheet AMC3301 D-0004 §9).
+  8. `AIN3` = `V2_ATTP`/`V2_ATTN` (Vbanco); `J3.2` = GND (retorno de la celda G).
+  9. GPIO del ESP32-S3: DS18B20=GPIO5; ADC_DRDY=GPIO37; PGOOD_3V3=GPIO35; PGOOD_12V=GPIO36;
+     CMD_Q1=GPIO38; CMD_Q2=GPIO46; REV_FLAG=MTDI; RTC_INT=MTCK; RTC_SQW=MTDO; TFT_BL=+3V3.
+     El header JTAG queda reducido a TMS; la depuración pasa a USB-JTAG.
+  10. Normalización de designadores: `Q1A→Q5`, `Q1B→Q6`, `PS1A→PS3`, `PS1B→PS4`, `NT_HGND→NT5`,
+      `J_PANEL→J10`, `J_RD→J11`, `J_DS18B20→J12`, `D_OPTO→D25`, `D_LED→D26`, `RD→RD1`,
+      `R_*→R47…R89`, `C_*→C73…C98`. C58/C59/C60 para el banco (C50-C52 ya existían).
+- **Razón:** el handoff de P1b no detectó varias colisiones y huecos: C50-C52 ya estaban usados;
+  `ADC_DRDY` ocupaba GPIO5; `CMD_Q1/Q2` y `REV_FLAG` no llegaban al MCU; `HGND_I` flotaba;
+  `GND1` de Vbanco estaba en PANEL-; `LDO_OUT` no se conectaba a `DCDC_IN`; y el snubber de
+  D-009 estaba referido a PANEL+ cuando el drenador real es SHUNT_PWR_N. Sin estas correcciones
+  el ERC puede estar limpio pero la placa no mide ni conmuta como se decidió.
+- **Consecuencia:** el esquemático único queda con ERC 0/0 y netlist de 163 redes. El BOM de P1c
+  debe usar los designadores normalizados. La huella de la bornera 7,62 mm es un placeholder
+  (Wuerth 691311400102) hasta confirmar el PN real. El JTAG por header deja de ser funcional;
+  queda USB-JTAG.
+- **Evidencia:** `03_Hardware/V7/placa_unica/ERC_P1B.rpt` (0/0); `netlist_p1b.net`; PDF de 10
+  páginas en `00_Gestion/qa_visual/p1b/`; `REVISION_ESQUEMATICO.md` §2-§9.
+- **Archivos afectados:** `DECISIONES.md` (D-009, D-016, D-033 enmendadas), `ESTADO_V7.md`,
+  `MAPA_NETS_P1.md` (erratas), `03_Hardware/V7/placa_unica/`, `00_Gestion/REPORTE_P1B.md`.
+
+## D-041 · Sustitución de los buck LM5164 por LM5169 y cierre de costo P1c
+
+- **Fecha:** 2026-12-10 · **Estado:** **CERRADA** (autorizada por el usuario en el gate de costo;
+  sustitución reversible, no cambia requisitos P1)
+- **Contexto:** el BOM con 2× LM5164 daba 101,40 USD/placa en componentes (15,69 USD cada uno,
+  stock LCSC = 1) y no cabía en el techo de 100 ni con ensamble manual. El usuario autorizó
+  sustituir los dos buck por LM5017 y ensamblaje manual (89,63 USD/placa).
+- **Decisión:** se implementa **LM5169FNGUR** (LCSC C43351170, 5,0319 USD, stock 19) en U5 y
+  U22 en lugar del LM5017. Razón: el LM5169 tiene **pinout idéntico al LM5164**
+  (GND/VIN/EN/RON/FB/PGOOD/BST/SW/EP), **conserva PGOOD** y 120 V absolutos; el LM5017 pierde
+  PGOOD y exigiría un supervisor externo. Costo manual 96,18 USD/placa (cabe en 100). El LM5017
+  queda como alternativa si el stock del LM5169 (19) no alcanza; se necesitan 10.
+- **Carga de 3,3 V:** media ≈215 mA, pico ≈470 mA (WiFi); LM5169 0,65 A → 72 % en pico.
+  **Diseñado para**; se mide en P1d. Si el pico supera 0,6 A, se vuelve al LM5164 o se añade
+  supervisor al LM5017.
+- **Correcciones asociadas:** C73 10 nF 630 V film THT y R53 10 Ω 2 W 2512 (snubber; el 1206
+  no soporta el ringing); L3 pasa a huella de inductor 6,3×6,3; D3/J3/J5-J9 se declaran
+  poblados (no DNP). ERC 0/0 tras los cambios.
+- **Excepciones del BOM:** 15 líneas heredadas/mecánicas (R1, R26, C42, C43, C31/C32/C61/C62,
+  L1, L3, SW1, SW2, J3, J5-J9) y 3 con stock 0 (C2, C33/C63, R29) con alternativa propuesta.
+  La lista está en `00_Gestion/REPORTE_P1C.md` y requiere aprobación del usuario antes de
+  ordenar.
+- **Evidencia:** `BOM_V7_UNIFICADO.csv`, `BOM_V7_UNIFICADO_verificado_final.csv`,
+  `CPL_V7_P1C.csv`, `COSTO_P1C_ESCENARIOS.csv`, `REPORTE_P1C.md`, verificación en vivo con
+  `verificar_bom_jlc.py --qty 5`.

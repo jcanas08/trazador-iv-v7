@@ -1,0 +1,63 @@
+{
+  "query": "100 ohm 0402 1%",
+  "count": 4,
+  "total_matches": 19,
+  "components": [
+    {
+      "lcsc_code": "C269399",
+      "lcsc_id": 269399,
+      "mpn": "RMC040223.2K1%N",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "-55\u2103~+155\u2103 23.2k\u03a9 50V 62.5mW Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0402 Chip Resistor - Surface Mount ROHS",
+      "is_basic": false,
+      "stock": 9999,
+      "price_usd": 0.0024,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C176111",
+      "lcsc_id": 176111,
+      "mpn": "QR0402J100RQ10Z",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "-55\u2103~+155\u2103 100\u03a9 50V 63mW Thick Film Resistor \u00b1300ppm/\u2103 \u00b15% 0402 Chip Resistor - Surface Mount ROHS",
+      "is_basic": false,
+      "stock": 9482,
+      "price_usd": 0.003,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C325380",
+      "lcsc_id": 325380,
+      "mpn": "RMC04021501%N",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "-55\u2103~+155\u2103 150\u03a9 50V 62.5mW Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0402 Chip Resistor - Surface Mount ROHS",
+      "is_basic": false,
+      "stock": 9158,
+      "price_usd": 0.0026,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C325574",
+      "lcsc_id": 325574,
+      "mpn": "RMC04024991%N",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "-55\u2103~+155\u2103 499\u03a9 50V 62.5mW Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0402 Chip Resistor - Surface Mount ROHS",
+      "is_basic": false,
+      "stock": 8817,
+      "price_usd": 0.0027,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "query": "1M 2512 0.1%",
+  "count": 4,
+  "total_matches": 20,
+  "components": [
+    {
+      "lcsc_code": "C2903470",
+      "lcsc_id": 2903470,
+      "mpn": "HoJLR2512-3W-1mR-1%",
+      "manufacturer": "",
+      "package": "2512",
+      "description": "1m\u03a9 3W Current Sense Resistor SMD \u00b11% 2512 Current Sense Resistors / Shunt Resistors ROHS",
+      "is_basic": false,
+      "stock": 167908,
+      "price_usd": 0.0827,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C5224158",
+      "lcsc_id": 5224158,
+      "mpn": "EBWM2512F1L00S9",
+      "manufacturer": "",
+      "package": "2512",
+      "description": "1m\u03a9 6W SMD Shunt \u00b11% \u00b1200ppm/\u2103 2512 Current Sense Resistors / Shunt Resistors ROHS",
+      "is_basic": false,
+      "stock": 107612,
+      "price_usd": 0.2314,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C7420016",
+      "lcsc_id": 7420016,
+      "mpn": "FPM253WFR001TML",
+      "manufacturer": "",
+      "package": "2512",
+      "description": "",
+      "is_basic": false,
+      "stock": 87472,
+      "price_usd": 0.0645,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C46961745",
+      "lcsc_id": 46961745,
+      "mpn": "RE2512F3R001",
+      "manufacturer": "",
+      "package": "2512",
+      "description": "",
+      "is_basic": false,
+      "stock": 62385,
+      "price_usd": 0.0825,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    }
+  ]
+}

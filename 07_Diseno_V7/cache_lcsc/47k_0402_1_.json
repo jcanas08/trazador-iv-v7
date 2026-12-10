@@ -1,0 +1,63 @@
+{
+  "query": "47k 0402 1%",
+  "count": 4,
+  "total_matches": 20,
+  "components": [
+    {
+      "lcsc_code": "C2885835",
+      "lcsc_id": 2885835,
+      "mpn": "MLI1005F-R47KT",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "15mA 20@10MHz 470nH 700m\u03a9 80MHz \u00b110% 0402 Inductors (SMD) ROHS",
+      "is_basic": false,
+      "stock": 32847,
+      "price_usd": 0.0116,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C52155396",
+      "lcsc_id": 52155396,
+      "mpn": "ANTC1005-473F4050FB",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "-40\u2103~+125\u2103 0.5mm 0.5mm 100mW 140uA 1mW/\u2103 1mm 3s 4050K 4110K 47k\u03a9 \u00b11% \u00b11% 0402 NTC Thermistors ROHS",
+      "is_basic": false,
+      "stock": 26390,
+      "price_usd": 0.0114,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C326859",
+      "lcsc_id": 326859,
+      "mpn": "YC124-JR-0747KL",
+      "manufacturer": "",
+      "package": "0402x4",
+      "description": "4 47k\u03a9 62.5mW 8 \u00b1200ppm/\u2103 \u00b15% 0402x4 Resistor Networks, Arrays ROHS",
+      "is_basic": false,
+      "stock": 24675,
+      "price_usd": 0.016,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C52205398",
+      "lcsc_id": 52205398,
+      "mpn": "MNTC0402X473J4050FTB",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "-40\u2103~+125\u2103 0.5mm 0.5mm 100mW 140uA 1mW/\u2103 1mm 3s 4050K 4100K 47k\u03a9 \u00b11% \u00b15% 0402 NTC Thermistors ROHS",
+      "is_basic": false,
+      "stock": 19670,
+      "price_usd": 0.0122,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "query": "1.2pF 0402",
+  "count": 4,
+  "total_matches": 9,
+  "components": [
+    {
+      "lcsc_code": "C281763",
+      "lcsc_id": 281763,
+      "mpn": "CC0402JRNPO9BN620",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "50V 62pF NP0 \u00b15% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "is_basic": false,
+      "stock": 38867,
+      "price_usd": 0.0027,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C52204596",
+      "lcsc_id": 52204596,
+      "mpn": "HMLV0402-6R0E0R2",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "0.2pF@1MHz 10mJ 160V 1A 30V 6V 0402 Varistors ROHS",
+      "is_basic": false,
+      "stock": 9307,
+      "price_usd": 0.0353,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C20952",
+      "lcsc_id": 20952,
+      "mpn": "RL0402E012M200K",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "12V 25V 2pF 50V 0402 Varistors ROHS",
+      "is_basic": false,
+      "stock": 9286,
+      "price_usd": 0.0361,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C2991763",
+      "lcsc_id": 2991763,
+      "mpn": "SDV1005S140C020YPTF",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "10V 14V 2pF@1MHz 70V 0402 Varistors ROHS",
+      "is_basic": false,
+      "stock": 7480,
+      "price_usd": 0.0105,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    }
+  ]
+}

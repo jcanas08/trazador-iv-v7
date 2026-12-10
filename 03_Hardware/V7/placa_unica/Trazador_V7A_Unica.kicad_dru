@@ -1,0 +1,37 @@
+(version 1)
+# Reglas DRC de Mod_MED_V7 (Trazador I-V V7, PCBA de medicion)
+
+(rule "JLC min clearance"
+	(constraint clearance (min 0.09mm))
+	(condition "A.Type != 'Text' && B.Type != 'Text'"))
+
+(rule "HV clearance 1.0 mm"
+	(constraint clearance (min 1.0mm))
+	(condition "A.Type != 'Text' && B.Type != 'Text' &&
+	           !(A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent) &&
+	           (A.NetClass == 'HV' || B.NetClass == 'HV')"))
+
+(rule "Isolated domain 0.8 mm"
+	(constraint clearance (min 0.8mm))
+	(condition "A.Type != 'Text' && B.Type != 'Text' &&
+	           !(A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent) &&
+	           (A.NetClass == 'ISO' || B.NetClass == 'ISO')"))
+
+(rule "HV vs SELV 1.0 mm"
+	(constraint clearance (min 1.0mm))
+	(condition "A.Type != 'Text' && B.Type != 'Text' &&
+	           !(A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent) &&
+	           ((A.NetClass == 'HV' && B.NetClass == 'PWR') ||
+	            (B.NetClass == 'HV' && A.NetClass == 'PWR'))"))
+
+(rule "Ancho minimo senal"
+	(constraint track_width (min 0.15mm))
+	(condition "A.NetClass == 'Default' || A.NetClass == 'DIFF' || A.NetClass == 'CLK'"))
+
+(rule "Ancho minimo potencia"
+	(constraint track_width (min 1.0mm))
+	(condition "A.NetClass == 'PWR' && A.NetName != 'GND'"))
+
+(rule "Ancho HV"
+	(constraint track_width (min 3.0mm))
+	(condition "A.NetClass == 'HV'"))

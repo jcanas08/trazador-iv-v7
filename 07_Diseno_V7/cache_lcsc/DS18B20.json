@@ -1,0 +1,63 @@
+{
+  "query": "DS18B20",
+  "count": 4,
+  "total_matches": 20,
+  "components": [
+    {
+      "lcsc_code": "C9753",
+      "lcsc_id": 9753,
+      "mpn": "DS18B20+",
+      "manufacturer": "",
+      "package": "TO-92",
+      "description": "-55\u2103~+125\u2103 12bit 1uA 3V~5.5V 750ms Single-bus \u00b10.5\u2103 TO-92 Temperature Sensors ROHS",
+      "is_basic": false,
+      "stock": 79284,
+      "price_usd": 1.231,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C695836",
+      "lcsc_id": 695836,
+      "mpn": "DS18B20U(UMW)",
+      "manufacturer": "",
+      "package": "MSOP-8",
+      "description": "-55\u2103~+125\u2103 12bit 2.5V~5.5V 400ms 750nA Single-bus \u00b10.4\u2103 MSOP-8 Temperature Sensors ROHS",
+      "is_basic": false,
+      "stock": 74659,
+      "price_usd": 0.7294,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C376006",
+      "lcsc_id": 376006,
+      "mpn": "DS18B20(UMW)",
+      "manufacturer": "",
+      "package": "TO-92",
+      "description": "-55\u2103~+125\u2103 12bit 3V~5.5V 750ms Single-bus \u00b10.4\u2103 TO-92 Temperature Sensors ROHS",
+      "is_basic": false,
+      "stock": 31220,
+      "price_usd": 0.6475,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C5379069",
+      "lcsc_id": 5379069,
+      "mpn": "DS18B20-MS",
+      "manufacturer": "",
+      "package": "TO-92",
+      "description": "-55\u2103~+125\u2103 12bit 1uA 2.5V~5.5V 400ms Single-bus \u00b10.4\u2103 TO-92 Temperature Sensors ROHS",
+      "is_basic": false,
+      "stock": 24481,
+      "price_usd": 0.48,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    }
+  ]
+}

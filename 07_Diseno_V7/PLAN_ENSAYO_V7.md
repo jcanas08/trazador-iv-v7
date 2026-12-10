@@ -1,6 +1,9 @@
 # Plan de ensayo del prototipo V7-A — 22 puntos
 
-**Versión:** 1.0 · **Fecha:** 2026-12-10 · **Fase:** P1e (plan) / P2 (ejecución) ·
+**Versión:** 1.1 · **Fecha:** 2026-12-10 · **Fase:** P1e (plan) / P2 (ejecución) ·
+**Base:** P1b/P1c/P1d cerrados (tags `v7-p1b`, `v7-p1c`, `v7-p1d`); placa única
+`03_Hardware/V7/placa_unica/Trazador_V7A_Unica.kicad_sch` (275 componentes, 163 redes, ERC 0/0),
+BOM unificado de 136 líneas y DFMEA de 14 modos.
 **Decisiones madre:** D-032 (plan), D-026 (G con fallback a caracterización), D-023 (ensayo
 práctico a 85 V máximo; 100 V solo como límite de diseño), D-027 (pre-compliance, no
 certificación), D-018/D-034 (el plan no autoriza fabricar).
@@ -52,8 +55,8 @@ el equipo hallado es UNI-T UT381PV, ±5,0 % rdg + 5 dgts, sin certificado).
 
 | # | Punto | Equipo | Procedimiento | Pasa / Falla |
 |---|---|---|---|---|
-| D1 | Caracterización con UT381PV | UT381PV del proyecto Pérgola, DS18B20 del prototipo | Curvas de panel real con G y Tc sincronizados por curva | Curvas con metadatos G/T; resultado declarado como caracterización (U(k=2) ≈ 6,0 %, ver §GUM) |
-| D2 | Exactitud con patrón (si el laboratorio lo aporta) | Celda de referencia calibrada con certificado vigente + DS18B20, **por confirmar** laboratorio UAM | Calibración de dos puntos de G (oscuridad y ~1000 W/m²); curvas 200–1000 W/m² | U(k=2) <= 3 % en Pmax (esperado ≈ 1,7 % con G ±1 % y traslado <= 1,0 %); si no hay patrón, este punto no se ejecuta y D-026 se mantiene en fallback |
+| D1 | Caracterización con UT381PV | UT381PV del proyecto Pérgola, DS18B20 del prototipo | Curvas de panel real con G y Tc sincronizados por curva | Curvas con metadatos G/T; resultado declarado como caracterización (U(k=2) = 6,62 %, ver §GUM) |
+| D2 | Exactitud con patrón (si el laboratorio lo aporta) | Celda de referencia calibrada con certificado vigente + DS18B20, **por confirmar** laboratorio UAM | Calibración de dos puntos de G (oscuridad y ~1000 W/m²); curvas 200–1000 W/m² | U(k=2) <= 3 % en Pmax (con G ±1 % y traslado <= 1,0 % da ≈2,97 %, en el límite; se recalcula con el certificado real); si no hay patrón, este punto no se ejecuta y D-026 se mantiene en fallback |
 | D3 | IEC 60904-1 al doble de velocidad | Panel real + patrón de D2 (o UT381PV si D2 no aplica) | Repetir barrido al doble de velocidad de barrido | Diferencia de Pmax por error capacitivo <= 0,5 % |
 
 ## E. Pre-compliance EMC (E1–E2, D-027)
@@ -69,15 +72,17 @@ el equipo hallado es UNI-T UT381PV, ±5,0 % rdg + 5 dgts, sin certificado).
 
 Cadena V7: shunt 2 mΩ ±0,5 % + AMC3301 (ganancia ±0,2 %, offset) + ADS131M04 (±0,1 %) +
 divisor 55:1 0,1 % + DS18B20 (±0,5 °C, γ −0,35 %/°C) + interpolación MPP 0,3 % +
-repetibilidad 0,15 % + traslado STC. Script `gum_budget.py` (skill error-budget).
+repetibilidad 0,15 % + traslado STC. Resultado final en
+`04_Simulacion/potencia_v7/resultados/gum_resultado.json` (script `cadena_medida.py` y GUM P1d).
 
 | Escenario | G | Traslado STC | u_c | U (k=2) | Veredicto |
 |---|---|---|---|---|---|
-| Caracterización (UT381PV ±5 %) | 5,0 % uniforme | 1,5 % | 3,008 % | **6,02 %** | No cumple 3 %; G aporta 92,1 % de la varianza |
-| Exactitud (celda calibrada ±1 %) | 1,0 % uniforme | 1,0 % | 0,858 % | **1,72 %** | Cumple REQ-MET-04 (G 45,3 %, traslado 33,9 %) |
+| Caracterización (UT381PV ±5,05 %) | 5,05 % uniforme | 1,5 % | 3,312 % | **6,62 %** | No cumple 3 %; G aporta 77,5 % de la varianza |
+| Exactitud (celda calibrada U_G ≤1 %) | 1,0 % uniforme | 1,0 % | 1,49 % | **2,97 %** | En el límite de REQ-MET-04; se recalcula con el certificado real |
 
-Sin celda calibrada con U_G <= 1 % no se declara exactitud. El shunt aporta < 1 % de la
-varianza en ambos escenarios: cambiar el sensor no mueve la aguja mientras G siga en ±5 %.
+Sin celda calibrada con U_G <= 1 % no se declara exactitud. La cadena sola (sin G ni traslado
+STC) da U(k=2) = 0,94 %; el shunt aporta < 1 % de la varianza en ambos escenarios: cambiar el
+sensor no mueve la aguja mientras G siga en ±5 %.
 
 ## Calibración de dos puntos (hoja mínima por canal)
 

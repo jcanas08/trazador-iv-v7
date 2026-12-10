@@ -1,0 +1,63 @@
+{
+  "query": "22 ohm 0402 1%",
+  "count": 4,
+  "total_matches": 10,
+  "components": [
+    {
+      "lcsc_code": "C325532",
+      "lcsc_id": 325532,
+      "mpn": "RMC04022.21%N",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "-55\u2103~+155\u2103 2.2\u03a9 50V 62.5mW Thick Film Resistor \u00b11% \u00b1400ppm/\u2103 0402 Chip Resistor - Surface Mount ROHS",
+      "is_basic": false,
+      "stock": 12941,
+      "price_usd": 0.0038,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C269399",
+      "lcsc_id": 269399,
+      "mpn": "RMC040223.2K1%N",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "-55\u2103~+155\u2103 23.2k\u03a9 50V 62.5mW Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0402 Chip Resistor - Surface Mount ROHS",
+      "is_basic": false,
+      "stock": 9999,
+      "price_usd": 0.0024,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C5362382",
+      "lcsc_id": 5362382,
+      "mpn": "SML-P11MTT86",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "-40\u2103~+85\u2103 1.9V 1mA 2.1mcd 569nm Discrete Diode Yellow Green 0402 LED Indication - Discrete ROHS",
+      "is_basic": false,
+      "stock": 9555,
+      "price_usd": 0.1131,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C881401",
+      "lcsc_id": 881401,
+      "mpn": "CR0402F220KQ10Z",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "-55\u2103~+155\u2103 220k\u03a9 50V 63mW Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0402 Chip Resistor - Surface Mount ROHS",
+      "is_basic": false,
+      "stock": 7428,
+      "price_usd": 0.0012,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    }
+  ]
+}

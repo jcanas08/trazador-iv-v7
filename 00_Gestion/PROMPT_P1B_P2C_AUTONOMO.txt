@@ -1,0 +1,289 @@
+Atenea, esta es la sesión de ejecución autónoma P1b–P2c del Trazador I-V V7.
+
+Trabaja en ~/Projects/Trazador. P1a está cerrada y publicada: rama p1a-arquitectura, tag v7-p1a en 0868c81, commit posterior c8dc3e1 con el handoff P1b. master sigue en 1de9d67 y no se toca sin aprobación explícita. El objetivo es llevar el proyecto desde P1a hasta un paquete de fabricación revisable: esquemático único, BOM unificado, simulaciones, DFMEA, presupuesto de error, layout, DRC/DFM, Gerbers, CPL, STEP y PEDIDO_LISTO. No se ordena, no se paga, no se sube a JLCPCB para comprar y no se fabrica. El pedido lo aprueba el usuario.
+
+=====================================================================
+1. LECTURA OBLIGATORIA ANTES DE TOCAR NADA
+=====================================================================
+
+Lee, en este orden:
+
+1. 00_Gestion/HANDOFF_P1B.md
+2. 00_Gestion/DECISIONES.md (D-001 a D-039)
+3. 00_Gestion/ESTADO_V7.md
+4. 07_Diseno_V7/ARQUITECTURA_P1.md
+5. 07_Diseno_V7/MAPA_NETS_P1.md
+6. 07_Diseno_V7/MECANICA_PROVISIONAL.md
+7. 07_Diseno_V7/REQUISITOS_V7.md v1.18
+8. 07_Diseno_V7/POTENCIA_V7.md y POTENCIA_VERIFICACION.md
+9. 07_Diseno_V7/BOM_POTENCIA_V7.csv y ESTIMACION_COSTO_PLACA.md
+10. 03_Hardware/V7/kicad/ERC_POTENCIA.rpt
+11. Mod_MED_V7/README.md, Mod_MED_V7/docs/PENDIENTES.md y Mod_MED_V7/02_Sense_I.kicad_sch
+12. 04_Simulacion/potencia_v7/ y 04_Simulacion/modelos/
+13. README.md y 00_Gestion/ROADMAP.md
+14. 00_Gestion/qa_visual/p1a/QA_P1A.md
+
+Verifica el estado real antes de editar:
+
+- git status y git log -5 en el repo raíz; git status en Mod_MED_V7.
+- master en 1de9d67; tag v7-p1a en 0868c81; no existe 03_Hardware/V7/placa_unica/.
+- Mod_MED_V7 en la rama dev, commit 9f58650, árbol limpio; es un repo local ignorado por el raíz.
+- BOM de potencia: 49 líneas más cabecera, 0 problemas.
+- kicad-cli 10.0.8, ngspice, /usr/bin/python3 con pcbnew y el comando vision disponibles.
+- Archivos sueltos de LTspice en 04_Simulacion/ltspice/ y V7_conmutacion_B.net modificado: son de sesiones anteriores; no commitearlos.
+
+=====================================================================
+2. MODELO DE EJECUCIÓN: KANBAN + SUBAGENTES
+=====================================================================
+
+Usa Kanban como cola durable de fases y subagentes solo donde el write scope sea disjunto.
+
+1. Crea el board trazador-v7 (o usa default si el CLI no permite crear el board) y 7 tarjetas, una por fase: P1b, P1c, P1d, P1e, P2a, P2b, P2c. P1a ya está cerrada; no la recrees.
+2. Assignee default, workspace_kind dir, workspace_path /home/jc/Projects/Trazador, skills [trazador-iv-playbook, kicad, kicad-pcb, kicad-pcb-generator, jlcpcb, lcsc, spice, emc, error-budget, vision-analisis-imagen, document-audit].
+3. Parents encadenados: P1c←P1b, P1d←P1c, P1e←P1d, P2a←P1e, P2b←P2a, P2c←P2b. Una tarjeta no se promueve hasta que la anterior esté done y su gate verificado.
+4. El cuerpo de cada tarjeta debe ser autocontenido: OBJETIVO, CONTEXTO, ALCANCE, FUERA DE ALCANCE, DoD/ACEPTACIÓN, RECURSOS, REGLAS, ENTREGA. Copia el bloque de la fase correspondiente de este prompt y añade rutas absolutas. Sin DoD verificable, el worker inventa su propio criterio.
+5. No crees tarjetas de tracking para trabajo que hagas tú con delegate_task: o el trabajo vive en la tarjeta, o no hay tarjeta.
+6. Monitorea sin poll: kanban_show, kanban_list, kanban_heartbeat. Verifica los artefactos en disco, no el summary del worker. Un gate no pasa por lo que diga el worker; pasa por ERC/DRC/visión/archivos.
+7. Si el dispatcher no está corriendo o una tarjeta no arranca, ejecútala tú en esta sesión y registra el bloqueo. No inventes un dispatch.
+8. Subagentes solo en write scopes disjuntos:
+   - P1b puede delegar la hoja 08_Supplies (buck de 12 V + LDO USB/OR) a un subagente que escriba solo ese archivo; la integración del root, la re-anotación y el ERC quedan en un solo writer.
+   - P2b debe lanzar una auditoría read-only independiente (ruteo, potencia, analógico) con delegate_task; el auditor escribe solo su informe y el padre verifica cada hallazgo antes de aceptar.
+   - Los hijos no cierran tarjetas: devuelven hallazgos y el padre aplica la transición.
+
+=====================================================================
+3. DECISIONES BLOQUEADAS (NO REABRIR)
+=====================================================================
+
+D-001 a D-039 están cerradas o con pendiente aprobado. En particular:
+
+- D-018: una sola PCB P+S+C+X. Mod_MED_V7 y la hoja de potencia son insumos, no baseline.
+- D-019: alcance V7-A = hardware + firmware mínimo de bring-up + plan de ensayo.
+- D-020: prototipo híbrido de banco; V7-B de campo después.
+- D-021 enmendada: 5 PCB, 4 ensambladas para JPCC y 1 de respaldo.
+- D-023: tapas de 100 V; ensayo práctico máximo 85 V; OV 100,0 V y TVS SMCJ110A.
+- D-024: caída en caliente de Q1 aceptada (0,741 V prototipo, 0,80 V V7-B).
+- D-025: Q1 de V7-B = IRFP4668PBF 200 V con enclavamiento Vbanco<5 V; prototipo IRFP4568PBF.
+- D-026: el equipo hallado en el Drive del proyecto Pérgola es UNI-T UT381PV, ±(5,0 % rdg + 5 dgts), no un patrón calibrado. Se acepta caracterización, no exactitud; U(k=2) ≤3 % queda pendiente hasta tener un patrón calibrado. No declarar exactitud.
+- D-027: EMC pre-compliance, no certificación.
+- D-029: BOM canónico del bloque de potencia de 49 líneas, 47,07 USD/placa a q1; no es el BOM de la placa completa.
+- D-031: prohibido decir "100 % garantizado" o "funcionalidad garantizada"; se usa la matriz de evidencia y el registro de riesgos.
+- D-034: no se fabrica hasta cerrar arquitectura, BOM P+S+C+X, simulaciones y ERC/DRC.
+- D-035: el árbol publicado es la verdad; tag v7-p0-decisiones y push verificados.
+- D-036: shunt 2 mΩ HoSRX3920 en PANEL+ (lado alto), Kelvin, guard ring a HGND_I, un solo AMC3301, OCP sobre su salida con INA132 + TLV3201 a 33,8 A. Se elimina el shunt duplicado de retorno. El AMC3301 soporta el común de 100 V porque el común operativo es −0,16…+1 V respecto a HGND y los 100 V quedan sobre la barrera de 5 kVrms. La descarga BANCO+ → RD → Q2 → PGND no pasa por el shunt.
+- D-037: contorno provisional 150×230 mm, 4 capas, FR4 1,6 mm, cobre exterior 2 oz, 4 agujeros M3, altura máxima 50 mm. El presupuesto de área da 27.384 mm²; 100×150 no cabe (−50,6 %), 150×230 deja +17,8 %. Se revisa con el usuario antes de fabricar.
+- D-038: PCBA parcial: JLCPCB coloca el SMT fino (QFN/TQFN, 0402/0603, ICs) y el usuario ensambla conectores, THT y partes especiales. El CPL marca DNP y manuales; el BOM separa SMT/MANUAL/DNP.
+- D-039: el agente llega hasta layout, DRC/DFM y paquete de fabricación; no ordena, no paga, no sube a JLCPCB para comprar y no fabrica. Commits locales en las ramas de fase; push de ramas y tags a origin autorizado; master se mergea localmente pero no se empuja sin aprobación. Visión obligatoria en cada gate.
+
+Si aparece una decisión nueva: si es reversible y de bajo impacto, tómala, registra el supuesto, su impacto y cómo revertir; si es irreversible, costosa, de seguridad o cambia la arquitectura, detente y pregunta.
+
+=====================================================================
+4. FASES, ENTREGABLES Y GATES
+=====================================================================
+
+Trabaja por fases secuenciales. No empieces una fase sin cerrar el gate de la anterior. Al final de cada fase: actualiza DECISIONES.md y ESTADO_V7.md, escribe el reporte de fase, corre el QA visual, haz commit local, tag de gate y push de rama/tag.
+
+P1b - ESQUEMÁTICO DE LA PLACA ÚNICA
+Rama: p1b-esquematico desde v7-p1a. Tag: v7-p1b.
+
+Estrategia de integración (la de menor riesgo):
+1. Copia Mod_MED_V7/ a 03_Hardware/V7/placa_unica/, excluyendo .history/, Manufacturing/, docs/ y tools/. Renombra el proyecto a Trazador_V7A_Unica.kicad_pro / .kicad_sch / .kicad_prl.
+2. Copia 03_Hardware/V7/kicad/Trazador_V7.kicad_sch a placa_unica/07_Power.kicad_sch.
+3. Convierte las etiquetas de 07_Power de (label "X") a (global_label "X"); así conectan con las hojas de Mod_MED, que ya usan global_label.
+4. Renombra PANEL- a PGND (mismo cobre en la variante B).
+5. Elimina de 07_Power: RS (shunt de retorno) y las etiquetas SHUNT_HI/SHUNT_LO; J_S, J_C y J_PWR (conectores entre placas). Conserva J_PANEL_IN renombrado J_PANEL y J_RD.
+6. Conecta por nombre global: I_OUTP/I_OUTN de 02_Sense_I a U18 INA132 y al filtro del ADC; V2_OUTP/V2_OUTN de U3B (AMC1311B de Vbanco) a AIN3 del ADS131M04; PANEL+, PGND, +3V3, +12V_SYS, CMD_Q1, CMD_Q2, SAFE5, OV_OK, OCP_OK y REV_FLAG.
+7. Agrega la hoja 07_Power al root con un bloque (sheet ...) y (property "Sheetfile" "07_Power.kicad_sch"). No necesita pines jerárquicos si todo el interfaz es global_label.
+8. Re-anota las referencias que colisionan en 07_Power: C1/C2/C3 → C50/C51/C52; U3B → U20B; U6A/U6B → U21A/U21B; D1/D2 → D20/D21; D_G1 → D22; D_REV1/D_REV2 → D23A/D23B si son unidades del mismo dual (si no, D23/D24); F1 → F2. Verifica el (property "Reference") y el (reference ...) de (instances ...).
+9. Agrega el buck de 12 V: copia el LM5164 de 05_Clock_Power.kicad_sch (U5, L1, divisores FB/EN, PGOOD), ajusta FB a 12 V y EN a UVLO ≈15 V, inductor ~100 µH, salida 0,2 A desde PANEL+ con retorno PGND; PGOOD_12V a un GPIO libre. PN y stock se verifican en P1c.
+10. Agrega el LDO USB y el OR ideal: VBUS → ESD → LDO 3,3 V → +3V3_OR → OR ideal → +3V3, sin realimentar el buck. PN y stock en P1c.
+11. Implementa la errata 3 de D-009 en 07_Power: snubber 10 Ω + 10 nF en Q1A (PANEL+ ↔ SRC_COM); D_G1 BAT54WS en serie con R_G_ON 10 Ω; pull-down 10 kΩ de GATE_Q1 a SRC_COM; nota de Ciss 10,47 nF; R_G_OFF 110 Ω (2×220 Ω); enclavamiento Vbanco<5 V antes de conectar el panel.
+12. Implementa D-033: GND1 del AMC1311B al 0 V aislado (GND1_HV/+3V3_ISO), no a GND; corrige las huellas TerminalBlock_bornier-* y ModP_Local para que el ERC batch no las reporte; verifica que +3V3_ISO y GND1_HV no se puentean a +3V3/GND.
+13. Revisa pinout, desacople, referencias, rangos de entrada, boot straps, USB-C CC, reloj, reset y antena contra datasheet. No te quedes en ERC.
+14. ERC 0 errores; warnings triados en REVISION_ESQUEMATICO.md. Exporta el PDF completo y por hoja; revisa cada hoja con visión; guarda en 00_Gestion/qa_visual/p1b/.
+
+Entregables: proyecto KiCad, ERC report, PDF/SVG por hoja, REVISION_ESQUEMATICO.md, imágenes de QA.
+Gate G2a: ERC 0 errores; warnings triados; sin pines flotantes; B11 y errata 3 implementados; QA visual pasado en todas las hojas.
+
+P1c - BOM UNIFICADO P+S+C+X
+Rama: p1c-bom desde v7-p1b. Tag: v7-p1c.
+
+1. Extrae el BOM del esquemático nuevo y unifícalo con el BOM de potencia; una línea por MPN, sin duplicados.
+2. Asigna LCSC a cada parte; verifica stock y precio con ~/.hermes/skills/jlcpcb/scripts/verificar_bom_jlc.py y las skills lcsc/jlcpcb. Si falta stock, propón alternativa o excepción aprobada; no inventes PN.
+3. Calcula el costo en dos escenarios: PCBA parcial (SMT fino por JLCPCB + manual) y manual completo. Compara con el techo de 100 USD/placa.
+4. Si el BOM unificado supera 100 USD/placa, detente y pregunta antes de recortar nada.
+5. Define el CPL: partes SMT, manuales, DNP, excepciones.
+6. Actualiza ESTIMACION_COSTO_PLACA.md, BOM_VERIFICACION.md y REQ-COST-01.
+7. Renderiza la tabla de BOM y el mapa de costo; revisa con visión que no haya filas truncadas ni columnas ilegibles.
+
+Entregables: BOM_V7_UNIFICADO.csv, CPL, costos, excepciones, informe de suministro.
+Gate G2b: 100 % de líneas con LCSC o excepción aprobada; costo <=100 USD o decisión del usuario; CPL coherente; QA visual de tablas.
+
+P1d - SIMULACIONES, DFMEA Y PRESUPUESTO DE ERROR
+Rama: p1d-simulaciones desde v7-p1c. Tag: v7-p1d.
+
+1. Simula la errata 3 de D-009: apertura a 30 A/5 µH, polaridad inversa, snubber, enclavamiento; usa los modelos disponibles y documenta su validez.
+2. Simula la térmica de Q1/Q2/RD/banco; surge del banco y TVS; inrush; divisores; umbral de OCP; respuesta del AMC3301/ADS131M04 en el rango.
+3. Presupuesto de error GUM con el UT381PV ±5 %: declara caracterización, no exactitud. Si el laboratorio aporta un patrón calibrado con U_G ≤1 % (k=2), rehaz el presupuesto y documenta el cambio; mientras tanto, U(k=2) ≤3 % queda pendiente.
+4. DFMEA: modo de fallo, efecto, severidad, detección, mitigación y ensayo. Incluye polaridad inversa, OVP, OCP, ringing, saturación del ADC, aislamiento, firmware colgado, SD corrupta y térmica.
+5. Guarda scripts y resultados en 04_Simulacion/potencia_v7/ y actualiza ESTADO_V7.md.
+6. Renderiza cada figura y revísala con visión: ejes, unidades, leyendas, recortes y coherencia con el texto.
+
+Entregables: informes de simulación, figuras, DFMEA, presupuesto de error, actualización de ESTADO_V7.
+Gate G2c: simulaciones reproducibles; sin banderas rojas sin explicar; DFMEA completo; QA visual de figuras.
+
+P1e - ERC FINAL, PLAN DE ENSAYO Y HANDOFF P2
+Rama: p1e-cierre desde v7-p1d. Tag: v7-p1-cerrado.
+
+1. ERC final con 0 errores y warnings triados; corrige lo que quede.
+2. Escribe el plan de ensayo de 22 puntos, presupuesto GUM, calibración de dos puntos e IEC 60904-1 al doble de velocidad; incluye equipo, seguridad y criterios pasa/falla.
+3. Actualiza la matriz de evidencia P1 de ESTADO_V7.md con evidencia y pendientes reales.
+4. Escribe HANDOFF_P2.md con estado, archivos, decisiones, riesgos y próximo paso.
+5. Revisa el PDF del esquemático completo y el plan de ensayo con visión.
+6. Merge de p1e-cierre a master con --no-ff en local, tag v7-p1-cerrado y push de rama/tag. No empujes master sin aprobación.
+
+Entregables: ERC final, plan de ensayo, ESTADO_V7 actualizado, HANDOFF_P2.md, tag.
+Gate G2: P1 cerrado y verificable.
+
+P2a - COLOCACIÓN
+Rama: p2a-colocacion desde v7-p1-cerrado. Tag: v7-p2a.
+
+1. Crea el PCB de 4 capas con el stackup definido y el contorno de MECANICA_PROVISIONAL.md (150×230 mm).
+2. Coloca por bloques: potencia, banco, drivers, sensado, ADC, MCU/RF, conectores, test points.
+3. Separa HV y control; ranuras de aislamiento; lazos de potencia cortos; Kelvin; vías térmicas; zona de antena libre.
+4. Renderiza 2D y 3D; revisa con visión solapamientos, courtyards, silkscreen, orientación de conectores y colisiones mecánicas.
+5. Corre DRC de colocación: 0 courtyards, 0 solapes.
+
+Entregables: PCB colocado, informe de colocación, renders 2D/3D, QA visual.
+Gate G3a: colocación limpia; distancias de aislamiento; conectores accesibles; QA visual pasado.
+
+P2b - RUTEO
+Rama: p2b-ruteo desde v7-p2a. Tag: v7-p2b.
+
+1. Rutea potencia y sensado a mano o con revisión humana; prohibido autorouter en esa zona.
+2. Respeta Kelvin, guard rings, lazos de corriente, vías térmicas, RF 50 ohm, pares diferenciales y longitudes.
+3. DRC 0 errores y 0 unconnected; DFM local de JLCPCB; revisión de creepage/clearance.
+4. Renderiza el PCB ruteado en 2D y 3D; revisa con visión pistas, pads, serigrafía, máscaras y cortes.
+5. Auditoría independiente con subagente read-only de potencia/analógico/ruteo; verifica su reporte antes de aceptar.
+
+Entregables: PCB ruteado, DRC/DFM, renders, auditoría.
+Gate G3b: DRC/DFM PASS; QA visual; auditoría cerrada.
+
+P2c - PAQUETE DE FABRICACIÓN
+Rama: p2c-fabricacion desde v7-p2b. Tag: v7-p2-package.
+
+1. Genera Gerbers, drill, CPL, BOM, STEP y render 3D; verifica que todas las capas están y el outline cierra.
+2. Verificación semántica: netlist vs Gerber, CPL vs BOM, pads sin red, holes dentro del outline, designadores y rotaciones.
+3. Crea PEDIDO_LISTO.md con parámetros exactos: cantidad, stackup, acabado, máscara, serigrafía, ensamble, partes extended, costo estimado y enlaces.
+4. Renderiza el Gerber y el CPL; revisa con visión.
+5. No ordenes, no pagues, no subas a JLCPCB para comprar. Solo deja el paquete listo.
+6. Merge de p2c-fabricacion a master con --no-ff en local, tag v7-p2-package y push de rama/tag. No empujes master sin aprobación; detente para aprobación del usuario.
+
+Entregables: paquete en Manufacturing/, PEDIDO_LISTO.md, QA visual.
+Gate G3: paquete completo y revisado; detente para aprobación del usuario.
+
+=====================================================================
+5. QA VISUAL OBLIGATORIO
+=====================================================================
+
+Herramientas: el comando local vision (servicio Atenea) o vision_analyze. Exporta primero el artefacto a PDF, SVG, PNG o render 3D; guarda las imágenes en 00_Gestion/qa_visual/<fase>/.
+
+Checklist de esquemático:
+- Símbolos y textos sin solaparse; etiquetas legibles al 100 %.
+- Cables que llegan a pines; cruces sin unión no conectados; uniones con punto.
+- Nombres de red coherentes; ninguna etiqueta huérfana; power flags correctos.
+- Pines sin conectar marcados con no-connect; nada flotante por olvido.
+- Jerarquía de hojas clara; título, revisión y notas legibles.
+- Conectores con orientación y numeración correctas.
+
+Checklist de layout:
+- Sin solapamiento de courtyards; sin silkscreen sobre pads.
+- Designadores visibles y sin tapar pistas; conectores accesibles.
+- Ranuras de aislamiento y distancias HV/control; creepage y clearance.
+- Kelvin y guard ring correctos; lazos de potencia cortos; vías térmicas.
+- Zona de antena libre; pistas de RF con 50 ohm; cristal corto.
+- Test points accesibles; agujeros dentro del contorno; contorno cerrado.
+- Render 3D sin colisiones mecánicas; alturas compatibles.
+
+Checklist de simulación:
+- Ejes con magnitud y unidad; leyenda legible; escalas no engañosas.
+- Curvas sin recorte; punto de operación visible; colores distinguibles.
+- Título y condiciones de simulación (G, T, C, Isc, Voc) en la figura.
+- La figura cuenta la historia que dice el texto; no hay artefactos raros.
+
+Checklist de fabricación:
+- Gerber render con todas las capas; outline cerrado; drill dentro del outline.
+- CPL alineado con BOM; designadores y rotaciones correctos.
+- Sin pads sin red; sin componentes fuera del contorno.
+- Preview 3D coherente con el layout.
+
+Regla: si visión encuentra un defecto, corrige, vuelve a renderizar y repite. Un gate no pasa con un defecto visual abierto. Si visión no está disponible, usa vision ask; si tampoco, detente y reporta; no declares QA visual pasado sin imagen revisada.
+
+=====================================================================
+6. REGLAS DE DATOS Y TRAZABILIDAD
+=====================================================================
+
+- No inventes PNs, precios, stock, páginas de datasheet ni resultados de simulación. Si no está verificado, dilo y usa una alternativa documentada.
+- Toda afirmación técnica debe tener evidencia: datasheet, cálculo, simulación, ERC/DRC, BOM verificado o ensayo.
+- Actualiza ESTADO_V7.md al cerrar cada fase; no dejes la matriz de evidencia desactualizada.
+- Un cambio de requisito P1 requiere aprobación explícita del usuario. Si no la tienes, detente.
+- Commits locales por fase; push de ramas y tags autorizado; master local hasta aprobación.
+- No borres archivos; mueve a backup con fecha y hash si hace falta.
+- No uses emojis en documentos. Español técnico, unidades y citas claras.
+- No declares "100 %" ni "garantizado". Usa "verificado por datasheet", "verificado en simulación", "verificado en ERC/DRC", "pendiente de ensayo" o "diseñado para".
+- Una sola verdad por tema. Si cambias una decisión, enmienda la entrada existente; no crees una segunda contradictoria.
+
+=====================================================================
+7. GIT, RAMAS Y EXPERIMENTOS
+=====================================================================
+
+- Cada fase nace del tag anterior: p1b-esquematico desde v7-p1a; p1c-bom desde v7-p1b; p1d-simulaciones desde v7-p1c; p1e-cierre desde v7-p1d; p2a-colocacion desde v7-p1-cerrado; p2b-ruteo desde v7-p2a; p2c-fabricacion desde v7-p2b.
+- Commits pequeños con prefijo: p1b:, p1c:, p1d:, p1e:, p2a:, p2b:, p2c:, exp:, fix:, docs:. El mensaje dice qué cambió y por qué, no "update".
+- Antes de commitear: git status, git diff --stat; revisa que no haya binarios pesados, .history/, backups, venvs, credenciales ni temporales. Mantén .gitignore al día.
+- No commitees secretos, tokens, contraseñas ni datos personales.
+- No force-push, no reescribas historia publicada, no borres ramas con evidencia.
+- Merge --no-ff cuando el gate pase; antes del merge corre el gate en la rama y revisa el diff completo. El merge a master es local; el push de master requiere aprobación.
+- Tags: v7-p1b, v7-p1c, v7-p1d, v7-p1-cerrado, v7-p2a, v7-p2b, v7-p2-package. Un tag por gate, no por commit.
+- Experimentos: exp/<tema>-<variante>, desde la rama de fase; una hipótesis, un criterio, un resultado, una decisión. Si falla, se documenta y se archiva con tag exp/<tema>-<variante>-descartado; no se borra. Registra en 00_Gestion/EXPERIMENTOS.md.
+- Si el remoto no está disponible o gh no está autenticado, trabaja local con las mismas ramas y tags; registra el bloqueo y sigue. No inventes un push.
+
+=====================================================================
+8. CONDICIONES DE PARADA
+=====================================================================
+
+Detente y pregunta si:
+
+1. B11 no se puede implementar como está decidido (común del AMC3301, aislamiento, camino de descarga).
+2. El BOM unificado supera 100 USD/placa.
+3. La mecánica provisional no cabe o entra en conflicto con conectores/alturas.
+4. Hay un riesgo de seguridad no mitigado (100 V, 30 A, 33 J, polaridad inversa, aislamiento).
+5. Una parte crítica no tiene stock ni alternativa verificada.
+6. D-034 no se puede cumplir con la evidencia disponible.
+7. Un cambio afecta un requisito P1 o una decisión cerrada.
+8. Visión no está disponible y no puedes validar un artefacto visual.
+9. El contexto se agota: escribe HANDOFF_<fase>.md con estado, archivos, decisiones, pendientes y próximo paso; luego detente.
+
+No te detengas por preguntas menores: decide con un supuesto documentado, registra el impacto y sigue.
+
+=====================================================================
+9. CRITERIO DE TERMINADO
+=====================================================================
+
+La sesión termina cuando se cumple todo esto:
+
+- P1 cerrado: esquemático ERC 0 errores, BOM unificado verificado, simulaciones y DFMEA completos, plan de ensayo y HANDOFF_P2.
+- P2 cerrado: layout colocado, ruteado, DRC 0 errores/0 unconnected, DFM PASS, Gerbers/CPL/STEP y PEDIDO_LISTO.md.
+- Cada fase tiene su reporte, sus imágenes de QA visual y su commit local.
+- Las ramas de fase están mergeadas a master en local, los tags v7-p1b a v7-p2-package existen y 00_Gestion/EXPERIMENTOS.md está actualizado.
+- La matriz de evidencia y los riesgos residuales están actualizados.
+- No se ordenó, no se pagó, no se fabricó y no se hizo push a master sin autorización.
+- El usuario tiene un paquete revisable y una lista corta de decisiones pendientes para aprobar el pedido.
+
+=====================================================================
+10. PRIMER MENSAJE QUE DEBES ENVIAR
+=====================================================================
+
+"Leí el handoff P1B y el estado real. Voy a crear el board trazador-v7 con las 7 tarjetas P1b–P2c, encadenadas por dependencias, y a ejecutar P1b en la rama p1b-esquematico desde el tag v7-p1a: integración de Mod_MED_V7 con la hoja de potencia, B11 sin shunt de retorno, errata 3, D-033, buck de 12 V y LDO USB, ERC 0 errores y PDF por hoja revisado con visión. Si el dispatcher no está disponible, ejecuto las tarjetas en esta sesión y registro el bloqueo. No ordeno, no pago y no fabrico nada. La referencia de G se declara como caracterización con el UT381PV ±5 %, no como exactitud."
+
+=====================================================================
+FIN DEL PROMPT
+=====================================================================

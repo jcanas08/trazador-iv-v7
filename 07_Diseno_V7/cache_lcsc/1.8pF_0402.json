@@ -1,0 +1,63 @@
+{
+  "query": "1.8pF 0402",
+  "count": 4,
+  "total_matches": 13,
+  "components": [
+    {
+      "lcsc_code": "C541347",
+      "lcsc_id": 541347,
+      "mpn": "CC0402DRNPO9BN6R8",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "50V 6.8pF NP0 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "is_basic": false,
+      "stock": 10000,
+      "price_usd": 0.0026,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C2917738",
+      "lcsc_id": 2917738,
+      "mpn": "TFCF500G6R8C1GV001T",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "50V 6.8pF NP0 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "is_basic": false,
+      "stock": 10000,
+      "price_usd": 0.0023,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C526990",
+      "lcsc_id": 526990,
+      "mpn": "CC0402GRNPO9BN680",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "50V 68pF NP0 \u00b12% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "is_basic": false,
+      "stock": 9136,
+      "price_usd": 0.0078,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C96731",
+      "lcsc_id": 96731,
+      "mpn": "SDV1005E5R5C180NPTF",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "12V 18V 18pF@1MHz 3A 4V 5.5V 5mJ 0402 Varistors ROHS",
+      "is_basic": false,
+      "stock": 8720,
+      "price_usd": 0.0049,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    }
+  ]
+}

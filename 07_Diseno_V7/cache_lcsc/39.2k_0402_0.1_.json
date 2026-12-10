@@ -1,0 +1,63 @@
+{
+  "query": "39.2k 0402 0.1%",
+  "count": 4,
+  "total_matches": 9,
+  "components": [
+    {
+      "lcsc_code": "C113790",
+      "lcsc_id": 113790,
+      "mpn": "CC0402KRX7R9BB392",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "3.9nF 50V X7R \u00b110% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "is_basic": false,
+      "stock": 150218,
+      "price_usd": 0.0033,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C167505",
+      "lcsc_id": 167505,
+      "mpn": "NCP15XW223J03RC",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "-40\u2103~+125\u2103 0.5mm 100mW 1mW/\u2103 1mm 210uA 22k\u03a9 3950K 3987K 3998K \u00b13% \u00b15% 0402 NTC Thermistors ROHS",
+      "is_basic": false,
+      "stock": 9239,
+      "price_usd": 0.0418,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C52155390",
+      "lcsc_id": 52155390,
+      "mpn": "ANTC1005-223F3950FB",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "0402 NTC Thermistors ROHS",
+      "is_basic": false,
+      "stock": 7260,
+      "price_usd": 0.0202,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C2758328",
+      "lcsc_id": 2758328,
+      "mpn": "GN24C02A",
+      "manufacturer": "",
+      "package": "SOP-8",
+      "description": "-40\u2103~+85\u2103 1,000,000 cycles 1.7V~5.5V 100 Years 1MHz 2Kbit 5ms Hardware write protection function\u3001Noise suppression function I2C SOP-8 EEPROM ROHS",
+      "is_basic": false,
+      "stock": 2066,
+      "price_usd": 0.063,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    }
+  ]
+}

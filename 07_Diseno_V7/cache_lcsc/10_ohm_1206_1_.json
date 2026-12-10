@@ -1,0 +1,63 @@
+{
+  "query": "10 ohm 1206 1%",
+  "count": 4,
+  "total_matches": 20,
+  "components": [
+    {
+      "lcsc_code": "C601092",
+      "lcsc_id": 601092,
+      "mpn": "HoYH1206-1W-500mR-1%",
+      "manufacturer": "",
+      "package": "1206",
+      "description": "1W 500m\u03a9 Current Sense Resistor SMD \u00b11% \u00b1100ppm/\u2103 1206 Current Sense Resistors / Shunt Resistors ROHS",
+      "is_basic": false,
+      "stock": 115421,
+      "price_usd": 0.095,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C601097",
+      "lcsc_id": 601097,
+      "mpn": "HoLR1206-1W-10mR-1%-75ppm",
+      "manufacturer": "",
+      "package": "1206",
+      "description": "10m\u03a9 1W Current Sense Resistor SMD \u00b11% \u00b175ppm/\u2103 1206 Current Sense Resistors / Shunt Resistors ROHS",
+      "is_basic": false,
+      "stock": 59189,
+      "price_usd": 0.0574,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C2903496",
+      "lcsc_id": 2903496,
+      "mpn": "HoJLR1206-1W-100mR-1%",
+      "manufacturer": "",
+      "package": "1206",
+      "description": "100m\u03a9 1W Current Sense Resistor SMD \u00b11% 1206 Current Sense Resistors / Shunt Resistors ROHS",
+      "is_basic": false,
+      "stock": 30772,
+      "price_usd": 0.0763,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C601088",
+      "lcsc_id": 601088,
+      "mpn": "HoYH1206-1W-50mR-1%",
+      "manufacturer": "",
+      "package": "1206",
+      "description": "1W 50m\u03a9 Current Sense Resistor SMD \u00b11% \u00b1100ppm/\u2103 1206 Current Sense Resistors / Shunt Resistors ROHS",
+      "is_basic": false,
+      "stock": 16511,
+      "price_usd": 0.0987,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    }
+  ]
+}

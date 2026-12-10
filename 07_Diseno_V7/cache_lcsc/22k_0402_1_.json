@@ -1,0 +1,63 @@
+{
+  "query": "22k 0402 1%",
+  "count": 4,
+  "total_matches": 20,
+  "components": [
+    {
+      "lcsc_code": "C915853",
+      "lcsc_id": 915853,
+      "mpn": "TCC0402X7R222K500AT",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "2.2nF 50V X7R \u00b110% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "is_basic": false,
+      "stock": 308285,
+      "price_usd": 0.0017,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C338130",
+      "lcsc_id": 338130,
+      "mpn": "0402B222K500CT",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "2.2nF 50V X7R \u00b110% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "is_basic": false,
+      "stock": 93044,
+      "price_usd": 0.0024,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C723560",
+      "lcsc_id": 723560,
+      "mpn": "AF0402FR-0722K1L",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "-55\u2103~+155\u2103 22.1k\u03a9 50V 62.5mW Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0402 Chip Resistor - Surface Mount ROHS",
+      "is_basic": false,
+      "stock": 37780,
+      "price_usd": 0.0074,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C2833635",
+      "lcsc_id": 2833635,
+      "mpn": "TCC0402X7R122K500AT",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "1.2nF 50V X7R \u00b110% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "is_basic": false,
+      "stock": 32004,
+      "price_usd": 0.0023,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    }
+  ]
+}

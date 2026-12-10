@@ -1,0 +1,21 @@
+{
+  "query": "33 ohm 0402 1%",
+  "count": 1,
+  "total_matches": 1,
+  "components": [
+    {
+      "lcsc_code": "C5373111",
+      "lcsc_id": 5373111,
+      "mpn": "SMLP14WBCN1W1",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "",
+      "is_basic": false,
+      "stock": 2550,
+      "price_usd": 0.219,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    }
+  ]
+}

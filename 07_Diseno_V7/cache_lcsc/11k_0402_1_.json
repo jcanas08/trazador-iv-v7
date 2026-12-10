@@ -1,0 +1,63 @@
+{
+  "query": "11k 0402 1%",
+  "count": 4,
+  "total_matches": 10,
+  "components": [
+    {
+      "lcsc_code": "C77130",
+      "lcsc_id": 77130,
+      "mpn": "NCP15WF104F03RC",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "-40\u2103~+125\u2103 0.5mm 100k\u03a9 100mW 100uA 1mW/\u2103 1mm 4250K 4311K 4334K \u00b11% \u00b11% 0402 NTC Thermistors ROHS",
+      "is_basic": false,
+      "stock": 299830,
+      "price_usd": 0.0218,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C668487",
+      "lcsc_id": 668487,
+      "mpn": "NCU15WF104F60RC",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "-55\u2103~+125\u2103 0.5mm 100k\u03a9 1mW/\u2103 1mm 31uA 4250K 4311K 4334K \u00b11% \u00b11% 0402 NTC Thermistors ROHS",
+      "is_basic": false,
+      "stock": 18516,
+      "price_usd": 0.0233,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C458473",
+      "lcsc_id": 458473,
+      "mpn": "NCU15WF104F6SRC",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "-55\u2103~+150\u2103 0.5mm 100k\u03a9 1mm 32uA 4250K 4311K 4334K \u00b11% \u00b11% 0402 NTC Thermistors ROHS",
+      "is_basic": false,
+      "stock": 15245,
+      "price_usd": 0.0399,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C3171997",
+      "lcsc_id": 3171997,
+      "mpn": "NCU15WF104D6SRC",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "0402 NTC Thermistors ROHS",
+      "is_basic": false,
+      "stock": 10429,
+      "price_usd": 0.1448,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    }
+  ]
+}

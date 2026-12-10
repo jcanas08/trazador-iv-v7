@@ -1,0 +1,63 @@
+{
+  "query": "220nF 0402",
+  "count": 4,
+  "total_matches": 4,
+  "components": [
+    {
+      "lcsc_code": "C2661302",
+      "lcsc_id": 2661302,
+      "mpn": "NFM15PC224D0J3D",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "-55\u2103~+105\u2103 220nF 2A 30m\u03a9 6.3V \u00b120% 0402 Feed Through Capacitors ROHS",
+      "is_basic": false,
+      "stock": 9399,
+      "price_usd": 0.0264,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C2650902",
+      "lcsc_id": 2650902,
+      "mpn": "NFM15PC224R1A3D",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "-55\u2103~+85\u2103 10V 220nF 2A 30m\u03a9 \u00b120% 0402 Feed Through Capacitors ROHS",
+      "is_basic": false,
+      "stock": 4132,
+      "price_usd": 0.0704,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C2976455",
+      "lcsc_id": 2976455,
+      "mpn": "CL05B224KA5VPNC",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "220nF 25V X7R \u00b110% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "is_basic": false,
+      "stock": 1963,
+      "price_usd": 0.0289,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C16193256",
+      "lcsc_id": 16193256,
+      "mpn": "CL05B224KO5VPNC",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "16V 220nF X7R \u00b110% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "is_basic": false,
+      "stock": 158,
+      "price_usd": 0.0192,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "query": "110k 0402 1%",
+  "count": 4,
+  "total_matches": 8,
+  "components": [
+    {
+      "lcsc_code": "C52155396",
+      "lcsc_id": 52155396,
+      "mpn": "ANTC1005-473F4050FB",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "-40\u2103~+125\u2103 0.5mm 0.5mm 100mW 140uA 1mW/\u2103 1mm 3s 4050K 4110K 47k\u03a9 \u00b11% \u00b11% 0402 NTC Thermistors ROHS",
+      "is_basic": false,
+      "stock": 26390,
+      "price_usd": 0.0114,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C531301",
+      "lcsc_id": 531301,
+      "mpn": "NTCG104BH472HT1",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "-40\u2103~+125\u2103 0.5mm 0.5mm 100mW 1mW/\u2103 1mm 4.7k\u03a9 4067K 4092K 4100K 4110K 460uA \u00b13% \u00b15% 0402 NTC Thermistors ROHS",
+      "is_basic": false,
+      "stock": 10006,
+      "price_usd": 0.0535,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C52155397",
+      "lcsc_id": 52155397,
+      "mpn": "ANTC1005-473J4050FB",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "0402 NTC Thermistors ROHS",
+      "is_basic": false,
+      "stock": 9830,
+      "price_usd": 0.0196,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C52155377",
+      "lcsc_id": 52155377,
+      "mpn": "ANTC1005-103F4050FB",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "0402 NTC Thermistors ROHS",
+      "is_basic": false,
+      "stock": 8920,
+      "price_usd": 0.0132,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    }
+  ]
+}

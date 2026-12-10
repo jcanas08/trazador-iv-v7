@@ -1,5 +1,12 @@
 # Estimación de costo de la placa V7-A (sin carcasa ni conectores)
 
+> **P1c 2026-12-10 (pendiente decisión del solicitante):** BOM unificado P+S+C+X
+> `BOM_V7_UNIFICADO.csv` (109 líneas; `BOM_VERIFICACION_V7.md`): componentes verificados
+> **68,48 USD/placa** (qty 5) + PCB+sténcil ref 7,17 + fee PCBA 26,20 →
+> **manual 75,65 (cabe)** / **PCBA parcial 101,84 (no cabe en 100)**,
+> antes de 11 excepciones sin precio, re-cotizado del PCB 150×230 y envío.
+> Veredicto y STOP en `BOM_VERIFICACION_V7.md` §4; REQ-COST-01 sin cambios hasta la decisión.
+
 > **Cifra vigente (D-029, 2026-12-09):** BOM del bloque de potencia `BOM_POTENCIA_V7.csv`,
 > **49 líneas, 0 problemas**; **47,07 USD/placa de componentes a q1** (235,36 USD para 5 placas).
 > Con setup Extended (95,17 USD) el total es **330,53 USD** para 5 (66,11 USD/placa) antes del
@@ -119,3 +126,19 @@ que obtener el código C por web o por el catálogo del fabricante.
 Ningún precio de esta tabla entra al BOM congelado sin pasar por
 `~/.hermes/skills/jlcpcb/scripts/verificar_bom_jlc.py` y sin que el LCSC tenga stock. Los `e` son
 para planear, no para comprar.
+
+## Actualización P1c (2026-12-10)
+
+Con el BOM unificado verificado (136 líneas) y la sustitución D-041 (LM5169 en U5/U22):
+
+| Escenario | Componentes | PCB 150×230 | Stencil | Ensamble | Total | Techo |
+|---|---:|---:|---:|---:|---:|---:|
+| Manual, LM5169 | 80,09 | 15,78 | 0,31 | 0,00 | **96,18** | 100 |
+| PCBA parcial, LM5169 | 80,09 | 15,78 | 0,31 | 26,20 | 122,38 | 100 |
+| Manual, LM5017 (alternativa) | 73,54 | 15,78 | 0,31 | 0,00 | 89,63 | 100 |
+| PCBA parcial, LM5017 | 73,54 | 15,78 | 0,31 | 26,20 | 115,83 | 100 |
+
+El PCB se estima escalando por área el dato de 100×150 (6,86 → 15,78 USD); la cotización real
+es de P2c. El fee de ensamble es la cota superior Economic; una cotización real puede bajarlo,
+pero el escenario PCBA no cabe en 100 con la geometría actual. El escenario manual con LM5169
+es el autorizado (D-041).

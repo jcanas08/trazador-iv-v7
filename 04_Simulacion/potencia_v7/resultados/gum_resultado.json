@@ -1,0 +1,74 @@
+{
+ "entradas": [
+  {
+   "nombre": "Repetibilidad (tipo A)",
+   "valor_pct": 0.15,
+   "distribucion": "ninguna",
+   "u_pct": 0.15
+  },
+  {
+   "nombre": "Shunt 2 mOhm 0,5 % + deriva 25 ppm",
+   "valor_pct": 0.55,
+   "distribucion": "uniforme",
+   "u_pct": 0.3175
+  },
+  {
+   "nombre": "Ganancia AMC3301 0,3 %",
+   "valor_pct": 0.3,
+   "distribucion": "uniforme",
+   "u_pct": 0.1732
+  },
+  {
+   "nombre": "Offset AMC3301/shunt (60 uV / 60 mV)",
+   "valor_pct": 0.1,
+   "distribucion": "uniforme",
+   "u_pct": 0.0577
+  },
+  {
+   "nombre": "Cuantizacion ADS131M04 24 bits",
+   "valor_pct": 0.001,
+   "distribucion": "uniforme",
+   "u_pct": 0.0006
+  },
+  {
+   "nombre": "Divisor de tension 3x0,1 % RSS",
+   "valor_pct": 0.173,
+   "distribucion": "uniforme",
+   "u_pct": 0.0999
+  },
+  {
+   "nombre": "Ganancia AMC1311B 0,2 %",
+   "valor_pct": 0.2,
+   "distribucion": "uniforme",
+   "u_pct": 0.1155
+  },
+  {
+   "nombre": "NTC DS18B20 +-0,5 C (gamma -0,35 %/C)",
+   "valor_pct": 0.175,
+   "distribucion": "uniforme",
+   "u_pct": 0.101
+  },
+  {
+   "nombre": "Irradiancia UT381PV +-5 % rdg + 5 dgts",
+   "valor_pct": 5.05,
+   "distribucion": "uniforme",
+   "u_pct": 2.9156
+  },
+  {
+   "nombre": "Traslado a STC (IEC 60891, sin patron)",
+   "valor_pct": 1.5,
+   "distribucion": "ninguna",
+   "u_pct": 1.5
+  },
+  {
+   "nombre": "Interpolacion MPP",
+   "valor_pct": 0.3,
+   "distribucion": "uniforme",
+   "u_pct": 0.1732
+  }
+ ],
+ "u_comb_pct": 3.312,
+ "U_k2_pct": 6.625,
+ "sin_referencia_U_k2_pct": 0.938,
+ "veredicto": "U(k=2) = 6.62 % con UT381PV +-5 % y traslado STC 1,5 %; no cumple <=3 %. La cadena sola (sin referencia ni traslado) da 0.94 %."
+}

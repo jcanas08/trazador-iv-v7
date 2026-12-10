@@ -1,0 +1,63 @@
+{
+  "query": "49.9k 0402 0.1%",
+  "count": 4,
+  "total_matches": 5,
+  "components": [
+    {
+      "lcsc_code": "C324780",
+      "lcsc_id": 324780,
+      "mpn": "RC-02K2492FT",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "-55\u2103~+155\u2103 24.9k\u03a9 50V 62.5mW Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0402 Chip Resistor - Surface Mount ROHS",
+      "is_basic": false,
+      "stock": 50208,
+      "price_usd": 0.001,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C531294",
+      "lcsc_id": 531294,
+      "mpn": "NTCG103EH101JT1",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "-40\u2103~+125\u2103 0.5mm 0.5mm 100mW 100\u03a9 1mW/\u2103 1mm 3.1mA 3244K 3249K 3250K 3251K \u00b13% \u00b15% 0402 NTC Thermistors ROHS",
+      "is_basic": false,
+      "stock": 18599,
+      "price_usd": 0.0555,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C425291",
+      "lcsc_id": 425291,
+      "mpn": "4D02WGF4992TCE",
+      "manufacturer": "",
+      "package": "0402x4",
+      "description": "4 49.9k\u03a9 62.5mW 8 \u00b11% \u00b1200ppm/\u2103 0402x4 Resistor Networks, Arrays ROHS",
+      "is_basic": false,
+      "stock": 10000,
+      "price_usd": 0.0102,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C531295",
+      "lcsc_id": 531295,
+      "mpn": "NTCG103EH300JT1",
+      "manufacturer": "",
+      "package": "0402",
+      "description": "-40\u2103~+125\u2103 0.5mm 0.5mm 100mW 1mW/\u2103 1mm 30\u03a9 3244K 3249K 3250K 3251K 5.7mA \u00b13% \u00b15% 0402 NTC Thermistors ROHS",
+      "is_basic": false,
+      "stock": 851,
+      "price_usd": 0.0291,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "query": "10uF 25V 1210",
+  "count": 3,
+  "total_matches": 3,
+  "components": [
+    {
+      "lcsc_code": "C2803391",
+      "lcsc_id": 2803391,
+      "mpn": "CL32B106KAJVPNE",
+      "manufacturer": "",
+      "package": "1210",
+      "description": "10uF 25V X7R \u00b110% 1210 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "is_basic": false,
+      "stock": 727,
+      "price_usd": 0.2235,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C472857",
+      "lcsc_id": 472857,
+      "mpn": "CL32B106KAJ4PNE",
+      "manufacturer": "",
+      "package": "1210",
+      "description": "10uF 25V X7R \u00b110% 1210 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "is_basic": false,
+      "stock": 538,
+      "price_usd": 0.3025,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C454403",
+      "lcsc_id": 454403,
+      "mpn": "CT4-1210-2F4-25V-10uF-S",
+      "manufacturer": "",
+      "package": "\u63d2\u4ef6,P=5.08mm",
+      "description": "-20%~+50% 10uF 25V 5.08mm \u63d2\u4ef6,P=5.08mm Multilayer Ceramic Capacitors MLCC - Leaded ROHS",
+      "is_basic": false,
+      "stock": 397,
+      "price_usd": 0.6737,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "query": "LM66100",
+  "count": 3,
+  "total_matches": 3,
+  "components": [
+    {
+      "lcsc_code": "C2869734",
+      "lcsc_id": 2869734,
+      "mpn": "LM66100DCKR",
+      "manufacturer": "",
+      "package": "SC-70-6",
+      "description": "-40\u2103~+125\u2103 1 1.5A 1.5V~5.5V 150nA 95m\u03a9 Integrated FET Reverse current blocking\u3001Reverse polarity protection\u3001With enable SC-70-6 ORing Controllers ROHS",
+      "is_basic": false,
+      "stock": 44850,
+      "price_usd": 0.1981,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C5219211",
+      "lcsc_id": 5219211,
+      "mpn": "LM66100QDCKRQ1",
+      "manufacturer": "",
+      "package": "SC-70-6",
+      "description": "-40\u2103~+150\u2103 1 1.1V 1.5A 1.5V~5.5V 150nA 95m\u03a9 Integrated FET SC-70-6 ORing Controllers ROHS",
+      "is_basic": false,
+      "stock": 3101,
+      "price_usd": 0.3285,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    },
+    {
+      "lcsc_code": "C2832141",
+      "lcsc_id": 2832141,
+      "mpn": "LM66100DCKT",
+      "manufacturer": "",
+      "package": "SC-70-6",
+      "description": "-40\u2103~+105\u2103 1 1.5A 1.5V~5.5V 141m\u03a9 Active Low Ideal Diode Reverse voltage protection\u3001Reverse current blocking SC-70-6 Power Distribution Switches ROHS",
+      "is_basic": false,
+      "stock": 576,
+      "price_usd": 0.3059,
+      "datasheet_url": "",
+      "attributes": {},
+      "prices": []
+    }
+  ]
+}
